@@ -5,3 +5,16 @@
 .obsidian/workspace.json
 .obsidian/workspace-mobile.json
 *.swp
+
+node_modules/
+dist/
+.vite/
+coverage/
+test-results/
+playwright-report/
+*.log
+*.tmp
+*.tmp.*
+*.bak
+*~
+tmp/

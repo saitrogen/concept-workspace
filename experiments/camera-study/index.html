@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Camera &amp; light · Concept Workspace</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="workspace.css">
+<script type="importmap">
+{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}
+</script>
+<script type="module" src="image-composition/study.js"></script>
+<header><div class="wrap">
+<svg width="34" height="36" viewBox="0 0 36 36" aria-hidden="true"><path fill="#bcaaff" d="M1 25 18 16 35 25 18 34Z"/><path fill="#9372fd" d="M1 18 18 9 35 18 18 27Z"/><path fill="#633af3" d="M1 11 18 2 35 11 18 20Z"/></svg>
+Concept Workspace <span>Image composition</span>
+</div></header>
+<main class="wrap">
+<div class="title"><h1>Camera &amp; light</h1>
+<button id="reset"><svg viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 1 7"/></svg>Reset</button></div>
+<div class="layout">
+<figure>
+<div class="preview">
+<canvas aria-label="3D preview of a small orange robot beside a mountain lake"></canvas>
+<span id="status" role="status">Loading scene…</span>
+</div>
+<figcaption><h2>Alpine lookout</h2><p id="caption" aria-live="polite"></p></figcaption>
+</figure>
+<form>
+<section>
+<h2><svg viewBox="0 0 24 24"><path d="M3 7h4l2-3h6l2 3h4v13H3z M16 13a4 4 0 1 1-8 0 4 4 0 1 1 8 0"/></svg>Camera</h2>
+<fieldset><legend>Shot size</legend>
+<div id="shots"></div></fieldset>
+<label for="angle">Camera angle <output for="angle"></output></label>
+<input type="range" id="angle" min="-15" max="45" value="0">
+<div class="scale"><span>Low</span><span>High</span></div>
+</section>
+<section>
+<h2><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4"/></svg>Lighting</h2>
+<label for="bearing">Light direction <output for="bearing"></output></label>
+<input type="range" id="bearing" min="-180" max="180" value="-45" step="5">
+<div class="scale"><span>Behind</span><span>Left</span><span>Front</span><span>Right</span><span>Behind</span></div>
+<label for="power">Light intensity <output for="power"></output></label>
+<input type="range" id="power" min="0" max="200" value="100" step="5">
+<div class="scale"><span>Off</span><span>Bright</span></div>
+</section>
+</form>
+</div>
+</main>
+</html>

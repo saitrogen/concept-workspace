@@ -1,0 +1,20 @@
+{
+  "name": "concept-workspace",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "vite --host 127.0.0.1 --port 4173 --strictPort",
+    "test": "node tests/run.js",
+    "test:static": "node tests/run.js --static",
+    "preview": "vite preview --host 127.0.0.1 --port 4190 --base=/concept-workspace/",
+    "build": "vite build --base=./",
+    "dev": "npm start"
+  },
+  "dependencies": {
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "playwright-core": "1.66.1",
+    "vite": "8.4.4"
+  }
+}

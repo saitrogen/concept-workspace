@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Concept Workspace</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./src/shared/workspace.css">
+<link rel="stylesheet" href="./src/features/explorer/explorer.css">
+<link rel="stylesheet" href="./src/features/composer/composer.css">
+<link rel="stylesheet" href="./src/features/studio/studio.css">
+<script type="module" src="./src/main.js"></script>
+<header><div class="wrap bar">
+<a class="brand" href="#explore">
+<svg width="34" height="36" viewBox="0 0 36 36" aria-hidden="true"><path fill="#bcaaff" d="M1 25 18 16 35 25 18 34Z"/><path fill="#9372fd" d="M1 18 18 9 35 18 18 27Z"/><path fill="#633af3" d="M1 11 18 2 35 11 18 20Z"/></svg>
+Concept Workspace</a>
+<nav aria-label="Workspace"><a href="#explore">Explorer</a><a href="#compose">Composer</a><a href="#studio">3D studio</a></nav>
+</div></header>
+<main class="wrap">
+<div id="explore" hidden>
+<div class="title"><h1>Image composition</h1>
+<div class="tools"><label id="search"><input type="search" placeholder="Search concepts" aria-label="Search concepts"><kbd>/</kbd></label><button id="saved"></button></div></div>
+<p class="lead">Explore how framing, perspective, light and style change the same scene.</p>
+<nav id="categories" aria-label="Categories"></nav>
+<div id="gallery" aria-live="polite"></div>
+<details id="reference"><summary>Photo reference · Full shot and close-up</summary>
+<p>Compare the full figure with a crop of the helmet. The framing changes while the viewpoint stays fixed.</p>
+<div class="pairs">
+<figure><img loading="lazy" src="./images/Aldrin_Apollo_11_original.jpg" alt="Buzz Aldrin standing on the Moon, visible from helmet to boots"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Aldrin_Apollo_11_original.jpg">Full figure</a></figcaption></figure>
+<figure><img loading="lazy" src="./images/Aldrin_Apollo_11_head.jpg" alt="Close-up of Aldrin’s reflective visor"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Aldrin_Apollo_11_head.jpg">Helmet crop</a></figcaption></figure>
+</div><small>Neil Armstrong / NASA · Apollo 11, 1969 · via Wikimedia Commons</small></details>
+<footer>Coastal scenes are AI illustrations. Studio studies use the 3D robot scene.</footer>
+
+<dialog aria-label="Concept details"><div id="panel"></div></dialog>
+</div>
+<div id="compose" hidden>
+<div class="title"><h1>Concept Composer</h1><button id="clear"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4v6h6M3 10a9 9 0 1 1 1 7"/></svg>Reset</button></div>
+<div class="workspace">
+<div id="controls"></div>
+<div class="stage">
+<canvas width="768" height="512" role="img"></canvas>
+<details><summary>Illustrative preview · Simulated light and style</summary>
+<p>Shot size and angle switch between fixed AI illustrations and crops. Pose and scenery can shift. Light uses color and glow. Photorealism keeps the base detail. Other styles use texture, blocks or triangles. There is no 3D camera, physical relighting or live AI generation.</p></details>
+<button id="transfer">Try this shot and angle in 3D →</button>
+</div>
+<div class="prompt">
+<div class="heading"><h2>Image prompt</h2><button class="primary" id="copy" aria-live="polite" disabled></button></div>
+<p id="description" aria-live="polite"></p>
+</div>
+</div>
+</div>
+<div id="studio" hidden>
+<div class="title"><h1>3D studio</h1>
+<button id="reset"><svg viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 1 7"/></svg>Reset</button></div>
+<div class="layout">
+<figure>
+<div class="preview">
+<canvas aria-label="3D preview of a small orange robot beside a mountain lake"></canvas>
+<div id="thirds" hidden aria-hidden="true"></div>
+<span id="status" role="status">Loading scene…</span>
+</div>
+<figcaption><label class="toggle"><input type="checkbox" id="grid"> Rule of thirds</label><h2>Alpine lookout</h2><p id="caption" aria-live="polite"></p></figcaption>
+</figure>
+<form>
+<section>
+<h2><svg viewBox="0 0 24 24"><path d="M3 7h4l2-3h6l2 3h4v13H3z M16 13a4 4 0 1 1-8 0 4 4 0 1 1 8 0"/></svg>Camera</h2>
+<fieldset><legend>Shot size</legend>
+<div id="shots"></div></fieldset>
+<label for="angle">Camera angle <output for="angle"></output></label>
+<input type="range" id="angle" min="-15" max="45" value="0">
+<div class="scale"><span>Low</span><span>High</span></div>
+</section>
+<section>
+<h2><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4"/></svg>Lighting</h2>
+<label for="bearing">Light direction <output for="bearing"></output></label>
+<input type="range" id="bearing" min="-180" max="180" value="-45" step="5">
+<div class="scale"><span>Behind</span><span>Left</span><span>Front</span><span>Right</span><span>Behind</span></div>
+<label for="power">Light intensity <output for="power"></output></label>
+<input type="range" id="power" min="0" max="200" value="100" step="5">
+<div class="scale"><span>Off</span><span>Bright</span></div>
+</section>
+<section>
+<h2><svg viewBox="0 0 24 24"><path d="M12 2 2 7v10l10 5 10-5V7L12 2Zm0 20V12L2 7m10 5 10-5"/></svg>Subject</h2>
+<label for="horizontal">Horizontal <output for="horizontal"></output></label>
+<input type="range" id="horizontal" min="-1.5" max="1.5" value="0" step=".05">
+<div class="scale"><span>Left</span><span>Right</span></div>
+<label for="depth">Depth <output for="depth"></output></label>
+<input type="range" id="depth" min="-1.5" max="1.5" value="0" step=".05">
+<div class="scale"><span>Farther</span><span>Closer</span></div>
+<label for="rotation">Rotation <output for="rotation"></output></label>
+<input type="range" id="rotation" min="-180" max="180" value="0" step="5">
+<div class="scale"><span>−180°</span><span>180°</span></div>
+</section>
+</form>
+</div>
+</div>
+</main></html>

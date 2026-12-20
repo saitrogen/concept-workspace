@@ -1,5 +1,9 @@
-# Assets
+# Asset record
 
-Store visual examples and related media here once acquired or created. Keep source, attribution, usage rights and AI-generated status where applicable. Link to assets from concept records rather than duplicating files.
+The live media files are in [app/public/images](../app/public/images/). Keep this record outside the published output. Preserve credit, source, rights, AI status, edits and the intended comparison for each addition.
 
-No example assets are bundled in Brick 00. The format and directory organization for actual media will be established alongside the schema and explorer.
+
+- Five AI-generated coastal sheets in public/images are unchanged copies. See the [illustration record](../experiments/concept-explorer/README.md) for generation, matching and limitations. Review external distribution rights before public release.
+- The full figure and helmet comparison uses Neil Armstrong's Apollo 11 photograph of Buzz Aldrin, NASA, 1969. Retrieved 21 December 2026 via Wikimedia Commons. The [original](https://commons.wikimedia.org/wiki/File:Aldrin_Apollo_11_original.jpg) and [published crop](https://commons.wikimedia.org/wiki/File:Aldrin_Apollo_11_head.jpg) are listed as public domain in the US. The historical photograph and crop are separate from generated illustrations. Files are unchanged. Their framing difference illustrates cropping and cannot establish a change of camera position. No endorsement is implied.
+- Geometry and SVG artwork come from the [camera study](../experiments/camera-study/README.md) and Explorer. The robot and landscape are procedural. Foliage and rocks have been spaced out to allow movement. Shadows have limited coverage. [Three.js license](../app/public/three-license.txt).
+- Studio study cards, 21 December 2026. Original project renders captured from the [Three.js scene](../app/src/features/studio/scene.js) in Chrome as 675 × 450 PNGs, with status and rounded corners hidden. No AI or third-party source artwork used for these stills. [Rule of thirds](../app/public/images/rule-of-thirds.png) shows the right guide with the grid enabled, [Side lighting](../app/public/images/side-lighting.png) uses +90° bearing, and [Relative size](../app/public/images/relative-size.png) uses depth −1. Alt descriptions live in [presentation](../app/src/shared/presentation.js). Keep the included Three.js license with the build.

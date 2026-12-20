@@ -1,42 +1,28 @@
 # Concept Workspace
 
-A visual and interactive workspace for discovering, understanding and composing domain-specific concepts, especially when the user does not already know their terminology.
+Explore image-composition concepts, combine them into a prompt and study a shot in 3D. The application runs in the browser.
 
-**Current milestone** — [Prototype 02 · Concept Composer](specs/002-prototype-composer.md) awaits visual feedback. The 01B model is provisionally accepted. Production schema work remains paused.
+## Run locally
 
-## Start here
-
-1. Read the [product memo](docs/product-memo.md) for the vision and first release scope.
-2. Read [AGENTS.md](AGENTS.md) before assigning tasks to coding agents.
-3. Use the [roadmap](docs/roadmap.md) to identify the active brick.
-4. Review the [Brick 01 specification](specs/001-concept-library.md) and follow the research-first sequence.
-5. Record decisions in the [decision log](docs/decision-log.md).
-
-## Repository map
-
-| Path | Responsibility |
-| --- | --- |
-| docs/ | Product decisions, glossary, roadmap, architecture |
-| specs/ | Bounded implementation specifications and acceptance criteria |
-| research/ | Pilot evidence and research findings |
-| knowledge/ | Shared concept data and domain organization |
-| assets/ | Visual examples and supporting media, with provenance |
-| experiments/ | Isolated feasibility tests, not production code |
-
-See [architecture](docs/architecture.md) for boundaries and [knowledge](knowledge/README.md) for content organization.
-
-## Start version control
-
-From the extracted project directory, run:
+With Node.js 24 and npm installed, run these commands from the repository root.
 
 ```sh
-git init -b main
-git add .
-git commit -m "Initialize Concept Workspace foundation"
+cd app
+npm ci
+npm run dev
 ```
 
-If Git asks for author details, configure your own Git identity first. Optionally create a private remote repository and connect it using its actual URL. No remote or credentials are bundled in this archive.
+Open [Concept Workspace](http://127.0.0.1:4173/). Follow the [application guide](app/README.md) for browser tests, the static build and manual GitHub Pages deployment.
 
-## Current review
+## Where to work
 
-Open the [Composer](http://127.0.0.1:4173/composer/) or [local gallery](http://127.0.0.1:4173/) or follow the [restart instructions](experiments/concept-explorer/README.md). See the [working model](docs/conceptual-model.md), [examples](docs/model-examples.md) and [competency checks](docs/model-validation.md) for context.
+| Task | Start here |
+| --- | --- |
+| Identify the current milestone and scope | [Roadmap](docs/roadmap.md) and [ordered specifications](specs/) |
+| Understand intent and decisions | [Product memo](docs/product-memo.md), [architecture](docs/architecture.md), [decision log](docs/decision-log.md) |
+| Work with an agent | [Task routing and approval rules](AGENTS.md) |
+| Change a view or renderer | [Frontend source](app/src/) and [regression checks](app/tests/) |
+| Review concept content | [Knowledge library](knowledge/README.md) and [publication workflow](docs/concept-publication.md) |
+| Verify claims or media | [Research findings](research/findings.md) and [asset record](assets/README.md) |
+| Trace earlier work | [Archived experiments](experiments/README.md) |
+| Review automation | [Workspace workflow](.github/workflows/workspace.yml) |
