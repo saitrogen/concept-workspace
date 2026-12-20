@@ -1,0 +1,37 @@
+# Roadmap
+
+The [product memo](product-memo.md) governs scope. This roadmap tracks delivery rather than reproducing product requirements.
+
+| Brick | Deliverable | State | Dependency |
+| --- | --- | --- | --- |
+| 00 | Project foundation | Delivered as scaffold; local Git setup pending | Product memo |
+| 01 | Concept library | 01B provisionally accepted. 01C paused | 00 |
+| Prototype 01 | [Concept Explorer](../experiments/concept-explorer/README.md) | Running locally for visual review | 01B working model |
+| 02 | Production visual explorer | Planned | 01 |
+| 03 | Composition workspace | Planned | 02 |
+| 04 | Export functionality | Planned | 03 |
+| 05 | User validation | Planned | 04 |
+| 06 | Curated artifact inspector | Future | Evidence from 05 |
+| 07 | Second domain (proposed: UI/UX) | Future | Evidence from 05 and 06 |
+
+Bricks 1–5 form the first release candidate. Use the acceptance conditions listed in the memo and elaborate them in each brick's specification before implementation.
+
+## Brick 00 handoff
+
+- [x] Preserve the product memo.
+- [x] Establish documentation, specification, knowledge, asset and experiment boundaries.
+- [x] Add agent guidance and naming conventions.
+- [x] Draft the first specification outline.
+- [ ] Initialize and commit Git in the owner's local environment.
+- [x] Review research findings before schema approval.
+
+## Brick 01 phases
+
+| Phase | Deliverable | Gate |
+| --- | --- | --- |
+| 01A | Pilot research and evidence report | Approved for progression to 01B |
+| 01B | [Conceptual knowledge model](conceptual-model.md) and [validation](model-validation.md) | Provisionally accepted for prototyping |
+| 01C | Schema, format, sample records and validation plan | Explicit schema approval |
+| 01D | Validated initial 14 concept records | Acceptance checks and review |
+
+The current step between 01B and 01C is Prototype 01. Review the visual gallery, comparisons and detail flow before further development. Prototype feedback will inform the model and eventual schema proposal. Production Brick 02 remains planned. The [01A report](../research/findings.md) and 01B review documents retain their historical status. See the [decision log](decision-log.md) for later decisions.
