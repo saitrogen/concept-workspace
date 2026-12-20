@@ -2,7 +2,7 @@
 
 A visual and interactive workspace for discovering, understanding and composing domain-specific concepts, especially when the user does not already know their terminology.
 
-**Current milestone** — [Prototype 01 · Concept Explorer](experiments/concept-explorer/README.md) awaits visual feedback. The 01B model is provisionally accepted. Production schema work remains paused.
+**Current milestone** — [Prototype 02 · Concept Composer](specs/002-prototype-composer.md) awaits visual feedback. The 01B model is provisionally accepted. Production schema work remains paused.
 
 ## Start here
 
@@ -39,4 +39,4 @@ If Git asks for author details, configure your own Git identity first. Optionall
 
 ## Current review
 
-Open the [local gallery](http://127.0.0.1:4173/) or follow the [restart instructions](experiments/concept-explorer/README.md). See the [working model](docs/conceptual-model.md), [examples](docs/model-examples.md) and [competency checks](docs/model-validation.md) for context.
+Open the [Composer](http://127.0.0.1:4173/composer/) or [local gallery](http://127.0.0.1:4173/) or follow the [restart instructions](experiments/concept-explorer/README.md). See the [working model](docs/conceptual-model.md), [examples](docs/model-examples.md) and [competency checks](docs/model-validation.md) for context.

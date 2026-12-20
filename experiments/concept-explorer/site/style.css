@@ -95,3 +95,6 @@ strong svg{display:none}
 .pairs p{font-size:13px}
 }
 @media(max-width:370px){.cards,.pairs{grid-template-columns:1fr}.brand{font-size:17px}}
+.mode{font-size:14px;color:var(--purple);font-weight:600;text-decoration:none;background:#f1edff;padding:9px 14px;border-radius:10px}
+.mode:hover{background:#e6deff}
+@media(max-width:720px){.bar{gap:10px}.brand{font-size:17px;gap:5px}.brand svg{width:26px}.mode{padding:7px 9px}#saved span{display:none}}

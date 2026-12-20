@@ -7,6 +7,7 @@ The [product memo](product-memo.md) governs scope. This roadmap tracks delivery 
 | 00 | Project foundation | Delivered as scaffold; local Git setup pending | Product memo |
 | 01 | Concept library | 01B provisionally accepted. 01C paused | 00 |
 | Prototype 01 | [Concept Explorer](../experiments/concept-explorer/README.md) | Running locally for visual review | 01B working model |
+| Prototype 02 | [Concept Composer](../specs/002-prototype-composer.md) | Local visual review pending | Prototype 01 |
 | 02 | Production visual explorer | Planned | 01 |
 | 03 | Composition workspace | Planned | 02 |
 | 04 | Export functionality | Planned | 03 |
@@ -34,4 +35,4 @@ Bricks 1–5 form the first release candidate. Use the acceptance conditions lis
 | 01C | Schema, format, sample records and validation plan | Explicit schema approval |
 | 01D | Validated initial 14 concept records | Acceptance checks and review |
 
-The current step between 01B and 01C is Prototype 01. Review the visual gallery, comparisons and detail flow before further development. Prototype feedback will inform the model and eventual schema proposal. Production Brick 02 remains planned. The [01A report](../research/findings.md) and 01B review documents retain their historical status. See the [decision log](decision-log.md) for later decisions.
+The current step between 01B and 01C is Prototype 02. Review the combined preview and prompt alongside the preserved gallery before further development. Prototype feedback will inform the model and eventual schema proposal. Production Brick 02 remains planned. The [01A report](../research/findings.md) and 01B review documents retain their historical status. See the [decision log](decision-log.md) for later decisions.

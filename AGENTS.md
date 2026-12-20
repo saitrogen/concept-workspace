@@ -59,6 +59,6 @@ Use [Glossary](docs/glossary.md) for internal vocabulary and [Knowledge guidance
 
 The owner provisionally accepted [01B](docs/conceptual-model.md) as a working model. Test it through bounded prototypes before deciding on a production schema. Keep each prototype, temporary content and assets under its own experiments directory. Document the question, evidence, asset origin, rights, AI status, checks and limitations. Preserve 01A research and keep provisional data out of the approved library.
 
-[Prototype 01](experiments/concept-explorer/README.md) is the current visual review. Stop for owner feedback before further development. Do not infer approval of the schema, implementation stack or production Explorer from prototype choices. Composer, Inspector, authentication and a production database are outside this experiment.
+Preserve the working [Explorer](experiments/concept-explorer/README.md). [Prototype 02](specs/002-prototype-composer.md) shares its static site and gallery content. Keep Composer features in site/composer within that experiment. Stop for visual feedback. No production stack, schema, Inspector, authentication or database is authorized.
 
 Resume 01C only with explicit owner authorization. Schema approval remains a separate gate before 01D.

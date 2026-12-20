@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Concept Composer · Concept Explorer</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="composer.css">
+<script defer src="../content.js"></script>
+<script defer src="../gallery-ui.js"></script>
+<script defer src="preview.js"></script>
+<script defer src="composer.js"></script>
+<body class="composer">
+<header><div class="wrap bar">
+<a class="brand" href="../"><svg width="34" height="36" viewBox="0 0 36 36" aria-hidden="true"><path fill="#bcaaff" d="M1 25 18 16 35 25 18 34Z"/><path fill="#9372fd" d="M1 18 18 9 35 18 18 27Z"/><path fill="#633af3" d="M1 11 18 2 35 11 18 20Z"/></svg>Concept Explorer</a>
+<a class="mode" href="../">← Explore</a>
+</div></header>
+<main class="wrap">
+<div class="title"><h1>Concept Composer</h1><button id="reset"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4v6h6M3 10a9 9 0 1 1 1 7"/></svg>Reset</button></div>
+<div class="workspace">
+<div id="controls"></div>
+<div class="stage">
+<canvas width="768" height="512" role="img"></canvas>
+<details><summary>Illustrative preview · Simulated light and style</summary>
+<p>Shot size and angle switch between fixed AI illustrations and crops. Pose and scenery can shift. Light uses color and glow. Photorealism keeps the base detail. Other styles use texture, blocks or triangles. There is no 3D camera, physical relighting or live AI generation.</p></details>
+</div>
+<div class="prompt">
+<div class="heading"><h2>Image prompt</h2><button class="primary" id="copy" aria-live="polite" disabled></button></div>
+<p id="description" aria-live="polite"></p>
+</div>
+</div>
+</main>
+</body></html>
