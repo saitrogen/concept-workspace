@@ -27,7 +27,7 @@ npm run preview
 
 The last command serves [the local build under a subpath](http://127.0.0.1:4190/concept-workspace/). Stop it with Ctrl+C. The [test runner](tests/run.js) checks the catalog and runs [Chrome regressions](tests/workspace.js) against development or dist/. The static check uses a nested URL with SPA fallback disabled.
 
-Coverage includes 17 records, migration of saved positions, guided comparisons, restoration of free Studio settings, search, comparison, saves, details, related concepts, transfers, clipboard, 144 desktop prompt and Canvas combinations, 12 camera views per width, subject controls, lighting, grid, reset, photo loading and unavailable WebGL. The fallback test deliberately blocks WebGL and can log an expected renderer error. Widths are 1360 and 390 CSS pixels. Other browsers and device performance remain unverified. Vite warns about the lazy Three.js chunk at about 547 kB minified.
+Coverage includes 21 image records and two UI/UX records, migration of saved positions, guided comparisons, restoration of free Studio settings, search, comparison, saves, details, related concepts, transfers, clipboard, 144 desktop prompt and Canvas combinations, 12 camera views per width, subject controls, lighting, grid, reset, photo loading and unavailable WebGL. The fallback test deliberately blocks WebGL and can log an expected renderer error. Widths are 1360 and 390 CSS pixels. Other browsers and device performance remain unverified. Vite warns about the lazy Three.js chunk at about 547 kB minified.
 
 ## Deployment after owner approval
 
@@ -44,3 +44,9 @@ gh workflow run workspace.yml --ref "$(gh repo view --json defaultBranchRef --jq
 ```
 
 See [GitHub Pages custom workflows](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages). A local build cannot verify GitHub permissions or environment protection.
+
+## Domain walkthrough
+
+Click the domain name at the top of Explorer or open [UI/UX](http://127.0.0.1:4173/#explore/ui-ux). Select Text contrast or Use of color. Switch examples and read the description below. Saved items and searches are scoped to the active domain. Switch back to [Image composition](http://127.0.0.1:4173/#explore) for Interview framing and Visual attention. Composer and Studio still work with image concepts only. The [static pilot](http://127.0.0.1:4190/concept-workspace/#explore/ui-ux) uses the same fragment.
+
+The tester can run `npm run check:catalog` for the fast content checks included in both suites. Follow [role separation](../AGENTS.md#separate-testing-and-visual-acceptance) before requesting an independent verdict.

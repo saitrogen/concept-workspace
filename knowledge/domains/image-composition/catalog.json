@@ -22,7 +22,8 @@
         "note": "A shoulder-level crop is closer to a medium close-up.",
         "related": [
           "close-up",
-          "full-shot"
+          "full-shot",
+          "headroom"
         ],
         "phrase": "a medium shot that frames her from the waist up",
         "id": "medium-shot"
@@ -50,7 +51,9 @@
           "full-shot",
           "close-up",
           "rule-of-thirds",
-          "relative-size"
+          "relative-size",
+          "negative-space",
+          "leading-lines"
         ],
         "phrase": "a wide shot that gives the coastal landscape most of the frame",
         "id": "wide-shot"
@@ -213,7 +216,9 @@
         "note": "Centering remains a valid choice. The grid does not set a correct composition.",
         "related": [
           "wide-shot",
-          "full-shot"
+          "full-shot",
+          "speaking-room",
+          "negative-space"
         ],
         "attributes": {
           "grid": "nine equal regions",
@@ -276,6 +281,111 @@
             "title": "Psychology, §5.3 Vision",
             "publisher": "OpenStax",
             "url": "https://openstax.org/books/psychology/pages/5-3-vision",
+            "accessed": "2026-12-21"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "interview-framing",
+    "title": "Interview framing",
+    "concepts": [
+      {
+        "id": "headroom",
+        "name": "Headroom",
+        "short": "The gap between the top of a person’s head and the upper frame edge.",
+        "detail": "Compare the same speaker higher and lower in the frame. Watch the space above the hair while the face stays the same size.",
+        "note": "A tight close-up can crop the top of the head on purpose. No single margin works for every shot.",
+        "related": [
+          "speaking-room",
+          "medium-shot"
+        ],
+        "attributes": {
+          "measure": "Vertical space above the head",
+          "fixed": "Subject scale and horizontal position"
+        },
+        "sources": [
+          {
+            "title": "Creating better videos starts with the basics",
+            "publisher": "University of Arizona UCATT",
+            "url": "https://ucatt.arizona.edu/news/creating-better-videos-starts-basics",
+            "accessed": "2026-12-21"
+          }
+        ]
+      },
+      {
+        "id": "speaking-room",
+        "name": "Speaking room",
+        "short": "The space in front of a speaker facing someone off camera.",
+        "detail": "Imagine an interviewer to the right. Move the speaker sideways and compare the gap from the face to the right edge.",
+        "note": "The direction of speech determines which side to check. A subject on a third can face either into open space or toward the nearby edge.",
+        "related": [
+          "headroom",
+          "rule-of-thirds"
+        ],
+        "attributes": {
+          "measure": "Space toward the interviewer",
+          "fixed": "Headroom, scale and facing direction"
+        },
+        "sources": [
+          {
+            "title": "Creating better videos starts with the basics",
+            "publisher": "University of Arizona UCATT",
+            "url": "https://ucatt.arizona.edu/news/creating-better-videos-starts-basics",
+            "accessed": "2026-12-21"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "visual-attention",
+    "title": "Visual attention",
+    "concepts": [
+      {
+        "id": "negative-space",
+        "name": "Negative space",
+        "short": "The area around and between the main shapes in an image.",
+        "detail": "Look at the sky around the tower. Switch on the birds and trace the open shapes that remain. Less detail can give the lighthouse more emphasis.",
+        "note": "Negative space can contain color, texture or detail. A wide shot can still be crowded.",
+        "related": [
+          "leading-lines",
+          "wide-shot",
+          "rule-of-thirds"
+        ],
+        "attributes": {
+          "cue": "Shapes left around the subject",
+          "change": "Detail in the sky"
+        },
+        "sources": [
+          {
+            "title": "Place the Subject Off Center · Negative Space",
+            "publisher": "Adobe Lightroom Academy",
+            "url": "https://lightroom.adobe.com/academy/principles/composition/off-center",
+            "accessed": "2026-12-21"
+          }
+        ]
+      },
+      {
+        "id": "leading-lines",
+        "name": "Leading lines",
+        "short": "Edges or alignments that can guide attention through a picture.",
+        "detail": "Follow the edges of the path from the bottom of the frame. Where does your eye go when the path turns away from the lighthouse?",
+        "note": "A gesture can also point toward a subject. Lines need not converge, and viewers can follow different cues.",
+        "related": [
+          "negative-space",
+          "wide-shot"
+        ],
+        "attributes": {
+          "cue": "Direction of the path edges",
+          "fixed": "Tower, horizon and start of path"
+        },
+        "sources": [
+          {
+            "title": "The basics of photography composition",
+            "publisher": "Adobe",
+            "url": "https://www.adobe.com/creativecloud/photography/discover/photo-composition.html",
             "accessed": "2026-12-21"
           }
         ]

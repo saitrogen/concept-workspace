@@ -1,5 +1,5 @@
 import {studies} from './shared/presentation.js'
-import './features/explorer/explorer.js'
+import {selectDomain} from './features/explorer/explorer.js'
 
 const pages=['explore','compose','studio']
 let transfer
@@ -27,6 +27,7 @@ async function navigate(){
   }else link.removeAttribute('aria-current')
  }
  window.scrollTo(0,0)
+ if(page==='explore')selectDomain(id)
  if(page==='compose'){
   const composer=await import('./features/composer/composer.js')
   if(request?.page===page)composer.choose(request.choice)

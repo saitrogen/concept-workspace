@@ -1,0 +1,64 @@
+[
+  {
+    "id": "accessible-color",
+    "title": "Accessible color",
+    "concepts": [
+      {
+        "id": "text-contrast",
+        "name": "Text contrast",
+        "short": "How strongly text stands out from its background in relative luminance.",
+        "detail": "Change only the gray of the label. WCAG 2.2 sets a minimum ratio of 4.5:1 for ordinary text and images of text at Level AA. For large text the minimum is 3:1.",
+        "note": "Incidental text, including text in inactive controls, and logotypes are exceptions. A passing ratio alone cannot establish accessibility.",
+        "related": [
+          "use-of-color"
+        ],
+        "attributes": {
+          "measure": "Text and background contrast ratio",
+          "threshold": "4.5:1 for ordinary text, 3:1 for large text"
+        },
+        "sources": [
+          {
+            "title": "Web Content Accessibility Guidelines (WCAG) 2.2, 1.4.3 Contrast (Minimum)",
+            "publisher": "W3C",
+            "url": "https://www.w3.org/TR/WCAG22/#contrast-minimum",
+            "accessed": "2026-12-21"
+          },
+          {
+            "title": "WebAIM: Contrast and Color Accessibility",
+            "publisher": "WebAIM",
+            "url": "https://webaim.org/articles/contrast/",
+            "accessed": "2026-12-21"
+          }
+        ]
+      },
+      {
+        "id": "use-of-color",
+        "name": "Use of color",
+        "short": "Color should not be the only visual cue that conveys information.",
+        "detail": "Which file needs attention? Add status labels to the dots and check again. WCAG 2.2 requires a visual cue beyond color alone at Level A.",
+        "note": "Color can reinforce a message. Even a bright dot can leave its meaning unclear. Pair it with words, a pattern or a recognizable shape.",
+        "related": [
+          "text-contrast"
+        ],
+        "attributes": {
+          "principle": "Pair color with another visual means of conveying information",
+          "example": "Status dots with explicit text labels"
+        },
+        "sources": [
+          {
+            "title": "Web Content Accessibility Guidelines (WCAG) 2.2, 1.4.1 Use of Color",
+            "publisher": "W3C",
+            "url": "https://www.w3.org/TR/WCAG22/#use-of-color",
+            "accessed": "2026-12-21"
+          },
+          {
+            "title": "WebAIM: Contrast and Color Accessibility",
+            "publisher": "WebAIM",
+            "url": "https://webaim.org/articles/contrast/",
+            "accessed": "2026-12-21"
+          }
+        ]
+      }
+    ]
+  }
+]

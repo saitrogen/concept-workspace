@@ -86,6 +86,14 @@ Explorer passes one selection to Composer. Composer passes a shot and angle to t
 
 ### Repository organization
 
-We use the [ICM Architect](https://github.com/RinDig/icm-architect) approach to route tasks through a short [entry guide](../AGENTS.md). Numbered specifications carry sequence. The roadmap holds status. Research and snapshots retain their original context. The app and knowledge folders have their own instructions. Established READMEs cover the other tasks. Feature folders have no execution order, so they use descriptive names. Automated results stay in workflow logs to avoid stale check files.
+We use the [ICM Architect](https://github.com/RinDig/icm-architect) approach to route tasks through a short [entry guide](../AGENTS.md). Numbered specifications carry sequence. The roadmap holds status. Research and snapshots retain their original context. The app and knowledge folders have their own instructions. Established READMEs cover the other tasks. Feature folders have no execution order, so they use descriptive names. CI logs retain automated results. Independent verdicts are tied to frozen candidates.
 
-The application package stays in app/. Vite imports only the selected catalog from knowledge/ at build time. The shell coordinates features, each feature owns its behavior and styling, and shared code serves multiple views. Only the [static output](../app/README.md#deployment-after-owner-approval) goes to the host. The [asset record](../assets/README.md) remains in the repository.
+The application package stays in app/. Vite imports the registered catalogs from knowledge/ at build time. The shell coordinates features, each feature owns its behavior and styling, and shared code serves multiple views. Only the [static output](../app/README.md#deployment-after-owner-approval) goes to the host. The [asset record](../assets/README.md) remains in the repository.
+
+### Domain registration and representations
+
+[Library](../app/src/shared/library.js) registers each domain with a stable route ID, title, introduction and a static catalog import. Each catalog owns its groups. Group and concept IDs are unique across the client. The first domain is the default for existing links. Explorer scopes category, search, counts and saved results to the active domain. It keeps a single bookmark store. Changing domains clears filters. The Apollo comparison remains image-specific.
+
+[Gallery](../app/src/shared/gallery-ui.js) selects one primary card image per ID. [Diagrams](../app/src/features/explorer/diagrams.js) combines small modules with two labeled SVG states, text equivalents and shared keyboard controls. The first state doubles as card art. [UI color](../app/src/features/explorer/ui-color.js) owns the gray calculation and file example. [Studio](../app/src/features/studio/study.js) owns the 3D route behavior. [Composer](../app/src/features/composer/options.js) owns the coastal choices. No visualization parameters enter the concept records. The Apollo reference is supplementary.
+
+Static imports keep the small registries inspectable. Domain content is reviewed project text, never raw scraped markup. No site runtime accesses Firecrawl. Both domains ship together. Revisit code splitting or multiple applications per meaning when a measured cost or an actual shared record justifies it.

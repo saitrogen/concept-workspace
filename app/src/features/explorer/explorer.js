@@ -1,4 +1,5 @@
-import {groups,byId,groupOf,savedIds} from '../../shared/library.js'
+import {comparison,diagrams,selectState} from './diagrams.js'
+import {domains,byId,groupOf,savedIds} from '../../shared/library.js'
 import {icon,picture} from '../../shared/gallery-ui.js'
 import {symbols,studies} from '../../shared/presentation.js'
 import {slot} from '../composer/options.js'
@@ -18,13 +19,38 @@ $('#search').insertAdjacentHTML('afterbegin',icon('search'))
 
 const demo=x=>`<a class="demo" href="#studio/${x.id}" aria-label="Try ${x.name} in 3D">Try in 3D ${icon('arrow')}</a>`
 function card(x){
- return `<article><button class="open" data-open="${x.id}">${picture(x)}<span class="copy"><strong>${x.name}${icon('arrow')}</strong><span>${x.short}</span></span></button>
+ return `<article><button class="open" data-open="${x.id}">${picture(x)}<span class="copy"><strong>${x.name}${icon('arrow')}</strong><span>${x.short}</span>${diagrams.has(x.id)?'<small>Compare examples →</small>':''}</span></button>
  <button class="mark" data-save="${x.id}" aria-label="Save ${x.name}" aria-pressed="${saved.has(x.id)}">${icon('save')}</button>
  ${studies.has(x.id)?demo(x):''}</article>`
 }
+const picker = $('#domain')
+for(const domain of domains)picker.add(new Option(domain.title,domain.id))
+picker.onchange = () => {
+  location.hash = picker.value === domains[0].id ? 'explore' : 'explore/' + picker.value
+}
+let current
+export function selectDomain(id) {
+  const domain = domains.find(item => item.id === id) || domains[0]
+  if (domain === current) return
+  current = domain
+  picker.value = domain.id
+  $('h1').textContent = domain.title
+  $('.lead').textContent = domain.lead
+  const image = domain.id === 'image-composition'
+  $('#reference').hidden = !image
+  $('footer').textContent = image
+    ? 'Coastal scenes are AI illustrations. Studio studies use the 3D robot scene. Other comparisons use original diagrams.'
+    : 'These diagrams illustrate two WCAG criteria. Composer and 3D studio are image composition tools.'
+  category = 'all'
+  savedOnly = false
+  search.value = ''
+  render()
+}
 function render(){
- $('#saved').innerHTML=icon('save')+'<span>Saved</span> '+saved.size
- $('#saved').setAttribute('aria-label','Saved concepts, '+saved.size)
+ const {groups} = current
+ const savedCount = groups.flatMap(group => group.concepts).filter(x => saved.has(x.id)).length
+ $('#saved').innerHTML=icon('save')+'<span>Saved</span> '+savedCount
+ $('#saved').setAttribute('aria-label','Saved concepts, '+savedCount)
  $('#saved').setAttribute('aria-pressed',savedOnly)
  $('nav').innerHTML=[{id:'all',title:'All concepts'},...groups].map(({id,title})=>
   `<button data-cat="${id}" aria-pressed="${category===id}">${icon(symbols[id]||'grid')}${title}</button>`).join('')
@@ -51,8 +77,8 @@ function show(id,compare=false){
  }else{
   const action=slot.has(id)?`<button class="primary" data-use="${id}">Use in Composer ${icon('arrow')}</button>`:''
   const related=x.related.map(target=>`<button data-open="${target}">${byId.get(target).name}${icon('arrow')}</button>`).join('')
-  panel.innerHTML=top+`<div class="detail"><div>${picture(x)}
-   <small>${studies.has(id)?'Procedural render · 3D studio':'AI-generated illustration'}</small>
+  panel.innerHTML=top+`<div class="detail"><div>${diagrams.has(id)?comparison(id):picture(x)}
+   <small>${diagrams.has(id)?'Interactive diagram':studies.has(id)?'Procedural render · 3D studio':'AI-generated illustration'}</small>
    ${studies.has(id)?demo(x):''}${action}</div>
    <div><h2>${x.name}</h2><p>${x.short} ${x.detail}</p>
    <details><summary>Look closer</summary><p>${x.note}</p></details>${evidence(x)}
@@ -69,6 +95,7 @@ root.addEventListener('click',e=>{
  if(e.target===dialog){dialog.close();return}
  if(!button)return
  const d=button.dataset
+ if('state' in d)return selectState(button)
  if(button.classList.contains('photo-link')){
   dialog.close()
   $('#reference').open=true
@@ -102,4 +129,3 @@ search.oninput=render
 document.addEventListener('keydown',e=>{
  if(!root.hidden&&e.key==='/'&&!dialog.open&&e.target!==search){e.preventDefault();search.focus()}
 })
-render()

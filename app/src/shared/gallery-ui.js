@@ -1,3 +1,4 @@
+import {diagrams,diagram} from '../features/explorer/diagrams.js'
 import {panels,studies} from './presentation.js'
 const paths={
  search:'M16 16l5 5 M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0',
@@ -12,6 +13,7 @@ const paths={
 }
 export const icon=k=>'<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[k]+'"/></svg>'
 export const picture=({id,name,short})=>{
+ if(diagrams.has(id))return diagram(id)
  if(studies.has(id))return `<img class="pic" src="./images/${id}.png" alt="${studies.get(id)}">`
  const {sheet,panel:pos}=panels.get(id)
  return `<span role="img" aria-label="AI illustration of ${name}. ${short}" class="pic" style="background-image:url(./images/${sheet}.png);background-position:${pos%2?'99.6':'0.4'}% ${pos>1?'99.6':'0.4'}%"></span>`

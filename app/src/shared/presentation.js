@@ -1,5 +1,5 @@
 // Sheet panels are fixed by the artwork. Catalog order is independent.
-export const symbols={'shot-size':'frame','camera-angle':'camera',lighting:'sun','rendering-style':'brush','studio-studies':'camera'}
+export const symbols={'accessible-color':'brush','visual-attention':'grid','interview-framing':'frame','shot-size':'frame','camera-angle':'camera',lighting:'sun','rendering-style':'brush','studio-studies':'camera'}
 const sheets={
  shots:['close-up','medium-shot','full-shot','wide-shot'],
  angles:['low-angle','eye-level','high-angle'],

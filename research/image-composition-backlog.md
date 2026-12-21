@@ -59,3 +59,19 @@ Use the existing Studio with short guided comparisons. Begin each exercise with 
 - Focal length is a lens property. Angle of view is the angular span captured along a specified axis. Teach them together with the format stated. Depth of field concerns acceptable sharpness. Layering and occlusion work even when everything is sharp. Lighting direction can coexist with a time of day or softness.
 - **Recommended integration after approval.** Start with instructions beside existing Studio controls, using the shared catalog for any approved concept text. Preserve existing positions. Before adding records, separate Studio-only material from the four selectable groups. The [library](../app/src/shared/library.js) flattens every group, [Composer](../app/src/features/composer/composer.js) builds controls for all groups but emits four clauses, and [checks](../app/tests/run.js) expect 14 entries and comparison sheets. A blind append would break those assumptions. Keep the existing 14 selectable choices and test saved positions, prompt output, reset, narrow screens and static subpath delivery. No backend or new dependency is indicated.
 - **Owner decision.** Approve the three guided lessons first, or require Explorer cards at launch. Cards would also require comparison assets, provenance and a destination for concepts without a Composer choice. No catalog, application, schema or deployment changes are authorized by this list.
+
+## Local expansion queue after the first three
+
+[008](../specs/008-knowledge-engineering.md) authorizes selection of coherent local batches. The original ranking above remains the research record. This implementation order weighs shared cost and missing evidence more heavily. Each row lists candidates in teaching order.
+
+| Priority | Candidates | Educational dependency and decision |
+| --- | --- | --- |
+| A | Headroom, speaking room | High practical value together. Compare vertical and facing margins after medium shot. Low cost with one original profile and independent translations. Interview context avoids inferring speech from a robot. |
+| B | Negative space, leading lines | Extend placement to two ways of guiding attention after thirds. High transfer value. Low cost with controlled SVG detail and direction. Avoid measuring gaze. |
+| Next | Layering, occlusion, atmospheric perspective | High value after relative size. Moderate cost for stable depth planes and independent overlap or haze. Recheck the Met and UBC excerpts. |
+| Next | Frame orientation, Dutch angle | Frame shape before roll. High value for distinguishing orientation from camera elevation. Moderate cost for masks and edge treatment. |
+| Later | Complementary scheme, analogous scheme | Useful pair once wheel convention and adjacent hue examples are verified. Small diagram cost, additional color-model review. |
+| Later | Angle of view, focal length, depth of field | High value but coupled assumptions. Specify format and fixed viewpoint first. Verify lens guidance and obtain settings for focus examples. High cost. |
+| Hold | Split lighting, Rembrandt lighting | Narrower recognition task after side lighting. Require documented portraits, near misses and rights review. High acquisition cost. |
+
+A and B add two distinct teaching tasks beyond the existing Studio lessons. Stop there to test whether the process transfers. Remaining rows are planning options.

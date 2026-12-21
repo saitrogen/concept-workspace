@@ -41,3 +41,9 @@ Bricks 1–5 form the first release candidate. Use the acceptance conditions lis
 | 01D | Validated initial 14 concept records | Acceptance checks and review |
 
 Public repository approval does not include website deployment. Production milestone acceptance and 01C remain separate decisions. Prototype feedback will inform the model and eventual schema proposal. Production Brick 02 remains planned. The [01A report](../research/findings.md) and 01B review documents retain their historical status. See the [decision log](decision-log.md) for later decisions.
+
+## Local knowledge engineering checkpoints
+
+[008](../specs/008-knowledge-engineering.md) opens an early bounded UI/UX pilot after independent acceptance of the foundation and image batches. This changes the order for the pilot only. It does not authorize a full second product domain, Brick 01C or distribution. Use the [revised queue](../research/image-composition-backlog.md#local-expansion-queue-after-the-first-three) for the remaining candidates.
+
+Current local scope covers interview framing, visual attention and a two-concept UI/UX pilot. See [independent gate records](validation.md) for revision status. The original 16-candidate deferral in 007 is superseded for these four image additions only. The other twelve remain queued. Approval to distribute is outstanding.

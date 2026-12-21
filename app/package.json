@@ -8,7 +8,8 @@
     "test:static": "node tests/run.js --static",
     "preview": "vite preview --host 127.0.0.1 --port 4190 --base=/concept-workspace/",
     "build": "vite build --base=./",
-    "dev": "npm start"
+    "dev": "npm start",
+    "check:catalog": "node tests/catalog.js"
   },
   "dependencies": {
     "three": "0.187.0"

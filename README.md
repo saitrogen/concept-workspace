@@ -1,6 +1,6 @@
 # Concept Workspace
 
-Explore image-composition concepts, combine them into a prompt and study a shot in 3D. The application runs in the browser.
+Explore image composition and UI/UX. Compare diagrams, combine image concepts into a prompt and study a shot in 3D. The application runs in the browser.
 
 ## Run locally
 
@@ -25,4 +25,5 @@ Open [Concept Workspace](http://127.0.0.1:4173/). Follow the [application guide]
 | Review concept content | [Knowledge library](knowledge/README.md) and [publication workflow](docs/concept-publication.md) |
 | Verify claims or media | [Research findings](research/findings.md) and [asset record](assets/README.md) |
 | Trace earlier work | [Archived experiments](experiments/README.md) |
+| Check independent acceptance | [Validation register](docs/validation.md) and [current criteria](specs/008-knowledge-engineering.md) |
 | Review automation | [Workspace workflow](.github/workflows/workspace.yml) |

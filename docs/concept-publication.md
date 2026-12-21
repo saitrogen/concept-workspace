@@ -30,10 +30,51 @@ Decide separately whether the existing Composer can describe and preview the cho
 
 ## 4. Validate and hand off
 
-From app/ run `npm test`, `npm run build` and `npm run test:static`. Review [catalog assertions](../app/tests/run.js) and [browser checks](../app/tests/workspace.js) as part of the change. Change expected counts only for approved additions. Check IDs and links, assets, provenance fields, saved data migration, Composer combinations, card navigation, comparison output, reset and graphics failure. Repeat on a subpath. A failed check returns to its owning step.
+The separate tester works from app/ and runs `npm test`, `npm run build` and `npm run test:static`. Review [catalog assertions](../app/tests/run.js) and [browser checks](../app/tests/workspace.js) as part of the change. Change expected counts only for approved additions. Check IDs and links, assets, provenance fields, saved data migration, Composer combinations, card navigation, comparison output, reset and graphics failure. Repeat on a subpath. A failed check returns to its owning step.
 
-Run `npm run dev`. Review the cards and guided views on wide and narrow screens. Check legibility, framing, lesson accuracy and source destinations manually. Record limitations in the handoff. Update the roadmap, present local links and stop for owner review. The review output is app/dist/ and the accompanying source and evidence changes. Keep generated builds out of Git.
+Sol opens the running site, inspects actual screenshots and reviews the cards and guided views on wide and narrow screens. Check legibility, framing, lesson accuracy and source destinations manually. Record limitations in the handoff. Update the roadmap, present local links and stop for owner review. The review output is app/dist/ and the accompanying source and evidence changes. Keep generated builds out of Git.
 
 ## Automation boundary
 
 The tests already cover structure and key interactions. Possible later tools could flag similar names, verify source reachability, capture deterministic thumbnails and report visual differences. A human must resolve overlapping meanings, judge evidence quality and rights, select meaningful controls, approve the visuals and authorize distribution. No automatic ingestion or release was added.
+
+## Reusable batch worksheet
+
+Use these prompts for each [independent gate](../specs/008-knowledge-engineering.md). Keep research under research/, editable records in their domain catalog and representation code in app/. Use a source link instead of copying a record into the brief.
+
+| Step and owner | Fill in or produce | Review condition |
+| --- | --- | --- |
+| 1 Researcher | Domain, learner decision, prior backlog, prerequisites, excluded cases | A bounded group teaches one transferable task |
+| 2 Researcher | Author or publisher, title, section, URL, date, retrieval method, claim, exceptions, rights | Read primary text. Record inaccessible sections and contradictions. Never store tokens or private settings |
+| 3 Researcher | Candidate name, paraphrase, observable example, counterexample | Separate sourced facts, interpretation and unknown setup |
+| 4 Knowledge editor | Existing IDs, synonyms, same-word alternatives, merge or split reason | Compare examples and exclusions across domains. Escalate disputed identity to Ashiqu |
+| 5 Knowledge editor | Attribute name, scope, value, related ID and teaching rationale | Keep local conventions local. Related is a navigation suggestion. Add reverse links only when useful |
+| 6 Knowledge editor | One catalog entry using the record guide below | Check plain text, IDs, links, source scope and dates |
+| 7 Visualization author | Still, diagram, live scene, real reference or text, and separate Composer decision | Use the least complex faithful example |
+| 8 Visualization author | Prediction, independent variable, fixed controls, labeled outcomes, nonvisual equivalent | Compare both states. Check small screens and engine failure |
+| 9 Media reviewer | Creator, original URL, rights, date, edits, generation status, intended reuse | Record in assets. Hold unverified media for owner review |
+| 10 Integrator and separate tester | Astra registers catalog and artwork. Tester authors and executes checks for routes, bookmarks, controls and build | Check dev and nested static output. Preserve earlier capabilities |
+| 11 Independent Sol session | Original request, prewritten criteria, source references, frozen candidate | Follow [independence rules](../AGENTS.md#permanent-independent-acceptance). Inspect desktop and mobile renders. Record revision, visual observations, defects and verdict |
+| 12 Ashiqu | Accepted revision, rights status, outstanding limitations, release target | PASS enables local handoff. Require explicit public approval separately |
+
+### Provisional record guide
+
+Use the [working model](conceptual-model.md) and existing catalog objects as templates. Give each group an id, title and concepts array. For each meaning use id (permanent lowercase slug), name, short (what it means), detail (local application), note (distinction or exception), related (ordered target IDs), attributes (named local properties with plain-text values), sources (title, publisher, HTTPS url and accessed date YYYY-MM-DD). Keep name and definition independent of controls. Domain membership comes from registration and group placement. A phrase is optional image prompt copy. The original coastal records predate inline evidence. Keep their [source map](../research/coverage.md) until reviewed individually. Never infer eligibility from a phrase, category or representation.
+
+## Transfer findings and repeatable tasks
+
+The [interview and attention studies](../research/spatial-composition.md) and [UI pilot](../research/ui-color.md) all fit one existing record per meaning. IDs, local attributes, related links, source dates, discovery, saves and the two-state diagram interface transfer directly. In both domains, ask learners to predict a change and explain what stayed fixed. Each pilot uses original diagrams, so neither demonstrates a new rights-clearance workflow for third-party imagery.
+
+Image placement uses geometric invariants. A bird crossing the tower showed that nominally fixed geometry can still be visually obscured. UI/UX adds a different invariant. Recompute the gray ratio for the actual label and check that adding status words preserves the dots. A numerical threshold cannot tell us whether words communicate a status. A lighting preset, crop, simulated medium or image prompt has no role in either UI lesson. Keep these capabilities explicit. Both pilots are visual and do not establish support for a nonvisual domain or shared cross-domain applications.
+
+### Task briefs to copy
+
+- **Research** — Given [domain], [learner decision], [scope] and [existing IDs], check the evidence first. Retrieve missing primary sections with Firecrawl. Return dated claim-to-source notes, counterexamples, rights and uncertainty. Record access failures and use a verified alternative. Keep raw responses and private settings out of the repository.
+- **Knowledge construction** — Given [notes] and [selected meanings], compare existing definitions and counterexamples. Explain splits or merges, choose stable IDs and supply one record per meaning. Report questions for Ashiqu before resolving contested meanings.
+- **Representation** — Given [ID] and [learning outcome], pick the smallest faithful medium. List the controlled variable, fixed elements and a misleading near miss. Supply original or cleared artwork, state labels, text equivalents and a separate eligibility decision.
+- **Test author** — Given [criteria] and [candidate], design tests independently. Edit checks only. Run the [development and nested production checks](../app/README.md#checks-and-static-build). Return environment, observed outcomes and reproduction steps to Astra. Freeze the candidate including tests.
+- **Independent validator** — In a fresh context give Sol [original requirements], [criteria], [source references], [revision] and [local URLs]. Keep earlier findings and test outcomes out. Derive separate black-box tests, inspect actual desktop and mobile renders of both states, and check accuracy and regressions. Return revision, observations, screenshot locations, gaps and PASS, FAIL or BLOCKED. For a failure give the steps, expected result, actual result and learner impact. Recheck the corrected revision independently.
+
+### Automation after two domains
+
+The tester owns `npm run check:catalog` in app/. The two browser suites run it too. These checks can reject malformed records, duplicate concept IDs, invalid relationship targets, missing representations and invalid dates. Domain tests can protect exact examples such as skyline clearance and label contrast. Browser tests check routing, saved selections and runtime isolation under a nested base. Keep source validity, semantic overlap, visual quality, intent, exceptions and permission decisions under human review. A URL format check cannot verify source text. Next automate a candidate diff of added IDs, changed evidence and affected lessons only if repeated review makes that work costly.
