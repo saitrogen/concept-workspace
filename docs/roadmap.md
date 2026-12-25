@@ -55,3 +55,5 @@ Public repository approval does not include website deployment. Production miles
 [014](../specs/014-moving-entries.md) turns the app into the moving dictionary: 77 entries in Motion, Film, Behavior, Image composition and UI/UX, 63 of them moving, all with words to copy. It passed [independent review](validation.md#014-moving-entries-25-december-2026) and waits for the owner's review. This early work does not complete production Bricks 02 to 07.
 
 Earlier local scope covered interview framing, visual attention and a two-concept UI/UX pilot. See [independent gate records](validation.md) for revision status. The original 16-candidate deferral in 007 is superseded for these four image additions only. The other twelve remain queued. Approval to distribute is outstanding.
+
+[015](../specs/015-road.md) comes next: the road that lets agents add entries without a person at each step. Then the areas follow in this order: UI/UX (Layout, Actions, Entry), Software engineering, Reasoning, Business, Game development.
