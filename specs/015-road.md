@@ -1,0 +1,117 @@
+# The road: one predictable way to add an entry
+
+**Status:** In progress. The owner approved it on 26 December 2026. Follows [010](010-knowledge-growth.md) and [014](014-moving-entries.md).
+
+## Objective
+
+Agents add correct entries without a person who checks each step. One agent writes the contract. A second builds from it. A third writes checks from the same contract and never sees the build. Fresh agents then judge the result. A script, not a guide, says what comes next and refuses to skip a step.
+
+## Finish condition
+
+A fresh agent that gets only the output of `npm run road -- next` and the briefs can take one entry from contract to published. It asks no question and edits no shared code. We compare its token use with a fresh agent that adds the same entry on revision 35063a1.
+
+## Files for one entry
+
+Each agent writes its own files, so entries can be made at the same time.
+
+| File | Written by | Holds |
+| --- | --- | --- |
+| `knowledge/contracts/<id>.json` | Contract author | What must be true |
+| `knowledge/concepts/<id>.json`, `app/src/scenes/<area>/<id>.js` | Builder | The entry |
+| `knowledge/checks/<id>.json` | Tester | How to prove it |
+| `knowledge/verdicts/<id>.json` | The script | What fresh judges said, tied to a fingerprint |
+
+The 77 entries from before this specification are listed with their area in `app/tests/legacy-entries.json`. They need no contract. Every other published entry needs all four files. An entry in that list must stay in its area.
+
+### Contract
+
+```json
+{
+  "id": "accordion", "name": "Accordion", "area": "ui-ux", "category": "layout", "place": 1,
+  "meaning": "One sentence that is true and tells it apart from its neighbors.",
+  "shows": "What a person must understand from the moving picture.",
+  "moves": "What changes.", "fixed": "What stays the same.",
+  "facts": ["300 ms"],
+  "confusedWith": ["tabs"],
+  "worker": "The job that an AI must do well when it gets only the copied words.",
+  "sources": ["https://..."]
+}
+```
+
+All fields are required and no other field is allowed. Text is plain, as in the records. `facts` and `confusedWith` may be empty lists. `sources` needs at least one https address. `id` matches the file name. The area and category must exist in `areas.json`, or the category must be in that area's `planned` list by its slugged title.
+
+### Checks
+
+```json
+{
+  "id": "accordion",
+  "finds": ["three to six descriptions in a visitor's own words"],
+  "newcomer": {"must": ["ideas the newcomer has to state"], "mustNot": ["wrong readings"]},
+  "worker": {"must": ["what the AI's result has to do"], "mustNot": ["what it may not do"]}
+}
+```
+
+`finds` never holds the name or an alias, and never repeats an everyday phrase of the record. Each `must` has one to five items. `mustNot` may be empty.
+
+### Verdicts
+
+`{"id", "fingerprint", "newcomer", "worker", "review": {"verdict": "pass" | "fail", "why"}}`. `newcomer` and `worker` hold the answers as text. The fingerprint covers the contract, record, scene and checks of the entry. If one of those files changes, every verdict of that entry is void.
+
+## Commands
+
+Run in `app/`: `npm run road -- <command>`. Each one can run again without harm. A failure exits with 1 and says which file to fix and how. Nothing asks a question.
+
+| Command | Result |
+| --- | --- |
+| `next` | One line for each unfinished contract: `<id>  <step>  <command to run>`. Prints `Nothing to do` when all are done |
+| `start <id>` | Creates the record with stage `candidate` from the contract, and a scene to fill in. Never overwrites a file |
+| `source <source-id> <publisher> <url>` | Adds one source to `sources.json` in a safe way when several agents write. If the address exists, prints the ID to use |
+| `brief <role> <id...>` | Prints everything that the role needs, and only that. Roles: `builder`, `tester`, `newcomer`, `worker`, `reviewer` |
+| `check <id>` | Checks this entry in seconds: contract, record, scene, words, links and search. Treats the entry as published for this check |
+| `look <id>` | Makes `tmp/look/<id>.png`, one sheet with the resting picture and the four frames, and the open entry at 1440 and 375 px |
+| `record <id> <newcomer\|worker\|review> <file>` | Stores an answer or the review. The first line of a review file is `PASS` or `FAIL` |
+| `publish <id>` | Refuses unless every step has passed. Then sets the stage and runs the knowledge build |
+| `scope <role> <base>` | Fails if the Git changes since `base`, including uncommitted and new files, touch a file that the role may not write |
+
+The steps of `next`, in order: `start`, `build`, `test`, `newcomer`, `worker`, `review`, `publish`. A step comes from the files alone. No list of states is kept by hand. A failed review goes back to `build` and shows the reason. `build` is finished when `check` passes without the checks file. `test` is finished when the checks file is valid and `check` passes with it. If `finds` fails, the next step is `build`.
+
+`check` also requires that:
+
+- every string in `facts` is in the words to copy,
+- every `confusedWith` has a `confused-with` link with a reason in both directions,
+- the record's ID, name, area, category, place and meaning match the contract,
+- each of `finds` puts this entry first in the combined search, for at least two of three (rounded up).
+
+### Who may see and write what
+
+| Role | Gets | May write |
+| --- | --- | --- |
+| Contract author | Sources, `areas.json`, names and meanings of present entries | `knowledge/contracts/`, `knowledge/areas.json` |
+| Builder | Contract, record and scene rules, one good example | `knowledge/concepts/`, `knowledge/sources.json`, `app/src/scenes/<area>/`, generated files |
+| Tester | Contract, checks rules. Never the record or the scene | `knowledge/checks/`, `app/tests/` |
+| Newcomer | A folder with numbered pictures and their glance lines. No name, ID or meaning | Nothing in the project |
+| Worker | A folder with numbered copied words. No name of the project | Nothing in the project |
+| Reviewer | Contract, checks, answers, pictures, record and sources | Nothing in the project |
+
+`brief newcomer` and `brief worker` take several IDs and make the folder in `tmp/packets/`. The printed brief gives the folder and never the IDs. A separate file outside the folder, `tmp/packets/<folder name>.key.json`, maps the numbers to IDs. The script prints the place of the key on stderr, so the brief on stdout stays blind.
+
+## Other repairs
+
+1. `npm run verify` runs every check that the release needs and prints one result. It runs parts at the same time where they do not depend on each other. The catalog check runs once.
+2. No test holds a typed total of entries, scenes or areas. A test gets expected entries from `legacy-entries.json` and `knowledge/contracts/`, never from the generated library alone. Adding a valid entry changes no test file.
+3. `npm run shots` draws every card before the picture, and saves in the `tmp/` folder of the repository.
+4. [AGENTS.md](../AGENTS.md) gets short and points to the commands.
+
+## Acceptance
+
+1. A newly added entry needs no edit in `app/tests`, `app/scripts` or another shared file, apart from `sources.json`, the reverse links and generated files.
+2. Each command does what the table says, twice in a row, and also when it fails.
+3. `publish` refuses when a file is missing, a verdict is a fail, or a file changed after the verdict.
+4. The blind packets hold no name, ID, alias or meaning in file names or text. The glance line and the copied words are the only text from the record.
+5. Two `source` commands at the same time both survive.
+6. The app looks and works as before. All earlier checks still guard the same behavior.
+7. The finish condition holds, with the token numbers written in the [validation register](../docs/validation.md).
+
+## Exclusions
+
+No change to the look of the app. No merge and no website deployment. No new dependency.
