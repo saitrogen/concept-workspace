@@ -1,0 +1,24 @@
+{
+  "id": "swipe-actions",
+  "name": "Swipe actions",
+  "area": "ui-ux",
+  "category": "actions",
+  "place": 7,
+  "meaning": "Action buttons hidden behind a list row that show when you drag that row sideways with a finger.",
+  "shows": "A phone shows three mail rows. A finger touches the middle row and drags it left; the row slides and a red Delete button and a gray Archive button are uncovered underneath. The newcomer must see that the buttons were hiding behind the row and that only this row moved.",
+  "moves": "A finger dot presses the middle row and drags it 140 px to the left in 600 ms, uncovering the two buttons. The row stays open, then slides back.",
+  "fixed": "The other two rows, the screen header and the buttons, which do not move while the row slides off them.",
+  "facts": [
+    "swipe left",
+    "without swiping"
+  ],
+  "confusedWith": [
+    "drag-and-drop"
+  ],
+  "worker": "Add swipe actions to a task list on a phone web page. Pass: dragging a row left shows Delete and Done while vertical scrolling still works; the same actions are available without swiping, by a visible button or menu that also works by keyboard and screen reader; only one row is open at a time; a delete can be undone or is confirmed.",
+  "sources": [
+    "https://www.nngroup.com/articles/contextual-swipe/",
+    "https://developer.apple.com/documentation/swiftui/view/swipeactions(edge:allowsfullswipe:content:)",
+    "https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements.html"
+  ]
+}

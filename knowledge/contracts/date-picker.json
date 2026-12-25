@@ -1,0 +1,25 @@
+{
+  "id": "date-picker",
+  "name": "Date picker",
+  "area": "ui-ux",
+  "category": "entry",
+  "place": 4,
+  "meaning": "A small calendar opened from a date field so you can choose a day by pressing it.",
+  "shows": "A field labelled Trip date has a calendar icon. The person presses the icon; a month grid drops below the field; a day is pressed, the grid closes and the field now reads 12 March. The newcomer must see that pressing a square in a calendar writes the date.",
+  "moves": "The icon is pressed, the calendar opens in 200 ms, the pointer presses day 12, the calendar closes and the date appears in the field.",
+  "fixed": "The field, its label and the icon. The calendar shows one month and does not change month.",
+  "facts": [
+    "type the date",
+    "arrow keys"
+  ],
+  "confusedWith": [
+    "combobox",
+    "input-mask"
+  ],
+  "worker": "Add a date field for booking a table within the next three months. Pass: the date can be typed as well as picked; the button has an accessible name; in the calendar, arrow keys move by day and week, Page Up and Page Down change month, Enter chooses and Escape closes with focus returned; unavailable days are marked in more than color. For a date of birth it must not force calendar browsing.",
+  "sources": [
+    "https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/examples/datepicker-dialog/",
+    "https://www.nngroup.com/articles/date-input/",
+    "https://design-system.service.gov.uk/components/date-input/"
+  ]
+}

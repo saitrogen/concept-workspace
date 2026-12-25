@@ -1,0 +1,25 @@
+{
+  "id": "bento-grid",
+  "name": "Bento grid",
+  "area": "ui-ux",
+  "category": "layout",
+  "place": 8,
+  "meaning": "A grid of boxed tiles in a few different sizes that fit together into one tidy rectangle, where a bigger tile marks the more important item.",
+  "shows": "A phone feature page assembles: one large square tile with a camera appears first, then smaller tiles for battery, weight and storage and one wide tile slot in around it until they form a perfect rectangle with even gaps. The newcomer must see that the sizes are planned, that the big one matters most and that nothing sticks out.",
+  "moves": "Tiles fade and scale in from 95 percent, the large one first, then the others 150 ms apart, filling the outline of the rectangle. It then rests complete.",
+  "fixed": "The outer rectangle, the even gap and the final size of each tile. Tiles never change columns after they land.",
+  "facts": [
+    "one large 2 by 2 tile",
+    "even gap"
+  ],
+  "confusedWith": [
+    "masonry-layout",
+    "card"
+  ],
+  "worker": "Lay out five product facts as a bento grid with CSS grid. Pass: a single rectangle with no holes on desktop, one clearly largest tile holding the most important fact, even gaps; on a phone it becomes one column with all spans removed and the reading order equal to the source order; text does not overflow any tile; any entrance animation is off with reduced motion.",
+  "sources": [
+    "https://better-design.com/blog/bento-grid",
+    "https://freedesignmd.com/lexicon/bento-grid",
+    "https://ui.aceternity.com/categories/bento-grid"
+  ]
+}

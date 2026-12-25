@@ -1,0 +1,24 @@
+{
+  "id": "stepper",
+  "name": "Stepper",
+  "area": "ui-ux",
+  "category": "entry",
+  "place": 2,
+  "meaning": "A small number control with minus and plus buttons that change a value by one fixed step per press.",
+  "shows": "A pizza order line shows minus, the number 1 and plus, with one pizza drawn above and the minus faded. The person presses plus twice; the number goes to 2 then 3 and a pizza is added each time, and the minus becomes active. The newcomer must see that each press is exactly one more. This is the number stepper, not a row of numbered stages in a process.",
+  "moves": "Two presses on plus, about 1 second apart. The number changes and one pizza pops in each time; the minus changes from faded to solid after the first press.",
+  "fixed": "The place and size of the minus, the plus and the number box.",
+  "facts": [
+    "minus and plus",
+    "arrow keys"
+  ],
+  "confusedWith": [
+    "slider"
+  ],
+  "worker": "Build a guest count control from 1 to 8. Pass: a labelled field showing the number with minus and plus buttons that have accessible names; each press changes by 1; minus is disabled at 1 and plus at 8; the value can also be typed and arrow keys change it; a typed value out of range gets a clear message; screen readers hear the new value.",
+  "sources": [
+    "https://component.gallery/components/stepper/",
+    "https://developer.apple.com/design/human-interface-guidelines/steppers",
+    "https://www.w3.org/WAI/ARIA/apg/patterns/spinbutton/"
+  ]
+}

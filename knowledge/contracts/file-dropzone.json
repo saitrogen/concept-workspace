@@ -1,0 +1,25 @@
+{
+  "id": "file-dropzone",
+  "name": "File dropzone",
+  "area": "ui-ux",
+  "category": "entry",
+  "place": 7,
+  "meaning": "A marked area where you can drop files from your computer to upload them, and also press to browse for them.",
+  "shows": "A large dashed box says Drop files here or choose a file. A document icon is dragged in from outside the page; the box lights up as the file passes over it; the file is let go and appears below the box as a named item with a bar that fills. The newcomer must see that the box receives files.",
+  "moves": "The file icon travels into the box in 1.5 seconds, the border turns solid and tinted, the file is released and a row with a progress bar fills in 1 second.",
+  "fixed": "The box size and place and its wording.",
+  "facts": [
+    "drag and drop",
+    "file input",
+    "keyboard"
+  ],
+  "confusedWith": [
+    "drag-and-drop"
+  ],
+  "worker": "Build an upload area for photos. Pass: dropping files works and the browser does not open the dropped file; the same area or a button opens the file chooser from a real file input, by keyboard too; the box highlights during a drag; accepted types and size limit are written and checked; each file is listed with progress, errors in text and a remove control.",
+  "sources": [
+    "https://developer.mozilla.org/en-US/docs/Web/API/HTML_Drag_and_Drop_API/File_drag_and_drop",
+    "https://design-system.service.gov.uk/components/file-upload/",
+    "https://component.gallery/components/file-upload/"
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "id": "overflow-menu",
+  "name": "Overflow menu",
+  "area": "ui-ux",
+  "category": "actions",
+  "place": 3,
+  "meaning": "A button, usually three dots, that opens the extra actions there was no room to show as buttons.",
+  "shows": "A file row shows two visible buttons and then three dots. The person presses the dots and a small list opens holding the other actions: Rename, Move and Delete. The newcomer must see that the dots mean there is more here.",
+  "moves": "A pointer presses the three dots. A menu with three items opens from the dots in 200 ms.",
+  "fixed": "The row, the two visible buttons and the position of the dots.",
+  "facts": [
+    "three dots",
+    "Escape"
+  ],
+  "confusedWith": [
+    "context-menu",
+    "split-button"
+  ],
+  "worker": "A toolbar with six actions must fit a 375 px screen. Pass: the two or three most used actions stay visible; the rest go in one menu opened by a three dots button with an accessible name such as More actions; keyboard opens it, arrow keys move, Escape closes and returns focus; a destructive item is separated at the end; no action is lost.",
+  "sources": [
+    "https://carbondesignsystem.com/components/menu-buttons/usage/",
+    "https://learn.microsoft.com/en-us/windows/apps/design/controls/command-bar",
+    "https://developer.apple.com/design/human-interface-guidelines/pull-down-buttons",
+    "https://www.w3.org/WAI/ARIA/apg/patterns/menu-button/"
+  ]
+}

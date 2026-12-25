@@ -1,0 +1,26 @@
+{
+  "id": "one-time-code-field",
+  "name": "One-time code field",
+  "area": "ui-ux",
+  "category": "entry",
+  "place": 3,
+  "meaning": "A field for a short code sent to you for one use, set up so the phone can suggest it and the whole code can be pasted or filled in one go.",
+  "shows": "A screen asks for a 6 digit code and shows six empty slots. A text message banner drops in showing 482913; the person taps the suggestion with that number above the keyboard and all six slots fill at once. The newcomer must see that the code from the message goes in without retyping.",
+  "moves": "The message banner slides in over 300 ms, the suggestion is tapped, and all six digits appear together.",
+  "fixed": "The field, its label and the number of slots. No digit is typed one by one.",
+  "facts": [
+    "autocomplete=one-time-code",
+    "inputmode=numeric",
+    "paste"
+  ],
+  "confusedWith": [
+    "input-mask"
+  ],
+  "worker": "Build the screen for entering a 6 digit code sent by text message. Pass: one single labelled input of type text with autocomplete=one-time-code and inputmode=numeric, even if it is drawn as six slots; paste and autofill of the whole code work; leading zeros are kept; Backspace behaves normally; there is a way to get a new code; errors are written in text.",
+  "sources": [
+    "https://web.dev/articles/sms-otp-form",
+    "https://design-system.service.gov.uk/patterns/confirm-a-phone-number/",
+    "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/autocomplete",
+    "https://www.w3.org/WAI/WCAG22/Understanding/accessible-authentication-minimum.html"
+  ]
+}

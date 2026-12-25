@@ -1,0 +1,26 @@
+{
+  "id": "command-palette",
+  "name": "Command palette",
+  "area": "ui-ux",
+  "category": "actions",
+  "place": 5,
+  "meaning": "A search box called up over the app by a keyboard shortcut, where you type to find any command and run it.",
+  "shows": "A light app screen is shown. Two key caps, Ctrl and K, press down; a box appears in the middle with a list of commands. Letters d, a, r are typed, the list shrinks to Dark mode, Enter is pressed and the whole screen turns dark. The newcomer must see that you can call a box from anywhere and type what you want to do.",
+  "moves": "The key caps press, the box fades in over 150 ms, three letters appear and the list filters after each, then Enter closes the box and the screen colors change.",
+  "fixed": "The app layout behind the box. No menu is opened with the pointer.",
+  "facts": [
+    "Ctrl+K",
+    "Enter",
+    "Escape"
+  ],
+  "confusedWith": [
+    "combobox"
+  ],
+  "worker": "Add a command palette with eight commands to a web app. Pass: Ctrl+K, and Cmd+K on a Mac, opens a labelled dialog with focus in the search field; typing filters; arrow keys move and Enter runs; Escape closes and returns focus; screen readers hear the highlighted option and an empty result message; a visible control also opens it, and every command stays reachable without it.",
+  "sources": [
+    "https://code.visualstudio.com/docs/getstarted/userinterface",
+    "https://github.com/pacocoursey/cmdk",
+    "https://www.w3.org/WAI/ARIA/apg/patterns/combobox/",
+    "https://learn.microsoft.com/en-us/windows/powertoys/command-palette/overview"
+  ]
+}

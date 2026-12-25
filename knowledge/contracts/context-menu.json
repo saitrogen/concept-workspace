@@ -1,0 +1,26 @@
+{
+  "id": "context-menu",
+  "name": "Context menu",
+  "area": "ui-ux",
+  "category": "actions",
+  "place": 4,
+  "meaning": "A hidden menu that opens right at the thing you right-click or long press, listing actions for that thing only.",
+  "shows": "A desktop shows three photos and no buttons at all. The pointer rests on the middle photo and a small mouse drawing lights its right button; a menu pops up exactly at the pointer with Copy, Rename and Delete, and that photo is outlined. The newcomer must see that the menu was called out of the thing itself.",
+  "moves": "The pointer glides to the middle photo, the right mouse button flashes and the menu appears at the pointer tip in 100 ms.",
+  "fixed": "The photos and the screen. No visible menu button exists before or after.",
+  "facts": [
+    "right-click",
+    "long press",
+    "Shift+F10"
+  ],
+  "confusedWith": [
+    "overflow-menu",
+    "popover"
+  ],
+  "worker": "Add a context menu to files in a web file list. Pass: it opens at the pointer on right-click, on long press for touch, and by the menu key or Shift+F10 on the focused file; arrow keys move and Escape closes and returns focus; every action is also reachable somewhere visible; the browser menu is left alone outside the files; the menu stays inside the screen edges.",
+  "sources": [
+    "https://developer.apple.com/design/human-interface-guidelines/context-menus",
+    "https://developer.mozilla.org/en-US/docs/Web/API/Element/contextmenu_event",
+    "https://www.w3.org/WAI/ARIA/apg/patterns/menubar/"
+  ]
+}

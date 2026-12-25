@@ -1,0 +1,26 @@
+{
+  "id": "accordion",
+  "name": "Accordion",
+  "area": "ui-ux",
+  "category": "layout",
+  "place": 1,
+  "meaning": "A stack of headings where each one opens or closes its own content right below it, pushing the later headings down.",
+  "shows": "Three question rows are stacked, each with a small chevron. The person presses the middle question; its answer unfolds directly under it and the third question moves down to make room. Then the same question is pressed again and the answer folds away. The newcomer must see that the answers were hidden under their own questions and that opening one does not leave the page.",
+  "moves": "A pointer presses the middle row. The answer area grows from 0 to about 70 px in 200 ms, the third row slides down by the same amount and the chevron turns 180 degrees. After a pause the second press reverses all of it.",
+  "fixed": "The order and text of the three headings, the first row and the width of the stack. The page does not scroll and no new window appears.",
+  "facts": [
+    "200 ms",
+    "aria-expanded",
+    "Enter or Space"
+  ],
+  "confusedWith": [
+    "tabs"
+  ],
+  "worker": "Build an FAQ with four questions in plain HTML, CSS and script. Pass: each question is a real button inside a heading; clicking it or pressing Enter or Space shows or hides its answer directly below; aria-expanded matches what is visible; a closed answer cannot be reached by Tab; later questions move down instead of being covered; with reduced motion on, answers appear without sliding.",
+  "sources": [
+    "https://www.w3.org/WAI/ARIA/apg/patterns/accordion/",
+    "https://component.gallery/components/accordion/",
+    "https://design-system.service.gov.uk/components/accordion/",
+    "https://www.nngroup.com/articles/accordions-on-desktop/"
+  ]
+}
