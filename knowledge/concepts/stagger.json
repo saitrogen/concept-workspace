@@ -1,0 +1,66 @@
+{
+  "id": "stagger",
+  "name": "Stagger",
+  "aliases": [
+    "cascade"
+  ],
+  "glance": "Items come in one after another.",
+  "meaning": "A group animation in which each item starts a little after the one before it.",
+  "words": {
+    "text": "Use a stagger (also called a cascade) for {what}: each one fades in while rising 24 px over 300 ms, starting 80 ms after the one before. If the person has reduced motion turned on, show them all at once.",
+    "choices": {
+      "what": [
+        "the list items",
+        "the menu links",
+        "the dashboard cards",
+        "the gallery pictures",
+        "[the group of items]"
+      ]
+    }
+  },
+  "everyday": [
+    "one after another",
+    "like dominoes",
+    "the rows do not all show up together",
+    "each card comes in just after the last one"
+  ],
+  "uses": [
+    {
+      "area": "motion",
+      "category": "character",
+      "place": 1,
+      "detail": "Use it to give a list or a grid a reading order as it first appears.",
+      "note": "Keep the delay short, or people wait for the last item. Material 1 advised starting items no more than 20 ms apart; the 80 ms drawn here is longer so the order is easy to see."
+    }
+  ],
+  "links": [
+    {
+      "type": "confused-with",
+      "to": "scroll-reveal",
+      "why": "Scroll reveal waits until you scroll to an item. Stagger runs the group in order by time."
+    }
+  ],
+  "sources": [
+    {
+      "source": "motion-stagger",
+      "cited": "stagger: a delay spread across a group",
+      "accessed": "2026-12-25"
+    },
+    {
+      "source": "material1-choreography",
+      "cited": "Choreography: staggered entrance of list items",
+      "accessed": "2026-12-25"
+    },
+    {
+      "source": "animations-dev-vocabulary",
+      "cited": "Animation Vocabulary: Stagger",
+      "accessed": "2026-12-25"
+    },
+    {
+      "source": "mdn-reduced-motion",
+      "cited": "prefers-reduced-motion: the setting that asks for less motion",
+      "accessed": "2026-12-25"
+    }
+  ],
+  "stage": "published"
+}

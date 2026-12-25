@@ -1,0 +1,53 @@
+{
+  "id": "eye-level",
+  "name": "Eye level",
+  "aliases": [],
+  "meaning": "Meets the subject at their eye height.",
+  "words": {
+    "text": "An eye-level view of {who} {place}: the camera is at the same height as the subject’s own eyes and looks straight ahead, as if we stand opposite them. Do not look up or down at them.",
+    "choices": {
+      "who": [
+        "a woman in a yellow raincoat",
+        "a man with a backpack",
+        "an old fisherman",
+        "a child holding a balloon",
+        "[the person]"
+      ],
+      "place": [
+        "on a coastal path",
+        "in a busy street market",
+        "in a quiet kitchen",
+        "at a train station",
+        "[the place]"
+      ]
+    }
+  },
+  "everyday": [
+    "camera at the same height as the eyes",
+    "looking straight at someone",
+    "normal straight-on view"
+  ],
+  "uses": [
+    {
+      "area": "image-composition",
+      "category": "camera-angle",
+      "place": 2,
+      "detail": "The view feels like standing opposite the person. Their eyes can look away from you, as they do here.",
+      "note": "Eye height depends on the subject. A child and an adult can differ within one frame.",
+      "phrase": "her eye level"
+    }
+  ],
+  "links": [
+    {
+      "type": "related",
+      "to": "low-angle"
+    },
+    {
+      "type": "related",
+      "to": "high-angle"
+    }
+  ],
+  "sources": [],
+  "evidence": "research/evidence/camera.md#camera-angle",
+  "stage": "published"
+}

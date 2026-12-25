@@ -46,4 +46,12 @@ Public repository approval does not include website deployment. Production miles
 
 [008](../specs/008-knowledge-engineering.md) opens an early bounded UI/UX pilot after independent acceptance of the foundation and image batches. This changes the order for the pilot only. It does not authorize a full second product domain, Brick 01C or distribution. Use the [revised queue](../research/image-composition-backlog.md#local-expansion-queue-after-the-first-three) for the remaining candidates.
 
-Current local scope covers interview framing, visual attention and a two-concept UI/UX pilot. See [independent gate records](validation.md) for revision status. The original 16-candidate deferral in 007 is superseded for these four image additions only. The other twelve remain queued. Approval to distribute is outstanding.
+[009](../specs/009-area-organization.md) sorts both catalogs under one rule and rebuilds Explorer around it. Four further areas appear as drafts without concepts. Filling them needs separate approval.
+
+[010](../specs/010-knowledge-growth.md) sets how the library grows across areas. The owner approved it. Steps 1 and 2 passed independent review and wait for the owner's review.
+
+[011](../specs/011-ui-parts.md) fills the first UI/UX group of 12 parts. The [project board](https://github.com/users/saitrogen/projects/11) holds the current state and the order of later areas.
+
+[014](../specs/014-moving-entries.md) turns the app into the moving dictionary: 77 entries in Motion, Film, Behavior, Image composition and UI/UX, 63 of them moving, all with words to copy. It passed [independent review](validation.md#014-moving-entries-25-december-2026) and waits for the owner's review. This early work does not complete production Bricks 02 to 07.
+
+Earlier local scope covered interview framing, visual attention and a two-concept UI/UX pilot. See [independent gate records](validation.md) for revision status. The original 16-candidate deferral in 007 is superseded for these four image additions only. The other twelve remain queued. Approval to distribute is outstanding.

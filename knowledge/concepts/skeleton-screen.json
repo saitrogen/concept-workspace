@@ -1,0 +1,61 @@
+{
+  "id": "skeleton-screen",
+  "name": "Skeleton screen",
+  "aliases": [
+    "skeleton loader"
+  ],
+  "glance": "Gray shapes hold the places until content arrives.",
+  "meaning": "Plain placeholder shapes laid out like the coming content, shown while a page or section loads.",
+  "words": {
+    "text": "While {content} loads, show a skeleton screen (skeleton loader): gray shapes laid out exactly like the coming content. When the content is ready, it takes the place of the shapes with a short fade of about 250 ms. If reduced motion is on, use no shimmer and no fade. A skeleton does not make loading faster, and for waits over about 10 seconds show real progress instead.",
+    "choices": {
+      "content": [
+        "my inbox page",
+        "my dashboard",
+        "a page of product cards",
+        "[the page or area]"
+      ]
+    }
+  },
+  "everyday": [
+    "gray boxes where the text and pictures will be",
+    "a faded outline of the page before it fills in",
+    "blank shimmering bars while things load"
+  ],
+  "uses": [
+    {
+      "area": "ui-ux",
+      "category": "feedback",
+      "place": 2,
+      "detail": "Use it when a whole page or a content area takes a short while to load. For waits over about 10 seconds, show progress instead.",
+      "note": "It does not make loading faster. Small studies disagree on whether it even feels faster, and one industry test found that it felt slower than a spinner.",
+      "attributes": {
+        "shows": "Layout of what is coming"
+      }
+    }
+  ],
+  "links": [],
+  "sources": [
+    {
+      "source": "nng-skeleton",
+      "cited": "Skeleton Screens 101",
+      "accessed": "2026-12-25"
+    },
+    {
+      "source": "viget-skeleton",
+      "cited": "A Bone to Pick with Skeleton Screens",
+      "accessed": "2026-12-25"
+    },
+    {
+      "source": "lunchbox-skeleton",
+      "cited": "Skeleton screens vs spinners, review of studies",
+      "accessed": "2026-12-25"
+    },
+    {
+      "source": "gallery-skeleton",
+      "cited": "Component Gallery: Skeleton, other names",
+      "accessed": "2026-12-25"
+    }
+  ],
+  "stage": "published"
+}

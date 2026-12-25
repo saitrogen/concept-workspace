@@ -1,0 +1,46 @@
+{
+  "id": "watercolor",
+  "name": "Watercolor",
+  "aliases": [],
+  "meaning": "Uses flowing washes of pigment and water.",
+  "words": {
+    "text": "{scene} as a watercolor painting: flowing, see-through washes of color, soft bleeding edges in the sky and a few sharper edges on the subject. No hard black outlines and no photo texture.",
+    "choices": {
+      "scene": [
+        "A woman in a yellow raincoat on a coastal path",
+        "A lighthouse on a cliff",
+        "A busy street market",
+        "A cat asleep on a chair",
+        "[Your scene]"
+      ]
+    }
+  },
+  "everyday": [
+    "looks painted with water",
+    "soft painted look",
+    "paint that bleeds and runs"
+  ],
+  "uses": [
+    {
+      "area": "image-composition",
+      "category": "rendering-style",
+      "place": 2,
+      "detail": "Look at the sky wash and sharper coat edges. Wet paper can let color spread while dry paper allows precision.",
+      "note": "This example imitates watercolor digitally. A real watercolor can also be photorealistic.",
+      "phrase": "watercolor with flowing washes and delicate edges"
+    }
+  ],
+  "links": [
+    {
+      "type": "related",
+      "to": "photorealism"
+    },
+    {
+      "type": "related",
+      "to": "pixel-art"
+    }
+  ],
+  "sources": [],
+  "evidence": "research/evidence/styles.md#watercolor",
+  "stage": "published"
+}

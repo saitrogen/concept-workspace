@@ -1,0 +1,77 @@
+{
+  "id": "ease-in-out",
+  "name": "Ease-in-out",
+  "aliases": [
+    "easeInOutCubic"
+  ],
+  "glance": "Slow to start, quick in the middle, slow to stop.",
+  "meaning": "A movement that speeds up gently at the start and slows down gently at the end.",
+  "words": {
+    "text": "Move {what} with ease-in-out (here easeInOutCubic): slow start, fastest in the middle, slow stop, cubic-bezier(0.65, 0, 0.35, 1) over 500 ms. If the person has reduced motion turned on, change the position without the travel.",
+    "choices": {
+      "what": [
+        "the selected tab marker",
+        "the card being reordered",
+        "the expanding panel",
+        "the slider handle",
+        "[the thing that moves]"
+      ]
+    }
+  },
+  "everyday": [
+    "smooth at both ends",
+    "gentle start and gentle stop",
+    "it glides from one spot to another",
+    "calm, not snappy"
+  ],
+  "uses": [
+    {
+      "area": "motion",
+      "category": "easing",
+      "place": 3,
+      "detail": "Use it for something already on screen that travels from one place to another.",
+      "note": "Material 1 calls its standard curve ease in out, but it is lopsided: cubic-bezier(0.4, 0, 0.2, 1) slows longer than it speeds up. This picture uses the even easeInOutCubic."
+    }
+  ],
+  "links": [
+    {
+      "type": "confused-with",
+      "to": "ease-out",
+      "why": "Ease-out starts at full speed. Ease-in-out starts slowly."
+    },
+    {
+      "type": "confused-with",
+      "to": "ease-in",
+      "why": "Ease-in ends at full speed. Ease-in-out slows before the end."
+    },
+    {
+      "type": "confused-with",
+      "to": "linear",
+      "why": "Linear never changes speed."
+    }
+  ],
+  "sources": [
+    {
+      "source": "easings-net",
+      "cited": "easeInOutCubic: curve values",
+      "url": "https://easings.net/#easeInOutCubic",
+      "accessed": "2026-12-25"
+    },
+    {
+      "source": "material1-easing",
+      "cited": "Duration and easing: standard curve",
+      "accessed": "2026-12-25"
+    },
+    {
+      "source": "animations-dev-vocabulary",
+      "cited": "Animation Vocabulary: Ease-in-out",
+      "accessed": "2026-12-25"
+    },
+    {
+      "source": "mdn-reduced-motion",
+      "cited": "prefers-reduced-motion: the setting that asks for less motion",
+      "accessed": "2026-12-25"
+    }
+  ],
+  "stage": "published"
+}

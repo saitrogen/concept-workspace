@@ -55,3 +55,71 @@ Sol visually inspected both states of all six comparisons, all three Studio less
 Reviewed workflow, transfer findings, distinct role instructions, queue, rights limits and automation boundaries. Sol checked the earlier register entries after forming the verdict. No blocking defects. Chrome viewport emulation only. No public release or external rights clearance. Lazy Three.js size warning remains.
 
 Terra separately reported passing final development and static suites, a successful build, clean diff whitespace and 294 resolved relative Markdown file links before this report. That link check did not verify fragment anchors.
+
+## 009 area organization, 23 December 2026
+
+Sonnet agents replaced Terra and Sol, in separate contexts. The validator worked from frozen copies and did not see the tests. No commit exists, so each revision is a SHA-1 of the sorted file hashes in app/src, app/index.html and knowledge.
+
+| Revision | Verdict | Main result |
+| --- | --- | --- |
+| 3141a3b8 | FAIL | Search from Composer or Studio lost focus after one letter. The Saved link was empty on direct open. Everyday search missed 12 of 28 descriptions. |
+| 16347f6d | PASS | All criteria met. Small defects in scroll, focus and comparison layout. The separate tester failed this revision on search order, scroll and focus. |
+| b11f717c | PASS | Corrected both reports. Development, build and static suites pass. |
+
+Search on the last revision put the right concept first for 24 of 25 descriptions written before the validator saw the catalogs, and for 5 of 10 further ones. Treat unusual wording as a known weakness. At 1440×900 the shot size comparison needs scrolling to show all names. Not checked: other browsers, real phones, screen readers and real beginners. Owner review and any release remain open.
+
+## 010 knowledge growth, steps 1 and 2, 23 December 2026
+
+Sonnet agents worked in separate contexts again. The validators used frozen copies and did not see the tests. Each revision is a SHA-1 of the sorted file hashes in app/src, app/scripts, app/index.html, app/public/search/vectors.json and knowledge.
+
+| Revision | Verdict | Main result |
+| --- | --- | --- |
+| 84caca53 | FAIL | A new concept without artwork blanked the app. Bad records passed. Focus was lost when results improved. |
+| 656675d2 | FAIL | Shared concepts and search passed. Unpublished Composer concepts, repeated IDs and missing category text passed the build and broke pages. |
+| 7d7253b3 | FAIL | Earlier defects corrected. A renamed category ID blanked Composer. |
+| 58389756 | PASS | No blocking defect. The check now protects every ID that the client uses. |
+
+The first row used a smaller set of files for its hash. The separate tester passed the last revision: catalog check, build, development and static suites all exit 0. The validator could not judge the check for stale generated files, because it is in app/tests. The tester covers it, and the builder confirmed in a copy that a stale library and stale vectors both stop it.
+
+On 656675d2, search put the right concept first for 20 of 20 ordinary and 10 of 10 unusual descriptions written before the validator saw the records. It showed nothing for 10 unrelated requests. A later set in a very short style gave 11 of 15. Search code did not change after that revision.
+
+Not checked: Safari, Firefox, real phones, screen readers, a real slow network and real beginners. The validator did not open the production build, but the static suite did. Owner review and any release remain open.
+
+## 011 UI parts, first group, 25 December 2026
+
+Sonnet agents worked in separate contexts. The validators used frozen copies and did not see the tests or earlier findings. Revisions use the same method as 010.
+
+| Revision | Verdict | Main result |
+| --- | --- | --- |
+| ccc6767e | FAIL | A description of the menu behind three lines did not find Drawer. Popup missed Modal dialog, and one description of tabs gave only Breadcrumbs. |
+| 136dfa5e | PASS | No blocking defect. The right concept came first for 20 of 20 full and 14 of 15 very short new descriptions. All 12 parts could be named from the picture alone. |
+| c2fa126f | Wording fixes only, no new review | Corrected minor points in Switch, Skeleton screen, Drawer, Toast and Popover. |
+
+The separate tester passed the corrected version: catalog check, development, build and static suites exit 0. After the wording fixes the coordinator ran the same suites again, unchanged, with exit 0.
+
+Known limits: a request that the library cannot answer can show a wrong concept. "Progress bar" shows Skeleton screen as a match, and "how to bake bread" shows Breadcrumbs. The validator could not open the Viget page. The comparison of skeleton studies rests on a small personal site. Not checked: Safari, Firefox, real phones, screen readers and real beginners. Owner review and any release remain open.
+
+## 014 moving entries, 25 December 2026
+
+Sonnet agents built, tested and reviewed in separate contexts. Each reviewer was new, used a frozen copy and did not see the tests or earlier reviews. Here a revision is a SHA-1 of the sorted file hashes of that whole copy, without tests and records.
+
+| Revision | Verdict | Main result |
+| --- | --- | --- |
+| 9d81f6f2 | FAIL | Seven image entries did not show their idea or looked alike. Goal gradient showed a far larger effect than its study. A Push-in caption said the person walks. Search 20 of 20. |
+| c534057b | FAIL | Pictures, motion, search and navigation passed. Film said "in a path", some choices made no sense and long choices were cut off on a phone. Search 19 of 20. |
+| 55124b75 | FAIL | Six of seven criteria passed. Four sentences did not work for every choice. Search 19 of 20. |
+| 4298349d | FAIL | 488 sentences read. Six entries had wrong or unclear words: Text contrast, Skeleton screen, Rack focus, Parallax, Correlation is not cause and Wide shot. A spot check of 15 entries found no defects. |
+| ec108847 | PASS | All six findings closed and no new ones. The same reviewer read all 84 sentences of the 13 changed entries and opened each one at 1440 and 375 px. The verdict joins this recheck with its full read of 4298349d. |
+
+**Separate tester:** found that Close reopened the first entry after a "Not the same as" link, that "robotic" found the wrong entry first, and that a password reset request found Shake. All corrected. On ec108847 the catalog check and build exit 0. The first static run failed one check, "runtime aborted was not exercised", while the development suite passed beside it. The check allowed about 2 seconds for a file that the app requests only after the 23 MB search model. A 3 second delay to the model gave the same failure, while search results stayed correct. It is not proven that the model was that late in the failed run. The tester changed the check to wait for the request, and showed that it still fails if the request never comes. No product file changed. Then both full suites ran together and exit 0.
+
+**Outside models:** see the [handoff test](../experiments/handoff-test/README.md). Ten random entries from the first merged version, two models: bare picture 20 of 20, words 20 of 20, screenshot 19 of 20. The words that changed later were not tested again.
+
+**Known limits**
+
+- One click after a page reload was ignored once in the development suite and once in 157 repeats. The page received no click event. The cause is not proven. The test now records the click log if it fails again.
+- Three search checks still use a fixed wait of 3 to 4 seconds. A very late model could let them pass without testing the change.
+- An entry reopened within milliseconds of closing can make the next Close go one page too far.
+- A request that the library cannot answer can show an unrelated concept. "Make my website load faster" shows Ease-in.
+- Reviewers had seen the entry names before they guessed from pictures, so their guesses are not a true blind test.
+- Not checked: Safari, Firefox, real phones, screen readers, real beginners and any video generator. Owner review and any release remain open.

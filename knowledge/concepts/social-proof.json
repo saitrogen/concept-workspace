@@ -1,0 +1,66 @@
+{
+  "id": "social-proof",
+  "name": "Social proof",
+  "aliases": [
+    "informational social influence"
+  ],
+  "glance": "A crowd makes one choice look like the right one.",
+  "meaning": "People look at what others do and copy it, mostly when they are unsure.",
+  "words": {
+    "text": "Review how {what} uses social proof (also called informational social influence): check that every count, review and popular label is real, current and from people like my visitors. Add the source next to each, remove the weak ones, and {first}. Showing what others chose can move people, but not reliably, so do not promise me more sales.",
+    "choices": {
+      "what": [
+        "my landing page",
+        "my product page",
+        "my event invite",
+        "[my page or message]"
+      ],
+      "first": [
+        "list what you removed",
+        "suggest one honest line",
+        "[what to do first]"
+      ]
+    }
+  },
+  "everyday": [
+    "everyone is choosing it",
+    "long queue",
+    "if so many people like it, it must be good",
+    "I picked the one with more reviews"
+  ],
+  "uses": [
+    {
+      "area": "behavior",
+      "category": "deciding",
+      "place": 3,
+      "detail": "Watch for queues, download counts, star ratings and best-seller labels.",
+      "note": "In a song market study, stronger social signals made winners less predictable. Single hotel towel studies disagree."
+    }
+  ],
+  "links": [
+    {
+      "type": "confused-with",
+      "to": "fake-urgency",
+      "why": "Social proof pushes with what other people do. Fake urgency pushes with a deadline that is not real."
+    }
+  ],
+  "sources": [
+    {
+      "source": "salganik-music-market",
+      "cited": "Abstract: showing download counts made success more unequal and less predictable",
+      "accessed": "2026-12-25"
+    },
+    {
+      "source": "scheibehenne-towels",
+      "cited": "Reanalysis of seven towel reuse experiments",
+      "accessed": "2026-12-25"
+    },
+    {
+      "source": "wikipedia-social-proof",
+      "cited": "Definition and the name informational social influence",
+      "accessed": "2026-12-25"
+    }
+  ],
+  "evidence": "Medium; depends on the setting",
+  "stage": "published"
+}

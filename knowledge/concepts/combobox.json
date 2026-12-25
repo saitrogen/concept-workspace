@@ -1,0 +1,57 @@
+{
+  "id": "combobox",
+  "name": "Combobox",
+  "aliases": [
+    "combo box"
+  ],
+  "glance": "Type a few letters and the list gets shorter.",
+  "meaning": "A field joined to a pop-up list of choices, where you can usually type to narrow the list.",
+  "words": {
+    "text": "Use a combobox (a combo box) for {field}: clicking the field opens a list below it, each typed letter narrows the list at once, rows fold away in about 200 ms, and arrow keys, Enter and Escape move, pick and close, with screen readers told what is highlighted. Say whether people may enter their own text or only pick from the list, and if reduced motion is on, update the list without animation.",
+    "choices": {
+      "field": [
+        "choosing a country",
+        "picking a person to assign",
+        "finding a city",
+        "[the long list]"
+      ]
+    }
+  },
+  "everyday": [
+    "a box where I type a few letters and matching options show up",
+    "a dropdown that I can also write in",
+    "start typing a country and pick it from the suggestions",
+    "a field with autocomplete suggestions under it"
+  ],
+  "uses": [
+    {
+      "area": "ui-ux",
+      "category": "choices",
+      "place": 2,
+      "detail": "Use it when a list is long enough that typing is faster than scrolling. Some versions accept your own text and others accept only listed choices.",
+      "note": "The W3C also uses this name for a version you cannot type in, which works much like a plain select. Some design systems say autocomplete, which names the suggesting behaviour and is not always the same thing.",
+      "attributes": {
+        "typing": "Usually allowed"
+      }
+    }
+  ],
+  "links": [],
+  "sources": [
+    {
+      "source": "apg-combobox",
+      "cited": "ARIA Authoring Practices: Combobox pattern",
+      "accessed": "2026-12-25"
+    },
+    {
+      "source": "nng-dropdowns",
+      "cited": "Dropdowns: Design Guidelines",
+      "accessed": "2026-12-25"
+    },
+    {
+      "source": "gallery-combobox",
+      "cited": "Component Gallery: Combobox, other names",
+      "accessed": "2026-12-25"
+    }
+  ],
+  "stage": "published"
+}

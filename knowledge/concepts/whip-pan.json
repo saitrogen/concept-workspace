@@ -1,0 +1,79 @@
+{
+  "id": "whip-pan",
+  "name": "Whip pan",
+  "aliases": [
+    "swish pan",
+    "flash pan"
+  ],
+  "glance": "A very fast turn that blurs the whole picture.",
+  "meaning": "A pan so fast that the picture smears into streaks before it stops.",
+  "words": {
+    "text": "One continuous shot of about 1 second: {who} stands {place}. The camera holds, then makes a whip pan (swish pan) to the right in under half a second, about 70 degrees, so the picture smears into horizontal motion blur. It stops sharply on {second}. Do not make the turn slow or clean.",
+    "choices": {
+      "who": [
+        "a woman in a light coat",
+        "a man with a backpack",
+        "an old fisherman",
+        "a child holding a balloon",
+        "[the person or thing]"
+      ],
+      "place": [
+        "on a lamp-lit park path at dusk",
+        "on a quiet city street at night",
+        "on a forest trail in the morning",
+        "on a long station platform",
+        "[at the place]"
+      ],
+      "second": [
+        "a friend in a yellow coat",
+        "a shopkeeper in a doorway",
+        "a dog waiting on a bench",
+        "[who or what it lands on]"
+      ]
+    }
+  },
+  "everyday": [
+    "super fast blurry turn to someone else",
+    "the camera snaps over and everything smears",
+    "quick swoosh between two people",
+    "snap turn"
+  ],
+  "uses": [
+    {
+      "area": "film",
+      "category": "camera-moves",
+      "place": 8,
+      "detail": "Use it to jump between two people or places with energy, or to hide a change of scene.",
+      "note": "Fast blur can bother some viewers. Keep it short.",
+      "attributes": {
+        "camera position": "Stays on one spot",
+        "lens": "Does not change"
+      }
+    }
+  ],
+  "links": [
+    {
+      "type": "confused-with",
+      "to": "pan",
+      "why": "A whip pan is a pan so fast that the picture blurs. A plain pan stays readable all the way."
+    }
+  ],
+  "sources": [
+    {
+      "source": "studiobinder-whip-pan",
+      "cited": "StudioBinder: Whip pan or swish pan",
+      "accessed": "2026-12-25"
+    },
+    {
+      "source": "wikipedia-whip-pan",
+      "cited": "Wikipedia: Whip pan",
+      "accessed": "2026-12-25"
+    },
+    {
+      "source": "google-video-prompt-guide",
+      "cited": "Google Cloud: video generation prompt guide, camera movement and lens terms",
+      "accessed": "2026-12-25"
+    }
+  ],
+  "stage": "published"
+}

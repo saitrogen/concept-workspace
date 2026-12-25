@@ -1,0 +1,62 @@
+{
+  "id": "inline-validation",
+  "name": "Inline validation",
+  "aliases": [],
+  "glance": "The error shows right under the field.",
+  "meaning": "Checking a form field while the form is still being filled in and showing the result right beside that field.",
+  "words": {
+    "text": "Add inline validation to {field}: check it when the person leaves the field, and put a short message right under it that says how to fix the problem. Fade the message in over about 200 ms, or show it at once if reduced motion is on, link it to the field for screen readers, and clear it once fixed. Do not show errors while someone is still typing, and do not rely on red alone.",
+    "choices": {
+      "field": [
+        "the email field",
+        "the password field",
+        "the username field",
+        "[the form field]"
+      ]
+    }
+  },
+  "everyday": [
+    "red words under a box as soon as I leave it",
+    "the form says a box is filled in wrong before I press send",
+    "a green tick next to a username that is free",
+    "a message by the box that says what I typed is too short"
+  ],
+  "uses": [
+    {
+      "area": "ui-ux",
+      "category": "feedback",
+      "place": 3,
+      "detail": "It lets people fix a problem where it is. Usually wait until they finish the field. A live check while typing can help when the rules are hard to guess.",
+      "note": "Errors shown too early annoy people. GOV.UK advises checking when people submit, unless research shows that earlier checks help. An error must be described in words, not only shown by color.",
+      "attributes": {
+        "where the message appears": "Beside the field"
+      }
+    }
+  ],
+  "links": [
+    {
+      "type": "confused-with",
+      "to": "toast",
+      "why": "Inline validation puts the message next to the field that has the problem. A toast appears apart from the field and may vanish before the problem is fixed."
+    }
+  ],
+  "sources": [
+    {
+      "source": "nng-form-errors",
+      "cited": "Design guidelines for errors in forms",
+      "accessed": "2026-12-25"
+    },
+    {
+      "source": "govuk-validation",
+      "cited": "Validation pattern",
+      "accessed": "2026-12-25"
+    },
+    {
+      "source": "wcag-22",
+      "cited": "WCAG 2.2, 3.3.1 Error Identification",
+      "url": "https://www.w3.org/TR/WCAG22/#error-identification",
+      "accessed": "2026-12-25"
+    }
+  ],
+  "stage": "published"
+}

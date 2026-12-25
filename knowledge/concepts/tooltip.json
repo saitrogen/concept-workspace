@@ -1,0 +1,64 @@
+{
+  "id": "tooltip",
+  "name": "Tooltip",
+  "aliases": [],
+  "glance": "Rest on an icon and its name appears.",
+  "meaning": "A short text that appears when you point at or keyboard-focus a control, to describe it.",
+  "words": {
+    "text": "Add a tooltip (a short hover hint) to {target}: it appears after the pointer rests for about half a second or when the control gets keyboard focus, fades in over 150 ms, stays while you point at it, and goes when you move away or press Escape. Never put information needed for a task only in it, since touch screens have no hover, and if reduced motion is on, show it without movement.",
+    "choices": {
+      "target": [
+        "each icon button",
+        "the toolbar icons",
+        "a button that shows only a symbol",
+        "[the control]"
+      ]
+    }
+  },
+  "everyday": [
+    "the tiny label that shows when I rest the mouse on an icon",
+    "a hint that appears while I hover and vanishes when I move away",
+    "small words that tell me what a symbol button does",
+    "a small help bubble when I point at the question mark"
+  ],
+  "uses": [
+    {
+      "area": "ui-ux",
+      "category": "overlays",
+      "place": 4,
+      "detail": "Use it for short extra help, such as naming an icon button. The text takes no focus and has nothing to press. People must be able to dismiss it, move the pointer onto it and keep reading it.",
+      "note": "Never put information needed for a task only in a tooltip. Touch screens have no hover, so many people will not see it. The W3C tooltip pattern is still a work in progress.",
+      "attributes": {
+        "blocks the page": "No",
+        "usual trigger": "Hover or keyboard focus",
+        "can hold buttons": "No"
+      }
+    }
+  ],
+  "links": [
+    {
+      "type": "confused-with",
+      "to": "popover",
+      "why": "A tooltip is a short description that appears on hover or focus and holds nothing to press. A popover usually opens with a click or tap and can hold controls."
+    }
+  ],
+  "sources": [
+    {
+      "source": "apg-tooltip",
+      "cited": "ARIA Authoring Practices: Tooltip pattern",
+      "accessed": "2026-12-25"
+    },
+    {
+      "source": "nng-tooltip",
+      "cited": "Tooltip Guidelines",
+      "accessed": "2026-12-25"
+    },
+    {
+      "source": "wcag-22",
+      "cited": "WCAG 2.2, 1.4.13 Content on Hover or Focus",
+      "url": "https://www.w3.org/TR/WCAG22/#content-on-hover-or-focus",
+      "accessed": "2026-12-25"
+    }
+  ],
+  "stage": "published"
+}

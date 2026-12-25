@@ -1,0 +1,66 @@
+{
+  "id": "morph",
+  "name": "Morph",
+  "aliases": [
+    "morphing"
+  ],
+  "glance": "One shape turns into another before your eyes.",
+  "meaning": "A change in which the parts of one shape move and bend until they are a different shape.",
+  "words": {
+    "text": "Morph {what} over 300 ms: move and rotate the same lines or outline into the new shape, do not fade one picture into another. If the person has reduced motion turned on, switch to the new shape at once.",
+    "choices": {
+      "what": [
+        "the menu icon into a close icon",
+        "the play icon into a pause icon",
+        "the plus icon into a tick",
+        "the round button into a wide bar",
+        "[one shape into another]"
+      ]
+    }
+  },
+  "everyday": [
+    "the shape turns into another shape",
+    "shape shifting",
+    "the three lines turn into an X",
+    "the icon changes without disappearing"
+  ],
+  "uses": [
+    {
+      "area": "motion",
+      "category": "transitions",
+      "place": 2,
+      "detail": "Use it when one control changes its meaning in place, such as a menu button that becomes a close button.",
+      "note": "In the common menu icon version the top and bottom lines rotate into the X and the middle line fades. Shapes with very different outlines can look messy halfway."
+    }
+  ],
+  "links": [
+    {
+      "type": "confused-with",
+      "to": "crossfade",
+      "why": "A crossfade overlaps two pictures. A morph has one object whose shape changes."
+    },
+    {
+      "type": "confused-with",
+      "to": "shared-element",
+      "why": "A shared element is carried from one screen to the next. A morph changes shape where it is."
+    }
+  ],
+  "sources": [
+    {
+      "source": "animations-dev-vocabulary",
+      "cited": "Animation Vocabulary: Morph",
+      "accessed": "2026-12-25"
+    },
+    {
+      "source": "nng-animation-duration",
+      "cited": "Animation duration: example of a hamburger icon that morphs into an X",
+      "accessed": "2026-12-25"
+    },
+    {
+      "source": "mdn-reduced-motion",
+      "cited": "prefers-reduced-motion: the setting that asks for less motion",
+      "accessed": "2026-12-25"
+    }
+  ],
+  "stage": "published"
+}

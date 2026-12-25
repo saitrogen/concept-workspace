@@ -1,0 +1,63 @@
+{
+  "id": "backlighting",
+  "name": "Backlighting",
+  "aliases": [],
+  "meaning": "Places a light behind the subject as seen by the camera.",
+  "words": {
+    "text": "{who} {place} with backlighting: the main light is behind the subject and shines toward the camera, so a bright outline runs along the hair and shoulders. {face}",
+    "choices": {
+      "who": [
+        "A woman in a yellow raincoat",
+        "A man with a backpack",
+        "An old fisherman",
+        "A child holding a balloon",
+        "[The person]"
+      ],
+      "place": [
+        "on a coastal path",
+        "in a busy street market",
+        "in a quiet kitchen",
+        "at a train station",
+        "[the place]"
+      ],
+      "face": [
+        "Add a little light in front so the face still shows.",
+        "Leave the front dark, as a silhouette.",
+        "[Say how much of the face to show.]"
+      ]
+    }
+  },
+  "everyday": [
+    "light coming from behind",
+    "sun behind the person",
+    "dark silhouette against the sun",
+    "bright outline around the hair"
+  ],
+  "uses": [
+    {
+      "area": "image-composition",
+      "category": "lighting",
+      "place": 3,
+      "detail": "Look for the bright outline around the hair. Adding reflected light in front can bring back facial detail.",
+      "note": "Backlighting can occur during golden hour. It can also work without a silhouette.",
+      "phrase": "backlighting with a bright rim around her silhouette"
+    }
+  ],
+  "links": [
+    {
+      "type": "related",
+      "to": "golden-hour"
+    },
+    {
+      "type": "related",
+      "to": "soft-daylight"
+    },
+    {
+      "type": "related",
+      "to": "side-lighting"
+    }
+  ],
+  "sources": [],
+  "evidence": "research/evidence/lighting.md#backlighting",
+  "stage": "published"
+}

@@ -1,0 +1,62 @@
+{
+  "id": "popover",
+  "name": "Popover",
+  "aliases": [],
+  "glance": "A small box that opens from the button you press.",
+  "meaning": "A small floating box attached to a control, opened on request, that can hold content and controls while the page stays usable.",
+  "words": {
+    "text": "Use a popover (a small floating box attached to a control) for {content}: on click or tap it grows open next to its button in about 200 ms, leaves the page bright and usable, and closes on Escape or a click outside. Do not use it for warnings, because people can close it by accident, and if reduced motion is on, show it without growing.",
+    "choices": {
+      "content": [
+        "share options",
+        "a few settings",
+        "extra details with one action",
+        "[what the box holds]"
+      ]
+    }
+  },
+  "everyday": [
+    "a little bubble with buttons that opens when I click something",
+    "a small floating card pointing at what I pressed",
+    "a mini window that goes away when I click somewhere else",
+    "a small popup attached to a button"
+  ],
+  "uses": [
+    {
+      "area": "ui-ux",
+      "category": "overlays",
+      "place": 3,
+      "detail": "Use it for a small amount of information or a few related actions near the thing that opened it. It usually closes when you click or tap outside it.",
+      "note": "People can close it by accident and lose sight of it, so Apple advises against using it for warnings. Some products call other overlays a popover or popup.",
+      "attributes": {
+        "blocks the page": "No",
+        "usual trigger": "Click or tap"
+      }
+    }
+  ],
+  "links": [
+    {
+      "type": "confused-with",
+      "to": "tooltip",
+      "why": "A popover usually opens when you click or tap, and it can hold buttons and fields. A tooltip appears on hover or focus and only describes something."
+    },
+    {
+      "type": "confused-with",
+      "to": "modal-dialog",
+      "why": "A popover leaves the page usable and usually closes when you click outside it. A modal dialog makes you deal with it first."
+    }
+  ],
+  "sources": [
+    {
+      "source": "apple-popovers",
+      "cited": "Human Interface Guidelines: Popovers",
+      "accessed": "2026-12-25"
+    },
+    {
+      "source": "mdn-popover",
+      "cited": "Popover API",
+      "accessed": "2026-12-25"
+    }
+  ],
+  "stage": "published"
+}

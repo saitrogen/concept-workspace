@@ -1,0 +1,79 @@
+{
+  "id": "tilt",
+  "name": "Tilt",
+  "aliases": [
+    "tilting",
+    "tilt shot"
+  ],
+  "glance": "The camera stays put and tips up or down.",
+  "meaning": "The camera stays on one spot and angles up or down, like a nod.",
+  "words": {
+    "text": "One continuous shot of about 3 seconds: {who} stands {place} with {tall} behind. The camera stays fixed on a tripod and makes a slow tilt up of about 30 degrees (a tilt shot, a vertical turn of the camera), from the feet of the subject up to the top of what stands behind. The camera height stays the same. Do not raise the camera itself.",
+    "choices": {
+      "who": [
+        "a woman in a light coat",
+        "a man with a backpack",
+        "an old fisherman",
+        "a child holding a balloon",
+        "[the person or thing]"
+      ],
+      "place": [
+        "on a lamp-lit park path at dusk",
+        "on a quiet city street at night",
+        "on a forest trail in the morning",
+        "on a long station platform",
+        "[at the place]"
+      ],
+      "tall": [
+        "a clock tower",
+        "a very tall tree",
+        "a church spire",
+        "[something tall]"
+      ]
+    }
+  },
+  "everyday": [
+    "look up from the feet to the sky",
+    "the camera nods upward to show how tall it is",
+    "start on the shoes and go up",
+    "look up"
+  ],
+  "uses": [
+    {
+      "area": "film",
+      "category": "camera-moves",
+      "place": 2,
+      "detail": "Use it to reveal height, or to travel from a detail low in the frame to something high.",
+      "note": "A tilt is a turn. Raising the whole camera is a crane or pedestal move. A tilt-shift lens is a different thing.",
+      "attributes": {
+        "camera position": "Stays on one spot",
+        "lens": "Does not change"
+      }
+    }
+  ],
+  "links": [
+    {
+      "type": "confused-with",
+      "to": "pan",
+      "why": "Both turn the camera on one spot. A pan turns left or right. A tilt turns up or down."
+    },
+    {
+      "type": "confused-with",
+      "to": "crane-shot",
+      "why": "A tilt only angles the camera up or down from one spot. A crane shot raises or lowers the whole camera."
+    }
+  ],
+  "sources": [
+    {
+      "source": "studiobinder-tilt",
+      "cited": "StudioBinder: Tilt Shot",
+      "accessed": "2026-12-25"
+    },
+    {
+      "source": "libretexts-camera-movements",
+      "cited": "Video Production Handbook 8.3: Camera Movements",
+      "accessed": "2026-12-25"
+    }
+  ],
+  "stage": "published"
+}

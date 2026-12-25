@@ -1,0 +1,45 @@
+{
+  "id": "photorealism",
+  "name": "Photorealism",
+  "aliases": [],
+  "meaning": "Makes an image look like a photograph.",
+  "words": {
+    "text": "{scene} in a photorealistic style: it should look like a photograph, with natural surface texture, believable shadows and small imperfections. No drawn outlines, no brush strokes and no smooth plastic look.",
+    "choices": {
+      "scene": [
+        "A woman in a yellow raincoat on a coastal path",
+        "A lighthouse on a cliff",
+        "A busy street market",
+        "A cat asleep on a chair",
+        "[Your scene]"
+      ]
+    }
+  },
+  "everyday": [
+    "looks like a real photo",
+    "realistic, like a camera took it"
+  ],
+  "uses": [
+    {
+      "area": "image-composition",
+      "category": "rendering-style",
+      "place": 1,
+      "detail": "Fabric texture, skin detail and believable shadows help the scene feel photographic. Here the term describes appearance.",
+      "note": "The image could be painted or generated. Photorealism can also name an art movement.",
+      "phrase": "photorealism with natural skin and fabric textures"
+    }
+  ],
+  "links": [
+    {
+      "type": "related",
+      "to": "watercolor"
+    },
+    {
+      "type": "related",
+      "to": "low-poly-3d"
+    }
+  ],
+  "sources": [],
+  "evidence": "research/evidence/styles.md#photorealism",
+  "stage": "published"
+}

@@ -1,0 +1,57 @@
+{
+  "id": "use-of-color",
+  "name": "Use of color",
+  "aliases": [],
+  "glance": "Color alone is not enough. Add words or shapes.",
+  "meaning": "Color should not be the only visual cue that conveys information.",
+  "words": {
+    "text": "Check the use of color in {target}: wherever color alone carries the meaning, such as a red or green dot, add words, a pattern or a clearly different shape so it still reads without color (WCAG 1.4.1). Keep the color as extra help, and do not count a brighter shade as a fix.",
+    "choices": {
+      "target": [
+        "my status dots",
+        "my chart",
+        "my form errors",
+        "[the screen or part]"
+      ]
+    }
+  },
+  "everyday": [
+    "only the color tells you the status",
+    "status shown by a colored dot",
+    "color-blind people cannot tell them apart",
+    "red and green only"
+  ],
+  "uses": [
+    {
+      "area": "ui-ux",
+      "category": "accessible-color",
+      "place": 2,
+      "detail": "Status dots, charts and form errors often rely on red and green alone. WCAG 2.2 requires a visual cue beyond color at Level A.",
+      "note": "Color can reinforce a message. Even a bright dot can leave its meaning unclear. Pair it with words, a pattern or a recognizable shape.",
+      "attributes": {
+        "principle": "Pair color with another visual means of conveying information",
+        "example": "Status dots with explicit text labels"
+      }
+    }
+  ],
+  "links": [
+    {
+      "type": "related",
+      "to": "text-contrast"
+    }
+  ],
+  "sources": [
+    {
+      "source": "wcag-22",
+      "cited": "Web Content Accessibility Guidelines (WCAG) 2.2, 1.4.1 Use of Color",
+      "url": "https://www.w3.org/TR/WCAG22/#use-of-color",
+      "accessed": "2026-12-21"
+    },
+    {
+      "source": "webaim-contrast",
+      "cited": "WebAIM: Contrast and Color Accessibility",
+      "accessed": "2026-12-21"
+    }
+  ],
+  "stage": "published"
+}

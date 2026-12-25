@@ -1,0 +1,51 @@
+{
+  "id": "soft-daylight",
+  "name": "Soft daylight",
+  "aliases": [],
+  "meaning": "Creates gentle transitions between light and shadow.",
+  "words": {
+    "text": "{scene} in soft daylight, like light through thin cloud: shadows have blurry edges and light changes slowly into shade. No hard shadow lines and no strong sun spots.",
+    "choices": {
+      "scene": [
+        "A woman in a yellow raincoat on a coastal path",
+        "A lighthouse on a cliff",
+        "A busy street market",
+        "A cat asleep on a chair",
+        "[Your scene]"
+      ]
+    }
+  },
+  "everyday": [
+    "light on a cloudy day",
+    "no hard shadows",
+    "soft even light",
+    "overcast sky"
+  ],
+  "uses": [
+    {
+      "area": "image-composition",
+      "category": "lighting",
+      "place": 1,
+      "detail": "Look for gradual changes across the cheeks. Clouds or a diffuser can spread daylight over a larger apparent area.",
+      "note": "Soft shadows can still be dark. Look at the edge of the shadow to judge softness.",
+      "phrase": "soft daylight with gradual transitions into shadow"
+    }
+  ],
+  "links": [
+    {
+      "type": "related",
+      "to": "golden-hour"
+    },
+    {
+      "type": "related",
+      "to": "backlighting"
+    },
+    {
+      "type": "related",
+      "to": "side-lighting"
+    }
+  ],
+  "sources": [],
+  "evidence": "research/evidence/lighting.md#soft-daylight",
+  "stage": "published"
+}

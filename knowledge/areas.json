@@ -1,0 +1,279 @@
+[
+  {
+    "id": "motion",
+    "title": "Motion",
+    "lead": "Describe movement: how it starts, stops and changes.",
+    "media": "The moving pictures are original drawings.",
+    "categories": [
+      {
+        "id": "easing",
+        "title": "Easing",
+        "question": "How does it start and stop?"
+      },
+      {
+        "id": "transitions",
+        "title": "Transitions",
+        "question": "How does one thing become another?"
+      },
+      {
+        "id": "character",
+        "title": "Character",
+        "question": "What makes it feel alive?"
+      },
+      {
+        "id": "scroll",
+        "title": "Scroll",
+        "question": "What moves while you scroll?"
+      }
+    ],
+    "planned": []
+  },
+  {
+    "id": "film",
+    "title": "Film",
+    "lead": "Describe a shot: how the camera and the lens behave.",
+    "media": "The moving pictures are original drawings of one small scene. Only the camera changes.",
+    "categories": [
+      {
+        "id": "camera-moves",
+        "title": "Camera moves",
+        "question": "How does the camera move?"
+      },
+      {
+        "id": "lens",
+        "title": "Lens",
+        "question": "What does the lens do?"
+      }
+    ],
+    "planned": []
+  },
+  {
+    "id": "behavior",
+    "title": "Behavior",
+    "lead": "Describe what people do and why.",
+    "media": "The moving pictures are original drawings. Their prices, shops and people are made up.",
+    "categories": [
+      {
+        "id": "deciding",
+        "title": "Deciding",
+        "question": "What tips a choice?"
+      },
+      {
+        "id": "attention",
+        "title": "Attention",
+        "question": "What do people notice?"
+      },
+      {
+        "id": "motivation",
+        "title": "Motivation",
+        "question": "What keeps people going?"
+      },
+      {
+        "id": "tricks",
+        "title": "Tricks",
+        "question": "What pushes people unfairly?"
+      },
+      {
+        "id": "thinking-traps",
+        "title": "Thinking traps",
+        "question": "What leads to a wrong conclusion?"
+      }
+    ],
+    "planned": []
+  },
+  {
+    "id": "image-composition",
+    "title": "Image composition",
+    "lead": "Describe a picture: what it shows, where the camera is, how it is lit and what it is made to look like.",
+    "media": "Coastal photos are AI illustrations. The moving pictures are original drawings. Robot scenes come from the 3D studio.",
+    "categories": [
+      {
+        "id": "shot-size",
+        "title": "Shot size",
+        "question": "How much of the subject do you see?",
+        "comparison": "How much of the person and the surrounding path can you see?"
+      },
+      {
+        "id": "camera-angle",
+        "title": "Camera angle",
+        "question": "Where does the camera look from?",
+        "comparison": "Look at the horizon and how much sky or ground appears behind the person."
+      },
+      {
+        "id": "arrangement",
+        "title": "Arrangement",
+        "question": "How is the picture laid out?"
+      },
+      {
+        "id": "depth",
+        "title": "Depth",
+        "question": "How does a flat picture show distance?"
+      },
+      {
+        "id": "lighting",
+        "title": "Lighting",
+        "question": "What kind of light falls on the scene?",
+        "comparison": "Compare the shadow edges on her face and the light around her hair."
+      },
+      {
+        "id": "rendering-style",
+        "title": "Rendering style",
+        "question": "What does the picture look like it is made of?",
+        "comparison": "Follow the edges of the jacket and the way the sky is built up."
+      }
+    ],
+    "planned": [
+      {
+        "title": "Focus",
+        "question": "What is sharp and what is blurred?"
+      },
+      {
+        "title": "Color",
+        "question": "Which colors lead the picture?"
+      }
+    ]
+  },
+  {
+    "id": "ui-ux",
+    "title": "UI/UX",
+    "lead": "Describe a screen: what people see, what they can do and how it answers them.",
+    "media": "The moving pictures are original drawings. They show parts of a screen and two WCAG criteria.",
+    "categories": [
+      {
+        "id": "overlays",
+        "title": "Overlays",
+        "question": "What opens on top of the page?"
+      },
+      {
+        "id": "navigation",
+        "title": "Navigation",
+        "question": "How do people move between places?"
+      },
+      {
+        "id": "choices",
+        "title": "Choices",
+        "question": "How do people pick from options?"
+      },
+      {
+        "id": "feedback",
+        "title": "Feedback",
+        "question": "How does the screen show what just happened?"
+      },
+      {
+        "id": "accessible-color",
+        "title": "Accessible color",
+        "question": "Can everyone read it and understand the colors?"
+      }
+    ],
+    "planned": [
+      {
+        "title": "Layout",
+        "question": "Where does each thing go on the screen?"
+      },
+      {
+        "title": "Actions",
+        "question": "What do people press to make something happen?"
+      },
+      {
+        "title": "Entry",
+        "question": "Where do people type or set a value?"
+      }
+    ]
+  },
+  {
+    "id": "game-development",
+    "title": "Game development",
+    "lead": "Describe a game: what the player does, sees and works toward.",
+    "categories": [],
+    "planned": [
+      {
+        "title": "Mechanics",
+        "question": "What can the player do?"
+      },
+      {
+        "title": "View",
+        "question": "How does the player see the world?"
+      },
+      {
+        "title": "Progression",
+        "question": "What changes as the player continues?"
+      },
+      {
+        "title": "Game feel",
+        "question": "How does the game react to each action?"
+      }
+    ]
+  },
+  {
+    "id": "software-engineering",
+    "title": "Software engineering",
+    "lead": "Describe a system: its parts, its data and what happens when something fails.",
+    "categories": [],
+    "planned": [
+      {
+        "title": "Structure",
+        "question": "How is the system divided into parts?"
+      },
+      {
+        "title": "Data",
+        "question": "What is stored, and where?"
+      },
+      {
+        "title": "Communication",
+        "question": "How do the parts talk to each other?"
+      },
+      {
+        "title": "Reliability",
+        "question": "What happens when a part fails?"
+      }
+    ]
+  },
+  {
+    "id": "business",
+    "title": "Business",
+    "lead": "Describe a decision: what it costs, who it serves and what you give up.",
+    "categories": [],
+    "planned": [
+      {
+        "title": "Trade-offs",
+        "question": "What do you give up when you choose?"
+      },
+      {
+        "title": "Pricing",
+        "question": "How do people pay, and for what?"
+      },
+      {
+        "title": "Customers",
+        "question": "Who is it for, and why do they pick it?"
+      },
+      {
+        "title": "Money",
+        "question": "What comes in, what goes out and when?"
+      }
+    ]
+  },
+  {
+    "id": "reasoning",
+    "title": "Reasoning",
+    "lead": "Describe how you think: what you assume, what you know and what follows from it.",
+    "categories": [],
+    "planned": [
+      {
+        "title": "Evidence",
+        "question": "How do you know it is true?"
+      },
+      {
+        "title": "Arguments",
+        "question": "Does the conclusion follow?"
+      },
+      {
+        "title": "Causes",
+        "question": "What made it happen?"
+      },
+      {
+        "title": "Bias",
+        "question": "What could mislead your judgment?"
+      }
+    ]
+  }
+]

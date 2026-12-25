@@ -1,0 +1,77 @@
+{
+  "id": "orbit-shot",
+  "name": "Orbit shot",
+  "aliases": [
+    "arc shot"
+  ],
+  "glance": "The camera circles around the subject.",
+  "meaning": "The camera travels a curve around the subject while staying pointed at it.",
+  "words": {
+    "text": "One continuous shot of about 3 seconds: {who} stands still {place}. Orbit shot (arc shot): the camera travels 60 degrees around the subject at a steady distance of about 6 metres, always facing them. The subject stays centred and the same size, is seen more from the side, and the background sweeps past. Do not rotate the subject or cut.",
+    "choices": {
+      "who": [
+        "a woman in a light coat",
+        "a man with a backpack",
+        "an old fisherman",
+        "a child holding a balloon",
+        "[the person or thing]"
+      ],
+      "place": [
+        "on a lamp-lit park path at dusk",
+        "on a quiet city street at night",
+        "on a forest trail in the morning",
+        "on a long station platform",
+        "[at the place]"
+      ]
+    }
+  },
+  "everyday": [
+    "the camera goes round them",
+    "spin around the person while they stand there",
+    "circle around the couple",
+    "go around"
+  ],
+  "uses": [
+    {
+      "area": "film",
+      "category": "camera-moves",
+      "place": 7,
+      "detail": "Use it to make one moment or person feel important, or to show them from a new side without a cut.",
+      "note": "A full circle is often called a 360 shot. A shorter curve is usually called an arc.",
+      "attributes": {
+        "camera position": "Moves in a curve",
+        "lens": "Does not change"
+      }
+    }
+  ],
+  "links": [
+    {
+      "type": "confused-with",
+      "to": "truck",
+      "why": "A truck moves in a straight line and keeps facing forward. An orbit shot curves around the subject and keeps facing it."
+    }
+  ],
+  "sources": [
+    {
+      "source": "studiobinder-arc",
+      "cited": "StudioBinder: Arc Shot",
+      "accessed": "2026-12-25"
+    },
+    {
+      "source": "dolly-and-light-orbit",
+      "cited": "Dolly and Light: Orbit Shot",
+      "accessed": "2026-12-25"
+    },
+    {
+      "source": "filmdaft-arc",
+      "cited": "FilmDaft: What is an arc shot",
+      "accessed": "2026-12-25"
+    },
+    {
+      "source": "google-video-prompt-guide",
+      "cited": "Google Cloud: video generation prompt guide, camera movement and lens terms",
+      "accessed": "2026-12-25"
+    }
+  ],
+  "stage": "published"
+}

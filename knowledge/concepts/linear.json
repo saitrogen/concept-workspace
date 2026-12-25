@@ -1,0 +1,71 @@
+{
+  "id": "linear",
+  "name": "Linear",
+  "aliases": [
+    "linear easing",
+    "linear timing"
+  ],
+  "glance": "One speed all the way, with no speeding up or slowing.",
+  "meaning": "A movement that keeps exactly the same speed from start to end.",
+  "words": {
+    "text": "Animate {what} with linear timing (also called linear easing): one constant speed with no speeding up or slowing down, 500 ms for one pass. If the person has reduced motion turned on, show a still state instead.",
+    "choices": {
+      "what": [
+        "the progress bar",
+        "the dot along the line",
+        "the highlight across the button",
+        "[the thing that moves]"
+      ]
+    }
+  },
+  "everyday": [
+    "same speed the whole way",
+    "robotic",
+    "it moves like a machine with no soft start or stop",
+    "steady like a conveyor belt"
+  ],
+  "uses": [
+    {
+      "area": "motion",
+      "category": "easing",
+      "place": 4,
+      "detail": "Use it where steadiness is the point, such as a spinner, a ticker or a progress line. For most things that move from place to place it looks mechanical.",
+      "note": "In CSS it is the linear keyword, the same as cubic-bezier(0, 0, 1, 1). The similar name linear() is a CSS function that can draw curved timings."
+    }
+  ],
+  "links": [
+    {
+      "type": "confused-with",
+      "to": "ease-in-out",
+      "why": "Ease-in-out covers the same trip in the same time but slows at both ends."
+    },
+    {
+      "type": "confused-with",
+      "to": "ease-out",
+      "why": "Ease-out slows before it stops. Linear stops dead at full speed."
+    }
+  ],
+  "sources": [
+    {
+      "source": "mdn-easing-function",
+      "cited": "easing-function: linear",
+      "accessed": "2026-12-25"
+    },
+    {
+      "source": "animations-dev-vocabulary",
+      "cited": "Animation Vocabulary: Linear",
+      "accessed": "2026-12-25"
+    },
+    {
+      "source": "nng-animation-duration",
+      "cited": "Animation duration: linear motion looks unnatural",
+      "accessed": "2026-12-25"
+    },
+    {
+      "source": "mdn-reduced-motion",
+      "cited": "prefers-reduced-motion: the setting that asks for less motion",
+      "accessed": "2026-12-25"
+    }
+  ],
+  "stage": "published"
+}

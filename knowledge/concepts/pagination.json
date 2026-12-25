@@ -1,0 +1,63 @@
+{
+  "id": "pagination",
+  "name": "Pagination",
+  "aliases": [
+    "pager"
+  ],
+  "glance": "Splits a long list into numbered pages.",
+  "meaning": "Controls that split a long set of content into separate pages and move between them.",
+  "words": {
+    "text": "Add pagination (a pager) to {list}, showing {count} items per page: previous and next arrows and page numbers sit under the list, the current page is clearly marked and announced to screen readers, and any slide of the new items takes about 200 ms and is skipped when reduced motion is on. If everything fits on one page, show no page controls.",
+    "choices": {
+      "list": [
+        "my search results",
+        "my product list",
+        "a long table",
+        "[the long list]"
+      ],
+      "count": [
+        "10",
+        "20",
+        "50",
+        "[a number]"
+      ]
+    }
+  },
+  "everyday": [
+    "numbers at the bottom to see more results",
+    "previous and next buttons under a long list",
+    "the list is cut into chunks and I click 2 for more"
+  ],
+  "uses": [
+    {
+      "area": "ui-ux",
+      "category": "navigation",
+      "place": 3,
+      "detail": "Use it when showing everything at once would make the page slow and most people need only the first few pages, such as search results.",
+      "note": "Do not split content that works on one page. For steps in a form, use a continue button and a back link instead.",
+      "attributes": {
+        "moves through": "One long set, page by page"
+      }
+    }
+  ],
+  "links": [
+    {
+      "type": "confused-with",
+      "to": "tabs",
+      "why": "Pagination moves through parts of one long set, often by number. Tabs switch between named panels about different groups of content."
+    }
+  ],
+  "sources": [
+    {
+      "source": "govuk-pagination",
+      "cited": "Pagination component",
+      "accessed": "2026-12-25"
+    },
+    {
+      "source": "redhat-pagination",
+      "cited": "Pagination element",
+      "accessed": "2026-12-25"
+    }
+  ],
+  "stage": "published"
+}

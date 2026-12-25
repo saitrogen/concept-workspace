@@ -1,0 +1,62 @@
+{
+  "id": "default-effect",
+  "name": "Default effect",
+  "aliases": [
+    "preselection",
+    "pre-selected option"
+  ],
+  "glance": "What is already ticked tends to stay ticked.",
+  "meaning": "People tend to keep the option that has already been chosen for them.",
+  "words": {
+    "text": "Check {what} for the default effect (also called preselection): list every choice already made for people and say whether it helps them or only me. Untick anything that costs money or shares data, make each preset one click to change, and {first}. How much a default sways people varies a lot, so do not promise me a result.",
+    "choices": {
+      "what": [
+        "my checkout page",
+        "my sign-up form",
+        "my app settings",
+        "[my page or app]"
+      ],
+      "first": [
+        "show me the list first",
+        "then show me what changed",
+        "[what to do first]"
+      ]
+    }
+  },
+  "everyday": [
+    "I just left it ticked",
+    "the box was already ticked",
+    "it was already chosen for me",
+    "I paid for an extra I never asked for"
+  ],
+  "uses": [
+    {
+      "area": "behavior",
+      "category": "deciding",
+      "place": 1,
+      "detail": "Look for boxes, plans and settings that are filled in before the person does anything.",
+      "note": "The effect is sizeable on average and differs a lot between studies."
+    }
+  ],
+  "links": [
+    {
+      "type": "confused-with",
+      "to": "hidden-costs",
+      "why": "The default effect is what happens to a choice already made for you. Hidden costs are fees you could not see until late."
+    }
+  ],
+  "sources": [
+    {
+      "source": "default-meta-bpp",
+      "cited": "Abstract: a sizeable and robust effect that varies substantially across 58 datasets",
+      "accessed": "2026-12-25"
+    },
+    {
+      "source": "deceptive-types",
+      "cited": "Preselection: a default option already selected for the user",
+      "accessed": "2026-12-25"
+    }
+  ],
+  "evidence": "Well supported; strength varies a lot",
+  "stage": "published"
+}

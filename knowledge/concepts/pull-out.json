@@ -1,0 +1,73 @@
+{
+  "id": "pull-out",
+  "name": "Pull-out",
+  "aliases": [
+    "pull-back",
+    "dolly out"
+  ],
+  "glance": "The camera backs away and more appears around.",
+  "meaning": "The camera travels backward, away from the subject, and takes in more of the place.",
+  "words": {
+    "text": "One continuous shot of about 3 seconds: {who} stands still {place}. Pull-out (dolly out): the camera itself moves backward at a steady pace from about 3 metres to 9 metres away, so the subject ends one third as tall and the surroundings come into view. Near objects appear at the edges as the camera passes them. Do not use a lens zoom or a cut.",
+    "choices": {
+      "who": [
+        "a woman in a light coat",
+        "a man with a backpack",
+        "an old fisherman",
+        "a child holding a balloon",
+        "[the person or thing]"
+      ],
+      "place": [
+        "on a lamp-lit park path at dusk",
+        "on a quiet city street at night",
+        "on a forest trail in the morning",
+        "on a long station platform",
+        "[at the place]"
+      ]
+    }
+  },
+  "everyday": [
+    "move away to show they are all alone",
+    "start close then reveal where we are",
+    "the camera backs off",
+    "back away"
+  ],
+  "uses": [
+    {
+      "area": "film",
+      "category": "camera-moves",
+      "place": 4,
+      "detail": "Use it to reveal where someone is, or to make them feel small or left behind.",
+      "note": "Some writers use dolly out only for a move on a wheeled dolly and pull-out for any backward move.",
+      "attributes": {
+        "camera position": "Moves backward",
+        "lens": "Does not change"
+      }
+    }
+  ],
+  "links": [
+    {
+      "type": "confused-with",
+      "to": "zoom",
+      "why": "Zooming out also shows more. A pull-out moves the camera back, so the size relations between near and far change. A zoom keeps them."
+    }
+  ],
+  "sources": [
+    {
+      "source": "filmdaft-pull-out",
+      "cited": "FilmDaft: Pull Out Shot",
+      "accessed": "2026-12-25"
+    },
+    {
+      "source": "libretexts-camera-movements",
+      "cited": "Video Production Handbook 8.3: Camera Movements",
+      "accessed": "2026-12-25"
+    },
+    {
+      "source": "google-video-prompt-guide",
+      "cited": "Google Cloud: video generation prompt guide, camera movement and lens terms",
+      "accessed": "2026-12-25"
+    }
+  ],
+  "stage": "published"
+}

@@ -8,6 +8,7 @@
 
 node_modules/
 dist/
+app/public/search/model/
 .vite/
 coverage/
 test-results/

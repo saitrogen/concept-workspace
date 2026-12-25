@@ -1,0 +1,68 @@
+{
+  "id": "bounce",
+  "name": "Bounce",
+  "aliases": [
+    "ease-out bounce",
+    "easeOutBounce"
+  ],
+  "glance": "Hits the end and hops back. Never passes it.",
+  "meaning": "A movement that hits its stopping point and hops back, lower each time, without ever going past it.",
+  "words": {
+    "text": "Use bounce (also called ease-out bounce) for {what}: it falls to its stopping point and hops back three times, by 25%, 6% and 2% of the distance, never going past it, all in 800 ms. If the person has reduced motion turned on, show it at its stopping point at once.",
+    "choices": {
+      "what": [
+        "the dropped icon",
+        "the notification card",
+        "the map pin",
+        "the falling tile",
+        "[the thing that drops]"
+      ]
+    }
+  },
+  "everyday": [
+    "hits the floor and hops",
+    "like a dropped ball",
+    "it lands, jumps up a little, lands again",
+    "thuds down and rebounds"
+  ],
+  "uses": [
+    {
+      "area": "motion",
+      "category": "easing",
+      "place": 7,
+      "detail": "Use it to suggest weight and impact, such as a pin dropped on a map.",
+      "note": "Some tools use bounce for spring wobble. Say that it must not cross the end line if you mean this one."
+    }
+  ],
+  "links": [
+    {
+      "type": "confused-with",
+      "to": "overshoot",
+      "why": "Overshoot crosses the line. A bounce never does."
+    },
+    {
+      "type": "confused-with",
+      "to": "spring",
+      "why": "A spring swings to both sides. A bounce hops on one side."
+    },
+    {
+      "type": "confused-with",
+      "to": "squash-and-stretch",
+      "why": "A bounce is the path of the hops. Squash and stretch is the change of shape while moving."
+    }
+  ],
+  "sources": [
+    {
+      "source": "easings-net",
+      "cited": "easeOutBounce: function and hop heights",
+      "url": "https://easings.net/#easeOutBounce",
+      "accessed": "2026-12-25"
+    },
+    {
+      "source": "mdn-reduced-motion",
+      "cited": "prefers-reduced-motion: the setting that asks for less motion",
+      "accessed": "2026-12-25"
+    }
+  ],
+  "stage": "published"
+}

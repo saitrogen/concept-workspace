@@ -1,0 +1,61 @@
+{
+  "id": "squash-and-stretch",
+  "name": "Squash and stretch",
+  "aliases": [
+    "squash & stretch"
+  ],
+  "glance": "Stretches when fast, flattens when it lands.",
+  "meaning": "A change of shape during movement that makes an object look soft and heavy while its overall size stays the same.",
+  "words": {
+    "text": "Use squash and stretch on {what}: when moving fast, stretch along the path to about 130% long and 77% wide. On landing, flatten to about 143% wide and 70% tall, keeping the same area. If the person has reduced motion turned on, do not change the shape.",
+    "choices": {
+      "what": [
+        "the bouncing ball",
+        "the dropped icon",
+        "the mascot when it jumps",
+        "the loading dots",
+        "[the soft object]"
+      ]
+    }
+  },
+  "everyday": [
+    "looks rubbery",
+    "squishy",
+    "it flattens when it hits the ground",
+    "like a water balloon, not a marble"
+  ],
+  "uses": [
+    {
+      "area": "motion",
+      "category": "character",
+      "place": 3,
+      "detail": "Use it on characters, mascots and playful objects. It reads badly on text and on things that should feel solid.",
+      "note": "The overall size should stay the same: when it gets longer it also gets thinner."
+    }
+  ],
+  "links": [
+    {
+      "type": "confused-with",
+      "to": "bounce",
+      "why": "Bounce is the path of hopping. Squash and stretch is how the shape deforms."
+    }
+  ],
+  "sources": [
+    {
+      "source": "wikipedia-animation-principles",
+      "cited": "Twelve basic principles of animation: Squash and stretch",
+      "accessed": "2026-12-25"
+    },
+    {
+      "source": "animations-dev-vocabulary",
+      "cited": "Animation Vocabulary: Squash and stretch",
+      "accessed": "2026-12-25"
+    },
+    {
+      "source": "mdn-reduced-motion",
+      "cited": "prefers-reduced-motion: the setting that asks for less motion",
+      "accessed": "2026-12-25"
+    }
+  ],
+  "stage": "published"
+}

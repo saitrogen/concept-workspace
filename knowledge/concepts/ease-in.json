@@ -1,0 +1,78 @@
+{
+  "id": "ease-in",
+  "name": "Ease-in",
+  "aliases": [
+    "acceleration curve",
+    "easeInCubic"
+  ],
+  "glance": "Starts slowly, then speeds up until it gets there.",
+  "meaning": "A movement that begins slowly and keeps gaining speed until the end.",
+  "words": {
+    "text": "Slide {what} away with ease-in (here easeInCubic): slow start, fast finish, cubic-bezier(0.32, 0, 0.67, 0) over 500 ms. If the person has reduced motion turned on, remove it without sliding.",
+    "choices": {
+      "what": [
+        "the side panel",
+        "the dismissed card",
+        "the closing popup",
+        "the sent message",
+        "[the thing that leaves]"
+      ]
+    }
+  },
+  "everyday": [
+    "slow to get going then shoots off",
+    "speeds up",
+    "it creeps at first and then rushes away",
+    "takes off like a car leaving"
+  ],
+  "uses": [
+    {
+      "area": "motion",
+      "category": "easing",
+      "place": 2,
+      "detail": "Use it mostly for things that leave the screen and do not need to be watched to the end. At half of the time it has covered only about an eighth of the distance.",
+      "note": "On something that arrives or answers a tap it can feel slow. CSS ease-in is cubic-bezier(0.42, 0, 1, 1), a milder curve than the one drawn here."
+    }
+  ],
+  "links": [
+    {
+      "type": "confused-with",
+      "to": "ease-out",
+      "why": "Ease-out is the reverse: fast at the start and slow at the end."
+    },
+    {
+      "type": "confused-with",
+      "to": "ease-in-out",
+      "why": "Ease-in-out also starts slowly, but it slows again before it stops."
+    }
+  ],
+  "sources": [
+    {
+      "source": "easings-net",
+      "cited": "easeInCubic: curve values",
+      "url": "https://easings.net/#easeInCubic",
+      "accessed": "2026-12-25"
+    },
+    {
+      "source": "mdn-easing-function",
+      "cited": "easing-function: the ease-in keyword value",
+      "accessed": "2026-12-25"
+    },
+    {
+      "source": "material1-easing",
+      "cited": "Duration and easing: acceleration curve",
+      "accessed": "2026-12-25"
+    },
+    {
+      "source": "animations-dev-vocabulary",
+      "cited": "Animation Vocabulary: Ease-in",
+      "accessed": "2026-12-25"
+    },
+    {
+      "source": "mdn-reduced-motion",
+      "cited": "prefers-reduced-motion: the setting that asks for less motion",
+      "accessed": "2026-12-25"
+    }
+  ],
+  "stage": "published"
+}

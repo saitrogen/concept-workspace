@@ -1,0 +1,47 @@
+{
+  "id": "pixel-art",
+  "name": "Pixel art",
+  "aliases": [],
+  "meaning": "Builds shapes with deliberately placed pixels.",
+  "words": {
+    "text": "{scene} as pixel art: a small picture of about 128 by 80 pixels, scaled up with crisp square pixels, about 16 colors and a clear silhouette. No blur, no smooth gradients and no half pixels.",
+    "choices": {
+      "scene": [
+        "A woman in a yellow raincoat on a coastal path",
+        "A lighthouse on a cliff",
+        "A busy street market",
+        "A cat asleep on a chair",
+        "[Your scene]"
+      ]
+    }
+  },
+  "everyday": [
+    "old video game look",
+    "made of little squares",
+    "retro 8-bit graphics",
+    "blocky squares"
+  ],
+  "uses": [
+    {
+      "area": "image-composition",
+      "category": "rendering-style",
+      "place": 3,
+      "detail": "Look at the steps along the jacket and the grouped blocks of color in the hair. These shapes keep the silhouette readable.",
+      "note": "Ordinary resizing can also look blocky. This illustration imitates the style.",
+      "phrase": "pixel art with a limited palette and crisp stepped edges"
+    }
+  ],
+  "links": [
+    {
+      "type": "related",
+      "to": "low-poly-3d"
+    },
+    {
+      "type": "related",
+      "to": "watercolor"
+    }
+  ],
+  "sources": [],
+  "evidence": "research/evidence/styles.md#pixel-art",
+  "stage": "published"
+}

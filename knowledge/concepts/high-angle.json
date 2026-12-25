@@ -1,0 +1,54 @@
+{
+  "id": "high-angle",
+  "name": "High angle",
+  "aliases": [],
+  "meaning": "Looks down at the subject from above.",
+  "words": {
+    "text": "A high angle view of {who} {place}: the camera is above the subject and looks down, so the ground fills the background and the top of the head shows. Do not go fully overhead.",
+    "choices": {
+      "who": [
+        "a woman in a yellow raincoat",
+        "a man with a backpack",
+        "an old fisherman",
+        "a child holding a balloon",
+        "[the person]"
+      ],
+      "place": [
+        "on a coastal path",
+        "in a busy street market",
+        "in a quiet kitchen",
+        "at a train station",
+        "[the place]"
+      ]
+    }
+  },
+  "everyday": [
+    "camera looking down at a person",
+    "seen from above",
+    "view from above, like a bird",
+    "makes someone look small"
+  ],
+  "uses": [
+    {
+      "area": "image-composition",
+      "category": "camera-angle",
+      "place": 3,
+      "detail": "The ground fills the background and you can see the crown of the head. A high viewpoint can suggest vulnerability.",
+      "note": "An overhead view is a more extreme case. The emotional reading depends on context.",
+      "phrase": "a high angle looking down at her"
+    }
+  ],
+  "links": [
+    {
+      "type": "related",
+      "to": "eye-level"
+    },
+    {
+      "type": "related",
+      "to": "low-angle"
+    }
+  ],
+  "sources": [],
+  "evidence": "research/evidence/camera.md#camera-angle",
+  "stage": "published"
+}

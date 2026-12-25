@@ -1,0 +1,77 @@
+{
+  "id": "truck",
+  "name": "Truck",
+  "aliases": [
+    "trucking shot"
+  ],
+  "glance": "The whole camera slides sideways.",
+  "meaning": "The camera travels left or right while still facing the same way, so near things pass faster than far ones.",
+  "words": {
+    "text": "One continuous shot of about 3 seconds: {who} stands still {place}. The camera trucks right (a trucking shot): the whole camera slides about 2 metres sideways while facing straight ahead. Things close to the camera cross the frame quickly, the subject moves less, and the far background barely moves. Do not turn the camera.",
+    "choices": {
+      "who": [
+        "a woman in a light coat",
+        "a man with a backpack",
+        "an old fisherman",
+        "a child holding a balloon",
+        "[the person or thing]"
+      ],
+      "place": [
+        "on a lamp-lit park path at dusk",
+        "on a quiet city street at night",
+        "on a forest trail in the morning",
+        "on a long station platform",
+        "[at the place]"
+      ]
+    }
+  },
+  "everyday": [
+    "the camera slides sideways",
+    "move along beside the scene like looking out of a car window",
+    "things in front go by faster than things behind",
+    "slide sideways"
+  ],
+  "uses": [
+    {
+      "area": "film",
+      "category": "camera-moves",
+      "place": 5,
+      "detail": "Use it to travel alongside someone, or to show depth as layers pass at different speeds.",
+      "note": "Tracking shot is used loosely for many camera moves that follow a subject, so it is not listed as another name. A truck is one sideways kind.",
+      "attributes": {
+        "camera position": "Moves sideways",
+        "lens": "Does not change"
+      }
+    }
+  ],
+  "links": [
+    {
+      "type": "confused-with",
+      "to": "pan",
+      "why": "A pan turns the camera on one spot, so near and far things shift together. A truck moves the whole camera sideways, so near things pass faster than far things."
+    },
+    {
+      "type": "confused-with",
+      "to": "orbit-shot",
+      "why": "A truck moves in a straight line and keeps facing forward. An orbit shot curves around the subject and keeps facing it."
+    }
+  ],
+  "sources": [
+    {
+      "source": "google-video-prompt-guide",
+      "cited": "Google Cloud: video generation prompt guide, camera movement and lens terms",
+      "accessed": "2026-12-25"
+    },
+    {
+      "source": "libretexts-camera-movements",
+      "cited": "Video Production Handbook 8.3: Camera Movements",
+      "accessed": "2026-12-25"
+    },
+    {
+      "source": "wikipedia-tracking-shot",
+      "cited": "Wikipedia: Tracking shot, terminology",
+      "accessed": "2026-12-25"
+    }
+  ],
+  "stage": "published"
+}

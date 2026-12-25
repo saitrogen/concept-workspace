@@ -1,0 +1,62 @@
+{
+  "id": "fake-urgency",
+  "name": "Fake urgency",
+  "aliases": [
+    "false urgency"
+  ],
+  "glance": "A countdown that just starts again.",
+  "meaning": "A page pushes people to act with a time limit that is not real.",
+  "words": {
+    "text": "Find and remove fake urgency (also called false urgency) in {what}: check every clock, ends-soon line and limited offer against a real end date. Delete the ones that restart or have no data behind them, show true deadlines with the date, and {first}. You cannot see my records, so ask me which deadlines are real.",
+    "choices": {
+      "what": [
+        "my sales page",
+        "my checkout",
+        "my email campaign",
+        "[my page or message]"
+      ],
+      "first": [
+        "list what looks doubtful",
+        "rewrite the honest ones",
+        "[what to do first]"
+      ]
+    }
+  },
+  "everyday": [
+    "the countdown started over",
+    "hurry!",
+    "the sale always ends tonight",
+    "a timer made me buy without thinking",
+    "fake countdown timer"
+  ],
+  "uses": [
+    {
+      "area": "behavior",
+      "category": "tricks",
+      "place": 2,
+      "detail": "Reload the page or come back tomorrow and see if the clock starts again.",
+      "note": "A real deadline is fine. The trick is a limit that is not true."
+    }
+  ],
+  "links": [
+    {
+      "type": "confused-with",
+      "to": "social-proof",
+      "why": "Social proof pushes with what other people do. Fake urgency pushes with a deadline that is not real."
+    }
+  ],
+  "sources": [
+    {
+      "source": "deceptive-fake-urgency",
+      "cited": "Definition, resetting timers and examples",
+      "accessed": "2026-12-25"
+    },
+    {
+      "source": "ftc-dark-patterns-2022",
+      "cited": "Countdown timers on offers that are not time limited",
+      "accessed": "2026-12-25"
+    }
+  ],
+  "evidence": "Documented trick; named by regulators",
+  "stage": "published"
+}

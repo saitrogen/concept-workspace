@@ -1,0 +1,70 @@
+{
+  "id": "drawer",
+  "name": "Drawer",
+  "aliases": [
+    "side sheet"
+  ],
+  "glance": "A panel slides in from the edge of the screen.",
+  "meaning": "A panel attached to an edge of the screen that slides into view to hold extra content or actions.",
+  "words": {
+    "text": "Use a drawer (also called a side sheet) for {content}: it slides in from the left edge in about 300 ms over a dimmed page. While it is open, keyboard focus stays inside it. A click on the dimmed area or the Escape key closes it. If reduced motion is on, show it without sliding.",
+    "choices": {
+      "content": [
+        "the main menu",
+        "the filters",
+        "the details of an item",
+        "[what the panel holds]"
+      ]
+    }
+  },
+  "everyday": [
+    "a panel that slides in from the side",
+    "a strip of options that glides out from the edge",
+    "a side panel that opens with filters or details and then tucks away",
+    "the menu hidden behind the three lines on my phone",
+    "tapping the hamburger icon makes a menu come out from the left"
+  ],
+  "uses": [
+    {
+      "area": "ui-ux",
+      "category": "overlays",
+      "place": 2,
+      "detail": "Use it for extra information or a smaller task while the main page stays as context, such as filters or item details. It can also hold the main menu of an app or a site, opened with a menu icon.",
+      "note": "It may or may not block the page. Material and Fluent describe both kinds, and one kind sits beside the content instead of covering it.",
+      "attributes": {
+        "blocks the page": "Depends on the kind",
+        "where it sits": "Along one edge"
+      }
+    }
+  ],
+  "links": [
+    {
+      "type": "confused-with",
+      "to": "modal-dialog",
+      "why": "A drawer is a panel attached to one edge. A modal dialog is any dialog that blocks the page, often a box in the middle. A drawer that blocks the page behaves as a modal dialog too."
+    }
+  ],
+  "sources": [
+    {
+      "source": "fluent-drawer",
+      "cited": "Fluent 2: Drawer usage",
+      "accessed": "2026-12-25"
+    },
+    {
+      "source": "material-side-sheet",
+      "cited": "Material Components for Android: Side sheets",
+      "accessed": "2026-12-25"
+    },
+    {
+      "source": "gallery-drawer",
+      "cited": "Component Gallery: Drawer, other names",
+      "accessed": "2026-12-25"
+    },
+    {
+      "source": "android-drawer",
+      "cited": "Android Developers: Navigation drawer",
+      "accessed": "2026-12-25"
+    }
+  ],
+  "stage": "published"
+}

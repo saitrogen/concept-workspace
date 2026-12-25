@@ -1,0 +1,77 @@
+{
+  "id": "shared-element",
+  "name": "Shared element transition",
+  "aliases": [
+    "hero animation",
+    "shared element"
+  ],
+  "glance": "The small picture grows into the next screen.",
+  "meaning": "A screen change in which one item stays visible and travels and resizes from its old place to its new one.",
+  "words": {
+    "text": "Use a shared element transition (also called a hero animation) when {what}: the same picture travels and grows from its place into the header over 375 ms while the rest fades. If the person has reduced motion turned on, fade between the screens instead.",
+    "choices": {
+      "what": [
+        "a thumbnail opens its detail page",
+        "a product card opens the product",
+        "an album cover opens the album",
+        "an avatar opens a profile",
+        "[a small item opens its page]"
+      ]
+    }
+  },
+  "everyday": [
+    "the little picture grows into the big page",
+    "it zooms from the list",
+    "tapping a photo makes that same photo fly to the top of the next page",
+    "you can see where the new screen came from"
+  ],
+  "uses": [
+    {
+      "area": "motion",
+      "category": "transitions",
+      "place": 3,
+      "detail": "Use it to show that the new screen belongs to the item that was tapped.",
+      "note": "On the web the View Transition API can do this. In Flutter it is the Hero widget, and Android Compose calls it shared elements."
+    }
+  ],
+  "links": [
+    {
+      "type": "confused-with",
+      "to": "crossfade",
+      "why": "A crossfade swaps in place. Here one item visibly travels to its new spot."
+    },
+    {
+      "type": "confused-with",
+      "to": "morph",
+      "why": "A morph turns a shape into another shape. Here the same item moves and resizes."
+    }
+  ],
+  "sources": [
+    {
+      "source": "flutter-hero",
+      "cited": "Hero animations, also called shared element transitions",
+      "accessed": "2026-12-25"
+    },
+    {
+      "source": "mdn-view-transitions",
+      "cited": "View Transition API: animated changes between views",
+      "accessed": "2026-12-25"
+    },
+    {
+      "source": "material1-choreography",
+      "cited": "Choreography: continuity and shared elements",
+      "accessed": "2026-12-25"
+    },
+    {
+      "source": "animations-dev-vocabulary",
+      "cited": "Animation Vocabulary: Shared element transition",
+      "accessed": "2026-12-25"
+    },
+    {
+      "source": "mdn-reduced-motion",
+      "cited": "prefers-reduced-motion: the setting that asks for less motion",
+      "accessed": "2026-12-25"
+    }
+  ],
+  "stage": "published"
+}

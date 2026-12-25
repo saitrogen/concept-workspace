@@ -1,0 +1,78 @@
+{
+  "id": "dolly-zoom",
+  "name": "Dolly zoom",
+  "aliases": [
+    "Vertigo effect",
+    "zolly"
+  ],
+  "glance": "The person stays. The background stretches.",
+  "meaning": "The camera moves one way while the lens zooms the other, so the subject keeps its size and the background changes.",
+  "words": {
+    "text": "One continuous shot of about 3 seconds: {who} stands still {place}. Dolly zoom (Vertigo effect): the camera moves back from about 6 metres to 18 metres while the lens zooms in 3 times. The subject stays exactly the same size in the frame, while the background grows and seems to close in behind them. Do not use a plain zoom or a plain camera move, and do not cut.",
+    "choices": {
+      "who": [
+        "a woman in a light coat",
+        "a man with a backpack",
+        "an old fisherman",
+        "a child holding a balloon",
+        "[the person or thing]"
+      ],
+      "place": [
+        "on a lamp-lit park path at dusk",
+        "on a quiet city street at night",
+        "on a forest trail in the morning",
+        "on a long station platform",
+        "[at the place]"
+      ]
+    }
+  },
+  "everyday": [
+    "the background stretches but the person stays the same",
+    "that dizzy moment when the world closes in behind someone",
+    "the room warps when a character realizes something",
+    "world warps"
+  ],
+  "uses": [
+    {
+      "area": "film",
+      "category": "lens",
+      "place": 1,
+      "detail": "Use it for one moment of shock, dread or dizziness.",
+      "note": "It can also run the other way: the camera moves in while the lens zooms out, and the background falls away. Video generators may fail to do it.",
+      "attributes": {
+        "camera position": "Moves against the zoom",
+        "lens": "Changes"
+      }
+    }
+  ],
+  "links": [
+    {
+      "type": "confused-with",
+      "to": "push-in",
+      "why": "In a push-in the subject grows. In a dolly zoom the lens works against the move, so the subject keeps its size and only the surroundings change."
+    },
+    {
+      "type": "confused-with",
+      "to": "zoom",
+      "why": "A zoom changes the size of everything. A dolly zoom adds an opposite camera move, so the subject keeps its size."
+    }
+  ],
+  "sources": [
+    {
+      "source": "wikipedia-dolly-zoom",
+      "cited": "Wikipedia: Dolly zoom",
+      "accessed": "2026-12-25"
+    },
+    {
+      "source": "studiobinder-dolly-zoom",
+      "cited": "StudioBinder: Dolly Zoom Shot",
+      "accessed": "2026-12-25"
+    },
+    {
+      "source": "google-video-prompt-guide",
+      "cited": "Google Cloud: video generation prompt guide, camera movement and lens terms",
+      "accessed": "2026-12-25"
+    }
+  ],
+  "stage": "published"
+}

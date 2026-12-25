@@ -1,0 +1,57 @@
+{
+  "id": "goal-gradient",
+  "name": "Goal gradient",
+  "aliases": [
+    "goal-gradient effect",
+    "goal-gradient hypothesis"
+  ],
+  "glance": "The closer the reward, the faster people go.",
+  "meaning": "People tend to speed up their effort as they get closer to a reward.",
+  "words": {
+    "text": "Apply the goal gradient (also called the goal-gradient effect) to {what}: show what is already done, how little is left and what comes at the end. Count only steps the person really took, never add steps later, and {first}. It was seen in a study of coffee cards, and the change was modest, so test it before expecting more completions.",
+    "choices": {
+      "what": [
+        "my loyalty card",
+        "my sign-up steps",
+        "my course progress bar",
+        "[my task with steps]"
+      ],
+      "first": [
+        "sketch the progress display",
+        "write the text for each step",
+        "[what to do first]"
+      ]
+    }
+  },
+  "everyday": [
+    "I am almost there",
+    "one more",
+    "I came back sooner when the card was nearly full",
+    "people rush at the end"
+  ],
+  "uses": [
+    {
+      "area": "behavior",
+      "category": "motivation",
+      "place": 1,
+      "detail": "Compare how often someone returns at the start of a reward card and near the end.",
+      "note": "The days in the scene are made up. In the coffee card study, the wait between visits shrank by about a fifth near the reward."
+    }
+  ],
+  "links": [
+    {
+      "type": "confused-with",
+      "to": "sunk-cost",
+      "why": "Sunk cost keeps you going because of what you already spent. The goal gradient speeds you up because the reward is near."
+    }
+  ],
+  "sources": [
+    {
+      "source": "kivetz-goal-gradient",
+      "cited": "Abstract: cafe customers bought coffee more often the closer they were to a free one",
+      "accessed": "2026-12-25"
+    }
+  ],
+  "evidence": "Medium; original studies only",
+  "stage": "published"
+}

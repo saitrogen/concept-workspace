@@ -1,0 +1,46 @@
+{
+  "id": "golden-hour",
+  "name": "Golden hour",
+  "aliases": [],
+  "meaning": "Brings warm, low sunlight near sunrise or sunset.",
+  "words": {
+    "text": "{scene} in golden hour light: the sun is low, close to sunrise or sunset, so the light is warm and amber, comes from the side and makes long shadows. Do not use a midday sun.",
+    "choices": {
+      "scene": [
+        "A woman in a yellow raincoat on a coastal path",
+        "A lighthouse on a cliff",
+        "A busy street market",
+        "A cat asleep on a chair",
+        "[Your scene]"
+      ]
+    }
+  },
+  "everyday": [
+    "warm light at sunset",
+    "orange evening sun",
+    "warm glow late in the day"
+  ],
+  "uses": [
+    {
+      "area": "image-composition",
+      "category": "lighting",
+      "place": 2,
+      "detail": "Notice the amber light on the face and the warm grass. The duration of these conditions varies with season and location.",
+      "note": "A warm appearance alone cannot confirm when a picture was taken.",
+      "phrase": "golden hour light with warm, low sunlight"
+    }
+  ],
+  "links": [
+    {
+      "type": "related",
+      "to": "backlighting"
+    },
+    {
+      "type": "related",
+      "to": "soft-daylight"
+    }
+  ],
+  "sources": [],
+  "evidence": "research/evidence/lighting.md#golden-hour",
+  "stage": "published"
+}

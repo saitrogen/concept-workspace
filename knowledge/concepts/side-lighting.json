@@ -1,0 +1,58 @@
+{
+  "id": "side-lighting",
+  "name": "Side lighting",
+  "aliases": [],
+  "meaning": "Lights a subject from one side as seen by the camera.",
+  "words": {
+    "text": "A portrait of {who} with side lighting: the main light comes from the {side} as seen by the camera, so that side of the face is bright and the other side falls into shade. Do not light the face from the front.",
+    "choices": {
+      "who": [
+        "a man in a green sweater",
+        "a woman in a yellow raincoat",
+        "an old fisherman",
+        "[the person]"
+      ],
+      "side": [
+        "left",
+        "right",
+        "[left or right]"
+      ]
+    }
+  },
+  "everyday": [
+    "light from one side",
+    "half of the face is dark",
+    "one side bright and the other side in shadow"
+  ],
+  "uses": [
+    {
+      "area": "image-composition",
+      "category": "lighting",
+      "place": 4,
+      "detail": "A key light from the side makes one side of a form brighter and the other more shaded. Compare its direction while keeping fill and intensity fixed.",
+      "note": "Side lighting describes direction. It does not guarantee a split portrait or soft shadows.",
+      "attributes": {
+        "direction": "left or right of the subject, as viewed by the camera",
+        "cue": "uneven light across the form"
+      }
+    }
+  ],
+  "links": [
+    {
+      "type": "related",
+      "to": "backlighting"
+    },
+    {
+      "type": "related",
+      "to": "soft-daylight"
+    }
+  ],
+  "sources": [
+    {
+      "source": "adobe-portrait-lighting",
+      "cited": "How to use lighting for portrait photography",
+      "accessed": "2026-12-21"
+    }
+  ],
+  "stage": "published"
+}

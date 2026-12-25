@@ -1,0 +1,72 @@
+{
+  "id": "rule-of-thirds",
+  "name": "Rule of thirds",
+  "aliases": [],
+  "glance": "Off center, on a line that splits the frame in three.",
+  "meaning": "Places a subject near a grid line or crossing.",
+  "words": {
+    "text": "{scene}, composed with the rule of thirds: split the frame into three equal columns and three equal rows, and place the main subject on the {side} vertical line, not in the center. Do not draw the grid.",
+    "choices": {
+      "scene": [
+        "A lighthouse on a cliff",
+        "A woman on a coastal path",
+        "A cat asleep on a chair",
+        "[Your scene]"
+      ],
+      "side": [
+        "right",
+        "left",
+        "[left or right]"
+      ]
+    }
+  },
+  "everyday": [
+    "subject not in the middle",
+    "a bit off center",
+    "person to one side of the picture"
+  ],
+  "uses": [
+    {
+      "area": "image-composition",
+      "category": "arrangement",
+      "place": 1,
+      "detail": "Divide the frame into nine equal areas. A subject or horizon can sit along a line or near a crossing. The grid is a guide for trying placements.",
+      "note": "Centering remains a valid choice. The grid does not set a correct composition.",
+      "attributes": {
+        "grid": "nine equal regions",
+        "placement": "line or crossing"
+      }
+    }
+  ],
+  "links": [
+    {
+      "type": "related",
+      "to": "wide-shot"
+    },
+    {
+      "type": "related",
+      "to": "full-shot"
+    },
+    {
+      "type": "related",
+      "to": "speaking-room"
+    },
+    {
+      "type": "related",
+      "to": "negative-space"
+    }
+  ],
+  "sources": [
+    {
+      "source": "adobe-rule-of-thirds",
+      "cited": "How to use, and break, the rule of thirds",
+      "accessed": "2026-12-21"
+    },
+    {
+      "source": "lightroom-off-center",
+      "cited": "Place the Subject Off Center",
+      "accessed": "2026-12-21"
+    }
+  ],
+  "stage": "published"
+}

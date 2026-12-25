@@ -1,0 +1,59 @@
+{
+  "id": "speaking-room",
+  "name": "Speaking room",
+  "aliases": [],
+  "glance": "Leave space on the side the person faces.",
+  "meaning": "The space in front of a speaker facing someone off camera.",
+  "words": {
+    "text": "{who}, seen from the chest up, talks to someone off camera on the {side}. Leave speaking room: place the person on the opposite side, so the open space is in front of the face and not behind the head.",
+    "choices": {
+      "who": [
+        "An old fisherman",
+        "A woman in a yellow raincoat",
+        "A man in a gray suit",
+        "[The person]"
+      ],
+      "side": [
+        "right",
+        "left",
+        "[left or right]"
+      ]
+    }
+  },
+  "everyday": [
+    "space in front of the face",
+    "room on the side they are looking",
+    "gap in front of someone who is talking"
+  ],
+  "uses": [
+    {
+      "area": "image-composition",
+      "category": "arrangement",
+      "place": 3,
+      "detail": "The person looks to the right, so check the gap from the face to the right edge. Open space there gives the look somewhere to go.",
+      "note": "The direction of speech determines which side to check. A subject on a third can face either into open space or toward the nearby edge.",
+      "attributes": {
+        "measure": "Space in front of the face",
+        "fixed": "Headroom, scale and facing direction"
+      }
+    }
+  ],
+  "links": [
+    {
+      "type": "related",
+      "to": "headroom"
+    },
+    {
+      "type": "related",
+      "to": "rule-of-thirds"
+    }
+  ],
+  "sources": [
+    {
+      "source": "arizona-video-basics",
+      "cited": "Creating better videos starts with the basics",
+      "accessed": "2026-12-21"
+    }
+  ],
+  "stage": "published"
+}

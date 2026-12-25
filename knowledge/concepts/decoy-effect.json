@@ -1,0 +1,62 @@
+{
+  "id": "decoy-effect",
+  "name": "Decoy effect",
+  "aliases": [
+    "attraction effect",
+    "asymmetric dominance effect"
+  ],
+  "glance": "A worse third choice makes one option look smart.",
+  "meaning": "Adding an option that is clearly worse than one of two others can shift choice toward that one.",
+  "words": {
+    "text": "Check {what} for a decoy effect (also called the attraction effect): find any plan or size that exists only to make another look better. Say which options a real customer would want, suggest removing any decoy, and {first}. The effect is clear with tables of numbers and often fails with real goods, so treat it as a risk to my trust, not a sales tool.",
+    "choices": {
+      "what": [
+        "my pricing table",
+        "my menu sizes",
+        "my subscription plans",
+        "[my list of options]"
+      ],
+      "first": [
+        "show me a simpler list",
+        "explain each option in one line",
+        "[what to do first]"
+      ]
+    }
+  },
+  "everyday": [
+    "the middle one made the big one look good",
+    "useless middle option",
+    "why would anyone buy the medium",
+    "for a little more I got the large"
+  ],
+  "uses": [
+    {
+      "area": "behavior",
+      "category": "deciding",
+      "place": 4,
+      "detail": "Compare the price gap between the middle option and the largest one.",
+      "note": "The popcorn scene is an illustration. Studies with pictured or tasted goods often found no effect."
+    }
+  ],
+  "links": [
+    {
+      "type": "confused-with",
+      "to": "anchoring",
+      "why": "Anchoring is one first number that shifts how you judge the next. The decoy effect is an extra, worse option that shifts which one you pick."
+    }
+  ],
+  "sources": [
+    {
+      "source": "wikipedia-decoy",
+      "cited": "Definition, other names and the debate section",
+      "accessed": "2026-12-25"
+    },
+    {
+      "source": "crossref-limits-of-attraction",
+      "cited": "Abstract of Frederick, Lee and Baskin, The Limits of Attraction",
+      "accessed": "2026-12-25"
+    }
+  ],
+  "evidence": "Weak with real goods",
+  "stage": "published"
+}

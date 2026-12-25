@@ -1,0 +1,61 @@
+{
+  "id": "hard-to-cancel",
+  "name": "Hard to cancel",
+  "aliases": [
+    "roach motel"
+  ],
+  "glance": "Easy to join, a long way out.",
+  "meaning": "Signing up is easy but cancelling is made slow, hidden or tiring.",
+  "words": {
+    "text": "Find and remove what makes {what} hard to cancel (the pattern also called a roach motel): count the steps to join and to leave, then take out the detours, repeated offers, guilt messages and any forced call. Leaving should take no more effort than joining, and {first}. Cancellation law differs by country, so flag what I should check.",
+    "choices": {
+      "what": [
+        "my subscription",
+        "my membership",
+        "my app account",
+        "[my service]"
+      ],
+      "first": [
+        "show me both paths step by step",
+        "write the new cancel screen",
+        "[what to do first]"
+      ]
+    }
+  },
+  "everyday": [
+    "joining took one click",
+    "cannot unsubscribe",
+    "they made me call to cancel",
+    "every screen had another offer to stay"
+  ],
+  "uses": [
+    {
+      "area": "behavior",
+      "category": "tricks",
+      "place": 3,
+      "detail": "Count screens to join, then count screens to leave.",
+      "note": "One clear confirmation is normal. A chain of pleas is not."
+    }
+  ],
+  "links": [
+    {
+      "type": "confused-with",
+      "to": "sunk-cost",
+      "why": "Sunk cost is your own wish not to waste what you paid. Hard to cancel is a service that blocks the way out."
+    }
+  ],
+  "sources": [
+    {
+      "source": "deceptive-hard-to-cancel",
+      "cited": "Definition and the name Roach Motel",
+      "accessed": "2026-12-25"
+    },
+    {
+      "source": "ftc-dark-patterns-2022",
+      "cited": "Making it difficult to cancel subscriptions or charges",
+      "accessed": "2026-12-25"
+    }
+  ],
+  "evidence": "Documented trick; named by regulators",
+  "stage": "published"
+}

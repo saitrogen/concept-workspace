@@ -29,6 +29,7 @@ jobs:
           cache: npm
           cache-dependency-path: app/package-lock.json
       - run: npm ci
+      - run: npm run model
       - run: google-chrome --version
       - run: npm test
       - run: npm run build

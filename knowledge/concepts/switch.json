@@ -1,0 +1,57 @@
+{
+  "id": "switch",
+  "name": "Switch",
+  "aliases": [
+    "toggle switch"
+  ],
+  "glance": "Flip it and the setting changes at once.",
+  "meaning": "An on or off control whose change takes effect at once, without a save button.",
+  "words": {
+    "text": "Use a switch (also called a toggle switch) for {setting}: the knob slides across in about 200 ms and the change applies at once, with no Save button. Show on and off by more than color, let the Space key flip it, and tell screen readers whether it is on. If reduced motion is on, skip the slide.",
+    "choices": {
+      "setting": [
+        "dark mode",
+        "notifications",
+        "auto-save",
+        "[the on or off setting]"
+      ]
+    }
+  },
+  "everyday": [
+    "a little slider I flip to turn a setting on or off",
+    "the pill shape with a dot that slides left and right",
+    "a control I flip like the one for the lights in a room"
+  ],
+  "uses": [
+    {
+      "area": "ui-ux",
+      "category": "choices",
+      "place": 1,
+      "detail": "Use it for a setting with two opposite states that applies immediately. Keep its label the same in both states.",
+      "note": "If the change waits for a save or submit button, use a checkbox. A checkbox can also show a partly checked state, which a switch cannot.",
+      "attributes": {
+        "takes effect": "At once",
+        "states": "On or off"
+      }
+    }
+  ],
+  "links": [],
+  "sources": [
+    {
+      "source": "apg-switch",
+      "cited": "ARIA Authoring Practices: Switch pattern",
+      "accessed": "2026-12-25"
+    },
+    {
+      "source": "nng-switch",
+      "cited": "Toggle Switch Guidelines",
+      "accessed": "2026-12-25"
+    },
+    {
+      "source": "gallery-toggle",
+      "cited": "Component Gallery: Toggle, other names",
+      "accessed": "2026-12-25"
+    }
+  ],
+  "stage": "published"
+}

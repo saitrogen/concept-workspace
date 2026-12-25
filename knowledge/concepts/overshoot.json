@@ -1,0 +1,78 @@
+{
+  "id": "overshoot",
+  "name": "Overshoot",
+  "aliases": [
+    "back-out easing",
+    "easeOutBack"
+  ],
+  "glance": "Goes a bit too far, then comes back once.",
+  "meaning": "A movement that passes where it should stop once, comes back, and stays.",
+  "words": {
+    "text": "Use overshoot (also called back-out easing) for {what} when it appears: it passes its stopping point once by about 10%, comes back and settles, all in 500 ms (cubic-bezier(0.34, 1.56, 0.64, 1)). If the person has reduced motion turned on, skip the overshoot.",
+    "choices": {
+      "what": [
+        "the notification card",
+        "the menu",
+        "the popup",
+        "the button",
+        "[the thing that moves]"
+      ]
+    }
+  },
+  "everyday": [
+    "it goes a bit too far and then comes back",
+    "little pop",
+    "a snappy finish with one small correction",
+    "slides in, passes the spot and returns"
+  ],
+  "uses": [
+    {
+      "area": "motion",
+      "category": "easing",
+      "place": 5,
+      "detail": "Use it to make an arrival feel lively, such as a popup or a badge. It passes the end line one time only.",
+      "note": "A fixed curve gives exactly one pass. Keep it for small, occasional moments, because a repeated action gets tiring with it."
+    }
+  ],
+  "links": [
+    {
+      "type": "confused-with",
+      "to": "spring",
+      "why": "Overshoot passes the line once. A spring keeps swinging to both sides."
+    },
+    {
+      "type": "confused-with",
+      "to": "bounce",
+      "why": "Overshoot goes past the line. A bounce hits it and never crosses."
+    },
+    {
+      "type": "confused-with",
+      "to": "anticipation",
+      "why": "Anticipation pulls the other way before the move. Overshoot goes too far after it."
+    }
+  ],
+  "sources": [
+    {
+      "source": "easings-net",
+      "cited": "easeOutBack: curve values",
+      "url": "https://easings.net/#easeOutBack",
+      "accessed": "2026-12-25"
+    },
+    {
+      "source": "gsap-eases",
+      "cited": "Eases: the back ease",
+      "accessed": "2026-12-25"
+    },
+    {
+      "source": "animations-dev-vocabulary",
+      "cited": "Animation Vocabulary: Pop in",
+      "accessed": "2026-12-25"
+    },
+    {
+      "source": "mdn-reduced-motion",
+      "cited": "prefers-reduced-motion: the setting that asks for less motion",
+      "accessed": "2026-12-25"
+    }
+  ],
+  "stage": "published"
+}

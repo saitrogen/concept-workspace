@@ -1,0 +1,10 @@
+Make one self-contained HTML file, no libraries. It has a button with id "go" and a card with id "card". When I press the button, the card slides 300 px to the right.
+I want: overshoot (also called back-out easing). The card goes a little past where it should stop, comes back once, and settles.
+Where: the card. It moves when I press the button.
+How it behaves:
+- It passes the end by about 10%, one time only.
+- The whole move takes about 400 ms.
+- With "reduce motion" turned on, it does not overshoot.
+Avoid: repeated wobbling, or a changed end position.
+Check: in slow motion I can see it pass the end once and come back.
+Answer with only the HTML code. Do not ask questions, do not create or read files.

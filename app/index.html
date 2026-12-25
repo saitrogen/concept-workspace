@@ -13,27 +13,34 @@
 <a class="brand" href="#explore">
 <svg width="34" height="36" viewBox="0 0 36 36" aria-hidden="true"><path fill="#bcaaff" d="M1 25 18 16 35 25 18 34Z"/><path fill="#9372fd" d="M1 18 18 9 35 18 18 27Z"/><path fill="#633af3" d="M1 11 18 2 35 11 18 20Z"/></svg>
 Concept Workspace</a>
-<nav aria-label="Workspace"><a href="#explore">Explorer</a><a href="#compose">Composer</a><a href="#studio">3D studio</a></nav>
+<label id="search"><input type="search" placeholder="Describe it in your own words" aria-label="Search all areas"><kbd>/</kbd></label>
+<a id="saved" href="#explore/saved"></a>
+<button id="motion" type="button">Stop motion</button>
 </div></header>
 <main class="wrap">
 <div id="explore" hidden>
-<div class="title"><div class="domain-picker"><h1></h1><select id="domain" aria-label="Explore domain"></select></div>
-<div class="tools"><label id="search"><input type="search" placeholder="Search concepts" aria-label="Search concepts"><kbd>/</kbd></label><button id="saved"></button></div></div>
-<p class="lead"></p>
-<nav id="categories" aria-label="Categories"></nav>
-<div id="gallery" aria-live="polite"></div>
-<details id="reference"><summary>Photo reference · Full shot and close-up</summary>
+<nav id="areas" aria-label="Areas and categories"></nav>
+<div id="page">
+<div id="intro"></div>
+<p id="result-status" role="status"></p>
+<div id="gallery"></div>
+<footer></footer>
+</div>
+<dialog aria-label="Concept details"><div id="panel"></div></dialog>
+<p class="sr" id="copy-status" role="status"></p>
+<template id="reference">
+<h2>Full shot and close-up in one photo</h2>
 <p>Compare the full figure with a crop of the helmet. The framing changes while the viewpoint stays fixed.</p>
 <div class="pairs">
 <figure><img loading="lazy" src="./images/Aldrin_Apollo_11_original.jpg" alt="Buzz Aldrin standing on the Moon, visible from helmet to boots"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Aldrin_Apollo_11_original.jpg">Full figure</a></figcaption></figure>
 <figure><img loading="lazy" src="./images/Aldrin_Apollo_11_head.jpg" alt="Close-up of Aldrin’s reflective visor"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Aldrin_Apollo_11_head.jpg">Helmet crop</a></figcaption></figure>
-</div><small>Neil Armstrong / NASA · Apollo 11, 1969 · via Wikimedia Commons</small></details>
-<footer></footer>
-
-<dialog aria-label="Concept details"><div id="panel"></div></dialog>
+</div><small>Neil Armstrong / NASA · Apollo 11, 1969 · via Wikimedia Commons</small>
+</template>
 </div>
 <div id="compose" hidden>
-<div class="title"><h1>Concept Composer</h1><button id="clear"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4v6h6M3 10a9 9 0 1 1 1 7"/></svg>Reset</button></div>
+<a class="back" href="#explore/image-composition">Image composition</a>
+<nav class="tabs" aria-label="Image composition tools"></nav>
+<div class="title"><h1>Composer</h1><button id="clear"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4v6h6M3 10a9 9 0 1 1 1 7"/></svg>Reset</button></div>
 <div class="workspace">
 <div id="controls"></div>
 <div class="stage">
@@ -49,6 +56,8 @@ Concept Workspace</a>
 </div>
 </div>
 <div id="studio" hidden>
+<a class="back" href="#explore/image-composition">Image composition</a>
+<nav class="tabs" aria-label="Image composition tools"></nav>
 <div class="title"><h1>3D studio</h1>
 <button id="reset"><svg viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 1 7"/></svg>Reset</button></div>
 <div class="layout">

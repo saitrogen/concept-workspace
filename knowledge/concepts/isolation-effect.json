@@ -1,0 +1,61 @@
+{
+  "id": "isolation-effect",
+  "name": "Isolation effect",
+  "aliases": [
+    "von Restorff effect"
+  ],
+  "glance": "The one that differs is the one remembered.",
+  "meaning": "An item that differs from the similar items around it is more likely to be remembered.",
+  "words": {
+    "text": "Use the isolation effect (also called the von Restorff effect) on {what}: pick the single thing people must remember, make only that one look different, and calm down everything competing with it. Do not rely on color alone, and {first}. It is mainly a memory finding, so do not tell me it will raise clicks.",
+    "choices": {
+      "what": [
+        "my slide",
+        "my pricing page",
+        "my poster",
+        "[my page or list]"
+      ],
+      "first": [
+        "tell me which item you chose",
+        "show me two versions",
+        "[what to do first]"
+      ]
+    }
+  },
+  "everyday": [
+    "make this one stand out",
+    "the odd one",
+    "I only remember the red one",
+    "everything is bold so nothing is"
+  ],
+  "uses": [
+    {
+      "area": "behavior",
+      "category": "attention",
+      "place": 2,
+      "detail": "Count how many things on the screen are trying to look special.",
+      "note": "Shown in recall tasks. If several items differ, the advantage fades."
+    }
+  ],
+  "links": [
+    {
+      "type": "confused-with",
+      "to": "banner-blindness",
+      "why": "The isolation effect is noticing and keeping the different one. Banner blindness is skipping something because it looks like an advert."
+    },
+    {
+      "type": "confused-with",
+      "to": "proximity",
+      "why": "Proximity makes close things look like one group. The isolation effect makes one different thing stand out from its group."
+    }
+  ],
+  "sources": [
+    {
+      "source": "wikipedia-von-restorff",
+      "cited": "Definition and the two names",
+      "accessed": "2026-12-25"
+    }
+  ],
+  "evidence": "Medium; a memory effect",
+  "stage": "published"
+}

@@ -1,0 +1,57 @@
+{
+  "id": "text-contrast",
+  "name": "Text contrast",
+  "aliases": [],
+  "glance": "Pale words are hard to read. Darken them.",
+  "meaning": "How strongly text stands out from its background in relative luminance.",
+  "words": {
+    "text": "Check the text contrast (contrast ratio) of {target}. Darken or lighten the text until ordinary text reaches at least 4.5:1 against its background, and large text at least 3:1, as WCAG 2.2 level AA asks. Do not stop there and call the page accessible, since a passing ratio covers only this one thing.",
+    "choices": {
+      "target": [
+        "the gray text on my page",
+        "the labels and hints in my form",
+        "the words on my buttons",
+        "[the text]"
+      ]
+    }
+  },
+  "everyday": [
+    "text is hard to read",
+    "letters too light for the background",
+    "pale gray words on white",
+    "faint text"
+  ],
+  "uses": [
+    {
+      "area": "ui-ux",
+      "category": "accessible-color",
+      "place": 1,
+      "detail": "WCAG 2.2 sets a minimum ratio of 4.5:1 for ordinary text and images of text at Level AA. For large text the minimum is 3:1.",
+      "note": "Incidental text, including text in inactive controls, and logotypes are exceptions. A passing ratio alone cannot establish accessibility.",
+      "attributes": {
+        "measure": "Text and background contrast ratio",
+        "threshold": "4.5:1 for ordinary text, 3:1 for large text"
+      }
+    }
+  ],
+  "links": [
+    {
+      "type": "related",
+      "to": "use-of-color"
+    }
+  ],
+  "sources": [
+    {
+      "source": "wcag-22",
+      "cited": "Web Content Accessibility Guidelines (WCAG) 2.2, 1.4.3 Contrast (Minimum)",
+      "url": "https://www.w3.org/TR/WCAG22/#contrast-minimum",
+      "accessed": "2026-12-21"
+    },
+    {
+      "source": "webaim-contrast",
+      "cited": "WebAIM: Contrast and Color Accessibility",
+      "accessed": "2026-12-21"
+    }
+  ],
+  "stage": "published"
+}

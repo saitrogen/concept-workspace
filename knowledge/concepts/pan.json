@@ -1,0 +1,83 @@
+{
+  "id": "pan",
+  "name": "Pan",
+  "aliases": [
+    "panning",
+    "pan shot"
+  ],
+  "glance": "The camera stays put and turns left or right.",
+  "meaning": "The camera stays on one spot and turns sideways, like a head turning.",
+  "words": {
+    "text": "One continuous shot of about 3 seconds: {who} stands {place}. The camera stays fixed on a tripod and makes a slow pan to the right of about 25 degrees (panning, a sideways turn of the camera). The view slides left as one, and near and far things do not pass each other. Do not let the camera travel sideways.",
+    "choices": {
+      "who": [
+        "a woman in a light coat",
+        "a man with a backpack",
+        "an old fisherman",
+        "a child holding a balloon",
+        "[the person or thing]"
+      ],
+      "place": [
+        "on a lamp-lit park path at dusk",
+        "on a quiet city street at night",
+        "on a forest trail in the morning",
+        "on a long station platform",
+        "[at the place]"
+      ]
+    }
+  },
+  "everyday": [
+    "look to the side without walking",
+    "the camera turns its head from left to right",
+    "sweep across the view from one spot",
+    "turn sideways"
+  ],
+  "uses": [
+    {
+      "area": "film",
+      "category": "camera-moves",
+      "place": 1,
+      "detail": "Use it to show what is beside the frame, or to follow someone crossing it, while the viewer stays in one place.",
+      "note": "People often say pan for any sideways movement. A sideways slide of the whole camera is a truck.",
+      "attributes": {
+        "camera position": "Stays on one spot",
+        "lens": "Does not change"
+      }
+    }
+  ],
+  "links": [
+    {
+      "type": "confused-with",
+      "to": "truck",
+      "why": "A pan turns the camera on one spot, so near and far things shift together. A truck moves the whole camera sideways, so near things pass faster than far things."
+    },
+    {
+      "type": "confused-with",
+      "to": "tilt",
+      "why": "Both turn the camera on one spot. A pan turns left or right. A tilt turns up or down."
+    },
+    {
+      "type": "confused-with",
+      "to": "whip-pan",
+      "why": "A whip pan is a pan so fast that the picture blurs. A plain pan stays readable all the way."
+    }
+  ],
+  "sources": [
+    {
+      "source": "wikipedia-panning",
+      "cited": "Wikipedia: Panning (camera)",
+      "accessed": "2026-12-25"
+    },
+    {
+      "source": "libretexts-camera-movements",
+      "cited": "Video Production Handbook 8.3: Camera Movements",
+      "accessed": "2026-12-25"
+    },
+    {
+      "source": "studiobinder-moves",
+      "cited": "StudioBinder: Types of camera movements",
+      "accessed": "2026-12-25"
+    }
+  ],
+  "stage": "published"
+}

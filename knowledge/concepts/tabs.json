@@ -1,0 +1,73 @@
+{
+  "id": "tabs",
+  "name": "Tabs",
+  "aliases": [
+    "tabbed interface"
+  ],
+  "glance": "Same spot, different content for each label.",
+  "meaning": "A row of labels that switches between panels of content shown in the same place, one at a time.",
+  "words": {
+    "text": "Use tabs (a tabbed interface) to switch between {groups}: one tab is always selected, clicking another moves the marker in about 200 ms and swaps only the panel below, and arrow keys move between tabs. Do not use them for links to different pages or for content people need to compare, and if reduced motion is on, move the marker instantly.",
+    "choices": {
+      "groups": [
+        "details, reviews and photos",
+        "account, billing and privacy settings",
+        "a few views of the same item",
+        "[the related groups]"
+      ]
+    }
+  },
+  "everyday": [
+    "headings in a row where clicking one swaps what is underneath",
+    "folder-style labels that change the content without leaving the page",
+    "one area that shows different sections depending on which word I pick",
+    "switch between sections like overview and reviews without loading a new page"
+  ],
+  "uses": [
+    {
+      "area": "ui-ux",
+      "category": "navigation",
+      "place": 1,
+      "detail": "Use them for a few related groups with short labels, where people need only one group at a time. One is always selected.",
+      "note": "Hidden panels are easy to miss and hard to compare. A bar that looks similar but opens different pages is site navigation and behaves differently.",
+      "attributes": {
+        "shows": "One panel at a time"
+      }
+    }
+  ],
+  "links": [
+    {
+      "type": "confused-with",
+      "to": "breadcrumbs",
+      "why": "Tabs swap between sibling panels in the same place. Breadcrumbs are links back up to the pages above the current one."
+    },
+    {
+      "type": "confused-with",
+      "to": "pagination",
+      "why": "Tabs split content into different named groups. Pagination splits one long set of content into pages, often numbered."
+    }
+  ],
+  "sources": [
+    {
+      "source": "apg-tabs",
+      "cited": "ARIA Authoring Practices: Tabs pattern",
+      "accessed": "2026-12-25"
+    },
+    {
+      "source": "nng-tabs",
+      "cited": "Tabs, Used Right",
+      "accessed": "2026-12-25"
+    },
+    {
+      "source": "govuk-tabs",
+      "cited": "Tabs component",
+      "accessed": "2026-12-25"
+    },
+    {
+      "source": "gallery-tabs",
+      "cited": "Component Gallery: Tabs, other names",
+      "accessed": "2026-12-25"
+    }
+  ],
+  "stage": "published"
+}

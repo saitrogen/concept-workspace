@@ -1,0 +1,54 @@
+{
+  "id": "shake",
+  "name": "Shake",
+  "aliases": [
+    "wiggle"
+  ],
+  "glance": "Jerks side to side to say no.",
+  "meaning": "A quick side to side jolt that ends where it began and signals that something was refused.",
+  "words": {
+    "text": "When {what}, shake (also called a wiggle) the input box 12 px left and right three times in 400 ms, and show a written error message too. If the person has reduced motion turned on, show the message and a red border without shaking.",
+    "choices": {
+      "what": [
+        "the password is wrong",
+        "the code is wrong",
+        "the email address is not valid",
+        "[the entry is not accepted]"
+      ]
+    }
+  },
+  "everyday": [
+    "it says no",
+    "jiggles side to side",
+    "the box says no when I type it wrong"
+  ],
+  "uses": [
+    {
+      "area": "motion",
+      "category": "character",
+      "place": 4,
+      "detail": "Use it at the moment an input is rejected, together with a message that says what to fix.",
+      "note": "Movement alone does not say what went wrong, and some people will not see it. The distance and count here are our own starting values, not a standard."
+    }
+  ],
+  "links": [
+    {
+      "type": "confused-with",
+      "to": "spring",
+      "why": "A spring wobbles on its way to a new spot. A shake ends where it started."
+    }
+  ],
+  "sources": [
+    {
+      "source": "animations-dev-vocabulary",
+      "cited": "Animation Vocabulary: Shake / Wiggle",
+      "accessed": "2026-12-25"
+    },
+    {
+      "source": "mdn-reduced-motion",
+      "cited": "prefers-reduced-motion: the setting that asks for less motion",
+      "accessed": "2026-12-25"
+    }
+  ],
+  "stage": "published"
+}

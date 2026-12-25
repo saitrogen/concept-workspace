@@ -9,9 +9,14 @@
     "preview": "vite preview --host 127.0.0.1 --port 4190 --base=/concept-workspace/",
     "build": "vite build --base=./",
     "dev": "npm start",
+    "model": "node scripts/model.js",
+    "knowledge": "node scripts/knowledge.js",
+    "shots": "node scripts/shots.js",
     "check:catalog": "node tests/catalog.js"
   },
   "dependencies": {
+    "@huggingface/tokenizers": "0.2.0",
+    "onnxruntime-web": "1.31.1",
     "three": "0.187.0"
   },
   "devDependencies": {

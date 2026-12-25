@@ -1,0 +1,66 @@
+{
+  "id": "crossfade",
+  "name": "Crossfade",
+  "aliases": [
+    "dissolve",
+    "cross-fade"
+  ],
+  "glance": "One fades out while the next fades in, same spot.",
+  "meaning": "A change in which the old content fades out while the new content fades in on the same spot, with nothing travelling.",
+  "words": {
+    "text": "Crossfade (also called dissolve) between {what}: keep both in the same position and change only opacity over 400 ms, so both show faintly halfway. If the person has reduced motion turned on, a short fade like this can stay, or swap them at once.",
+    "choices": {
+      "what": [
+        "the two photos",
+        "the loading placeholder and the content",
+        "the old and new tab content",
+        "the two button labels",
+        "[the two things]"
+      ]
+    }
+  },
+  "everyday": [
+    "one picture melts into the next",
+    "soft swap",
+    "the old one fades while the new one shows up in the same place"
+  ],
+  "uses": [
+    {
+      "area": "motion",
+      "category": "transitions",
+      "place": 1,
+      "detail": "Use it to swap one view for another when they share no shape or position worth following.",
+      "note": "Nothing moves or changes shape. Halfway through, both are partly visible on top of each other."
+    }
+  ],
+  "links": [
+    {
+      "type": "confused-with",
+      "to": "morph",
+      "why": "A morph reshapes one object. A crossfade overlaps two."
+    },
+    {
+      "type": "confused-with",
+      "to": "shared-element",
+      "why": "A shared element travels to its new place. In a crossfade nothing travels."
+    }
+  ],
+  "sources": [
+    {
+      "source": "android-crossfade",
+      "cited": "Create a crossfade animation, also called a dissolve",
+      "accessed": "2026-12-25"
+    },
+    {
+      "source": "animations-dev-vocabulary",
+      "cited": "Animation Vocabulary: Crossfade",
+      "accessed": "2026-12-25"
+    },
+    {
+      "source": "mdn-reduced-motion",
+      "cited": "prefers-reduced-motion: the setting that asks for less motion",
+      "accessed": "2026-12-25"
+    }
+  ],
+  "stage": "published"
+}

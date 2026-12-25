@@ -1,0 +1,72 @@
+{
+  "id": "spring",
+  "name": "Spring",
+  "aliases": [
+    "spring animation",
+    "spring physics"
+  ],
+  "glance": "Wobbles past and back until it stops.",
+  "meaning": "A movement that swings past its stopping point several times, each swing smaller, as if pulled by a spring.",
+  "words": {
+    "text": "Use a spring animation (also called spring physics) for {what}: it passes its stopping point by about 37%, swings back and forth, smaller each time, and settles in about 0.8 s (mass 1, stiffness 178, damping 8). If the person has reduced motion turned on, move it there without the wobble.",
+    "choices": {
+      "what": [
+        "the notification card",
+        "the popup",
+        "the dragged tile",
+        "the like button",
+        "[the thing that moves]"
+      ]
+    }
+  },
+  "everyday": [
+    "wobbles like jelly",
+    "boing",
+    "it jiggles back and forth before it stops",
+    "swings past the spot a few times"
+  ],
+  "uses": [
+    {
+      "area": "motion",
+      "category": "easing",
+      "place": 6,
+      "detail": "Use it for playful or touch-driven movement. It is set by stiffness, damping and mass rather than by a fixed curve.",
+      "note": "Spring settings differ between tools. In some, the word bounce means how much a spring wobbles, not a hop off a floor. A spring can also be set with no overshoot at all; this entry shows a loose one."
+    }
+  ],
+  "links": [
+    {
+      "type": "confused-with",
+      "to": "overshoot",
+      "why": "Overshoot passes the line once and comes back. A spring passes it again and again."
+    },
+    {
+      "type": "confused-with",
+      "to": "bounce",
+      "why": "A bounce stays on one side of the line. A spring swings to both sides."
+    },
+    {
+      "type": "confused-with",
+      "to": "shake",
+      "why": "A shake ends where it began to say no. A spring swings on its way to a new spot."
+    }
+  ],
+  "sources": [
+    {
+      "source": "motion-transitions",
+      "cited": "React transitions: spring, stiffness, damping, mass and bounce",
+      "accessed": "2026-12-25"
+    },
+    {
+      "source": "animations-dev-vocabulary",
+      "cited": "Animation Vocabulary: Spring animations",
+      "accessed": "2026-12-25"
+    },
+    {
+      "source": "mdn-reduced-motion",
+      "cited": "prefers-reduced-motion: the setting that asks for less motion",
+      "accessed": "2026-12-25"
+    }
+  ],
+  "stage": "published"
+}

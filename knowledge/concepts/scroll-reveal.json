@@ -1,0 +1,70 @@
+{
+  "id": "scroll-reveal",
+  "name": "Scroll reveal",
+  "aliases": [
+    "animate on scroll"
+  ],
+  "glance": "Things appear as you scroll to them.",
+  "meaning": "An entrance that waits until an item scrolls into view and then plays, usually once.",
+  "words": {
+    "text": "Add scroll reveal (also called animate on scroll) to {what}: when 20% of an item is on screen, fade it in and raise it 24 px over 400 ms, once only. If the person has reduced motion turned on, show everything from the start.",
+    "choices": {
+      "what": [
+        "the page sections",
+        "the feature cards",
+        "the timeline steps",
+        "the photo grid",
+        "[the items further down]"
+      ]
+    }
+  },
+  "everyday": [
+    "things pop up as I scroll",
+    "fade in on scroll",
+    "each section floats into place when I get to it"
+  ],
+  "uses": [
+    {
+      "area": "motion",
+      "category": "scroll",
+      "place": 2,
+      "detail": "Use it to pace a long page. The scroll only starts the animation; it then runs on its own clock.",
+      "note": "If it fails, content can stay invisible, so make the page readable without it. A scroll-driven animation is different: its progress follows the scroll position back and forth."
+    }
+  ],
+  "links": [
+    {
+      "type": "confused-with",
+      "to": "parallax",
+      "why": "Parallax ties layer speed to scrolling. Scroll reveal only starts an entrance."
+    },
+    {
+      "type": "confused-with",
+      "to": "stagger",
+      "why": "Stagger orders a group by time. Scroll reveal waits for the item to reach the screen."
+    }
+  ],
+  "sources": [
+    {
+      "source": "mdn-intersection-observer",
+      "cited": "Intersection Observer API: noticing when an element enters the view",
+      "accessed": "2026-12-25"
+    },
+    {
+      "source": "aos-library",
+      "cited": "AOS: animate on scroll library, offset and once settings",
+      "accessed": "2026-12-25"
+    },
+    {
+      "source": "animations-dev-vocabulary",
+      "cited": "Animation Vocabulary: Scroll reveal",
+      "accessed": "2026-12-25"
+    },
+    {
+      "source": "mdn-reduced-motion",
+      "cited": "prefers-reduced-motion: the setting that asks for less motion",
+      "accessed": "2026-12-25"
+    }
+  ],
+  "stage": "published"
+}

@@ -1,0 +1,69 @@
+{
+  "id": "wide-shot",
+  "name": "Wide shot",
+  "aliases": [],
+  "meaning": "Gives the surroundings more room in the frame.",
+  "words": {
+    "text": "A wide shot of {who} {place}: the surroundings take up most of the frame and the subject is small, about one quarter of the picture height, so we see where they are.",
+    "choices": {
+      "who": [
+        "a woman in a yellow raincoat",
+        "a man with a backpack",
+        "an old fisherman",
+        "a child holding a balloon",
+        "[the person or thing]"
+      ],
+      "place": [
+        "on a coastal path",
+        "in a busy street market",
+        "in a quiet kitchen",
+        "at a train station",
+        "[the place]"
+      ]
+    }
+  },
+  "everyday": [
+    "person looks small in a big place",
+    "zoomed out to show the place",
+    "tiny person in a huge landscape"
+  ],
+  "uses": [
+    {
+      "area": "image-composition",
+      "category": "shot-size",
+      "place": 4,
+      "detail": "The winding path, cliffs and sea show how the person fits into the landscape. Some guides call this a long shot.",
+      "note": "A wide shot can establish a location, but it can serve other purposes too.",
+      "phrase": "a wide shot that gives the coastal landscape most of the frame"
+    }
+  ],
+  "links": [
+    {
+      "type": "related",
+      "to": "full-shot"
+    },
+    {
+      "type": "related",
+      "to": "close-up"
+    },
+    {
+      "type": "related",
+      "to": "rule-of-thirds"
+    },
+    {
+      "type": "related",
+      "to": "relative-size"
+    },
+    {
+      "type": "related",
+      "to": "negative-space"
+    },
+    {
+      "type": "related",
+      "to": "leading-lines"
+    }
+  ],
+  "sources": [],
+  "evidence": "research/evidence/camera.md#shot-size",
+  "stage": "published"
+}

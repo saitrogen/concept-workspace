@@ -1,0 +1,67 @@
+{
+  "id": "breadcrumbs",
+  "name": "Breadcrumbs",
+  "aliases": [
+    "breadcrumb trail"
+  ],
+  "glance": "A trail of links back up to the levels above.",
+  "meaning": "A line of links showing the levels above the current page, so you can go back up.",
+  "words": {
+    "text": "Add breadcrumbs (a breadcrumb trail) to {place}: a line such as Home, Shoes, Boots at the top, where each higher level is a link and the last item is the current page, marked so screen readers announce it. Show where the page sits in the site, not the pages visited or the steps of a form.",
+    "choices": {
+      "place": [
+        "my shop category pages",
+        "my documentation site",
+        "a site with several levels",
+        "[the pages]"
+      ]
+    }
+  },
+  "everyday": [
+    "the little path at the top like Home then Shoes then Boots",
+    "links with arrows between them showing where I am in the site",
+    "a way to jump up one or two levels from a deep page"
+  ],
+  "uses": [
+    {
+      "area": "ui-ux",
+      "category": "navigation",
+      "place": 2,
+      "detail": "Use them on sites with several levels, so people can see where they are and move up, even if they arrived from a search engine.",
+      "note": "They show the structure of the site, not the pages you visited. They add little on flat sites and should not show progress through a form.",
+      "attributes": {
+        "shows": "Place in the hierarchy"
+      }
+    }
+  ],
+  "links": [
+    {
+      "type": "confused-with",
+      "to": "tabs",
+      "why": "Breadcrumbs show where a page sits among levels and link upward. Tabs are a row of choices at one level that swap the content below."
+    }
+  ],
+  "sources": [
+    {
+      "source": "apg-breadcrumb",
+      "cited": "ARIA Authoring Practices: Breadcrumb pattern",
+      "accessed": "2026-12-25"
+    },
+    {
+      "source": "nng-breadcrumbs",
+      "cited": "Breadcrumbs guidelines",
+      "accessed": "2026-12-25"
+    },
+    {
+      "source": "govuk-breadcrumbs",
+      "cited": "Breadcrumbs component",
+      "accessed": "2026-12-25"
+    },
+    {
+      "source": "gallery-breadcrumbs",
+      "cited": "Component Gallery: Breadcrumbs, other names",
+      "accessed": "2026-12-25"
+    }
+  ],
+  "stage": "published"
+}

@@ -4,7 +4,7 @@ This checklist records [batch one](../specs/007-first-publication-batch.md). Pub
 
 ## 1. Select a meaning
 
-**Input** — [backlog](../research/image-composition-backlog.md), existing [catalog](../knowledge/domains/image-composition/catalog.json), source evidence and owner scope.
+**Input** — [backlog](../research/image-composition-backlog.md), existing [records](../knowledge/concepts/), source evidence and owner scope.
 
 Compare the meaning and examples with current names, aliases and controls. Confirm the distinction a learner should be able to explain. Check the source text, creator, section, URL, access date and limits. Preserve uncertainty about any indexed excerpts. Keep visual observations separate from verified setup and suggested exercises. Use paraphrases and review reuse rights separately.
 
@@ -14,7 +14,7 @@ Compare the meaning and examples with current names, aliases and controls. Confi
 
 Assign a unique stable ID once. Keep it when names or display order change. Write a short definition, explanation, distinguishing case, observable attributes and source records. Choose related IDs for a reason and check the reverse path where useful. Review the dialog as a learner. Check that each source supports the relevant claim. A working URL alone cannot establish that.
 
-**Output** — records in the shared catalog, with no runtime dependency on research files. Use [knowledge instructions](../knowledge/AGENTS.md) for changes. The former numeric bookmark lookup is frozen. For this migration we also compared all 14 original names, explanations, notes, bookmark positions and related links with the [archived Explorer](../experiments/concept-explorer/site/content.js).
+**Output** — records in the shared library, with no runtime dependency on research files. Use [knowledge instructions](../knowledge/AGENTS.md) for changes. The former numeric bookmark lookup is frozen. For this migration we also compared all 14 original names, explanations, notes, bookmark positions and related links with the [archived Explorer](../experiments/concept-explorer/site/content.js).
 
 ## 3. Choose the demonstration
 
@@ -40,7 +40,7 @@ The tests already cover structure and key interactions. Possible later tools cou
 
 ## Reusable batch worksheet
 
-Use these prompts for each [independent gate](../specs/008-knowledge-engineering.md). Keep research under research/, editable records in their domain catalog and representation code in app/. Use a source link instead of copying a record into the brief.
+Use these prompts for each [independent gate](../specs/008-knowledge-engineering.md). Keep research under research/, editable records in knowledge/concepts/ and representation code in app/. Use a source link instead of copying a record into the brief.
 
 | Step and owner | Fill in or produce | Review condition |
 | --- | --- | --- |
@@ -49,7 +49,7 @@ Use these prompts for each [independent gate](../specs/008-knowledge-engineering
 | 3 Researcher | Candidate name, paraphrase, observable example, counterexample | Separate sourced facts, interpretation and unknown setup |
 | 4 Knowledge editor | Existing IDs, synonyms, same-word alternatives, merge or split reason | Compare examples and exclusions across domains. Escalate disputed identity to Ashiqu |
 | 5 Knowledge editor | Attribute name, scope, value, related ID and teaching rationale | Keep local conventions local. Related is a navigation suggestion. Add reverse links only when useful |
-| 6 Knowledge editor | One catalog entry using the record guide below | Check plain text, IDs, links, source scope and dates |
+| 6 Knowledge editor | One concept file using the record guide below | Check plain text, IDs, links, source scope and dates |
 | 7 Visualization author | Still, diagram, live scene, real reference or text, and separate Composer decision | Use the least complex faithful example |
 | 8 Visualization author | Prediction, independent variable, fixed controls, labeled outcomes, nonvisual equivalent | Compare both states. Check small screens and engine failure |
 | 9 Media reviewer | Creator, original URL, rights, date, edits, generation status, intended reuse | Record in assets. Hold unverified media for owner review |
@@ -59,7 +59,7 @@ Use these prompts for each [independent gate](../specs/008-knowledge-engineering
 
 ### Provisional record guide
 
-Use the [working model](conceptual-model.md) and existing catalog objects as templates. Give each group an id, title and concepts array. For each meaning use id (permanent lowercase slug), name, short (what it means), detail (local application), note (distinction or exception), related (ordered target IDs), attributes (named local properties with plain-text values), sources (title, publisher, HTTPS url and accessed date YYYY-MM-DD). Keep name and definition independent of controls. Domain membership comes from registration and group placement. A phrase is optional image prompt copy. The original coastal records predate inline evidence. Keep their [source map](../research/coverage.md) until reviewed individually. Never infer eligibility from a phrase, category or representation.
+Use the [working model](conceptual-model.md) and an existing [concept file](../knowledge/concepts/text-contrast.json) as templates. For each meaning use id (permanent lowercase slug, same as the file name), name, aliases, meaning, everyday (phrases people say), uses, links (type, target ID and reason), sources (source ID, cited part and accessed date YYYY-MM-DD) and stage. Each use names its area, category and place, with detail (local application), note (distinction or exception) and attributes (named local properties with plain-text values). Keep name and meaning independent of controls. Area membership comes from uses. A phrase is optional image prompt copy. The original coastal records cite an evidence note instead of sources. Keep their [source map](../research/coverage.md) until reviewed individually. Never infer eligibility from a phrase, category or representation.
 
 ## Transfer findings and repeatable tasks
 

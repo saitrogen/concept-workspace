@@ -1,0 +1,63 @@
+{
+  "id": "anchoring",
+  "name": "Anchoring",
+  "aliases": [
+    "anchoring effect",
+    "anchoring bias",
+    "focalism"
+  ],
+  "glance": "The first number changes how the next one feels.",
+  "meaning": "A number seen first pulls the judgment of a number seen after it.",
+  "words": {
+    "text": "Check the prices on {what} for anchoring (also called the anchoring effect): find each first or crossed-out number that makes the next one feel small. Keep only prices that were really charged, show me the real price on its own as well, and {first}. A first number often shifts judgment, but how much it will change my sales is not known.",
+    "choices": {
+      "what": [
+        "my pricing page",
+        "my shop listing",
+        "my quote to a client",
+        "[my page or offer]"
+      ],
+      "first": [
+        "list what you would change",
+        "rewrite the price lines",
+        "[what to do first]"
+      ]
+    }
+  },
+  "everyday": [
+    "next to the old price it felt cheap",
+    "first price stuck",
+    "it seemed a bargain after seeing a big number",
+    "the first offer set the whole talk"
+  ],
+  "uses": [
+    {
+      "area": "behavior",
+      "category": "deciding",
+      "place": 2,
+      "detail": "Put the same price next to a much higher number and alone, and compare how it feels.",
+      "note": "The large repeated effects come from estimates of quantities. Shop prices are a narrower case."
+    }
+  ],
+  "links": [
+    {
+      "type": "confused-with",
+      "to": "decoy-effect",
+      "why": "Anchoring is one first number that shifts how you judge the next. The decoy effect is an extra, worse option that shifts which one you pick."
+    }
+  ],
+  "sources": [
+    {
+      "source": "nng-anchoring",
+      "cited": "Definition, and its other name focalism",
+      "accessed": "2026-12-25"
+    },
+    {
+      "source": "belab-anchoring",
+      "cited": "Replication notes: Many Labs 1 found the four anchoring effects in all 36 samples",
+      "accessed": "2026-12-25"
+    }
+  ],
+  "evidence": "Well supported; repeated in many labs",
+  "stage": "published"
+}

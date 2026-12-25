@@ -1,0 +1,53 @@
+{
+  "id": "close-up",
+  "name": "Close-up",
+  "aliases": [],
+  "meaning": "Fills the frame with a face or a small detail.",
+  "words": {
+    "text": "A close-up of {who} {place}: the face fills the frame from the hair to the chin, the eyes and expression are clear, and the background is only a soft blur. Do not show the waist or the full body.",
+    "choices": {
+      "who": [
+        "a woman in a yellow raincoat",
+        "a man with a backpack",
+        "an old fisherman",
+        "a child holding a balloon",
+        "[the person]"
+      ],
+      "place": [
+        "on a coastal path",
+        "in a busy street market",
+        "in a quiet kitchen",
+        "at a train station",
+        "[the place]"
+      ]
+    }
+  },
+  "everyday": [
+    "zoomed in on the face",
+    "only the face fills the picture",
+    "just the eyes and expression"
+  ],
+  "uses": [
+    {
+      "area": "image-composition",
+      "category": "shot-size",
+      "place": 1,
+      "detail": "The eyes and expression take priority. The coast becomes a blur. An even tighter view of just the eyes would be an extreme close-up.",
+      "note": "A tight view alone cannot tell you how close the camera was.",
+      "phrase": "a close-up that fills the frame with her face"
+    }
+  ],
+  "links": [
+    {
+      "type": "related",
+      "to": "medium-shot"
+    },
+    {
+      "type": "related",
+      "to": "wide-shot"
+    }
+  ],
+  "sources": [],
+  "evidence": "research/evidence/camera.md#shot-size",
+  "stage": "published"
+}

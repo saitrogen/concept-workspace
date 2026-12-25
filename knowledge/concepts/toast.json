@@ -1,0 +1,80 @@
+{
+  "id": "toast",
+  "name": "Toast",
+  "aliases": [
+    "snackbar"
+  ],
+  "glance": "A short note pops up, then leaves by itself.",
+  "meaning": "A brief message that appears over the screen to report what happened, without taking focus, and then usually goes away by itself.",
+  "words": {
+    "text": "Show a toast (also called a snackbar) after {action}: a short note slides up near the bottom in 300 ms, stays about 3 seconds and leaves by itself, never takes keyboard focus, and is announced by screen readers. Do not use it for anything people must not miss, let one with a button such as Undo stay until closed, and if reduced motion is on, show and hide it without sliding.",
+    "choices": {
+      "action": [
+        "I save something",
+        "I send a message",
+        "I archive an item",
+        "[the action]"
+      ]
+    }
+  },
+  "everyday": [
+    "the little message that pops up and disappears",
+    "a small note at the bottom saying it was saved",
+    "a strip that says message sent with an undo button and then fades",
+    "a popup notice at the bottom that goes away on its own"
+  ],
+  "uses": [
+    {
+      "area": "ui-ux",
+      "category": "feedback",
+      "place": 1,
+      "detail": "Use it only for low-risk news that people can miss or find elsewhere. Screen readers should be told about it without moving focus.",
+      "note": "A message that vanishes can be missed. If it holds the only copy of information, WCAG timing rules apply, and GitHub advises against toasts. Many design systems use toast and snackbar for the same part. Android keeps them apart, and there only the snackbar can offer an action such as undo. A message with an action needs a way to stay until the person closes it.",
+      "attributes": {
+        "blocks the page": "No",
+        "stays": "Usually a few seconds"
+      }
+    }
+  ],
+  "links": [
+    {
+      "type": "confused-with",
+      "to": "inline-validation",
+      "why": "A toast is a brief message about something that happened, placed apart from any one field and often gone after a few seconds. An error about a field belongs beside that field and stays until fixed."
+    }
+  ],
+  "sources": [
+    {
+      "source": "android-toast",
+      "cited": "Toasts overview",
+      "accessed": "2026-12-25"
+    },
+    {
+      "source": "android-snackbar",
+      "cited": "Snackbar",
+      "accessed": "2026-12-25"
+    },
+    {
+      "source": "wcag-22",
+      "cited": "WCAG 2.2, 4.1.3 Status Messages",
+      "url": "https://www.w3.org/TR/WCAG22/#status-messages",
+      "accessed": "2026-12-25"
+    },
+    {
+      "source": "wcag-timing",
+      "cited": "Understanding SC 2.2.1 Timing Adjustable",
+      "accessed": "2026-12-25"
+    },
+    {
+      "source": "primer-toasts",
+      "cited": "Accessibility: Toasts",
+      "accessed": "2026-12-25"
+    },
+    {
+      "source": "gallery-toast",
+      "cited": "Component Gallery: Toast, other names",
+      "accessed": "2026-12-25"
+    }
+  ],
+  "stage": "published"
+}

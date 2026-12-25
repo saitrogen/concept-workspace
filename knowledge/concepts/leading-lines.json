@@ -1,0 +1,61 @@
+{
+  "id": "leading-lines",
+  "name": "Leading lines",
+  "aliases": [],
+  "glance": "Lines in the scene guide the eye to the subject.",
+  "meaning": "Edges or alignments that can guide attention through a picture.",
+  "words": {
+    "text": "{scene}, composed with leading lines: {line} starts at the bottom edge of the frame and runs toward the main subject, so the eye follows it there. Do not let the line lead away from the subject.",
+    "choices": {
+      "scene": [
+        "A small house on a hill",
+        "A lighthouse on a cliff",
+        "A woman standing far away",
+        "[Your subject]"
+      ],
+      "line": [
+        "a road",
+        "a fence",
+        "a row of street lamps",
+        "a railway track",
+        "[the line]"
+      ]
+    }
+  },
+  "everyday": [
+    "a path that points to the subject",
+    "lines that pull you in",
+    "road leading into the distance"
+  ],
+  "uses": [
+    {
+      "area": "image-composition",
+      "category": "arrangement",
+      "place": 5,
+      "detail": "Follow the edges of the road from the bottom of the frame. They end at the house, so the eye can end there too.",
+      "note": "A gesture can also point toward a subject. Lines need not converge, and viewers can follow different cues.",
+      "attributes": {
+        "cue": "Direction of the road and fence",
+        "fixed": "House, horizon and start of the road"
+      }
+    }
+  ],
+  "links": [
+    {
+      "type": "related",
+      "to": "negative-space"
+    },
+    {
+      "type": "related",
+      "to": "wide-shot"
+    }
+  ],
+  "sources": [
+    {
+      "source": "adobe-photo-composition",
+      "cited": "The basics of photography composition",
+      "accessed": "2026-12-21"
+    }
+  ],
+  "stage": "published"
+}

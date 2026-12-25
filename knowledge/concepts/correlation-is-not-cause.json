@@ -1,0 +1,57 @@
+{
+  "id": "correlation-is-not-cause",
+  "name": "Correlation is not cause",
+  "aliases": [
+    "correlation does not imply causation",
+    "cum hoc ergo propter hoc"
+  ],
+  "glance": "Two things rise together. A third one may drive both.",
+  "meaning": "Two things that change together need not mean that one causes the other.",
+  "words": {
+    "text": "Check my claim against the rule that correlation is not cause (also called correlation does not imply causation). My claim is that {claim}. Name possible third causes, reverse direction and chance, and {first}. A link can still be causal, so say what test would settle it instead of calling it false.",
+    "choices": {
+      "claim": [
+        "our ads raised sales",
+        "this app made me sleep better",
+        "people who eat breakfast do better",
+        "[what I believe]"
+      ],
+      "first": [
+        "rank them by how likely they are",
+        "list the data I should collect",
+        "[what to do first]"
+      ]
+    }
+  },
+  "everyday": [
+    "these go up together",
+    "so it causes it?",
+    "it happened after we changed it, so that did it",
+    "the chart moves the same way"
+  ],
+  "uses": [
+    {
+      "area": "behavior",
+      "category": "thinking-traps",
+      "place": 2,
+      "detail": "Look for something that could push both lines at once, such as weather or season.",
+      "note": "Heat here stands for hot sunny weather, which drives both."
+    }
+  ],
+  "links": [
+    {
+      "type": "confused-with",
+      "to": "survivorship-bias",
+      "why": "Survivorship bias judges from the winners only, with the failures missing. Correlation is not cause reads two things that move together as one causing the other."
+    }
+  ],
+  "sources": [
+    {
+      "source": "wikipedia-correlation",
+      "cited": "Definition, third-cause fallacy, reverse causation and examples",
+      "accessed": "2026-12-25"
+    }
+  ],
+  "evidence": "Basic rule of logic and statistics",
+  "stage": "published"
+}

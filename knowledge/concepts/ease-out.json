@@ -1,0 +1,83 @@
+{
+  "id": "ease-out",
+  "name": "Ease-out",
+  "aliases": [
+    "deceleration curve",
+    "easeOutCubic"
+  ],
+  "glance": "Starts fast, then slows down to a soft stop.",
+  "meaning": "A movement that sets off at speed and slows down as it reaches its stopping point.",
+  "words": {
+    "text": "Move {what} in with ease-out (here easeOutCubic): fast start, gentle stop, cubic-bezier(0.33, 1, 0.68, 1) over 500 ms. If the person has reduced motion turned on, show it in place without sliding.",
+    "choices": {
+      "what": [
+        "the side panel",
+        "the popup",
+        "the menu",
+        "the notification card",
+        "[the thing that moves]"
+      ]
+    }
+  },
+  "everyday": [
+    "it rushes in and then gently slows",
+    "soft landing",
+    "starts quick and settles softly without going past",
+    "feels quick and responsive"
+  ],
+  "uses": [
+    {
+      "area": "motion",
+      "category": "easing",
+      "place": 1,
+      "detail": "Use it for things that arrive or answer a tap, such as a panel or popup that opens. A quarter of the way through the time it has already covered more than half the distance.",
+      "note": "The name covers a family of curves. CSS ease-out is cubic-bezier(0, 0, 0.58, 1), Material 1 used (0, 0, 0.2, 1) and this picture uses the stronger easeOutCubic. Copy the numbers, not only the name. 500 ms is at the slow end of common interface timing."
+    }
+  ],
+  "links": [
+    {
+      "type": "confused-with",
+      "to": "ease-in",
+      "why": "Ease-in is the reverse: slow at the start and fast at the end."
+    },
+    {
+      "type": "confused-with",
+      "to": "ease-in-out",
+      "why": "Ease-in-out is slow at both ends. Ease-out is slow only at the end."
+    },
+    {
+      "type": "confused-with",
+      "to": "linear",
+      "why": "Linear keeps one speed and stops dead. Ease-out slows before it stops."
+    }
+  ],
+  "sources": [
+    {
+      "source": "easings-net",
+      "cited": "easeOutCubic: curve values",
+      "url": "https://easings.net/#easeOutCubic",
+      "accessed": "2026-12-25"
+    },
+    {
+      "source": "mdn-easing-function",
+      "cited": "easing-function: the ease-out keyword value",
+      "accessed": "2026-12-25"
+    },
+    {
+      "source": "material1-easing",
+      "cited": "Duration and easing: deceleration curve",
+      "accessed": "2026-12-25"
+    },
+    {
+      "source": "nng-animation-duration",
+      "cited": "Animation duration: usual range of 100 to 500 ms",
+      "accessed": "2026-12-25"
+    },
+    {
+      "source": "mdn-reduced-motion",
+      "cited": "prefers-reduced-motion: the setting that asks for less motion",
+      "accessed": "2026-12-25"
+    }
+  ],
+  "stage": "published"
+}

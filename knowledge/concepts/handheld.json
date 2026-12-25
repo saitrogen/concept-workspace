@@ -1,0 +1,67 @@
+{
+  "id": "handheld",
+  "name": "Handheld",
+  "aliases": [
+    "handheld camera",
+    "hand-held shooting"
+  ],
+  "glance": "A person holds the camera, so the view wobbles.",
+  "meaning": "The camera is held by a person with no tripod, so the picture drifts and shakes a little.",
+  "words": {
+    "text": "One continuous shot of about 3 seconds: {who} stands {place}. Handheld camera (hand-held shooting): an operator holds the camera, so the frame drifts, tips a degree or two and jitters a little in an uneven way, while the subject stays in view. It should feel like a person is there. Do not make it a violent shake or a smooth glide.",
+    "choices": {
+      "who": [
+        "a woman in a light coat",
+        "a man with a backpack",
+        "an old fisherman",
+        "a child holding a balloon",
+        "[the person or thing]"
+      ],
+      "place": [
+        "on a lamp-lit park path at dusk",
+        "on a quiet city street at night",
+        "on a forest trail in the morning",
+        "on a long station platform",
+        "[at the place]"
+      ]
+    }
+  },
+  "everyday": [
+    "shaky like a documentary",
+    "looks like someone is filming it on the spot",
+    "the picture wobbles a bit as if I am there",
+    "shaky"
+  ],
+  "uses": [
+    {
+      "area": "film",
+      "category": "camera-moves",
+      "place": 9,
+      "detail": "Use it to make a scene feel immediate, personal or unsettled.",
+      "note": "Shaky cam usually means shake that is wanted and strong. Too much can make viewers feel sick.",
+      "attributes": {
+        "camera position": "Small uneven movement",
+        "lens": "Does not change"
+      }
+    }
+  ],
+  "links": [],
+  "sources": [
+    {
+      "source": "wikipedia-shaky-camera",
+      "cited": "Wikipedia: Shaky camera",
+      "accessed": "2026-12-25"
+    },
+    {
+      "source": "studiobinder-moves",
+      "cited": "StudioBinder: Types of camera movements",
+      "accessed": "2026-12-25"
+    },
+    {
+      "source": "google-video-prompt-guide",
+      "cited": "Google Cloud: video generation prompt guide, camera movement and lens terms",
+      "accessed": "2026-12-25"
+    }
+  ],
+  "stage": "published"
+}

@@ -1,0 +1,70 @@
+{
+  "id": "modal-dialog",
+  "name": "Modal dialog",
+  "aliases": [
+    "modal",
+    "modal window"
+  ],
+  "glance": "Makes you answer before you can use the page.",
+  "meaning": "A window on top of the page that blocks everything behind it until you answer or close it.",
+  "words": {
+    "text": "Use a modal dialog (also called a modal) for {task}: a box in the middle fades in over a dimmed page in about 200 ms, nothing behind it works until it is answered or closed, keyboard focus moves into it and stays there, and Escape closes it. Keep it for things that need attention now, never for extras such as newsletter sign-ups, and if reduced motion is on, show it without the fade.",
+    "choices": {
+      "task": [
+        "confirming a delete",
+        "asking for details needed to continue",
+        "confirming I want to leave without saving",
+        "[what needs an answer]"
+      ]
+    }
+  },
+  "everyday": [
+    "a box in the middle that makes me answer before I can go on",
+    "the page goes dim and I cannot click anything behind",
+    "an are you sure window that stops everything",
+    "a popup that covers the page",
+    "a pop up in the middle of the screen with buttons like OK and Cancel"
+  ],
+  "uses": [
+    {
+      "area": "ui-ux",
+      "category": "overlays",
+      "place": 1,
+      "detail": "Use it for something that needs attention now, such as confirming a delete or asking for information needed to continue. Keyboard focus moves into it and stays there until it closes, and Escape closes it.",
+      "note": "Not every dialog is modal. A nonmodal dialog leaves the page usable. A modal one interrupts, so avoid it for extras such as newsletter sign-ups.",
+      "attributes": {
+        "blocks the page": "Yes"
+      }
+    }
+  ],
+  "links": [
+    {
+      "type": "confused-with",
+      "to": "drawer",
+      "why": "A modal dialog is named for what it does: it blocks the page until you close it. A drawer is named for where it sits, along one edge, and it may or may not block the page."
+    },
+    {
+      "type": "confused-with",
+      "to": "popover",
+      "why": "A modal dialog locks the rest of the page. A popover is a small box attached to a control, and it usually closes when you click elsewhere."
+    }
+  ],
+  "sources": [
+    {
+      "source": "apg-dialog",
+      "cited": "ARIA Authoring Practices: Dialog (Modal) pattern",
+      "accessed": "2026-12-25"
+    },
+    {
+      "source": "nng-dialog",
+      "cited": "Modal and Nonmodal Dialogs",
+      "accessed": "2026-12-25"
+    },
+    {
+      "source": "gallery-modal",
+      "cited": "Component Gallery: Modal, other names",
+      "accessed": "2026-12-25"
+    }
+  ],
+  "stage": "published"
+}

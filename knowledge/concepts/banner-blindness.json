@@ -1,0 +1,61 @@
+{
+  "id": "banner-blindness",
+  "name": "Banner blindness",
+  "aliases": [
+    "ad blindness"
+  ],
+  "glance": "What looks like an advert gets skipped.",
+  "meaning": "People tend to ignore parts of a page that look like adverts or sit where adverts usually go.",
+  "words": {
+    "text": "Check {what} for banner blindness (also called ad blindness): find important information that looks like an advert or sits where adverts usually go. Move it into the normal reading path in a plain style, and {first}. This comes from usability studies, so I still need to watch a few people try to find it.",
+    "choices": {
+      "what": [
+        "my home page",
+        "my app screen",
+        "my newsletter",
+        "[my page]"
+      ],
+      "first": [
+        "list what you moved",
+        "show me before and after",
+        "[what to do first]"
+      ]
+    }
+  },
+  "everyday": [
+    "nobody sees my announcement",
+    "looks like an ad",
+    "people keep asking what is written right there",
+    "the big colorful box gets ignored"
+  ],
+  "uses": [
+    {
+      "area": "behavior",
+      "category": "attention",
+      "place": 3,
+      "detail": "Look for boxed, colorful or side content that holds facts people ask about.",
+      "note": "Ad blindness is the wider term for skipping adverts of any kind."
+    }
+  ],
+  "links": [
+    {
+      "type": "confused-with",
+      "to": "isolation-effect",
+      "why": "The isolation effect is noticing and keeping the different one. Banner blindness is skipping something because it looks like an advert."
+    }
+  ],
+  "sources": [
+    {
+      "source": "nng-banner-blindness",
+      "cited": "Definition, traits that signal an ad and eyetracking findings",
+      "accessed": "2026-12-25"
+    },
+    {
+      "source": "wikipedia-banner-blindness",
+      "cited": "History and the wider term ad blindness",
+      "accessed": "2026-12-25"
+    }
+  ],
+  "evidence": "Medium; seen in usability studies",
+  "stage": "published"
+}

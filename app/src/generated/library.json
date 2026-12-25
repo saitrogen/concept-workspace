@@ -1,0 +1,4688 @@
+[
+ {
+  "id": "motion",
+  "title": "Motion",
+  "lead": "Describe movement: how it starts, stops and changes.",
+  "media": "The moving pictures are original drawings.",
+  "planned": [],
+  "groups": [
+   {
+    "id": "easing",
+    "title": "Easing",
+    "question": "How does it start and stop?",
+    "concepts": [
+     {
+      "id": "ease-out",
+      "name": "Ease-out",
+      "aliases": [
+       "deceleration curve",
+       "easeOutCubic"
+      ],
+      "short": "A movement that sets off at speed and slows down as it reaches its stopping point.",
+      "everyday": [
+       "it rushes in and then gently slows",
+       "soft landing",
+       "starts quick and settles softly without going past",
+       "feels quick and responsive"
+      ],
+      "glance": "Starts fast, then slows down to a soft stop.",
+      "words": {
+       "text": "Move {what} in with ease-out (here easeOutCubic): fast start, gentle stop, cubic-bezier(0.33, 1, 0.68, 1) over 500 ms. If the person has reduced motion turned on, show it in place without sliding.",
+       "choices": {
+        "what": [
+         "the side panel",
+         "the popup",
+         "the menu",
+         "the notification card",
+         "[the thing that moves]"
+        ]
+       }
+      },
+      "detail": "Use it for things that arrive or answer a tap, such as a panel or popup that opens. A quarter of the way through the time it has already covered more than half the distance.",
+      "note": "The name covers a family of curves. CSS ease-out is cubic-bezier(0, 0, 0.58, 1), Material 1 used (0, 0, 0.2, 1) and this picture uses the stronger easeOutCubic. Copy the numbers, not only the name. 500 ms is at the slow end of common interface timing.",
+      "related": [],
+      "links": [
+       {
+        "type": "confused-with",
+        "to": "ease-in",
+        "why": "Ease-in is the reverse: slow at the start and fast at the end."
+       },
+       {
+        "type": "confused-with",
+        "to": "ease-in-out",
+        "why": "Ease-in-out is slow at both ends. Ease-out is slow only at the end."
+       },
+       {
+        "type": "confused-with",
+        "to": "linear",
+        "why": "Linear keeps one speed and stops dead. Ease-out slows before it stops."
+       }
+      ],
+      "sources": [
+       {
+        "title": "easeOutCubic: curve values",
+        "publisher": "easings.net",
+        "url": "https://easings.net/#easeOutCubic",
+        "accessed": "2026-12-25"
+       },
+       {
+        "title": "easing-function: the ease-out keyword value",
+        "publisher": "MDN Web Docs",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/easing-function",
+        "accessed": "2026-12-25"
+       },
+       {
+        "title": "Duration and easing: deceleration curve",
+        "publisher": "Google Material Design 1",
+        "url": "https://m1.material.io/motion/duration-easing.html",
+        "accessed": "2026-12-25"
+       },
+       {
+        "title": "Animation duration: usual range of 100 to 500 ms",
+        "publisher": "Nielsen Norman Group",
+        "url": "https://www.nngroup.com/articles/animation-duration/",
+        "accessed": "2026-12-25"
+       },
+       {
+        "title": "prefers-reduced-motion: the setting that asks for less motion",
+        "publisher": "MDN Web Docs",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion",
+        "accessed": "2026-12-25"
+       }
+      ]
+     },
+     {
+      "id": "ease-in",
+      "name": "Ease-in",
+      "aliases": [
+       "acceleration curve",
+       "easeInCubic"
+      ],
+      "short": "A movement that begins slowly and keeps gaining speed until the end.",
+      "everyday": [
+       "slow to get going then shoots off",
+       "speeds up",
+       "it creeps at first and then rushes away",
+       "takes off like a car leaving"
+      ],
+      "glance": "Starts slowly, then speeds up until it gets there.",
+      "words": {
+       "text": "Slide {what} away with ease-in (here easeInCubic): slow start, fast finish, cubic-bezier(0.32, 0, 0.67, 0) over 500 ms. If the person has reduced motion turned on, remove it without sliding.",
+       "choices": {
+        "what": [
+         "the side panel",
+         "the dismissed card",
+         "the closing popup",
+         "the sent message",
+         "[the thing that leaves]"
+        ]
+       }
+      },
+      "detail": "Use it mostly for things that leave the screen and do not need to be watched to the end. At half of the time it has covered only about an eighth of the distance.",
+      "note": "On something that arrives or answers a tap it can feel slow. CSS ease-in is cubic-bezier(0.42, 0, 1, 1), a milder curve than the one drawn here.",
+      "related": [],
+      "links": [
+       {
+        "type": "confused-with",
+        "to": "ease-out",
+        "why": "Ease-out is the reverse: fast at the start and slow at the end."
+       },
+       {
+        "type": "confused-with",
+        "to": "ease-in-out",
+        "why": "Ease-in-out also starts slowly, but it slows again before it stops."
+       }
+      ],
+      "sources": [
+       {
+        "title": "easeInCubic: curve values",
+        "publisher": "easings.net",
+        "url": "https://easings.net/#easeInCubic",
+        "accessed": "2026-12-25"
+       },
+       {
+        "title": "easing-function: the ease-in keyword value",
+        "publisher": "MDN Web Docs",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/easing-function",
+        "accessed": "2026-12-25"
+       },
+       {
+        "title": "Duration and easing: acceleration curve",
+        "publisher": "Google Material Design 1",
+        "url": "https://m1.material.io/motion/duration-easing.html",
+        "accessed": "2026-12-25"
+       },
+       {
+        "title": "Animation Vocabulary: Ease-in",
+        "publisher": "animations.dev",
+        "url": "https://animations.dev/vocabulary",
+        "accessed": "2026-12-25"
+       },
+       {
+        "title": "prefers-reduced-motion: the setting that asks for less motion",
+        "publisher": "MDN Web Docs",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion",
+        "accessed": "2026-12-25"
+       }
+      ]
+     },
+     {
+      "id": "ease-in-out",
+      "name": "Ease-in-out",
+      "aliases": [
+       "easeInOutCubic"
+      ],
+      "short": "A movement that speeds up gently at the start and slows down gently at the end.",
+      "everyday": [
+       "smooth at both ends",
+       "gentle start and gentle stop",
+       "it glides from one spot to another",
+       "calm, not snappy"
+      ],
+      "glance": "Slow to start, quick in the middle, slow to stop.",
+      "words": {
+       "text": "Move {what} with ease-in-out (here easeInOutCubic): slow start, fastest in the middle, slow stop, cubic-bezier(0.65, 0, 0.35, 1) over 500 ms. If the person has reduced motion turned on, change the position without the travel.",
+       "choices": {
+        "what": [
+         "the selected tab marker",
+         "the card being reordered",
+         "the expanding panel",
+         "the slider handle",
+         "[the thing that moves]"
+        ]
+       }
+      },
+      "detail": "Use it for something already on screen that travels from one place to another.",
+      "note": "Material 1 calls its standard curve ease in out, but it is lopsided: cubic-bezier(0.4, 0, 0.2, 1) slows longer than it speeds up. This picture uses the even easeInOutCubic.",
+      "related": [],
+      "links": [
+       {
+        "type": "confused-with",
+        "to": "ease-out",
+        "why": "Ease-out starts at full speed. Ease-in-out starts slowly."
+       },
+       {
+        "type": "confused-with",
+        "to": "ease-in",
+        "why": "Ease-in ends at full speed. Ease-in-out slows before the end."
+       },
+       {
+        "type": "confused-with",
+        "to": "linear",
+        "why": "Linear never changes speed."
+       }
+      ],
+      "sources": [
+       {
+        "title": "easeInOutCubic: curve values",
+        "publisher": "easings.net",
+        "url": "https://easings.net/#easeInOutCubic",
+        "accessed": "2026-12-25"
+       },
+       {
+        "title": "Duration and easing: standard curve",
+        "publisher": "Google Material Design 1",
+        "url": "https://m1.material.io/motion/duration-easing.html",
+        "accessed": "2026-12-25"
+       },
+       {
+        "title": "Animation Vocabulary: Ease-in-out",
+        "publisher": "animations.dev",
+        "url": "https://animations.dev/vocabulary",
+        "accessed": "2026-12-25"
+       },
+       {
+        "title": "prefers-reduced-motion: the setting that asks for less motion",
+        "publisher": "MDN Web Docs",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion",
+        "accessed": "2026-12-25"
+       }
+      ]
+     },
+     {
+      "id": "linear",
+      "name": "Linear",
+      "aliases": [
+       "linear easing",
+       "linear timing"
+      ],
+      "short": "A movement that keeps exactly the same speed from start to end.",
+      "everyday": [
+       "same speed the whole way",
+       "robotic",
+       "it moves like a machine with no soft start or stop",
+       "steady like a conveyor belt"
+      ],
+      "glance": "One speed all the way, with no speeding up or slowing.",
+      "words": {
+       "text": "Animate {what} with linear timing (also called linear easing): one constant speed with no speeding up or slowing down, 500 ms for one pass. If the person has reduced motion turned on, show a still state instead.",
+       "choices": {
+        "what": [
+         "the progress bar",
+         "the dot along the line",
+         "the highlight across the button",
+         "[the thing that moves]"
+        ]
+       }
+      },
+      "detail": "Use it where steadiness is the point, such as a spinner, a ticker or a progress line. For most things that move from place to place it looks mechanical.",
+      "note": "In CSS it is the linear keyword, the same as cubic-bezier(0, 0, 1, 1). The similar name linear() is a CSS function that can draw curved timings.",
+      "related": [],
+      "links": [
+       {
+        "type": "confused-with",
+        "to": "ease-in-out",
+        "why": "Ease-in-out covers the same trip in the same time but slows at both ends."
+       },
+       {
+        "type": "confused-with",
+        "to": "ease-out",
+        "why": "Ease-out slows before it stops. Linear stops dead at full speed."
+       }
+      ],
+      "sources": [
+       {
+        "title": "easing-function: linear",
+        "publisher": "MDN Web Docs",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/easing-function",
+        "accessed": "2026-12-25"
+       },
+       {
+        "title": "Animation Vocabulary: Linear",
+        "publisher": "animations.dev",
+        "url": "https://animations.dev/vocabulary",
+        "accessed": "2026-12-25"
+       },
+       {
+        "title": "Animation duration: linear motion looks unnatural",
+        "publisher": "Nielsen Norman Group",
+        "url": "https://www.nngroup.com/articles/animation-duration/",
+        "accessed": "2026-12-25"
+       },
+       {
+        "title": "prefers-reduced-motion: the setting that asks for less motion",
+        "publisher": "MDN Web Docs",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion",
+        "accessed": "2026-12-25"
+       }
+      ]
+     },
+     {
+      "id": "overshoot",
+      "name": "Overshoot",
+      "aliases": [
+       "back-out easing",
+       "easeOutBack"
+      ],
+      "short": "A movement that passes where it should stop once, comes back, and stays.",
+      "everyday": [
+       "it goes a bit too far and then comes back",
+       "little pop",
+       "a snappy finish with one small correction",
+       "slides in, passes the spot and returns"
+      ],
+      "glance": "Goes a bit too far, then comes back once.",
+      "words": {
+       "text": "Use overshoot (also called back-out easing) for {what} when it appears: it passes its stopping point once by about 10%, comes back and settles, all in 500 ms (cubic-bezier(0.34, 1.56, 0.64, 1)). If the person has reduced motion turned on, skip the overshoot.",
+       "choices": {
+        "what": [
+         "the notification card",
+         "the menu",
+         "the popup",
+         "the button",
+         "[the thing that moves]"
+        ]
+       }
+      },
+      "detail": "Use it to make an arrival feel lively, such as a popup or a badge. It passes the end line one time only.",
+      "note": "A fixed curve gives exactly one pass. Keep it for small, occasional moments, because a repeated action gets tiring with it.",
+      "related": [],
+      "links": [
+       {
+        "type": "confused-with",
+        "to": "spring",
+        "why": "Overshoot passes the line once. A spring keeps swinging to both sides."
+       },
+       {
+        "type": "confused-with",
+        "to": "bounce",
+        "why": "Overshoot goes past the line. A bounce hits it and never crosses."
+       },
+       {
+        "type": "confused-with",
+        "to": "anticipation",
+        "why": "Anticipation pulls the other way before the move. Overshoot goes too far after it."
+       }
+      ],
+      "sources": [
+       {
+        "title": "easeOutBack: curve values",
+        "publisher": "easings.net",
+        "url": "https://easings.net/#easeOutBack",
+        "accessed": "2026-12-25"
+       },
+       {
+        "title": "Eases: the back ease",
+        "publisher": "GSAP",
+        "url": "https://gsap.com/docs/v3/Eases/",
+        "accessed": "2026-12-25"
+       },
+       {
+        "title": "Animation Vocabulary: Pop in",
+        "publisher": "animations.dev",
+        "url": "https://animations.dev/vocabulary",
+        "accessed": "2026-12-25"
+       },
+       {
+        "title": "prefers-reduced-motion: the setting that asks for less motion",
+        "publisher": "MDN Web Docs",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion",
+        "accessed": "2026-12-25"
+       }
+      ]
+     },
+     {
+      "id": "spring",
+      "name": "Spring",
+      "aliases": [
+       "spring animation",
+       "spring physics"
+      ],
+      "short": "A movement that swings past its stopping point several times, each swing smaller, as if pulled by a spring.",
+      "everyday": [
+       "wobbles like jelly",
+       "boing",
+       "it jiggles back and forth before it stops",
+       "swings past the spot a few times"
+      ],
+      "glance": "Wobbles past and back until it stops.",
+      "words": {
+       "text": "Use a spring animation (also called spring physics) for {what}: it passes its stopping point by about 37%, swings back and forth, smaller each time, and settles in about 0.8 s (mass 1, stiffness 178, damping 8). If the person has reduced motion turned on, move it there without the wobble.",
+       "choices": {
+        "what": [
+         "the notification card",
+         "the popup",
+         "the dragged tile",
+         "the like button",
+         "[the thing that moves]"
+        ]
+       }
+      },
+      "detail": "Use it for playful or touch-driven movement. It is set by stiffness, damping and mass rather than by a fixed curve.",
+      "note": "Spring settings differ between tools. In some, the word bounce means how much a spring wobbles, not a hop off a floor. A spring can also be set with no overshoot at all; this entry shows a loose one.",
+      "related": [],
+      "links": [
+       {
+        "type": "confused-with",
+        "to": "overshoot",
+        "why": "Overshoot passes the line once and comes back. A spring passes it again and again."
+       },
+       {
+        "type": "confused-with",
+        "to": "bounce",
+        "why": "A bounce stays on one side of the line. A spring swings to both sides."
+       },
+       {
+        "type": "confused-with",
+        "to": "shake",
+        "why": "A shake ends where it began to say no. A spring swings on its way to a new spot."
+       }
+      ],
+      "sources": [
+       {
+        "title": "React transitions: spring, stiffness, damping, mass and bounce",
+        "publisher": "Motion",
+        "url": "https://motion.dev/docs/react-transitions",
+        "accessed": "2026-12-25"
+       },
+       {
+        "title": "Animation Vocabulary: Spring animations",
+        "publisher": "animations.dev",
+        "url": "https://animations.dev/vocabulary",
+        "accessed": "2026-12-25"
+       },
+       {
+        "title": "prefers-reduced-motion: the setting that asks for less motion",
+        "publisher": "MDN Web Docs",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion",
+        "accessed": "2026-12-25"
+       }
+      ]
+     },
+     {
+      "id": "bounce",
+      "name": "Bounce",
+      "aliases": [
+       "ease-out bounce",
+       "easeOutBounce"
+      ],
+      "short": "A movement that hits its stopping point and hops back, lower each time, without ever going past it.",
+      "everyday": [
+       "hits the floor and hops",
+       "like a dropped ball",
+       "it lands, jumps up a little, lands again",
+       "thuds down and rebounds"
+      ],
+      "glance": "Hits the end and hops back. Never passes it.",
+      "words": {
+       "text": "Use bounce (also called ease-out bounce) for {what}: it falls to its stopping point and hops back three times, by 25%, 6% and 2% of the distance, never going past it, all in 800 ms. If the person has reduced motion turned on, show it at its stopping point at once.",
+       "choices": {
+        "what": [
+         "the dropped icon",
+         "the notification card",
+         "the map pin",
+         "the falling tile",
+         "[the thing that drops]"
+        ]
+       }
+      },
+      "detail": "Use it to suggest weight and impact, such as a pin dropped on a map.",
+      "note": "Some tools use bounce for spring wobble. Say that it must not cross the end line if you mean this one.",
+      "related": [],
+      "links": [
+       {
+        "type": "confused-with",
+        "to": "overshoot",
+        "why": "Overshoot crosses the line. A bounce never does."
+       },
+       {
+        "type": "confused-with",
+        "to": "spring",
+        "why": "A spring swings to both sides. A bounce hops on one side."
+       },
+       {
+        "type": "confused-with",
+        "to": "squash-and-stretch",
+        "why": "A bounce is the path of the hops. Squash and stretch is the change of shape while moving."
+       }
+      ],
+      "sources": [
+       {
+        "title": "easeOutBounce: function and hop heights",
+        "publisher": "easings.net",
+        "url": "https://easings.net/#easeOutBounce",
+        "accessed": "2026-12-25"
+       },
+       {
+        "title": "prefers-reduced-motion: the setting that asks for less motion",
+        "publisher": "MDN Web Docs",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion",
+        "accessed": "2026-12-25"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "transitions",
+    "title": "Transitions",
+    "question": "How does one thing become another?",
+    "concepts": [
+     {
+      "id": "crossfade",
+      "name": "Crossfade",
+      "aliases": [
+       "dissolve",
+       "cross-fade"
+      ],
+      "short": "A change in which the old content fades out while the new content fades in on the same spot, with nothing travelling.",
+      "everyday": [
+       "one picture melts into the next",
+       "soft swap",
+       "the old one fades while the new one shows up in the same place"
+      ],
+      "glance": "One fades out while the next fades in, same spot.",
+      "words": {
+       "text": "Crossfade (also called dissolve) between {what}: keep both in the same position and change only opacity over 400 ms, so both show faintly halfway. If the person has reduced motion turned on, a short fade like this can stay, or swap them at once.",
+       "choices": {
+        "what": [
+         "the two photos",
+         "the loading placeholder and the content",
+         "the old and new tab content",
+         "the two button labels",
+         "[the two things]"
+        ]
+       }
+      },
+      "detail": "Use it to swap one view for another when they share no shape or position worth following.",
+      "note": "Nothing moves or changes shape. Halfway through, both are partly visible on top of each other.",
+      "related": [],
+      "links": [
+       {
+        "type": "confused-with",
+        "to": "morph",
+        "why": "A morph reshapes one object. A crossfade overlaps two."
+       },
+       {
+        "type": "confused-with",
+        "to": "shared-element",
+        "why": "A shared element travels to its new place. In a crossfade nothing travels."
+       }
+      ],
+      "sources": [
+       {
+        "title": "Create a crossfade animation, also called a dissolve",
+        "publisher": "Android Developers",
+        "url": "https://developer.android.com/develop/ui/views/animations/reveal-or-hide-view",
+        "accessed": "2026-12-25"
+       },
+       {
+        "title": "Animation Vocabulary: Crossfade",
+        "publisher": "animations.dev",
+        "url": "https://animations.dev/vocabulary",
+        "accessed": "2026-12-25"
+       },
+       {
+        "title": "prefers-reduced-motion: the setting that asks for less motion",
+        "publisher": "MDN Web Docs",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion",
+        "accessed": "2026-12-25"
+       }
+      ]
+     },
+     {
+      "id": "morph",
+      "name": "Morph",
+      "aliases": [
+       "morphing"
+      ],
+      "short": "A change in which the parts of one shape move and bend until they are a different shape.",
+      "everyday": [
+       "the shape turns into another shape",
+       "shape shifting",
+       "the three lines turn into an X",
+       "the icon changes without disappearing"
+      ],
+      "glance": "One shape turns into another before your eyes.",
+      "words": {
+       "text": "Morph {what} over 300 ms: move and rotate the same lines or outline into the new shape, do not fade one picture into another. If the person has reduced motion turned on, switch to the new shape at once.",
+       "choices": {
+        "what": [
+         "the menu icon into a close icon",
+         "the play icon into a pause icon",
+         "the plus icon into a tick",
+         "the round button into a wide bar",
+         "[one shape into another]"
+        ]
+       }
+      },
+      "detail": "Use it when one control changes its meaning in place, such as a menu button that becomes a close button.",
+      "note": "In the common menu icon version the top and bottom lines rotate into the X and the middle line fades. Shapes with very different outlines can look messy halfway.",
+      "related": [],
+      "links": [
+       {
+        "type": "confused-with",
+        "to": "crossfade",
+        "why": "A crossfade overlaps two pictures. A morph has one object whose shape changes."
+       },
+       {
+        "type": "confused-with",
+        "to": "shared-element",
+        "why": "A shared element is carried from one screen to the next. A morph changes shape where it is."
+       }
+      ],
+      "sources": [
+       {
+        "title": "Animation Vocabulary: Morph",
+        "publisher": "animations.dev",
+        "url": "https://animations.dev/vocabulary",
+        "accessed": "2026-12-25"
+       },
+       {
+        "title": "Animation duration: example of a hamburger icon that morphs into an X",
+        "publisher": "Nielsen Norman Group",
+        "url": "https://www.nngroup.com/articles/animation-duration/",
+        "accessed": "2026-12-25"
+       },
+       {
+        "title": "prefers-reduced-motion: the setting that asks for less motion",
+        "publisher": "MDN Web Docs",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion",
+        "accessed": "2026-12-25"
+       }
+      ]
+     },
+     {
+      "id": "shared-element",
+      "name": "Shared element transition",
+      "aliases": [
+       "hero animation",
+       "shared element"
+      ],
+      "short": "A screen change in which one item stays visible and travels and resizes from its old place to its new one.",
+      "everyday": [
+       "the little picture grows into the big page",
+       "it zooms from the list",
+       "tapping a photo makes that same photo fly to the top of the next page",
+       "you can see where the new screen came from"
+      ],
+      "glance": "The small picture grows into the next screen.",
+      "words": {
+       "text": "Use a shared element transition (also called a hero animation) when {what}: the same picture travels and grows from its place into the header over 375 ms while the rest fades. If the person has reduced motion turned on, fade between the screens instead.",
+       "choices": {
+        "what": [
+         "a thumbnail opens its detail page",
+         "a product card opens the product",
+         "an album cover opens the album",
+         "an avatar opens a profile",
+         "[a small item opens its page]"
+        ]
+       }
+      },
+      "detail": "Use it to show that the new screen belongs to the item that was tapped.",
+      "note": "On the web the View Transition API can do this. In Flutter it is the Hero widget, and Android Compose calls it shared elements.",
+      "related": [],
+      "links": [
+       {
+        "type": "confused-with",
+        "to": "crossfade",
+        "why": "A crossfade swaps in place. Here one item visibly travels to its new spot."
+       },
+       {
+        "type": "confused-with",
+        "to": "morph",
+        "why": "A morph turns a shape into another shape. Here the same item moves and resizes."
+       }
+      ],
+      "sources": [
+       {
+        "title": "Hero animations, also called shared element transitions",
+        "publisher": "Flutter",
+        "url": "https://docs.flutter.dev/ui/animations/hero-animations",
+        "accessed": "2026-12-25"
+       },
+       {
+        "title": "View Transition API: animated changes between views",
+        "publisher": "MDN Web Docs",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/View_Transition_API",
+        "accessed": "2026-12-25"
+       },
+       {
+        "title": "Choreography: continuity and shared elements",
+        "publisher": "Google Material Design 1",
+        "url": "https://m1.material.io/motion/choreography.html",
+        "accessed": "2026-12-25"
+       },
+       {
+        "title": "Animation Vocabulary: Shared element transition",
+        "publisher": "animations.dev",
+        "url": "https://animations.dev/vocabulary",
+        "accessed": "2026-12-25"
+       },
+       {
+        "title": "prefers-reduced-motion: the setting that asks for less motion",
+        "publisher": "MDN Web Docs",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion",
+        "accessed": "2026-12-25"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "character",
+    "title": "Character",
+    "question": "What makes it feel alive?",
+    "concepts": [
+     {
+      "id": "stagger",
+      "name": "Stagger",
+      "aliases": [
+       "cascade"
+      ],
+      "short": "A group animation in which each item starts a little after the one before it.",
+      "everyday": [
+       "one after another",
+       "like dominoes",
+       "the rows do not all show up together",
+       "each card comes in just after the last one"
+      ],
+      "glance": "Items come in one after another.",
+      "words": {
+       "text": "Use a stagger (also called a cascade) for {what}: each one fades in while rising 24 px over 300 ms, starting 80 ms after the one before. If the person has reduced motion turned on, show them all at once.",
+       "choices": {
+        "what": [
+         "the list items",
+         "the menu links",
+         "the dashboard cards",
+         "the gallery pictures",
+         "[the group of items]"
+        ]
+       }
+      },
+      "detail": "Use it to give a list or a grid a reading order as it first appears.",
+      "note": "Keep the delay short, or people wait for the last item. Material 1 advised starting items no more than 20 ms apart; the 80 ms drawn here is longer so the order is easy to see.",
+      "related": [],
+      "links": [
+       {
+        "type": "confused-with",
+        "to": "scroll-reveal",
+        "why": "Scroll reveal waits until you scroll to an item. Stagger runs the group in order by time."
+       }
+      ],
+      "sources": [
+       {
+        "title": "stagger: a delay spread across a group",
+        "publisher": "Motion",
+        "url": "https://motion.dev/docs/stagger",
+        "accessed": "2026-12-25"
+       },
+       {
+        "title": "Choreography: staggered entrance of list items",
+        "publisher": "Google Material Design 1",
+        "url": "https://m1.material.io/motion/choreography.html",
+        "accessed": "2026-12-25"
+       },
+       {
+        "title": "Animation Vocabulary: Stagger",
+        "publisher": "animations.dev",
+        "url": "https://animations.dev/vocabulary",
+        "accessed": "2026-12-25"
+       },
+       {
+        "title": "prefers-reduced-motion: the setting that asks for less motion",
+        "publisher": "MDN Web Docs",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion",
+        "accessed": "2026-12-25"
+       }
+      ]
+     },
+     {
+      "id": "anticipation",
+      "name": "Anticipation",
+      "aliases": [
+       "wind-up"
+      ],
+      "short": "A small movement the opposite way just before the main movement, which warns the eye what is coming.",
+      "everyday": [
+       "it pulls back before it goes",
+       "winds up first",
+       "like drawing a slingshot before letting go",
+       "a tiny step backwards, then off it shoots",
+       "a character crouches before it jumps"
+      ],
+      "glance": "Pulls back first, then goes.",
+      "words": {
+       "text": "Add anticipation (also called a wind-up) to {what}: first pull back about 15% of the trip over 200 ms, hold 100 ms, then shoot forward over 300 ms. If the person has reduced motion turned on, skip the pull back.",
+       "choices": {
+        "what": [
+         "the paper plane icon",
+         "the card that flies away",
+         "the rocket icon",
+         "[the thing about to move]"
+        ]
+       }
+      },
+      "detail": "Use it in playful moments where a move should feel intended, such as sending or launching something.",
+      "note": "It adds waiting time before the action, so keep it off controls that are used all the time. It comes from character animation.",
+      "related": [],
+      "links": [
+       {
+        "type": "confused-with",
+        "to": "overshoot",
+        "why": "Overshoot goes too far at the end. Anticipation goes backwards at the start."
+       }
+      ],
+      "sources": [
+       {
+        "title": "Twelve basic principles of animation: Anticipation",
+        "publisher": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Twelve_basic_principles_of_animation",
+        "accessed": "2026-12-25"
+       },
+       {
+        "title": "Animation Vocabulary: Anticipation",
+        "publisher": "animations.dev",
+        "url": "https://animations.dev/vocabulary",
+        "accessed": "2026-12-25"
+       },
+       {
+        "title": "prefers-reduced-motion: the setting that asks for less motion",
+        "publisher": "MDN Web Docs",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion",
+        "accessed": "2026-12-25"
+       }
+      ]
+     },
+     {
+      "id": "squash-and-stretch",
+      "name": "Squash and stretch",
+      "aliases": [
+       "squash & stretch"
+      ],
+      "short": "A change of shape during movement that makes an object look soft and heavy while its overall size stays the same.",
+      "everyday": [
+       "looks rubbery",
+       "squishy",
+       "it flattens when it hits the ground",
+       "like a water balloon, not a marble"
+      ],
+      "glance": "Stretches when fast, flattens when it lands.",
+      "words": {
+       "text": "Use squash and stretch on {what}: when moving fast, stretch along the path to about 130% long and 77% wide. On landing, flatten to about 143% wide and 70% tall, keeping the same area. If the person has reduced motion turned on, do not change the shape.",
+       "choices": {
+        "what": [
+         "the bouncing ball",
+         "the dropped icon",
+         "the mascot when it jumps",
+         "the loading dots",
+         "[the soft object]"
+        ]
+       }
+      },
+      "detail": "Use it on characters, mascots and playful objects. It reads badly on text and on things that should feel solid.",
+      "note": "The overall size should stay the same: when it gets longer it also gets thinner.",
+      "related": [],
+      "links": [
+       {
+        "type": "confused-with",
+        "to": "bounce",
+        "why": "Bounce is the path of hopping. Squash and stretch is how the shape deforms."
+       }
+      ],
+      "sources": [
+       {
+        "title": "Twelve basic principles of animation: Squash and stretch",
+        "publisher": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Twelve_basic_principles_of_animation",
+        "accessed": "2026-12-25"
+       },
+       {
+        "title": "Animation Vocabulary: Squash and stretch",
+        "publisher": "animations.dev",
+        "url": "https://animations.dev/vocabulary",
+        "accessed": "2026-12-25"
+       },
+       {
+        "title": "prefers-reduced-motion: the setting that asks for less motion",
+        "publisher": "MDN Web Docs",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion",
+        "accessed": "2026-12-25"
+       }
+      ]
+     },
+     {
+      "id": "shake",
+      "name": "Shake",
+      "aliases": [
+       "wiggle"
+      ],
+      "short": "A quick side to side jolt that ends where it began and signals that something was refused.",
+      "everyday": [
+       "it says no",
+       "jiggles side to side",
+       "the box says no when I type it wrong"
+      ],
+      "glance": "Jerks side to side to say no.",
+      "words": {
+       "text": "When {what}, shake (also called a wiggle) the input box 12 px left and right three times in 400 ms, and show a written error message too. If the person has reduced motion turned on, show the message and a red border without shaking.",
+       "choices": {
+        "what": [
+         "the password is wrong",
+         "the code is wrong",
+         "the email address is not valid",
+         "[the entry is not accepted]"
+        ]
+       }
+      },
+      "detail": "Use it at the moment an input is rejected, together with a message that says what to fix.",
+      "note": "Movement alone does not say what went wrong, and some people will not see it. The distance and count here are our own starting values, not a standard.",
+      "related": [],
+      "links": [
+       {
+        "type": "confused-with",
+        "to": "spring",
+        "why": "A spring wobbles on its way to a new spot. A shake ends where it started."
+       }
+      ],
+      "sources": [
+       {
+        "title": "Animation Vocabulary: Shake / Wiggle",
+        "publisher": "animations.dev",
+        "url": "https://animations.dev/vocabulary",
+        "accessed": "2026-12-25"
+       },
+       {
+        "title": "prefers-reduced-motion: the setting that asks for less motion",
+        "publisher": "MDN Web Docs",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion",
+        "accessed": "2026-12-25"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "scroll",
+    "title": "Scroll",
+    "question": "What moves while you scroll?",
+    "concepts": [
+     {
+      "id": "parallax",
+      "name": "Parallax",
+      "aliases": [
+       "parallax scrolling"
+      ],
+      "short": "A scrolling effect in which layers move at different speeds, so the page seems to have depth.",
+      "everyday": [
+       "background moves slower",
+       "3D scroll",
+       "the picture behind the text drifts at its own speed",
+       "the page feels deep when I scroll"
+      ],
+      "glance": "Far things move slower than near things.",
+      "words": {
+       "text": "Add parallax (also called parallax scrolling) to {what}: as the page scrolls, the far and middle layers move at 25% and 50% of the front layer speed. If the person has reduced motion turned on, move all layers together.",
+       "choices": {
+        "what": [
+         "the hero section",
+         "the landing page header",
+         "the story page",
+         "[the layered section]"
+        ]
+       }
+      },
+      "detail": "Use it sparingly on a decorative area to suggest depth. Keep text on the layer that moves normally.",
+      "note": "This kind of motion can make some people feel unwell, so the reduced motion rule matters here.",
+      "related": [],
+      "links": [
+       {
+        "type": "confused-with",
+        "to": "scroll-reveal",
+        "why": "Parallax moves layers at different speeds all the time you scroll. Scroll reveal brings an item in once."
+       }
+      ],
+      "sources": [
+       {
+        "title": "Parallax scrolling: background moves slower than foreground",
+        "publisher": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Parallax_scrolling",
+        "accessed": "2026-12-25"
+       },
+       {
+        "title": "Animation Vocabulary: Parallax",
+        "publisher": "animations.dev",
+        "url": "https://animations.dev/vocabulary",
+        "accessed": "2026-12-25"
+       },
+       {
+        "title": "prefers-reduced-motion: the setting that asks for less motion",
+        "publisher": "MDN Web Docs",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion",
+        "accessed": "2026-12-25"
+       }
+      ]
+     },
+     {
+      "id": "scroll-reveal",
+      "name": "Scroll reveal",
+      "aliases": [
+       "animate on scroll"
+      ],
+      "short": "An entrance that waits until an item scrolls into view and then plays, usually once.",
+      "everyday": [
+       "things pop up as I scroll",
+       "fade in on scroll",
+       "each section floats into place when I get to it"
+      ],
+      "glance": "Things appear as you scroll to them.",
+      "words": {
+       "text": "Add scroll reveal (also called animate on scroll) to {what}: when 20% of an item is on screen, fade it in and raise it 24 px over 400 ms, once only. If the person has reduced motion turned on, show everything from the start.",
+       "choices": {
+        "what": [
+         "the page sections",
+         "the feature cards",
+         "the timeline steps",
+         "the photo grid",
+         "[the items further down]"
+        ]
+       }
+      },
+      "detail": "Use it to pace a long page. The scroll only starts the animation; it then runs on its own clock.",
+      "note": "If it fails, content can stay invisible, so make the page readable without it. A scroll-driven animation is different: its progress follows the scroll position back and forth.",
+      "related": [],
+      "links": [
+       {
+        "type": "confused-with",
+        "to": "parallax",
+        "why": "Parallax ties layer speed to scrolling. Scroll reveal only starts an entrance."
+       },
+       {
+        "type": "confused-with",
+        "to": "stagger",
+        "why": "Stagger orders a group by time. Scroll reveal waits for the item to reach the screen."
+       }
+      ],
+      "sources": [
+       {
+        "title": "Intersection Observer API: noticing when an element enters the view",
+        "publisher": "MDN Web Docs",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/Intersection_Observer_API",
+        "accessed": "2026-12-25"
+       },
+       {
+        "title": "AOS: animate on scroll library, offset and once settings",
+        "publisher": "Michal Sajnog, AOS",
+        "url": "https://github.com/michalsnik/aos",
+        "accessed": "2026-12-25"
+       },
+       {
+        "title": "Animation Vocabulary: Scroll reveal",
+        "publisher": "animations.dev",
+        "url": "https://animations.dev/vocabulary",
+        "accessed": "2026-12-25"
+       },
+       {
+        "title": "prefers-reduced-motion: the setting that asks for less motion",
+        "publisher": "MDN Web Docs",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion",
+        "accessed": "2026-12-25"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "film",
+  "title": "Film",
+  "lead": "Describe a shot: how the camera and the lens behave.",
+  "media": "The moving pictures are original drawings of one small scene. Only the camera changes.",
+  "planned": [],
+  "groups": [
+   {
+    "id": "camera-moves",
+    "title": "Camera moves",
+    "question": "How does the camera move?",
+    "concepts": [
+     {
+      "id": "pan",
+      "name": "Pan",
+      "aliases": [
+       "panning",
+       "pan shot"
+      ],
+      "short": "The camera stays on one spot and turns sideways, like a head turning.",
+      "everyday": [
+       "look to the side without walking",
+       "the camera turns its head from left to right",
+       "sweep across the view from one spot",
+       "turn sideways"
+      ],
+      "glance": "The camera stays put and turns left or right.",
+      "words": {
+       "text": "One continuous shot of about 3 seconds: {who} stands {place}. The camera stays fixed on a tripod and makes a slow pan to the right of about 25 degrees (panning, a sideways turn of the camera). The view slides left as one, and near and far things do not pass each other. Do not let the camera travel sideways.",
+       "choices": {
+        "who": [
+         "a woman in a light coat",
+         "a man with a backpack",
+         "an old fisherman",
+         "a child holding a balloon",
+         "[the person or thing]"
+        ],
+        "place": [
+         "on a lamp-lit park path at dusk",
+         "on a quiet city street at night",
+         "on a forest trail in the morning",
+         "on a long station platform",
+         "[at the place]"
+        ]
+       }
+      },
+      "detail": "Use it to show what is beside the frame, or to follow someone crossing it, while the viewer stays in one place.",
+      "note": "People often say pan for any sideways movement. A sideways slide of the whole camera is a truck.",
+      "related": [],
+      "links": [
+       {
+        "type": "confused-with",
+        "to": "truck",
+        "why": "A pan turns the camera on one spot, so near and far things shift together. A truck moves the whole camera sideways, so near things pass faster than far things."
+       },
+       {
+        "type": "confused-with",
+        "to": "tilt",
+        "why": "Both turn the camera on one spot. A pan turns left or right. A tilt turns up or down."
+       },
+       {
+        "type": "confused-with",
+        "to": "whip-pan",
+        "why": "A whip pan is a pan so fast that the picture blurs. A plain pan stays readable all the way."
+       }
+      ],
+      "attributes": {
+       "camera position": "Stays on one spot",
+       "lens": "Does not change"
+      },
+      "sources": [
+       {
+        "title": "Wikipedia: Panning (camera)",
+        "publisher": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Panning_(camera)",
+        "accessed": "2026-12-25"
+       },
+       {
+        "title": "Video Production Handbook 8.3: Camera Movements",
+        "publisher": "Humanities LibreTexts",
+        "url": "https://human.libretexts.org/Courses/City_College_of_San_Francisco/Video_Production_Handbook_I/08:_Video_Aesthetics/8.03:_Camera_Movements",
+        "accessed": "2026-12-25"
+       },
+       {
+        "title": "StudioBinder: Types of camera movements",
+        "publisher": "StudioBinder",
+        "url": "https://www.studiobinder.com/blog/different-types-of-camera-movements-in-film/",
+        "accessed": "2026-12-25"
+       }
+      ]
+     },
+     {
+      "id": "tilt",
+      "name": "Tilt",
+      "aliases": [
+       "tilting",
+       "tilt shot"
+      ],
+      "short": "The camera stays on one spot and angles up or down, like a nod.",
+      "everyday": [
+       "look up from the feet to the sky",
+       "the camera nods upward to show how tall it is",
+       "start on the shoes and go up",
+       "look up"
+      ],
+      "glance": "The camera stays put and tips up or down.",
+      "words": {
+       "text": "One continuous shot of about 3 seconds: {who} stands {place} with {tall} behind. The camera stays fixed on a tripod and makes a slow tilt up of about 30 degrees (a tilt shot, a vertical turn of the camera), from the feet of the subject up to the top of what stands behind. The camera height stays the same. Do not raise the camera itself.",
+       "choices": {
+        "who": [
+         "a woman in a light coat",
+         "a man with a backpack",
+         "an old fisherman",
+         "a child holding a balloon",
+         "[the person or thing]"
+        ],
+        "place": [
+         "on a lamp-lit park path at dusk",
+         "on a quiet city street at night",
+         "on a forest trail in the morning",
+         "on a long station platform",
+         "[at the place]"
+        ],
+        "tall": [
+         "a clock tower",
+         "a very tall tree",
+         "a church spire",
+         "[something tall]"
+        ]
+       }
+      },
+      "detail": "Use it to reveal height, or to travel from a detail low in the frame to something high.",
+      "note": "A tilt is a turn. Raising the whole camera is a crane or pedestal move. A tilt-shift lens is a different thing.",
+      "related": [],
+      "links": [
+       {
+        "type": "confused-with",
+        "to": "pan",
+        "why": "Both turn the camera on one spot. A pan turns left or right. A tilt turns up or down."
+       },
+       {
+        "type": "confused-with",
+        "to": "crane-shot",
+        "why": "A tilt only angles the camera up or down from one spot. A crane shot raises or lowers the whole camera."
+       }
+      ],
+      "attributes": {
+       "camera position": "Stays on one spot",
+       "lens": "Does not change"
+      },
+      "sources": [
+       {
+        "title": "StudioBinder: Tilt Shot",
+        "publisher": "StudioBinder",
+        "url": "https://www.studiobinder.com/camera-shots/camera-movements/tilt-shot/",
+        "accessed": "2026-12-25"
+       },
+       {
+        "title": "Video Production Handbook 8.3: Camera Movements",
+        "publisher": "Humanities LibreTexts",
+        "url": "https://human.libretexts.org/Courses/City_College_of_San_Francisco/Video_Production_Handbook_I/08:_Video_Aesthetics/8.03:_Camera_Movements",
+        "accessed": "2026-12-25"
+       }
+      ]
+     },
+     {
+      "id": "push-in",
+      "name": "Push-in",
+      "aliases": [
+       "dolly in",
+       "push-in shot"
+      ],
+      "short": "The camera travels forward toward the subject, so near things grow faster than far things.",
+      "everyday": [
+       "slowly get closer to the face",
+       "the camera creeps toward them",
+       "move in as the moment gets serious",
+       "get closer"
+      ],
+      "glance": "The camera itself moves closer to the subject.",
+      "words": {
+       "text": "One continuous shot of about 3 seconds: {who} stands still {place}. Slow push-in (dolly in): the camera itself moves forward from about 6 metres to 3 metres away, so the subject ends twice as tall in the frame. Things close to the camera slide out of view while the far background hardly grows. This is a real camera move, not a lens zoom.",
+       "choices": {
+        "who": [
+         "a woman in a light coat",
+         "a man with a backpack",
+         "an old fisherman",
+         "a child holding a balloon",
+         "[the person or thing]"
+        ],
+        "place": [
+         "on a lamp-lit park path at dusk",
+         "on a quiet city street at night",
+         "on a forest trail in the morning",
+         "on a long station platform",
+         "[at the place]"
+        ]
+       }
+      },
+      "detail": "Use it to pull attention onto a face or an object as a moment grows more important.",
+      "note": "Dolly names the wheeled support. The same forward move can be made handheld or with a stabilizer.",
+      "related": [],
+      "links": [
+       {
+        "type": "confused-with",
+        "to": "zoom",
+        "why": "Both make the subject bigger. A push-in moves the camera, so near things grow much more than far things. A zoom only changes the lens, so everything grows alike."
+       },
+       {
+        "type": "confused-with",
+        "to": "dolly-zoom",
+        "why": "In a push-in the subject grows. In a dolly zoom the lens works against the move, so the subject keeps its size and only the surroundings change."
+       }
+      ],
+      "attributes": {
+       "camera position": "Moves forward",
+       "lens": "Does not change"
+      },
+      "sources": [
+       {
+        "title": "StudioBinder: Push-In Shot",
+        "publisher": "StudioBinder",
+        "url": "https://www.studiobinder.com/camera-shots/camera-movements/push-in-shot/",
+        "accessed": "2026-12-25"
+       },
+       {
+        "title": "Video Production Handbook 8.3: Camera Movements",
+        "publisher": "Humanities LibreTexts",
+        "url": "https://human.libretexts.org/Courses/City_College_of_San_Francisco/Video_Production_Handbook_I/08:_Video_Aesthetics/8.03:_Camera_Movements",
+        "accessed": "2026-12-25"
+       },
+       {
+        "title": "Google Cloud: video generation prompt guide, camera movement and lens terms",
+        "publisher": "Google Cloud",
+        "url": "https://docs.cloud.google.com/vertex-ai/generative-ai/docs/video/video-gen-prompt-guide",
+        "accessed": "2026-12-25"
+       }
+      ]
+     },
+     {
+      "id": "pull-out",
+      "name": "Pull-out",
+      "aliases": [
+       "pull-back",
+       "dolly out"
+      ],
+      "short": "The camera travels backward, away from the subject, and takes in more of the place.",
+      "everyday": [
+       "move away to show they are all alone",
+       "start close then reveal where we are",
+       "the camera backs off",
+       "back away"
+      ],
+      "glance": "The camera backs away and more appears around.",
+      "words": {
+       "text": "One continuous shot of about 3 seconds: {who} stands still {place}. Pull-out (dolly out): the camera itself moves backward at a steady pace from about 3 metres to 9 metres away, so the subject ends one third as tall and the surroundings come into view. Near objects appear at the edges as the camera passes them. Do not use a lens zoom or a cut.",
+       "choices": {
+        "who": [
+         "a woman in a light coat",
+         "a man with a backpack",
+         "an old fisherman",
+         "a child holding a balloon",
+         "[the person or thing]"
+        ],
+        "place": [
+         "on a lamp-lit park path at dusk",
+         "on a quiet city street at night",
+         "on a forest trail in the morning",
+         "on a long station platform",
+         "[at the place]"
+        ]
+       }
+      },
+      "detail": "Use it to reveal where someone is, or to make them feel small or left behind.",
+      "note": "Some writers use dolly out only for a move on a wheeled dolly and pull-out for any backward move.",
+      "related": [],
+      "links": [
+       {
+        "type": "confused-with",
+        "to": "zoom",
+        "why": "Zooming out also shows more. A pull-out moves the camera back, so the size relations between near and far change. A zoom keeps them."
+       }
+      ],
+      "attributes": {
+       "camera position": "Moves backward",
+       "lens": "Does not change"
+      },
+      "sources": [
+       {
+        "title": "FilmDaft: Pull Out Shot",
+        "publisher": "FilmDaft",
+        "url": "https://filmdaft.com/what-is-a-pull-out-shot-in-film-definition/",
+        "accessed": "2026-12-25"
+       },
+       {
+        "title": "Video Production Handbook 8.3: Camera Movements",
+        "publisher": "Humanities LibreTexts",
+        "url": "https://human.libretexts.org/Courses/City_College_of_San_Francisco/Video_Production_Handbook_I/08:_Video_Aesthetics/8.03:_Camera_Movements",
+        "accessed": "2026-12-25"
+       },
+       {
+        "title": "Google Cloud: video generation prompt guide, camera movement and lens terms",
+        "publisher": "Google Cloud",
+        "url": "https://docs.cloud.google.com/vertex-ai/generative-ai/docs/video/video-gen-prompt-guide",
+        "accessed": "2026-12-25"
+       }
+      ]
+     },
+     {
+      "id": "truck",
+      "name": "Truck",
+      "aliases": [
+       "trucking shot"
+      ],
+      "short": "The camera travels left or right while still facing the same way, so near things pass faster than far ones.",
+      "everyday": [
+       "the camera slides sideways",
+       "move along beside the scene like looking out of a car window",
+       "things in front go by faster than things behind",
+       "slide sideways"
+      ],
+      "glance": "The whole camera slides sideways.",
+      "words": {
+       "text": "One continuous shot of about 3 seconds: {who} stands still {place}. The camera trucks right (a trucking shot): the whole camera slides about 2 metres sideways while facing straight ahead. Things close to the camera cross the frame quickly, the subject moves less, and the far background barely moves. Do not turn the camera.",
+       "choices": {
+        "who": [
+         "a woman in a light coat",
+         "a man with a backpack",
+         "an old fisherman",
+         "a child holding a balloon",
+         "[the person or thing]"
+        ],
+        "place": [
+         "on a lamp-lit park path at dusk",
+         "on a quiet city street at night",
+         "on a forest trail in the morning",
+         "on a long station platform",
+         "[at the place]"
+        ]
+       }
+      },
+      "detail": "Use it to travel alongside someone, or to show depth as layers pass at different speeds.",
+      "note": "Tracking shot is used loosely for many camera moves that follow a subject, so it is not listed as another name. A truck is one sideways kind.",
+      "related": [],
+      "links": [
+       {
+        "type": "confused-with",
+        "to": "pan",
+        "why": "A pan turns the camera on one spot, so near and far things shift together. A truck moves the whole camera sideways, so near things pass faster than far things."
+       },
+       {
+        "type": "confused-with",
+        "to": "orbit-shot",
+        "why": "A truck moves in a straight line and keeps facing forward. An orbit shot curves around the subject and keeps facing it."
+       }
+      ],
+      "attributes": {
+       "camera position": "Moves sideways",
+       "lens": "Does not change"
+      },
+      "sources": [
+       {
+        "title": "Google Cloud: video generation prompt guide, camera movement and lens terms",
+        "publisher": "Google Cloud",
+        "url": "https://docs.cloud.google.com/vertex-ai/generative-ai/docs/video/video-gen-prompt-guide",
+        "accessed": "2026-12-25"
+       },
+       {
+        "title": "Video Production Handbook 8.3: Camera Movements",
+        "publisher": "Humanities LibreTexts",
+        "url": "https://human.libretexts.org/Courses/City_College_of_San_Francisco/Video_Production_Handbook_I/08:_Video_Aesthetics/8.03:_Camera_Movements",
+        "accessed": "2026-12-25"
+       },
+       {
+        "title": "Wikipedia: Tracking shot, terminology",
+        "publisher": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Tracking_shot",
+        "accessed": "2026-12-25"
+       }
+      ]
+     },
+     {
+      "id": "crane-shot",
+      "name": "Crane shot",
+      "aliases": [
+       "boom shot"
+      ],
+      "short": "The camera itself travels up or down on an arm, and often angles to keep the subject in view.",
+      "everyday": [
+       "rise up above them and look down",
+       "the camera floats upward at the end of the film",
+       "start on the ground and lift into the air",
+       "go up high"
+      ],
+      "glance": "The whole camera rises high or comes down.",
+      "words": {
+       "text": "One continuous shot of about 3 seconds: {who} stands still {place}. Crane shot (boom shot) going up: the camera starts at about waist height and rises to about 4.5 metres while tipping down to keep the subject in view. More of the ground and the layout opens up and the subject looks smaller. Do not only tilt from a fixed spot.",
+       "choices": {
+        "who": [
+         "a woman in a light coat",
+         "a man with a backpack",
+         "an old fisherman",
+         "a child holding a balloon",
+         "[the person or thing]"
+        ],
+        "place": [
+         "on a lamp-lit park path at dusk",
+         "on a quiet city street at night",
+         "on a forest trail in the morning",
+         "on a long station platform",
+         "[at the place]"
+        ]
+       }
+      },
+      "detail": "Use it to open or close a scene, or to show how a person sits in a large place.",
+      "note": "A drone can make a similar rise. A pedestal move raises the camera while keeping it level.",
+      "related": [],
+      "links": [
+       {
+        "type": "confused-with",
+        "to": "tilt",
+        "why": "A tilt only angles the camera up or down from one spot. A crane shot raises or lowers the whole camera."
+       }
+      ],
+      "attributes": {
+       "camera position": "Moves up",
+       "lens": "Does not change"
+      },
+      "sources": [
+       {
+        "title": "Wikipedia: Crane shot",
+        "publisher": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Crane_shot",
+        "accessed": "2026-12-25"
+       },
+       {
+        "title": "StudioBinder: Types of camera movements",
+        "publisher": "StudioBinder",
+        "url": "https://www.studiobinder.com/blog/different-types-of-camera-movements-in-film/",
+        "accessed": "2026-12-25"
+       },
+       {
+        "title": "Google Cloud: video generation prompt guide, camera movement and lens terms",
+        "publisher": "Google Cloud",
+        "url": "https://docs.cloud.google.com/vertex-ai/generative-ai/docs/video/video-gen-prompt-guide",
+        "accessed": "2026-12-25"
+       }
+      ]
+     },
+     {
+      "id": "orbit-shot",
+      "name": "Orbit shot",
+      "aliases": [
+       "arc shot"
+      ],
+      "short": "The camera travels a curve around the subject while staying pointed at it.",
+      "everyday": [
+       "the camera goes round them",
+       "spin around the person while they stand there",
+       "circle around the couple",
+       "go around"
+      ],
+      "glance": "The camera circles around the subject.",
+      "words": {
+       "text": "One continuous shot of about 3 seconds: {who} stands still {place}. Orbit shot (arc shot): the camera travels 60 degrees around the subject at a steady distance of about 6 metres, always facing them. The subject stays centred and the same size, is seen more from the side, and the background sweeps past. Do not rotate the subject or cut.",
+       "choices": {
+        "who": [
+         "a woman in a light coat",
+         "a man with a backpack",
+         "an old fisherman",
+         "a child holding a balloon",
+         "[the person or thing]"
+        ],
+        "place": [
+         "on a lamp-lit park path at dusk",
+         "on a quiet city street at night",
+         "on a forest trail in the morning",
+         "on a long station platform",
+         "[at the place]"
+        ]
+       }
+      },
+      "detail": "Use it to make one moment or person feel important, or to show them from a new side without a cut.",
+      "note": "A full circle is often called a 360 shot. A shorter curve is usually called an arc.",
+      "related": [],
+      "links": [
+       {
+        "type": "confused-with",
+        "to": "truck",
+        "why": "A truck moves in a straight line and keeps facing forward. An orbit shot curves around the subject and keeps facing it."
+       }
+      ],
+      "attributes": {
+       "camera position": "Moves in a curve",
+       "lens": "Does not change"
+      },
+      "sources": [
+       {
+        "title": "StudioBinder: Arc Shot",
+        "publisher": "StudioBinder",
+        "url": "https://www.studiobinder.com/camera-shots/camera-movements/arc-shot/",
+        "accessed": "2026-12-25"
+       },
+       {
+        "title": "Dolly and Light: Orbit Shot",
+        "publisher": "Dolly and Light",
+        "url": "https://dollyandlight.com/camera-moves/orbit-shot/",
+        "accessed": "2026-12-25"
+       },
+       {
+        "title": "FilmDaft: What is an arc shot",
+        "publisher": "FilmDaft",
+        "url": "https://filmdaft.com/what-is-an-arc-shot-in-film-definition/",
+        "accessed": "2026-12-25"
+       },
+       {
+        "title": "Google Cloud: video generation prompt guide, camera movement and lens terms",
+        "publisher": "Google Cloud",
+        "url": "https://docs.cloud.google.com/vertex-ai/generative-ai/docs/video/video-gen-prompt-guide",
+        "accessed": "2026-12-25"
+       }
+      ]
+     },
+     {
+      "id": "whip-pan",
+      "name": "Whip pan",
+      "aliases": [
+       "swish pan",
+       "flash pan"
+      ],
+      "short": "A pan so fast that the picture smears into streaks before it stops.",
+      "everyday": [
+       "super fast blurry turn to someone else",
+       "the camera snaps over and everything smears",
+       "quick swoosh between two people",
+       "snap turn"
+      ],
+      "glance": "A very fast turn that blurs the whole picture.",
+      "words": {
+       "text": "One continuous shot of about 1 second: {who} stands {place}. The camera holds, then makes a whip pan (swish pan) to the right in under half a second, about 70 degrees, so the picture smears into horizontal motion blur. It stops sharply on {second}. Do not make the turn slow or clean.",
+       "choices": {
+        "who": [
+         "a woman in a light coat",
+         "a man with a backpack",
+         "an old fisherman",
+         "a child holding a balloon",
+         "[the person or thing]"
+        ],
+        "place": [
+         "on a lamp-lit park path at dusk",
+         "on a quiet city street at night",
+         "on a forest trail in the morning",
+         "on a long station platform",
+         "[at the place]"
+        ],
+        "second": [
+         "a friend in a yellow coat",
+         "a shopkeeper in a doorway",
+         "a dog waiting on a bench",
+         "[who or what it lands on]"
+        ]
+       }
+      },
+      "detail": "Use it to jump between two people or places with energy, or to hide a change of scene.",
+      "note": "Fast blur can bother some viewers. Keep it short.",
+      "related": [],
+      "links": [
+       {
+        "type": "confused-with",
+        "to": "pan",
+        "why": "A whip pan is a pan so fast that the picture blurs. A plain pan stays readable all the way."
+       }
+      ],
+      "attributes": {
+       "camera position": "Stays on one spot",
+       "lens": "Does not change"
+      },
+      "sources": [
+       {
+        "title": "StudioBinder: Whip pan or swish pan",
+        "publisher": "StudioBinder",
+        "url": "https://www.studiobinder.com/blog/swish-pan-whip-pan-definition-film/",
+        "accessed": "2026-12-25"
+       },
+       {
+        "title": "Wikipedia: Whip pan",
+        "publisher": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Whip_pan",
+        "accessed": "2026-12-25"
+       },
+       {
+        "title": "Google Cloud: video generation prompt guide, camera movement and lens terms",
+        "publisher": "Google Cloud",
+        "url": "https://docs.cloud.google.com/vertex-ai/generative-ai/docs/video/video-gen-prompt-guide",
+        "accessed": "2026-12-25"
+       }
+      ]
+     },
+     {
+      "id": "handheld",
+      "name": "Handheld",
+      "aliases": [
+       "handheld camera",
+       "hand-held shooting"
+      ],
+      "short": "The camera is held by a person with no tripod, so the picture drifts and shakes a little.",
+      "everyday": [
+       "shaky like a documentary",
+       "looks like someone is filming it on the spot",
+       "the picture wobbles a bit as if I am there",
+       "shaky"
+      ],
+      "glance": "A person holds the camera, so the view wobbles.",
+      "words": {
+       "text": "One continuous shot of about 3 seconds: {who} stands {place}. Handheld camera (hand-held shooting): an operator holds the camera, so the frame drifts, tips a degree or two and jitters a little in an uneven way, while the subject stays in view. It should feel like a person is there. Do not make it a violent shake or a smooth glide.",
+       "choices": {
+        "who": [
+         "a woman in a light coat",
+         "a man with a backpack",
+         "an old fisherman",
+         "a child holding a balloon",
+         "[the person or thing]"
+        ],
+        "place": [
+         "on a lamp-lit park path at dusk",
+         "on a quiet city street at night",
+         "on a forest trail in the morning",
+         "on a long station platform",
+         "[at the place]"
+        ]
+       }
+      },
+      "detail": "Use it to make a scene feel immediate, personal or unsettled.",
+      "note": "Shaky cam usually means shake that is wanted and strong. Too much can make viewers feel sick.",
+      "related": [],
+      "attributes": {
+       "camera position": "Small uneven movement",
+       "lens": "Does not change"
+      },
+      "sources": [
+       {
+        "title": "Wikipedia: Shaky camera",
+        "publisher": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Shaky_camera",
+        "accessed": "2026-12-25"
+       },
+       {
+        "title": "StudioBinder: Types of camera movements",
+        "publisher": "StudioBinder",
+        "url": "https://www.studiobinder.com/blog/different-types-of-camera-movements-in-film/",
+        "accessed": "2026-12-25"
+       },
+       {
+        "title": "Google Cloud: video generation prompt guide, camera movement and lens terms",
+        "publisher": "Google Cloud",
+        "url": "https://docs.cloud.google.com/vertex-ai/generative-ai/docs/video/video-gen-prompt-guide",
+        "accessed": "2026-12-25"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "lens",
+    "title": "Lens",
+    "question": "What does the lens do?",
+    "concepts": [
+     {
+      "id": "dolly-zoom",
+      "name": "Dolly zoom",
+      "aliases": [
+       "Vertigo effect",
+       "zolly"
+      ],
+      "short": "The camera moves one way while the lens zooms the other, so the subject keeps its size and the background changes.",
+      "everyday": [
+       "the background stretches but the person stays the same",
+       "that dizzy moment when the world closes in behind someone",
+       "the room warps when a character realizes something",
+       "world warps"
+      ],
+      "glance": "The person stays. The background stretches.",
+      "words": {
+       "text": "One continuous shot of about 3 seconds: {who} stands still {place}. Dolly zoom (Vertigo effect): the camera moves back from about 6 metres to 18 metres while the lens zooms in 3 times. The subject stays exactly the same size in the frame, while the background grows and seems to close in behind them. Do not use a plain zoom or a plain camera move, and do not cut.",
+       "choices": {
+        "who": [
+         "a woman in a light coat",
+         "a man with a backpack",
+         "an old fisherman",
+         "a child holding a balloon",
+         "[the person or thing]"
+        ],
+        "place": [
+         "on a lamp-lit park path at dusk",
+         "on a quiet city street at night",
+         "on a forest trail in the morning",
+         "on a long station platform",
+         "[at the place]"
+        ]
+       }
+      },
+      "detail": "Use it for one moment of shock, dread or dizziness.",
+      "note": "It can also run the other way: the camera moves in while the lens zooms out, and the background falls away. Video generators may fail to do it.",
+      "related": [],
+      "links": [
+       {
+        "type": "confused-with",
+        "to": "push-in",
+        "why": "In a push-in the subject grows. In a dolly zoom the lens works against the move, so the subject keeps its size and only the surroundings change."
+       },
+       {
+        "type": "confused-with",
+        "to": "zoom",
+        "why": "A zoom changes the size of everything. A dolly zoom adds an opposite camera move, so the subject keeps its size."
+       }
+      ],
+      "attributes": {
+       "camera position": "Moves against the zoom",
+       "lens": "Changes"
+      },
+      "sources": [
+       {
+        "title": "Wikipedia: Dolly zoom",
+        "publisher": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Dolly_zoom",
+        "accessed": "2026-12-25"
+       },
+       {
+        "title": "StudioBinder: Dolly Zoom Shot",
+        "publisher": "StudioBinder",
+        "url": "https://www.studiobinder.com/camera-shots/camera-movements/dolly-zoom-shot/",
+        "accessed": "2026-12-25"
+       },
+       {
+        "title": "Google Cloud: video generation prompt guide, camera movement and lens terms",
+        "publisher": "Google Cloud",
+        "url": "https://docs.cloud.google.com/vertex-ai/generative-ai/docs/video/video-gen-prompt-guide",
+        "accessed": "2026-12-25"
+       }
+      ]
+     },
+     {
+      "id": "rack-focus",
+      "name": "Rack focus",
+      "aliases": [
+       "focus pull",
+       "pulling focus"
+      ],
+      "short": "The lens changes what is sharp during a shot, moving attention from one distance to another.",
+      "everyday": [
+       "blurry then clear on the person behind",
+       "the focus jumps from the thing in front to the face",
+       "front goes soft and the back gets sharp",
+       "blur swap"
+      ],
+      "glance": "Sharpness moves from one thing to another.",
+      "words": {
+       "text": "One continuous shot of about 2 seconds, {place}: {near} is close to the lens and {who} stands a few metres behind. Rack focus (focus pull): the camera stays completely still, the near object starts sharp and the subject soft, then over about 1 second the focus shifts so the subject becomes sharp and the near object soft. Do not move or zoom the camera.",
+       "choices": {
+        "who": [
+         "a woman in a light coat",
+         "a man with a backpack",
+         "an old fisherman",
+         "a child holding a balloon",
+         "[the person or thing]"
+        ],
+        "place": [
+         "on a lamp-lit park path at dusk",
+         "on a quiet city street at night",
+         "on a forest trail in the morning",
+         "on a long station platform",
+         "[at the place]"
+        ],
+        "near": [
+         "a glowing lantern",
+         "a coffee cup",
+         "a ringing phone",
+         "a flower",
+         "[the near object]"
+        ]
+       }
+      },
+      "detail": "Use it to move the eye from one thing to another without a cut.",
+      "note": "It shows best with a shallow depth of field, where only one distance is sharp at a time.",
+      "related": [],
+      "links": [
+       {
+        "type": "confused-with",
+        "to": "zoom",
+        "why": "Both change only the lens. A zoom changes how big things look. A rack focus changes which thing is sharp."
+       }
+      ],
+      "attributes": {
+       "camera position": "Stays on one spot",
+       "lens": "Focus distance changes"
+      },
+      "sources": [
+       {
+        "title": "StudioBinder: The Rack Focus",
+        "publisher": "StudioBinder",
+        "url": "https://www.studiobinder.com/blog/rack-focus-shot-camera-movement-angle/",
+        "accessed": "2026-12-25"
+       },
+       {
+        "title": "Google Cloud: video generation prompt guide, camera movement and lens terms",
+        "publisher": "Google Cloud",
+        "url": "https://docs.cloud.google.com/vertex-ai/generative-ai/docs/video/video-gen-prompt-guide",
+        "accessed": "2026-12-25"
+       }
+      ]
+     },
+     {
+      "id": "zoom",
+      "name": "Zoom",
+      "aliases": [
+       "zooming",
+       "zoom shot"
+      ],
+      "short": "The lens changes its focal length during a shot, so everything grows or shrinks alike while the camera stays put.",
+      "everyday": [
+       "make it bigger without moving closer",
+       "like pinching to enlarge on my phone",
+       "the lens magnifies the face",
+       "make it bigger"
+      ],
+      "glance": "The lens magnifies. The camera stays still.",
+      "words": {
+       "text": "One continuous shot of about 3 seconds: {who} stands still {place}. Slow zoom in (a lens zoom) to 2 times: the camera does not move at all. The subject, the things close to the camera and the far background all grow by the same amount, and their size relations stay the same. Do not move the camera forward.",
+       "choices": {
+        "who": [
+         "a woman in a light coat",
+         "a man with a backpack",
+         "an old fisherman",
+         "a child holding a balloon",
+         "[the person or thing]"
+        ],
+        "place": [
+         "on a lamp-lit park path at dusk",
+         "on a quiet city street at night",
+         "on a forest trail in the morning",
+         "on a long station platform",
+         "[at the place]"
+        ]
+       }
+      },
+      "detail": "Use it to tighten on a detail from a distance, or to widen from a detail to the whole scene.",
+      "note": "In everyday speech zoom often means any move closer. A camera that travels forward is a push-in.",
+      "related": [],
+      "links": [
+       {
+        "type": "confused-with",
+        "to": "push-in",
+        "why": "Both make the subject bigger. A push-in moves the camera, so near things grow much more than far things. A zoom only changes the lens, so everything grows alike."
+       },
+       {
+        "type": "confused-with",
+        "to": "pull-out",
+        "why": "Zooming out also shows more. A pull-out moves the camera back, so the size relations between near and far change. A zoom keeps them."
+       },
+       {
+        "type": "confused-with",
+        "to": "dolly-zoom",
+        "why": "A zoom changes the size of everything. A dolly zoom adds an opposite camera move, so the subject keeps its size."
+       },
+       {
+        "type": "confused-with",
+        "to": "rack-focus",
+        "why": "Both change only the lens. A zoom changes how big things look. A rack focus changes which thing is sharp."
+       }
+      ],
+      "attributes": {
+       "camera position": "Stays on one spot",
+       "lens": "Focal length changes"
+      },
+      "sources": [
+       {
+        "title": "Wikipedia: Zooming (filmmaking)",
+        "publisher": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Zooming_(filmmaking)",
+        "accessed": "2026-12-25"
+       },
+       {
+        "title": "Google Cloud: video generation prompt guide, camera movement and lens terms",
+        "publisher": "Google Cloud",
+        "url": "https://docs.cloud.google.com/vertex-ai/generative-ai/docs/video/video-gen-prompt-guide",
+        "accessed": "2026-12-25"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "behavior",
+  "title": "Behavior",
+  "lead": "Describe what people do and why.",
+  "media": "The moving pictures are original drawings. Their prices, shops and people are made up.",
+  "planned": [],
+  "groups": [
+   {
+    "id": "deciding",
+    "title": "Deciding",
+    "question": "What tips a choice?",
+    "concepts": [
+     {
+      "id": "default-effect",
+      "name": "Default effect",
+      "aliases": [
+       "preselection",
+       "pre-selected option"
+      ],
+      "short": "People tend to keep the option that has already been chosen for them.",
+      "everyday": [
+       "I just left it ticked",
+       "the box was already ticked",
+       "it was already chosen for me",
+       "I paid for an extra I never asked for"
+      ],
+      "glance": "What is already ticked tends to stay ticked.",
+      "words": {
+       "text": "Check {what} for the default effect (also called preselection): list every choice already made for people and say whether it helps them or only me. Untick anything that costs money or shares data, make each preset one click to change, and {first}. How much a default sways people varies a lot, so do not promise me a result.",
+       "choices": {
+        "what": [
+         "my checkout page",
+         "my sign-up form",
+         "my app settings",
+         "[my page or app]"
+        ],
+        "first": [
+         "show me the list first",
+         "then show me what changed",
+         "[what to do first]"
+        ]
+       }
+      },
+      "evidence": "Well supported; strength varies a lot",
+      "detail": "Look for boxes, plans and settings that are filled in before the person does anything.",
+      "note": "The effect is sizeable on average and differs a lot between studies.",
+      "related": [],
+      "links": [
+       {
+        "type": "confused-with",
+        "to": "hidden-costs",
+        "why": "The default effect is what happens to a choice already made for you. Hidden costs are fees you could not see until late."
+       }
+      ],
+      "sources": [
+       {
+        "title": "Abstract: a sizeable and robust effect that varies substantially across 58 datasets",
+        "publisher": "Cambridge University Press, Behavioural Public Policy",
+        "url": "https://www.cambridge.org/core/journals/behavioural-public-policy/article/when-and-why-defaults-influence-decisions-a-metaanalysis-of-default-effects/67AF6972CFB52698A60B6BD94B70C2C0",
+        "accessed": "2026-12-25"
+       },
+       {
+        "title": "Preselection: a default option already selected for the user",
+        "publisher": "Deceptive Patterns",
+        "url": "https://www.deceptive.design/types",
+        "accessed": "2026-12-25"
+       }
+      ]
+     },
+     {
+      "id": "anchoring",
+      "name": "Anchoring",
+      "aliases": [
+       "anchoring effect",
+       "anchoring bias",
+       "focalism"
+      ],
+      "short": "A number seen first pulls the judgment of a number seen after it.",
+      "everyday": [
+       "next to the old price it felt cheap",
+       "first price stuck",
+       "it seemed a bargain after seeing a big number",
+       "the first offer set the whole talk"
+      ],
+      "glance": "The first number changes how the next one feels.",
+      "words": {
+       "text": "Check the prices on {what} for anchoring (also called the anchoring effect): find each first or crossed-out number that makes the next one feel small. Keep only prices that were really charged, show me the real price on its own as well, and {first}. A first number often shifts judgment, but how much it will change my sales is not known.",
+       "choices": {
+        "what": [
+         "my pricing page",
+         "my shop listing",
+         "my quote to a client",
+         "[my page or offer]"
+        ],
+        "first": [
+         "list what you would change",
+         "rewrite the price lines",
+         "[what to do first]"
+        ]
+       }
+      },
+      "evidence": "Well supported; repeated in many labs",
+      "detail": "Put the same price next to a much higher number and alone, and compare how it feels.",
+      "note": "The large repeated effects come from estimates of quantities. Shop prices are a narrower case.",
+      "related": [],
+      "links": [
+       {
+        "type": "confused-with",
+        "to": "decoy-effect",
+        "why": "Anchoring is one first number that shifts how you judge the next. The decoy effect is an extra, worse option that shifts which one you pick."
+       }
+      ],
+      "sources": [
+       {
+        "title": "Definition, and its other name focalism",
+        "publisher": "Nielsen Norman Group",
+        "url": "https://www.nngroup.com/articles/anchoring-principle/",
+        "accessed": "2026-12-25"
+       },
+       {
+        "title": "Replication notes: Many Labs 1 found the four anchoring effects in all 36 samples",
+        "publisher": "Behavioral Economics Lab",
+        "url": "https://www.behavioraleconomicslab.com/biases/anchoring",
+        "accessed": "2026-12-25"
+       }
+      ]
+     },
+     {
+      "id": "social-proof",
+      "name": "Social proof",
+      "aliases": [
+       "informational social influence"
+      ],
+      "short": "People look at what others do and copy it, mostly when they are unsure.",
+      "everyday": [
+       "everyone is choosing it",
+       "long queue",
+       "if so many people like it, it must be good",
+       "I picked the one with more reviews"
+      ],
+      "glance": "A crowd makes one choice look like the right one.",
+      "words": {
+       "text": "Review how {what} uses social proof (also called informational social influence): check that every count, review and popular label is real, current and from people like my visitors. Add the source next to each, remove the weak ones, and {first}. Showing what others chose can move people, but not reliably, so do not promise me more sales.",
+       "choices": {
+        "what": [
+         "my landing page",
+         "my product page",
+         "my event invite",
+         "[my page or message]"
+        ],
+        "first": [
+         "list what you removed",
+         "suggest one honest line",
+         "[what to do first]"
+        ]
+       }
+      },
+      "evidence": "Medium; depends on the setting",
+      "detail": "Watch for queues, download counts, star ratings and best-seller labels.",
+      "note": "In a song market study, stronger social signals made winners less predictable. Single hotel towel studies disagree.",
+      "related": [],
+      "links": [
+       {
+        "type": "confused-with",
+        "to": "fake-urgency",
+        "why": "Social proof pushes with what other people do. Fake urgency pushes with a deadline that is not real."
+       }
+      ],
+      "sources": [
+       {
+        "title": "Abstract: showing download counts made success more unequal and less predictable",
+        "publisher": "Princeton University, author copy of Science",
+        "url": "https://www.princeton.edu/~mjs3/salganik_dodds_watts06_full.pdf",
+        "accessed": "2026-12-25"
+       },
+       {
+        "title": "Reanalysis of seven towel reuse experiments",
+        "publisher": "Scheibehenne, author copy of Psychological Science",
+        "url": "https://scheibehenne.de/ScheibehenneJamilWagenmakers2016.pdf",
+        "accessed": "2026-12-25"
+       },
+       {
+        "title": "Definition and the name informational social influence",
+        "publisher": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Social_proof",
+        "accessed": "2026-12-25"
+       }
+      ]
+     },
+     {
+      "id": "decoy-effect",
+      "name": "Decoy effect",
+      "aliases": [
+       "attraction effect",
+       "asymmetric dominance effect"
+      ],
+      "short": "Adding an option that is clearly worse than one of two others can shift choice toward that one.",
+      "everyday": [
+       "the middle one made the big one look good",
+       "useless middle option",
+       "why would anyone buy the medium",
+       "for a little more I got the large"
+      ],
+      "glance": "A worse third choice makes one option look smart.",
+      "words": {
+       "text": "Check {what} for a decoy effect (also called the attraction effect): find any plan or size that exists only to make another look better. Say which options a real customer would want, suggest removing any decoy, and {first}. The effect is clear with tables of numbers and often fails with real goods, so treat it as a risk to my trust, not a sales tool.",
+       "choices": {
+        "what": [
+         "my pricing table",
+         "my menu sizes",
+         "my subscription plans",
+         "[my list of options]"
+        ],
+        "first": [
+         "show me a simpler list",
+         "explain each option in one line",
+         "[what to do first]"
+        ]
+       }
+      },
+      "evidence": "Weak with real goods",
+      "detail": "Compare the price gap between the middle option and the largest one.",
+      "note": "The popcorn scene is an illustration. Studies with pictured or tasted goods often found no effect.",
+      "related": [],
+      "links": [
+       {
+        "type": "confused-with",
+        "to": "anchoring",
+        "why": "Anchoring is one first number that shifts how you judge the next. The decoy effect is an extra, worse option that shifts which one you pick."
+       }
+      ],
+      "sources": [
+       {
+        "title": "Definition, other names and the debate section",
+        "publisher": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Decoy_effect",
+        "accessed": "2026-12-25"
+       },
+       {
+        "title": "Abstract of Frederick, Lee and Baskin, The Limits of Attraction",
+        "publisher": "Crossref record of the Journal of Marketing Research",
+        "url": "https://api.crossref.org/works/10.1509/jmr.12.0061",
+        "accessed": "2026-12-25"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "attention",
+    "title": "Attention",
+    "question": "What do people notice?",
+    "concepts": [
+     {
+      "id": "proximity",
+      "name": "Proximity",
+      "aliases": [
+       "law of proximity",
+       "proximity principle"
+      ],
+      "short": "People see items that are near each other as one group.",
+      "everyday": [
+       "these look like they belong together",
+       "which box?",
+       "I typed in the wrong field",
+       "the caption seems to go with the other picture"
+      ],
+      "glance": "Things that sit close look like they belong together.",
+      "words": {
+       "text": "Use proximity (also called the law of proximity) to tidy {what}: each label, caption or price must sit clearly closer to its own item than to any other. Change only the spacing first, keep the gaps consistent, and {first}. Spacing shows what belongs together but cannot repair unclear words, so tell me where the wording is still the problem.",
+       "choices": {
+        "what": [
+         "my sign-up form",
+         "my settings screen",
+         "my slide",
+         "[my layout]"
+        ],
+        "first": [
+         "show me before and after",
+         "list each gap you changed",
+         "[what to do first]"
+        ]
+       }
+      },
+      "evidence": "Long-standing rule of perception",
+      "detail": "Compare the gap above a label with the gap below it.",
+      "note": "A long-standing rule of visual grouping. Color and borders can also group things.",
+      "related": [],
+      "links": [
+       {
+        "type": "confused-with",
+        "to": "isolation-effect",
+        "why": "Proximity makes close things look like one group. The isolation effect makes one different thing stand out from its group."
+       }
+      ],
+      "sources": [
+       {
+        "title": "Principle of proximity and the form label example",
+        "publisher": "Nielsen Norman Group",
+        "url": "https://www.nngroup.com/articles/gestalt-proximity/",
+        "accessed": "2026-12-25"
+       },
+       {
+        "title": "Law of proximity",
+        "publisher": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Principles_of_grouping",
+        "accessed": "2026-12-25"
+       }
+      ]
+     },
+     {
+      "id": "isolation-effect",
+      "name": "Isolation effect",
+      "aliases": [
+       "von Restorff effect"
+      ],
+      "short": "An item that differs from the similar items around it is more likely to be remembered.",
+      "everyday": [
+       "make this one stand out",
+       "the odd one",
+       "I only remember the red one",
+       "everything is bold so nothing is"
+      ],
+      "glance": "The one that differs is the one remembered.",
+      "words": {
+       "text": "Use the isolation effect (also called the von Restorff effect) on {what}: pick the single thing people must remember, make only that one look different, and calm down everything competing with it. Do not rely on color alone, and {first}. It is mainly a memory finding, so do not tell me it will raise clicks.",
+       "choices": {
+        "what": [
+         "my slide",
+         "my pricing page",
+         "my poster",
+         "[my page or list]"
+        ],
+        "first": [
+         "tell me which item you chose",
+         "show me two versions",
+         "[what to do first]"
+        ]
+       }
+      },
+      "evidence": "Medium; a memory effect",
+      "detail": "Count how many things on the screen are trying to look special.",
+      "note": "Shown in recall tasks. If several items differ, the advantage fades.",
+      "related": [],
+      "links": [
+       {
+        "type": "confused-with",
+        "to": "banner-blindness",
+        "why": "The isolation effect is noticing and keeping the different one. Banner blindness is skipping something because it looks like an advert."
+       },
+       {
+        "type": "confused-with",
+        "to": "proximity",
+        "why": "Proximity makes close things look like one group. The isolation effect makes one different thing stand out from its group."
+       }
+      ],
+      "sources": [
+       {
+        "title": "Definition and the two names",
+        "publisher": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Von_Restorff_effect",
+        "accessed": "2026-12-25"
+       }
+      ]
+     },
+     {
+      "id": "banner-blindness",
+      "name": "Banner blindness",
+      "aliases": [
+       "ad blindness"
+      ],
+      "short": "People tend to ignore parts of a page that look like adverts or sit where adverts usually go.",
+      "everyday": [
+       "nobody sees my announcement",
+       "looks like an ad",
+       "people keep asking what is written right there",
+       "the big colorful box gets ignored"
+      ],
+      "glance": "What looks like an advert gets skipped.",
+      "words": {
+       "text": "Check {what} for banner blindness (also called ad blindness): find important information that looks like an advert or sits where adverts usually go. Move it into the normal reading path in a plain style, and {first}. This comes from usability studies, so I still need to watch a few people try to find it.",
+       "choices": {
+        "what": [
+         "my home page",
+         "my app screen",
+         "my newsletter",
+         "[my page]"
+        ],
+        "first": [
+         "list what you moved",
+         "show me before and after",
+         "[what to do first]"
+        ]
+       }
+      },
+      "evidence": "Medium; seen in usability studies",
+      "detail": "Look for boxed, colorful or side content that holds facts people ask about.",
+      "note": "Ad blindness is the wider term for skipping adverts of any kind.",
+      "related": [],
+      "links": [
+       {
+        "type": "confused-with",
+        "to": "isolation-effect",
+        "why": "The isolation effect is noticing and keeping the different one. Banner blindness is skipping something because it looks like an advert."
+       }
+      ],
+      "sources": [
+       {
+        "title": "Definition, traits that signal an ad and eyetracking findings",
+        "publisher": "Nielsen Norman Group",
+        "url": "https://www.nngroup.com/articles/banner-blindness-old-and-new-findings/",
+        "accessed": "2026-12-25"
+       },
+       {
+        "title": "History and the wider term ad blindness",
+        "publisher": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Banner_blindness",
+        "accessed": "2026-12-25"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "motivation",
+    "title": "Motivation",
+    "question": "What keeps people going?",
+    "concepts": [
+     {
+      "id": "goal-gradient",
+      "name": "Goal gradient",
+      "aliases": [
+       "goal-gradient effect",
+       "goal-gradient hypothesis"
+      ],
+      "short": "People tend to speed up their effort as they get closer to a reward.",
+      "everyday": [
+       "I am almost there",
+       "one more",
+       "I came back sooner when the card was nearly full",
+       "people rush at the end"
+      ],
+      "glance": "The closer the reward, the faster people go.",
+      "words": {
+       "text": "Apply the goal gradient (also called the goal-gradient effect) to {what}: show what is already done, how little is left and what comes at the end. Count only steps the person really took, never add steps later, and {first}. It was seen in a study of coffee cards, and the change was modest, so test it before expecting more completions.",
+       "choices": {
+        "what": [
+         "my loyalty card",
+         "my sign-up steps",
+         "my course progress bar",
+         "[my task with steps]"
+        ],
+        "first": [
+         "sketch the progress display",
+         "write the text for each step",
+         "[what to do first]"
+        ]
+       }
+      },
+      "evidence": "Medium; original studies only",
+      "detail": "Compare how often someone returns at the start of a reward card and near the end.",
+      "note": "The days in the scene are made up. In the coffee card study, the wait between visits shrank by about a fifth near the reward.",
+      "related": [],
+      "links": [
+       {
+        "type": "confused-with",
+        "to": "sunk-cost",
+        "why": "Sunk cost keeps you going because of what you already spent. The goal gradient speeds you up because the reward is near."
+       }
+      ],
+      "sources": [
+       {
+        "title": "Abstract: cafe customers bought coffee more often the closer they were to a free one",
+        "publisher": "University of Chicago, author copy of Journal of Marketing Research",
+        "url": "https://home.uchicago.edu/ourminsky/Goal-Gradient_Illusionary_Goal_Progress.pdf",
+        "accessed": "2026-12-25"
+       }
+      ]
+     },
+     {
+      "id": "sunk-cost",
+      "name": "Sunk cost",
+      "aliases": [
+       "sunk cost fallacy",
+       "Concorde fallacy"
+      ],
+      "short": "People are more likely to carry on with something because they already spent money, time or effort on it.",
+      "everyday": [
+       "I already paid, so I will finish",
+       "already paid",
+       "we have put too much into it to stop",
+       "I kept watching a film I hated"
+      ],
+      "glance": "Staying only because you already paid.",
+      "words": {
+       "text": "Check my plan to keep going with {what} for the sunk cost fallacy (also called the Concorde fallacy): put what I already spent in one list and set it aside, then judge only future cost and benefit. {first}. The pull is real but modest, and past work can still have future value, so do not assume that stopping is right.",
+       "choices": {
+        "what": [
+         "this project",
+         "this course",
+         "this subscription",
+         "[my plan]"
+        ],
+        "first": [
+         "List the facts you need from me",
+         "Give me your recommendation",
+         "[Say what to do first]"
+        ]
+       }
+      },
+      "evidence": "Real but small",
+      "detail": "Ask whether you would start it today if you had spent nothing.",
+      "note": "Learning something or keeping a promise can be a good reason to continue. Money already gone is not.",
+      "related": [],
+      "links": [
+       {
+        "type": "confused-with",
+        "to": "goal-gradient",
+        "why": "Sunk cost keeps you going because of what you already spent. The goal gradient speeds you up because the reward is near."
+       },
+       {
+        "type": "confused-with",
+        "to": "hard-to-cancel",
+        "why": "Sunk cost is your own wish not to waste what you paid. Hard to cancel is a service that blocks the way out."
+       }
+      ],
+      "sources": [
+       {
+        "title": "Many Labs 1 result for the football ticket story: d about 0.3 across 36 samples",
+        "publisher": "Conyso",
+        "url": "https://conyso.com/biases/bias/sunk-cost/",
+        "accessed": "2026-12-25"
+       },
+       {
+        "title": "Definition and the name Concorde fallacy",
+        "publisher": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Sunk_cost",
+        "accessed": "2026-12-25"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "tricks",
+    "title": "Tricks",
+    "question": "What pushes people unfairly?",
+    "concepts": [
+     {
+      "id": "hidden-costs",
+      "name": "Hidden costs",
+      "aliases": [
+       "drip pricing"
+      ],
+      "short": "A low price is shown first and unavoidable fees appear only late in the purchase.",
+      "everyday": [
+       "the price grew at the end",
+       "extra fees",
+       "it was cheap until the last screen",
+       "service charge I did not see coming"
+      ],
+      "glance": "The price grows just before you pay.",
+      "words": {
+       "text": "Find and remove hidden costs (also called drip pricing) in {what}: list every fee, tax or charge that first appears after the advertised price, then show the full total from the first screen. Keep optional extras unticked and {first}. Price display rules differ by country, so do not tell me this makes it legal.",
+       "choices": {
+        "what": [
+         "my checkout",
+         "my booking page",
+         "my service quote",
+         "[my payment steps]"
+        ],
+        "first": [
+         "show me before and after",
+         "rewrite the price display",
+         "[what to do first]"
+        ]
+       }
+      },
+      "evidence": "Documented trick; named by regulators",
+      "detail": "Compare the first price you saw with the amount on the pay button.",
+      "note": "The amounts in the scene are made up.",
+      "related": [],
+      "links": [
+       {
+        "type": "confused-with",
+        "to": "default-effect",
+        "why": "The default effect is what happens to a choice already made for you. Hidden costs are fees you could not see until late."
+       }
+      ],
+      "sources": [
+       {
+        "title": "Definition and examples",
+        "publisher": "Deceptive Patterns",
+        "url": "https://www.deceptive.design/types/hidden-costs",
+        "accessed": "2026-12-25"
+       },
+       {
+        "title": "Definition of drip pricing",
+        "publisher": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Drip_pricing",
+        "accessed": "2026-12-25"
+       },
+       {
+        "title": "Burying key terms or junk fees",
+        "publisher": "US Federal Trade Commission",
+        "url": "https://www.ftc.gov/news-events/news/press-releases/2022/09/ftc-report-shows-rise-sophisticated-dark-patterns-designed-trick-trap-consumers",
+        "accessed": "2026-12-25"
+       }
+      ]
+     },
+     {
+      "id": "fake-urgency",
+      "name": "Fake urgency",
+      "aliases": [
+       "false urgency"
+      ],
+      "short": "A page pushes people to act with a time limit that is not real.",
+      "everyday": [
+       "the countdown started over",
+       "hurry!",
+       "the sale always ends tonight",
+       "a timer made me buy without thinking",
+       "fake countdown timer"
+      ],
+      "glance": "A countdown that just starts again.",
+      "words": {
+       "text": "Find and remove fake urgency (also called false urgency) in {what}: check every clock, ends-soon line and limited offer against a real end date. Delete the ones that restart or have no data behind them, show true deadlines with the date, and {first}. You cannot see my records, so ask me which deadlines are real.",
+       "choices": {
+        "what": [
+         "my sales page",
+         "my checkout",
+         "my email campaign",
+         "[my page or message]"
+        ],
+        "first": [
+         "list what looks doubtful",
+         "rewrite the honest ones",
+         "[what to do first]"
+        ]
+       }
+      },
+      "evidence": "Documented trick; named by regulators",
+      "detail": "Reload the page or come back tomorrow and see if the clock starts again.",
+      "note": "A real deadline is fine. The trick is a limit that is not true.",
+      "related": [],
+      "links": [
+       {
+        "type": "confused-with",
+        "to": "social-proof",
+        "why": "Social proof pushes with what other people do. Fake urgency pushes with a deadline that is not real."
+       }
+      ],
+      "sources": [
+       {
+        "title": "Definition, resetting timers and examples",
+        "publisher": "Deceptive Patterns",
+        "url": "https://www.deceptive.design/types/fake-urgency",
+        "accessed": "2026-12-25"
+       },
+       {
+        "title": "Countdown timers on offers that are not time limited",
+        "publisher": "US Federal Trade Commission",
+        "url": "https://www.ftc.gov/news-events/news/press-releases/2022/09/ftc-report-shows-rise-sophisticated-dark-patterns-designed-trick-trap-consumers",
+        "accessed": "2026-12-25"
+       }
+      ]
+     },
+     {
+      "id": "hard-to-cancel",
+      "name": "Hard to cancel",
+      "aliases": [
+       "roach motel"
+      ],
+      "short": "Signing up is easy but cancelling is made slow, hidden or tiring.",
+      "everyday": [
+       "joining took one click",
+       "cannot unsubscribe",
+       "they made me call to cancel",
+       "every screen had another offer to stay"
+      ],
+      "glance": "Easy to join, a long way out.",
+      "words": {
+       "text": "Find and remove what makes {what} hard to cancel (the pattern also called a roach motel): count the steps to join and to leave, then take out the detours, repeated offers, guilt messages and any forced call. Leaving should take no more effort than joining, and {first}. Cancellation law differs by country, so flag what I should check.",
+       "choices": {
+        "what": [
+         "my subscription",
+         "my membership",
+         "my app account",
+         "[my service]"
+        ],
+        "first": [
+         "show me both paths step by step",
+         "write the new cancel screen",
+         "[what to do first]"
+        ]
+       }
+      },
+      "evidence": "Documented trick; named by regulators",
+      "detail": "Count screens to join, then count screens to leave.",
+      "note": "One clear confirmation is normal. A chain of pleas is not.",
+      "related": [],
+      "links": [
+       {
+        "type": "confused-with",
+        "to": "sunk-cost",
+        "why": "Sunk cost is your own wish not to waste what you paid. Hard to cancel is a service that blocks the way out."
+       }
+      ],
+      "sources": [
+       {
+        "title": "Definition and the name Roach Motel",
+        "publisher": "Deceptive Patterns",
+        "url": "https://www.deceptive.design/types/hard-to-cancel",
+        "accessed": "2026-12-25"
+       },
+       {
+        "title": "Making it difficult to cancel subscriptions or charges",
+        "publisher": "US Federal Trade Commission",
+        "url": "https://www.ftc.gov/news-events/news/press-releases/2022/09/ftc-report-shows-rise-sophisticated-dark-patterns-designed-trick-trap-consumers",
+        "accessed": "2026-12-25"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "thinking-traps",
+    "title": "Thinking traps",
+    "question": "What leads to a wrong conclusion?",
+    "concepts": [
+     {
+      "id": "survivorship-bias",
+      "name": "Survivorship bias",
+      "aliases": [
+       "survival bias"
+      ],
+      "short": "Judging only from those that made it, and missing those that did the same and failed.",
+      "everyday": [
+       "all the successful ones did this",
+       "winners only",
+       "what about the ones who failed",
+       "every rich person I read about took big risks"
+      ],
+      "glance": "You copied the winners and never saw the rest.",
+      "words": {
+       "text": "Check my claim for survivorship bias (also called survival bias): my claim is that {claim}. List the cases I do not see, such as those that failed, closed or were lost, say where I could find them, and {first}. Missing cases may not overturn the claim, so tell me what stays unknown instead of guessing.",
+       "choices": {
+        "claim": [
+         "successful shops open early, so I should too",
+         "top founders left school, so it helps",
+         "old buildings were built better",
+         "[what I believe]"
+        ],
+        "first": [
+         "name the data I need",
+         "suggest a fair comparison",
+         "[what to do first]"
+        ]
+       }
+      },
+      "evidence": "Well-established error in reasoning",
+      "detail": "Ask who is not in the list, and why.",
+      "note": "The shops are a made-up example.",
+      "related": [],
+      "links": [
+       {
+        "type": "confused-with",
+        "to": "correlation-is-not-cause",
+        "why": "Survivorship bias judges from the winners only, with the failures missing. Correlation is not cause reads two things that move together as one causing the other."
+       }
+      ],
+      "sources": [
+       {
+        "title": "Definition, the name survival bias and business examples",
+        "publisher": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Survivorship_bias",
+        "accessed": "2026-12-25"
+       }
+      ]
+     },
+     {
+      "id": "correlation-is-not-cause",
+      "name": "Correlation is not cause",
+      "aliases": [
+       "correlation does not imply causation",
+       "cum hoc ergo propter hoc"
+      ],
+      "short": "Two things that change together need not mean that one causes the other.",
+      "everyday": [
+       "these go up together",
+       "so it causes it?",
+       "it happened after we changed it, so that did it",
+       "the chart moves the same way"
+      ],
+      "glance": "Two things rise together. A third one may drive both.",
+      "words": {
+       "text": "Check my claim against the rule that correlation is not cause (also called correlation does not imply causation). My claim is that {claim}. Name possible third causes, reverse direction and chance, and {first}. A link can still be causal, so say what test would settle it instead of calling it false.",
+       "choices": {
+        "claim": [
+         "our ads raised sales",
+         "this app made me sleep better",
+         "people who eat breakfast do better",
+         "[what I believe]"
+        ],
+        "first": [
+         "rank them by how likely they are",
+         "list the data I should collect",
+         "[what to do first]"
+        ]
+       }
+      },
+      "evidence": "Basic rule of logic and statistics",
+      "detail": "Look for something that could push both lines at once, such as weather or season.",
+      "note": "Heat here stands for hot sunny weather, which drives both.",
+      "related": [],
+      "links": [
+       {
+        "type": "confused-with",
+        "to": "survivorship-bias",
+        "why": "Survivorship bias judges from the winners only, with the failures missing. Correlation is not cause reads two things that move together as one causing the other."
+       }
+      ],
+      "sources": [
+       {
+        "title": "Definition, third-cause fallacy, reverse causation and examples",
+        "publisher": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Correlation_does_not_imply_causation",
+        "accessed": "2026-12-25"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "image-composition",
+  "title": "Image composition",
+  "lead": "Describe a picture: what it shows, where the camera is, how it is lit and what it is made to look like.",
+  "media": "Coastal photos are AI illustrations. The moving pictures are original drawings. Robot scenes come from the 3D studio.",
+  "planned": [
+   {
+    "title": "Focus",
+    "question": "What is sharp and what is blurred?"
+   },
+   {
+    "title": "Color",
+    "question": "Which colors lead the picture?"
+   }
+  ],
+  "groups": [
+   {
+    "id": "shot-size",
+    "title": "Shot size",
+    "question": "How much of the subject do you see?",
+    "comparison": "How much of the person and the surrounding path can you see?",
+    "concepts": [
+     {
+      "id": "close-up",
+      "name": "Close-up",
+      "aliases": [],
+      "short": "Fills the frame with a face or a small detail.",
+      "everyday": [
+       "zoomed in on the face",
+       "only the face fills the picture",
+       "just the eyes and expression"
+      ],
+      "words": {
+       "text": "A close-up of {who} {place}: the face fills the frame from the hair to the chin, the eyes and expression are clear, and the background is only a soft blur. Do not show the waist or the full body.",
+       "choices": {
+        "who": [
+         "a woman in a yellow raincoat",
+         "a man with a backpack",
+         "an old fisherman",
+         "a child holding a balloon",
+         "[the person]"
+        ],
+        "place": [
+         "on a coastal path",
+         "in a busy street market",
+         "in a quiet kitchen",
+         "at a train station",
+         "[the place]"
+        ]
+       }
+      },
+      "detail": "The eyes and expression take priority. The coast becomes a blur. An even tighter view of just the eyes would be an extreme close-up.",
+      "note": "A tight view alone cannot tell you how close the camera was.",
+      "related": [
+       "medium-shot",
+       "wide-shot"
+      ],
+      "phrase": "a close-up that fills the frame with her face"
+     },
+     {
+      "id": "medium-shot",
+      "name": "Medium shot",
+      "aliases": [],
+      "short": "Shows the subject from roughly the waist up.",
+      "everyday": [
+       "from the waist up",
+       "half of the body",
+       "half body portrait"
+      ],
+      "words": {
+       "text": "A medium shot of {who} {place}, framed from about the waist up, so both the face and the hands can be read and a little of the surroundings shows. Do not crop at the shoulders or show the legs.",
+       "choices": {
+        "who": [
+         "a woman in a yellow raincoat",
+         "a man with a backpack",
+         "an old fisherman",
+         "a child holding a balloon",
+         "[the person]"
+        ],
+        "place": [
+         "on a coastal path",
+         "in a busy street market",
+         "in a quiet kitchen",
+         "at a train station",
+         "[the place]"
+        ]
+       }
+      },
+      "detail": "You can read a face and still follow hand gestures. The jacket and a little of the landscape give context.",
+      "note": "A shoulder-level crop is closer to a medium close-up.",
+      "related": [
+       "close-up",
+       "full-shot",
+       "headroom"
+      ],
+      "phrase": "a medium shot that frames her from the waist up"
+     },
+     {
+      "id": "full-shot",
+      "name": "Full shot",
+      "aliases": [],
+      "short": "Frames the entire person from head to toe.",
+      "everyday": [
+       "whole body in the picture",
+       "head to toe",
+       "see the person from top to bottom"
+      ],
+      "words": {
+       "text": "A full shot of {who} {place}: the whole body is in the frame from head to toe, with a small margin above the head and below the shoes. Do not cut off the feet.",
+       "choices": {
+        "who": [
+         "a woman in a yellow raincoat",
+         "a man with a backpack",
+         "an old fisherman",
+         "a child holding a balloon",
+         "[the person]"
+        ],
+        "place": [
+         "on a coastal path",
+         "in a busy street market",
+         "in a quiet kitchen",
+         "at a train station",
+         "[the place]"
+        ]
+       }
+      },
+      "detail": "Notice the small margins above the head and below the shoes. This framing helps you read posture and movement.",
+      "note": "A wide shot can also include the feet. Compare the space around the person.",
+      "related": [
+       "wide-shot",
+       "medium-shot",
+       "rule-of-thirds",
+       "relative-size"
+      ],
+      "phrase": "a full shot that includes her from head to toe"
+     },
+     {
+      "id": "wide-shot",
+      "name": "Wide shot",
+      "aliases": [],
+      "short": "Gives the surroundings more room in the frame.",
+      "everyday": [
+       "person looks small in a big place",
+       "zoomed out to show the place",
+       "tiny person in a huge landscape"
+      ],
+      "words": {
+       "text": "A wide shot of {who} {place}: the surroundings take up most of the frame and the subject is small, about one quarter of the picture height, so we see where they are.",
+       "choices": {
+        "who": [
+         "a woman in a yellow raincoat",
+         "a man with a backpack",
+         "an old fisherman",
+         "a child holding a balloon",
+         "[the person or thing]"
+        ],
+        "place": [
+         "on a coastal path",
+         "in a busy street market",
+         "in a quiet kitchen",
+         "at a train station",
+         "[the place]"
+        ]
+       }
+      },
+      "detail": "The winding path, cliffs and sea show how the person fits into the landscape. Some guides call this a long shot.",
+      "note": "A wide shot can establish a location, but it can serve other purposes too.",
+      "related": [
+       "full-shot",
+       "close-up",
+       "rule-of-thirds",
+       "relative-size",
+       "negative-space",
+       "leading-lines"
+      ],
+      "phrase": "a wide shot that gives the coastal landscape most of the frame"
+     }
+    ]
+   },
+   {
+    "id": "camera-angle",
+    "title": "Camera angle",
+    "question": "Where does the camera look from?",
+    "comparison": "Look at the horizon and how much sky or ground appears behind the person.",
+    "concepts": [
+     {
+      "id": "low-angle",
+      "name": "Low angle",
+      "aliases": [],
+      "short": "Looks up at the subject from below.",
+      "everyday": [
+       "camera looking up at a person",
+       "seen from below",
+       "shot from the ground",
+       "makes someone look tall or powerful"
+      ],
+      "words": {
+       "text": "A low angle view of {who} {place}: the camera is below eye height and tilted up at the subject, so what is above them, such as sky or a ceiling, fills the background and the underside of the chin shows a little.",
+       "choices": {
+        "who": [
+         "a woman in a yellow raincoat",
+         "a man with a backpack",
+         "an old fisherman",
+         "a child holding a balloon",
+         "[the person]"
+        ],
+        "place": [
+         "on a coastal path",
+         "in a busy street market",
+         "in a quiet kitchen",
+         "at a train station",
+         "[the place]"
+        ]
+       }
+      },
+      "detail": "The open sky and the underside of the chin help you recognize the upward view. This angle can suggest authority.",
+      "note": "A low camera aimed straight ahead may give a different effect.",
+      "related": [
+       "eye-level",
+       "high-angle"
+      ],
+      "phrase": "a low angle looking up at her"
+     },
+     {
+      "id": "eye-level",
+      "name": "Eye level",
+      "aliases": [],
+      "short": "Meets the subject at their eye height.",
+      "everyday": [
+       "camera at the same height as the eyes",
+       "looking straight at someone",
+       "normal straight-on view"
+      ],
+      "words": {
+       "text": "An eye-level view of {who} {place}: the camera is at the same height as the subject’s own eyes and looks straight ahead, as if we stand opposite them. Do not look up or down at them.",
+       "choices": {
+        "who": [
+         "a woman in a yellow raincoat",
+         "a man with a backpack",
+         "an old fisherman",
+         "a child holding a balloon",
+         "[the person]"
+        ],
+        "place": [
+         "on a coastal path",
+         "in a busy street market",
+         "in a quiet kitchen",
+         "at a train station",
+         "[the place]"
+        ]
+       }
+      },
+      "detail": "The view feels like standing opposite the person. Their eyes can look away from you, as they do here.",
+      "note": "Eye height depends on the subject. A child and an adult can differ within one frame.",
+      "related": [
+       "low-angle",
+       "high-angle"
+      ],
+      "phrase": "her eye level"
+     },
+     {
+      "id": "high-angle",
+      "name": "High angle",
+      "aliases": [],
+      "short": "Looks down at the subject from above.",
+      "everyday": [
+       "camera looking down at a person",
+       "seen from above",
+       "view from above, like a bird",
+       "makes someone look small"
+      ],
+      "words": {
+       "text": "A high angle view of {who} {place}: the camera is above the subject and looks down, so the ground fills the background and the top of the head shows. Do not go fully overhead.",
+       "choices": {
+        "who": [
+         "a woman in a yellow raincoat",
+         "a man with a backpack",
+         "an old fisherman",
+         "a child holding a balloon",
+         "[the person]"
+        ],
+        "place": [
+         "on a coastal path",
+         "in a busy street market",
+         "in a quiet kitchen",
+         "at a train station",
+         "[the place]"
+        ]
+       }
+      },
+      "detail": "The ground fills the background and you can see the crown of the head. A high viewpoint can suggest vulnerability.",
+      "note": "An overhead view is a more extreme case. The emotional reading depends on context.",
+      "related": [
+       "eye-level",
+       "low-angle"
+      ],
+      "phrase": "a high angle looking down at her"
+     }
+    ]
+   },
+   {
+    "id": "arrangement",
+    "title": "Arrangement",
+    "question": "How is the picture laid out?",
+    "concepts": [
+     {
+      "id": "rule-of-thirds",
+      "name": "Rule of thirds",
+      "aliases": [],
+      "short": "Places a subject near a grid line or crossing.",
+      "everyday": [
+       "subject not in the middle",
+       "a bit off center",
+       "person to one side of the picture"
+      ],
+      "glance": "Off center, on a line that splits the frame in three.",
+      "words": {
+       "text": "{scene}, composed with the rule of thirds: split the frame into three equal columns and three equal rows, and place the main subject on the {side} vertical line, not in the center. Do not draw the grid.",
+       "choices": {
+        "scene": [
+         "A lighthouse on a cliff",
+         "A woman on a coastal path",
+         "A cat asleep on a chair",
+         "[Your scene]"
+        ],
+        "side": [
+         "right",
+         "left",
+         "[left or right]"
+        ]
+       }
+      },
+      "detail": "Divide the frame into nine equal areas. A subject or horizon can sit along a line or near a crossing. The grid is a guide for trying placements.",
+      "note": "Centering remains a valid choice. The grid does not set a correct composition.",
+      "related": [
+       "wide-shot",
+       "full-shot",
+       "speaking-room",
+       "negative-space"
+      ],
+      "attributes": {
+       "grid": "nine equal regions",
+       "placement": "line or crossing"
+      },
+      "sources": [
+       {
+        "title": "How to use, and break, the rule of thirds",
+        "publisher": "Adobe",
+        "url": "https://www.adobe.com/creativecloud/photography/discover/rule-of-thirds",
+        "accessed": "2026-12-21"
+       },
+       {
+        "title": "Place the Subject Off Center",
+        "publisher": "Adobe Lightroom Academy",
+        "url": "https://lightroom.adobe.com/academy/principles/composition/off-center",
+        "accessed": "2026-12-21"
+       }
+      ]
+     },
+     {
+      "id": "headroom",
+      "name": "Headroom",
+      "aliases": [],
+      "short": "The gap between the top of a person’s head and the upper frame edge.",
+      "everyday": [
+       "space above the head",
+       "head too close to the top",
+       "head is cut off at the top"
+      ],
+      "glance": "The gap between the head and the top edge.",
+      "words": {
+       "text": "A portrait of {who} {place} with {amount} headroom, which is the space between the top of the head and the top edge of the frame. Keep the head fully in the picture.",
+       "choices": {
+        "who": [
+         "a woman in a yellow raincoat",
+         "a man with a backpack",
+         "an old fisherman",
+         "a child holding a balloon",
+         "[the person]"
+        ],
+        "place": [
+         "on a coastal path",
+         "in a busy street market",
+         "in a quiet kitchen",
+         "at a train station",
+         "[the place]"
+        ],
+        "amount": [
+         "a lot of",
+         "a little",
+         "[how much]"
+        ]
+       }
+      },
+      "detail": "Watch the space above the hair while the face stays the same size. The same person can look different with a little headroom and with a lot.",
+      "note": "A tight close-up can crop the top of the head on purpose. No single margin works for every shot.",
+      "related": [
+       "speaking-room",
+       "medium-shot"
+      ],
+      "attributes": {
+       "measure": "Vertical space above the head",
+       "fixed": "Subject scale and horizontal position"
+      },
+      "sources": [
+       {
+        "title": "Creating better videos starts with the basics",
+        "publisher": "University of Arizona UCATT",
+        "url": "https://ucatt.arizona.edu/news/creating-better-videos-starts-basics",
+        "accessed": "2026-12-21"
+       }
+      ]
+     },
+     {
+      "id": "speaking-room",
+      "name": "Speaking room",
+      "aliases": [],
+      "short": "The space in front of a speaker facing someone off camera.",
+      "everyday": [
+       "space in front of the face",
+       "room on the side they are looking",
+       "gap in front of someone who is talking"
+      ],
+      "glance": "Leave space on the side the person faces.",
+      "words": {
+       "text": "{who}, seen from the chest up, talks to someone off camera on the {side}. Leave speaking room: place the person on the opposite side, so the open space is in front of the face and not behind the head.",
+       "choices": {
+        "who": [
+         "An old fisherman",
+         "A woman in a yellow raincoat",
+         "A man in a gray suit",
+         "[The person]"
+        ],
+        "side": [
+         "right",
+         "left",
+         "[left or right]"
+        ]
+       }
+      },
+      "detail": "The person looks to the right, so check the gap from the face to the right edge. Open space there gives the look somewhere to go.",
+      "note": "The direction of speech determines which side to check. A subject on a third can face either into open space or toward the nearby edge.",
+      "related": [
+       "headroom",
+       "rule-of-thirds"
+      ],
+      "attributes": {
+       "measure": "Space in front of the face",
+       "fixed": "Headroom, scale and facing direction"
+      },
+      "sources": [
+       {
+        "title": "Creating better videos starts with the basics",
+        "publisher": "University of Arizona UCATT",
+        "url": "https://ucatt.arizona.edu/news/creating-better-videos-starts-basics",
+        "accessed": "2026-12-21"
+       }
+      ]
+     },
+     {
+      "id": "negative-space",
+      "name": "Negative space",
+      "aliases": [],
+      "short": "The area around and between the main shapes in an image.",
+      "everyday": [
+       "lots of empty space",
+       "empty area around the subject",
+       "simple picture with room for text"
+      ],
+      "glance": "The calm, empty area around the subject.",
+      "words": {
+       "text": "{scene} with a lot of negative space: the subject is small and takes up less than a quarter of the frame, and the area around it is calm and nearly empty, such as plain sky, wall or water. Do not add birds, text or other objects there.",
+       "choices": {
+        "scene": [
+         "A small red boat on still water",
+         "A lighthouse on a cliff",
+         "A cat asleep on a chair",
+         "[Your scene]"
+        ]
+       }
+      },
+      "detail": "Take away the clutter and look at the open shape that is left. Less detail around a small subject can give it more emphasis.",
+      "note": "Negative space can contain color, texture or detail. A wide shot can still be crowded.",
+      "related": [
+       "leading-lines",
+       "wide-shot",
+       "rule-of-thirds"
+      ],
+      "attributes": {
+       "cue": "Shapes left around the subject",
+       "change": "Clutter around the boat"
+      },
+      "sources": [
+       {
+        "title": "Place the Subject Off Center · Negative Space",
+        "publisher": "Adobe Lightroom Academy",
+        "url": "https://lightroom.adobe.com/academy/principles/composition/off-center",
+        "accessed": "2026-12-21"
+       }
+      ]
+     },
+     {
+      "id": "leading-lines",
+      "name": "Leading lines",
+      "aliases": [],
+      "short": "Edges or alignments that can guide attention through a picture.",
+      "everyday": [
+       "a path that points to the subject",
+       "lines that pull you in",
+       "road leading into the distance"
+      ],
+      "glance": "Lines in the scene guide the eye to the subject.",
+      "words": {
+       "text": "{scene}, composed with leading lines: {line} starts at the bottom edge of the frame and runs toward the main subject, so the eye follows it there. Do not let the line lead away from the subject.",
+       "choices": {
+        "scene": [
+         "A small house on a hill",
+         "A lighthouse on a cliff",
+         "A woman standing far away",
+         "[Your subject]"
+        ],
+        "line": [
+         "a road",
+         "a fence",
+         "a row of street lamps",
+         "a railway track",
+         "[the line]"
+        ]
+       }
+      },
+      "detail": "Follow the edges of the road from the bottom of the frame. They end at the house, so the eye can end there too.",
+      "note": "A gesture can also point toward a subject. Lines need not converge, and viewers can follow different cues.",
+      "related": [
+       "negative-space",
+       "wide-shot"
+      ],
+      "attributes": {
+       "cue": "Direction of the road and fence",
+       "fixed": "House, horizon and start of the road"
+      },
+      "sources": [
+       {
+        "title": "The basics of photography composition",
+        "publisher": "Adobe",
+        "url": "https://www.adobe.com/creativecloud/photography/discover/photo-composition.html",
+        "accessed": "2026-12-21"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "depth",
+    "title": "Depth",
+    "question": "How does a flat picture show distance?",
+    "concepts": [
+     {
+      "id": "relative-size",
+      "name": "Relative size",
+      "aliases": [],
+      "short": "Uses apparent size as a possible cue to depth.",
+      "everyday": [
+       "far things look smaller",
+       "showing how far away something is",
+       "smaller because it is farther away"
+      ],
+      "glance": "Same kind of thing, drawn smaller, looks farther away.",
+      "words": {
+       "text": "A picture that uses relative size to show depth: a row of {things} of the same real size, the nearest one large in the frame and each next one clearly smaller, so the small ones look farther away. Keep the shapes the same.",
+       "choices": {
+        "things": [
+         "street lamps",
+         "trees",
+         "fishing boats",
+         "people in raincoats",
+         "[the things]"
+        ]
+       }
+      },
+      "detail": "When several objects are known or assumed to be the same size, the smaller ones in the frame may appear farther away.",
+      "note": "A smaller image does not prove greater distance. Actual size and camera framing can differ.",
+      "related": [
+       "wide-shot",
+       "full-shot"
+      ],
+      "attributes": {
+       "comparison": "similar or same-sized objects",
+       "cue": "smaller projection may suggest greater distance"
+      },
+      "sources": [
+       {
+        "title": "Psychology, §5.3 Vision",
+        "publisher": "OpenStax",
+        "url": "https://openstax.org/books/psychology/pages/5-3-vision",
+        "accessed": "2026-12-21"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "lighting",
+    "title": "Lighting",
+    "question": "What kind of light falls on the scene?",
+    "comparison": "Compare the shadow edges on her face and the light around her hair.",
+    "concepts": [
+     {
+      "id": "soft-daylight",
+      "name": "Soft daylight",
+      "aliases": [],
+      "short": "Creates gentle transitions between light and shadow.",
+      "everyday": [
+       "light on a cloudy day",
+       "no hard shadows",
+       "soft even light",
+       "overcast sky"
+      ],
+      "words": {
+       "text": "{scene} in soft daylight, like light through thin cloud: shadows have blurry edges and light changes slowly into shade. No hard shadow lines and no strong sun spots.",
+       "choices": {
+        "scene": [
+         "A woman in a yellow raincoat on a coastal path",
+         "A lighthouse on a cliff",
+         "A busy street market",
+         "A cat asleep on a chair",
+         "[Your scene]"
+        ]
+       }
+      },
+      "detail": "Look for gradual changes across the cheeks. Clouds or a diffuser can spread daylight over a larger apparent area.",
+      "note": "Soft shadows can still be dark. Look at the edge of the shadow to judge softness.",
+      "related": [
+       "golden-hour",
+       "backlighting",
+       "side-lighting"
+      ],
+      "phrase": "soft daylight with gradual transitions into shadow"
+     },
+     {
+      "id": "golden-hour",
+      "name": "Golden hour",
+      "aliases": [],
+      "short": "Brings warm, low sunlight near sunrise or sunset.",
+      "everyday": [
+       "warm light at sunset",
+       "orange evening sun",
+       "warm glow late in the day"
+      ],
+      "words": {
+       "text": "{scene} in golden hour light: the sun is low, close to sunrise or sunset, so the light is warm and amber, comes from the side and makes long shadows. Do not use a midday sun.",
+       "choices": {
+        "scene": [
+         "A woman in a yellow raincoat on a coastal path",
+         "A lighthouse on a cliff",
+         "A busy street market",
+         "A cat asleep on a chair",
+         "[Your scene]"
+        ]
+       }
+      },
+      "detail": "Notice the amber light on the face and the warm grass. The duration of these conditions varies with season and location.",
+      "note": "A warm appearance alone cannot confirm when a picture was taken.",
+      "related": [
+       "backlighting",
+       "soft-daylight"
+      ],
+      "phrase": "golden hour light with warm, low sunlight"
+     },
+     {
+      "id": "backlighting",
+      "name": "Backlighting",
+      "aliases": [],
+      "short": "Places a light behind the subject as seen by the camera.",
+      "everyday": [
+       "light coming from behind",
+       "sun behind the person",
+       "dark silhouette against the sun",
+       "bright outline around the hair"
+      ],
+      "words": {
+       "text": "{who} {place} with backlighting: the main light is behind the subject and shines toward the camera, so a bright outline runs along the hair and shoulders. {face}",
+       "choices": {
+        "who": [
+         "A woman in a yellow raincoat",
+         "A man with a backpack",
+         "An old fisherman",
+         "A child holding a balloon",
+         "[The person]"
+        ],
+        "place": [
+         "on a coastal path",
+         "in a busy street market",
+         "in a quiet kitchen",
+         "at a train station",
+         "[the place]"
+        ],
+        "face": [
+         "Add a little light in front so the face still shows.",
+         "Leave the front dark, as a silhouette.",
+         "[Say how much of the face to show.]"
+        ]
+       }
+      },
+      "detail": "Look for the bright outline around the hair. Adding reflected light in front can bring back facial detail.",
+      "note": "Backlighting can occur during golden hour. It can also work without a silhouette.",
+      "related": [
+       "golden-hour",
+       "soft-daylight",
+       "side-lighting"
+      ],
+      "phrase": "backlighting with a bright rim around her silhouette"
+     },
+     {
+      "id": "side-lighting",
+      "name": "Side lighting",
+      "aliases": [],
+      "short": "Lights a subject from one side as seen by the camera.",
+      "everyday": [
+       "light from one side",
+       "half of the face is dark",
+       "one side bright and the other side in shadow"
+      ],
+      "words": {
+       "text": "A portrait of {who} with side lighting: the main light comes from the {side} as seen by the camera, so that side of the face is bright and the other side falls into shade. Do not light the face from the front.",
+       "choices": {
+        "who": [
+         "a man in a green sweater",
+         "a woman in a yellow raincoat",
+         "an old fisherman",
+         "[the person]"
+        ],
+        "side": [
+         "left",
+         "right",
+         "[left or right]"
+        ]
+       }
+      },
+      "detail": "A key light from the side makes one side of a form brighter and the other more shaded. Compare its direction while keeping fill and intensity fixed.",
+      "note": "Side lighting describes direction. It does not guarantee a split portrait or soft shadows.",
+      "related": [
+       "backlighting",
+       "soft-daylight"
+      ],
+      "attributes": {
+       "direction": "left or right of the subject, as viewed by the camera",
+       "cue": "uneven light across the form"
+      },
+      "sources": [
+       {
+        "title": "How to use lighting for portrait photography",
+        "publisher": "Adobe",
+        "url": "https://www.adobe.com/creativecloud/photography/discover/portrait-lighting.html",
+        "accessed": "2026-12-21"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "rendering-style",
+    "title": "Rendering style",
+    "question": "What does the picture look like it is made of?",
+    "comparison": "Follow the edges of the jacket and the way the sky is built up.",
+    "concepts": [
+     {
+      "id": "photorealism",
+      "name": "Photorealism",
+      "aliases": [],
+      "short": "Makes an image look like a photograph.",
+      "everyday": [
+       "looks like a real photo",
+       "realistic, like a camera took it"
+      ],
+      "words": {
+       "text": "{scene} in a photorealistic style: it should look like a photograph, with natural surface texture, believable shadows and small imperfections. No drawn outlines, no brush strokes and no smooth plastic look.",
+       "choices": {
+        "scene": [
+         "A woman in a yellow raincoat on a coastal path",
+         "A lighthouse on a cliff",
+         "A busy street market",
+         "A cat asleep on a chair",
+         "[Your scene]"
+        ]
+       }
+      },
+      "detail": "Fabric texture, skin detail and believable shadows help the scene feel photographic. Here the term describes appearance.",
+      "note": "The image could be painted or generated. Photorealism can also name an art movement.",
+      "related": [
+       "watercolor",
+       "low-poly-3d"
+      ],
+      "phrase": "photorealism with natural skin and fabric textures"
+     },
+     {
+      "id": "watercolor",
+      "name": "Watercolor",
+      "aliases": [],
+      "short": "Uses flowing washes of pigment and water.",
+      "everyday": [
+       "looks painted with water",
+       "soft painted look",
+       "paint that bleeds and runs"
+      ],
+      "words": {
+       "text": "{scene} as a watercolor painting: flowing, see-through washes of color, soft bleeding edges in the sky and a few sharper edges on the subject. No hard black outlines and no photo texture.",
+       "choices": {
+        "scene": [
+         "A woman in a yellow raincoat on a coastal path",
+         "A lighthouse on a cliff",
+         "A busy street market",
+         "A cat asleep on a chair",
+         "[Your scene]"
+        ]
+       }
+      },
+      "detail": "Look at the sky wash and sharper coat edges. Wet paper can let color spread while dry paper allows precision.",
+      "note": "This example imitates watercolor digitally. A real watercolor can also be photorealistic.",
+      "related": [
+       "photorealism",
+       "pixel-art"
+      ],
+      "phrase": "watercolor with flowing washes and delicate edges"
+     },
+     {
+      "id": "pixel-art",
+      "name": "Pixel art",
+      "aliases": [],
+      "short": "Builds shapes with deliberately placed pixels.",
+      "everyday": [
+       "old video game look",
+       "made of little squares",
+       "retro 8-bit graphics",
+       "blocky squares"
+      ],
+      "words": {
+       "text": "{scene} as pixel art: a small picture of about 128 by 80 pixels, scaled up with crisp square pixels, about 16 colors and a clear silhouette. No blur, no smooth gradients and no half pixels.",
+       "choices": {
+        "scene": [
+         "A woman in a yellow raincoat on a coastal path",
+         "A lighthouse on a cliff",
+         "A busy street market",
+         "A cat asleep on a chair",
+         "[Your scene]"
+        ]
+       }
+      },
+      "detail": "Look at the steps along the jacket and the grouped blocks of color in the hair. These shapes keep the silhouette readable.",
+      "note": "Ordinary resizing can also look blocky. This illustration imitates the style.",
+      "related": [
+       "low-poly-3d",
+       "watercolor"
+      ],
+      "phrase": "pixel art with a limited palette and crisp stepped edges"
+     },
+     {
+      "id": "low-poly-3d",
+      "name": "Low-poly 3D",
+      "aliases": [],
+      "short": "Uses relatively few polygon faces to build forms.",
+      "everyday": [
+       "3D made of flat triangles",
+       "simple blocky 3D shapes",
+       "like folded paper shapes"
+      ],
+      "words": {
+       "text": "{scene} as low-poly 3D: every form is built from a few large flat faces with visible angles, one flat shade for each face and a simple background. No smooth surfaces and no fine texture.",
+       "choices": {
+        "scene": [
+         "A woman in a yellow raincoat on a coastal path",
+         "A lighthouse on a cliff",
+         "A busy street market",
+         "A cat asleep on a chair",
+         "[Your scene]"
+        ]
+       }
+      },
+      "detail": "Look for the broad angular planes on the shoulders and face. Flat shading makes them easy to see.",
+      "note": "Smooth shading can hide those planes. This simulated look cannot prove a mesh or polygon count.",
+      "related": [
+       "pixel-art",
+       "photorealism"
+      ],
+      "phrase": "low-poly 3D with angular forms and flat shading"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ui-ux",
+  "title": "UI/UX",
+  "lead": "Describe a screen: what people see, what they can do and how it answers them.",
+  "media": "The moving pictures are original drawings. They show parts of a screen and two WCAG criteria.",
+  "planned": [
+   {
+    "title": "Layout",
+    "question": "Where does each thing go on the screen?"
+   },
+   {
+    "title": "Actions",
+    "question": "What do people press to make something happen?"
+   },
+   {
+    "title": "Entry",
+    "question": "Where do people type or set a value?"
+   }
+  ],
+  "groups": [
+   {
+    "id": "overlays",
+    "title": "Overlays",
+    "question": "What opens on top of the page?",
+    "concepts": [
+     {
+      "id": "modal-dialog",
+      "name": "Modal dialog",
+      "aliases": [
+       "modal",
+       "modal window"
+      ],
+      "short": "A window on top of the page that blocks everything behind it until you answer or close it.",
+      "everyday": [
+       "a box in the middle that makes me answer before I can go on",
+       "the page goes dim and I cannot click anything behind",
+       "an are you sure window that stops everything",
+       "a popup that covers the page",
+       "a pop up in the middle of the screen with buttons like OK and Cancel"
+      ],
+      "glance": "Makes you answer before you can use the page.",
+      "words": {
+       "text": "Use a modal dialog (also called a modal) for {task}: a box in the middle fades in over a dimmed page in about 200 ms, nothing behind it works until it is answered or closed, keyboard focus moves into it and stays there, and Escape closes it. Keep it for things that need attention now, never for extras such as newsletter sign-ups, and if reduced motion is on, show it without the fade.",
+       "choices": {
+        "task": [
+         "confirming a delete",
+         "asking for details needed to continue",
+         "confirming I want to leave without saving",
+         "[what needs an answer]"
+        ]
+       }
+      },
+      "detail": "Use it for something that needs attention now, such as confirming a delete or asking for information needed to continue. Keyboard focus moves into it and stays there until it closes, and Escape closes it.",
+      "note": "Not every dialog is modal. A nonmodal dialog leaves the page usable. A modal one interrupts, so avoid it for extras such as newsletter sign-ups.",
+      "related": [],
+      "links": [
+       {
+        "type": "confused-with",
+        "to": "drawer",
+        "why": "A modal dialog is named for what it does: it blocks the page until you close it. A drawer is named for where it sits, along one edge, and it may or may not block the page."
+       },
+       {
+        "type": "confused-with",
+        "to": "popover",
+        "why": "A modal dialog locks the rest of the page. A popover is a small box attached to a control, and it usually closes when you click elsewhere."
+       }
+      ],
+      "attributes": {
+       "blocks the page": "Yes"
+      },
+      "sources": [
+       {
+        "title": "ARIA Authoring Practices: Dialog (Modal) pattern",
+        "publisher": "W3C",
+        "url": "https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/",
+        "accessed": "2026-12-25"
+       },
+       {
+        "title": "Modal and Nonmodal Dialogs",
+        "publisher": "Nielsen Norman Group",
+        "url": "https://www.nngroup.com/articles/modal-nonmodal-dialog/",
+        "accessed": "2026-12-25"
+       },
+       {
+        "title": "Component Gallery: Modal, other names",
+        "publisher": "Component Gallery",
+        "url": "https://component.gallery/components/modal/",
+        "accessed": "2026-12-25"
+       }
+      ]
+     },
+     {
+      "id": "drawer",
+      "name": "Drawer",
+      "aliases": [
+       "side sheet"
+      ],
+      "short": "A panel attached to an edge of the screen that slides into view to hold extra content or actions.",
+      "everyday": [
+       "a panel that slides in from the side",
+       "a strip of options that glides out from the edge",
+       "a side panel that opens with filters or details and then tucks away",
+       "the menu hidden behind the three lines on my phone",
+       "tapping the hamburger icon makes a menu come out from the left"
+      ],
+      "glance": "A panel slides in from the edge of the screen.",
+      "words": {
+       "text": "Use a drawer (also called a side sheet) for {content}: it slides in from the left edge in about 300 ms over a dimmed page. While it is open, keyboard focus stays inside it. A click on the dimmed area or the Escape key closes it. If reduced motion is on, show it without sliding.",
+       "choices": {
+        "content": [
+         "the main menu",
+         "the filters",
+         "the details of an item",
+         "[what the panel holds]"
+        ]
+       }
+      },
+      "detail": "Use it for extra information or a smaller task while the main page stays as context, such as filters or item details. It can also hold the main menu of an app or a site, opened with a menu icon.",
+      "note": "It may or may not block the page. Material and Fluent describe both kinds, and one kind sits beside the content instead of covering it.",
+      "related": [],
+      "links": [
+       {
+        "type": "confused-with",
+        "to": "modal-dialog",
+        "why": "A drawer is a panel attached to one edge. A modal dialog is any dialog that blocks the page, often a box in the middle. A drawer that blocks the page behaves as a modal dialog too."
+       }
+      ],
+      "attributes": {
+       "blocks the page": "Depends on the kind",
+       "where it sits": "Along one edge"
+      },
+      "sources": [
+       {
+        "title": "Fluent 2: Drawer usage",
+        "publisher": "Microsoft",
+        "url": "https://fluent2.microsoft.design/components/web/react/core/drawer/usage",
+        "accessed": "2026-12-25"
+       },
+       {
+        "title": "Material Components for Android: Side sheets",
+        "publisher": "Google",
+        "url": "https://raw.githubusercontent.com/material-components/material-components-android/master/docs/components/SideSheet.md",
+        "accessed": "2026-12-25"
+       },
+       {
+        "title": "Component Gallery: Drawer, other names",
+        "publisher": "Component Gallery",
+        "url": "https://component.gallery/components/drawer/",
+        "accessed": "2026-12-25"
+       },
+       {
+        "title": "Android Developers: Navigation drawer",
+        "publisher": "Android Developers",
+        "url": "https://developer.android.com/develop/ui/compose/components/drawer",
+        "accessed": "2026-12-25"
+       }
+      ]
+     },
+     {
+      "id": "popover",
+      "name": "Popover",
+      "aliases": [],
+      "short": "A small floating box attached to a control, opened on request, that can hold content and controls while the page stays usable.",
+      "everyday": [
+       "a little bubble with buttons that opens when I click something",
+       "a small floating card pointing at what I pressed",
+       "a mini window that goes away when I click somewhere else",
+       "a small popup attached to a button"
+      ],
+      "glance": "A small box that opens from the button you press.",
+      "words": {
+       "text": "Use a popover (a small floating box attached to a control) for {content}: on click or tap it grows open next to its button in about 200 ms, leaves the page bright and usable, and closes on Escape or a click outside. Do not use it for warnings, because people can close it by accident, and if reduced motion is on, show it without growing.",
+       "choices": {
+        "content": [
+         "share options",
+         "a few settings",
+         "extra details with one action",
+         "[what the box holds]"
+        ]
+       }
+      },
+      "detail": "Use it for a small amount of information or a few related actions near the thing that opened it. It usually closes when you click or tap outside it.",
+      "note": "People can close it by accident and lose sight of it, so Apple advises against using it for warnings. Some products call other overlays a popover or popup.",
+      "related": [],
+      "links": [
+       {
+        "type": "confused-with",
+        "to": "tooltip",
+        "why": "A popover usually opens when you click or tap, and it can hold buttons and fields. A tooltip appears on hover or focus and only describes something."
+       },
+       {
+        "type": "confused-with",
+        "to": "modal-dialog",
+        "why": "A popover leaves the page usable and usually closes when you click outside it. A modal dialog makes you deal with it first."
+       }
+      ],
+      "attributes": {
+       "blocks the page": "No",
+       "usual trigger": "Click or tap"
+      },
+      "sources": [
+       {
+        "title": "Human Interface Guidelines: Popovers",
+        "publisher": "Apple",
+        "url": "https://developer.apple.com/design/human-interface-guidelines/popovers",
+        "accessed": "2026-12-25"
+       },
+       {
+        "title": "Popover API",
+        "publisher": "MDN",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/Popover_API",
+        "accessed": "2026-12-25"
+       }
+      ]
+     },
+     {
+      "id": "tooltip",
+      "name": "Tooltip",
+      "aliases": [],
+      "short": "A short text that appears when you point at or keyboard-focus a control, to describe it.",
+      "everyday": [
+       "the tiny label that shows when I rest the mouse on an icon",
+       "a hint that appears while I hover and vanishes when I move away",
+       "small words that tell me what a symbol button does",
+       "a small help bubble when I point at the question mark"
+      ],
+      "glance": "Rest on an icon and its name appears.",
+      "words": {
+       "text": "Add a tooltip (a short hover hint) to {target}: it appears after the pointer rests for about half a second or when the control gets keyboard focus, fades in over 150 ms, stays while you point at it, and goes when you move away or press Escape. Never put information needed for a task only in it, since touch screens have no hover, and if reduced motion is on, show it without movement.",
+       "choices": {
+        "target": [
+         "each icon button",
+         "the toolbar icons",
+         "a button that shows only a symbol",
+         "[the control]"
+        ]
+       }
+      },
+      "detail": "Use it for short extra help, such as naming an icon button. The text takes no focus and has nothing to press. People must be able to dismiss it, move the pointer onto it and keep reading it.",
+      "note": "Never put information needed for a task only in a tooltip. Touch screens have no hover, so many people will not see it. The W3C tooltip pattern is still a work in progress.",
+      "related": [],
+      "links": [
+       {
+        "type": "confused-with",
+        "to": "popover",
+        "why": "A tooltip is a short description that appears on hover or focus and holds nothing to press. A popover usually opens with a click or tap and can hold controls."
+       }
+      ],
+      "attributes": {
+       "blocks the page": "No",
+       "usual trigger": "Hover or keyboard focus",
+       "can hold buttons": "No"
+      },
+      "sources": [
+       {
+        "title": "ARIA Authoring Practices: Tooltip pattern",
+        "publisher": "W3C",
+        "url": "https://www.w3.org/WAI/ARIA/apg/patterns/tooltip/",
+        "accessed": "2026-12-25"
+       },
+       {
+        "title": "Tooltip Guidelines",
+        "publisher": "Nielsen Norman Group",
+        "url": "https://www.nngroup.com/articles/tooltip-guidelines/",
+        "accessed": "2026-12-25"
+       },
+       {
+        "title": "WCAG 2.2, 1.4.13 Content on Hover or Focus",
+        "publisher": "W3C",
+        "url": "https://www.w3.org/TR/WCAG22/#content-on-hover-or-focus",
+        "accessed": "2026-12-25"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "navigation",
+    "title": "Navigation",
+    "question": "How do people move between places?",
+    "concepts": [
+     {
+      "id": "tabs",
+      "name": "Tabs",
+      "aliases": [
+       "tabbed interface"
+      ],
+      "short": "A row of labels that switches between panels of content shown in the same place, one at a time.",
+      "everyday": [
+       "headings in a row where clicking one swaps what is underneath",
+       "folder-style labels that change the content without leaving the page",
+       "one area that shows different sections depending on which word I pick",
+       "switch between sections like overview and reviews without loading a new page"
+      ],
+      "glance": "Same spot, different content for each label.",
+      "words": {
+       "text": "Use tabs (a tabbed interface) to switch between {groups}: one tab is always selected, clicking another moves the marker in about 200 ms and swaps only the panel below, and arrow keys move between tabs. Do not use them for links to different pages or for content people need to compare, and if reduced motion is on, move the marker instantly.",
+       "choices": {
+        "groups": [
+         "details, reviews and photos",
+         "account, billing and privacy settings",
+         "a few views of the same item",
+         "[the related groups]"
+        ]
+       }
+      },
+      "detail": "Use them for a few related groups with short labels, where people need only one group at a time. One is always selected.",
+      "note": "Hidden panels are easy to miss and hard to compare. A bar that looks similar but opens different pages is site navigation and behaves differently.",
+      "related": [],
+      "links": [
+       {
+        "type": "confused-with",
+        "to": "breadcrumbs",
+        "why": "Tabs swap between sibling panels in the same place. Breadcrumbs are links back up to the pages above the current one."
+       },
+       {
+        "type": "confused-with",
+        "to": "pagination",
+        "why": "Tabs split content into different named groups. Pagination splits one long set of content into pages, often numbered."
+       }
+      ],
+      "attributes": {
+       "shows": "One panel at a time"
+      },
+      "sources": [
+       {
+        "title": "ARIA Authoring Practices: Tabs pattern",
+        "publisher": "W3C",
+        "url": "https://www.w3.org/WAI/ARIA/apg/patterns/tabs/",
+        "accessed": "2026-12-25"
+       },
+       {
+        "title": "Tabs, Used Right",
+        "publisher": "Nielsen Norman Group",
+        "url": "https://www.nngroup.com/articles/tabs-used-right/",
+        "accessed": "2026-12-25"
+       },
+       {
+        "title": "Tabs component",
+        "publisher": "GOV.UK Design System",
+        "url": "https://design-system.service.gov.uk/components/tabs/",
+        "accessed": "2026-12-25"
+       },
+       {
+        "title": "Component Gallery: Tabs, other names",
+        "publisher": "Component Gallery",
+        "url": "https://component.gallery/components/tabs/",
+        "accessed": "2026-12-25"
+       }
+      ]
+     },
+     {
+      "id": "breadcrumbs",
+      "name": "Breadcrumbs",
+      "aliases": [
+       "breadcrumb trail"
+      ],
+      "short": "A line of links showing the levels above the current page, so you can go back up.",
+      "everyday": [
+       "the little path at the top like Home then Shoes then Boots",
+       "links with arrows between them showing where I am in the site",
+       "a way to jump up one or two levels from a deep page"
+      ],
+      "glance": "A trail of links back up to the levels above.",
+      "words": {
+       "text": "Add breadcrumbs (a breadcrumb trail) to {place}: a line such as Home, Shoes, Boots at the top, where each higher level is a link and the last item is the current page, marked so screen readers announce it. Show where the page sits in the site, not the pages visited or the steps of a form.",
+       "choices": {
+        "place": [
+         "my shop category pages",
+         "my documentation site",
+         "a site with several levels",
+         "[the pages]"
+        ]
+       }
+      },
+      "detail": "Use them on sites with several levels, so people can see where they are and move up, even if they arrived from a search engine.",
+      "note": "They show the structure of the site, not the pages you visited. They add little on flat sites and should not show progress through a form.",
+      "related": [],
+      "links": [
+       {
+        "type": "confused-with",
+        "to": "tabs",
+        "why": "Breadcrumbs show where a page sits among levels and link upward. Tabs are a row of choices at one level that swap the content below."
+       }
+      ],
+      "attributes": {
+       "shows": "Place in the hierarchy"
+      },
+      "sources": [
+       {
+        "title": "ARIA Authoring Practices: Breadcrumb pattern",
+        "publisher": "W3C",
+        "url": "https://www.w3.org/WAI/ARIA/apg/patterns/breadcrumb/",
+        "accessed": "2026-12-25"
+       },
+       {
+        "title": "Breadcrumbs guidelines",
+        "publisher": "Nielsen Norman Group",
+        "url": "https://www.nngroup.com/articles/breadcrumbs/",
+        "accessed": "2026-12-25"
+       },
+       {
+        "title": "Breadcrumbs component",
+        "publisher": "GOV.UK Design System",
+        "url": "https://design-system.service.gov.uk/components/breadcrumbs/",
+        "accessed": "2026-12-25"
+       },
+       {
+        "title": "Component Gallery: Breadcrumbs, other names",
+        "publisher": "Component Gallery",
+        "url": "https://component.gallery/components/breadcrumbs/",
+        "accessed": "2026-12-25"
+       }
+      ]
+     },
+     {
+      "id": "pagination",
+      "name": "Pagination",
+      "aliases": [
+       "pager"
+      ],
+      "short": "Controls that split a long set of content into separate pages and move between them.",
+      "everyday": [
+       "numbers at the bottom to see more results",
+       "previous and next buttons under a long list",
+       "the list is cut into chunks and I click 2 for more"
+      ],
+      "glance": "Splits a long list into numbered pages.",
+      "words": {
+       "text": "Add pagination (a pager) to {list}, showing {count} items per page: previous and next arrows and page numbers sit under the list, the current page is clearly marked and announced to screen readers, and any slide of the new items takes about 200 ms and is skipped when reduced motion is on. If everything fits on one page, show no page controls.",
+       "choices": {
+        "list": [
+         "my search results",
+         "my product list",
+         "a long table",
+         "[the long list]"
+        ],
+        "count": [
+         "10",
+         "20",
+         "50",
+         "[a number]"
+        ]
+       }
+      },
+      "detail": "Use it when showing everything at once would make the page slow and most people need only the first few pages, such as search results.",
+      "note": "Do not split content that works on one page. For steps in a form, use a continue button and a back link instead.",
+      "related": [],
+      "links": [
+       {
+        "type": "confused-with",
+        "to": "tabs",
+        "why": "Pagination moves through parts of one long set, often by number. Tabs switch between named panels about different groups of content."
+       }
+      ],
+      "attributes": {
+       "moves through": "One long set, page by page"
+      },
+      "sources": [
+       {
+        "title": "Pagination component",
+        "publisher": "GOV.UK Design System",
+        "url": "https://design-system.service.gov.uk/components/pagination/",
+        "accessed": "2026-12-25"
+       },
+       {
+        "title": "Pagination element",
+        "publisher": "Red Hat Design System",
+        "url": "https://ux.redhat.com/elements/pagination/",
+        "accessed": "2026-12-25"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "choices",
+    "title": "Choices",
+    "question": "How do people pick from options?",
+    "concepts": [
+     {
+      "id": "switch",
+      "name": "Switch",
+      "aliases": [
+       "toggle switch"
+      ],
+      "short": "An on or off control whose change takes effect at once, without a save button.",
+      "everyday": [
+       "a little slider I flip to turn a setting on or off",
+       "the pill shape with a dot that slides left and right",
+       "a control I flip like the one for the lights in a room"
+      ],
+      "glance": "Flip it and the setting changes at once.",
+      "words": {
+       "text": "Use a switch (also called a toggle switch) for {setting}: the knob slides across in about 200 ms and the change applies at once, with no Save button. Show on and off by more than color, let the Space key flip it, and tell screen readers whether it is on. If reduced motion is on, skip the slide.",
+       "choices": {
+        "setting": [
+         "dark mode",
+         "notifications",
+         "auto-save",
+         "[the on or off setting]"
+        ]
+       }
+      },
+      "detail": "Use it for a setting with two opposite states that applies immediately. Keep its label the same in both states.",
+      "note": "If the change waits for a save or submit button, use a checkbox. A checkbox can also show a partly checked state, which a switch cannot.",
+      "related": [],
+      "attributes": {
+       "takes effect": "At once",
+       "states": "On or off"
+      },
+      "sources": [
+       {
+        "title": "ARIA Authoring Practices: Switch pattern",
+        "publisher": "W3C",
+        "url": "https://www.w3.org/WAI/ARIA/apg/patterns/switch/",
+        "accessed": "2026-12-25"
+       },
+       {
+        "title": "Toggle Switch Guidelines",
+        "publisher": "Nielsen Norman Group",
+        "url": "https://www.nngroup.com/articles/toggle-switch-guidelines/",
+        "accessed": "2026-12-25"
+       },
+       {
+        "title": "Component Gallery: Toggle, other names",
+        "publisher": "Component Gallery",
+        "url": "https://component.gallery/components/toggle/",
+        "accessed": "2026-12-25"
+       }
+      ]
+     },
+     {
+      "id": "combobox",
+      "name": "Combobox",
+      "aliases": [
+       "combo box"
+      ],
+      "short": "A field joined to a pop-up list of choices, where you can usually type to narrow the list.",
+      "everyday": [
+       "a box where I type a few letters and matching options show up",
+       "a dropdown that I can also write in",
+       "start typing a country and pick it from the suggestions",
+       "a field with autocomplete suggestions under it"
+      ],
+      "glance": "Type a few letters and the list gets shorter.",
+      "words": {
+       "text": "Use a combobox (a combo box) for {field}: clicking the field opens a list below it, each typed letter narrows the list at once, rows fold away in about 200 ms, and arrow keys, Enter and Escape move, pick and close, with screen readers told what is highlighted. Say whether people may enter their own text or only pick from the list, and if reduced motion is on, update the list without animation.",
+       "choices": {
+        "field": [
+         "choosing a country",
+         "picking a person to assign",
+         "finding a city",
+         "[the long list]"
+        ]
+       }
+      },
+      "detail": "Use it when a list is long enough that typing is faster than scrolling. Some versions accept your own text and others accept only listed choices.",
+      "note": "The W3C also uses this name for a version you cannot type in, which works much like a plain select. Some design systems say autocomplete, which names the suggesting behaviour and is not always the same thing.",
+      "related": [],
+      "attributes": {
+       "typing": "Usually allowed"
+      },
+      "sources": [
+       {
+        "title": "ARIA Authoring Practices: Combobox pattern",
+        "publisher": "W3C",
+        "url": "https://www.w3.org/WAI/ARIA/apg/patterns/combobox/",
+        "accessed": "2026-12-25"
+       },
+       {
+        "title": "Dropdowns: Design Guidelines",
+        "publisher": "Nielsen Norman Group",
+        "url": "https://www.nngroup.com/articles/drop-down-menus/",
+        "accessed": "2026-12-25"
+       },
+       {
+        "title": "Component Gallery: Combobox, other names",
+        "publisher": "Component Gallery",
+        "url": "https://component.gallery/components/combobox/",
+        "accessed": "2026-12-25"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "feedback",
+    "title": "Feedback",
+    "question": "How does the screen show what just happened?",
+    "concepts": [
+     {
+      "id": "toast",
+      "name": "Toast",
+      "aliases": [
+       "snackbar"
+      ],
+      "short": "A brief message that appears over the screen to report what happened, without taking focus, and then usually goes away by itself.",
+      "everyday": [
+       "the little message that pops up and disappears",
+       "a small note at the bottom saying it was saved",
+       "a strip that says message sent with an undo button and then fades",
+       "a popup notice at the bottom that goes away on its own"
+      ],
+      "glance": "A short note pops up, then leaves by itself.",
+      "words": {
+       "text": "Show a toast (also called a snackbar) after {action}: a short note slides up near the bottom in 300 ms, stays about 3 seconds and leaves by itself, never takes keyboard focus, and is announced by screen readers. Do not use it for anything people must not miss, let one with a button such as Undo stay until closed, and if reduced motion is on, show and hide it without sliding.",
+       "choices": {
+        "action": [
+         "I save something",
+         "I send a message",
+         "I archive an item",
+         "[the action]"
+        ]
+       }
+      },
+      "detail": "Use it only for low-risk news that people can miss or find elsewhere. Screen readers should be told about it without moving focus.",
+      "note": "A message that vanishes can be missed. If it holds the only copy of information, WCAG timing rules apply, and GitHub advises against toasts. Many design systems use toast and snackbar for the same part. Android keeps them apart, and there only the snackbar can offer an action such as undo. A message with an action needs a way to stay until the person closes it.",
+      "related": [],
+      "links": [
+       {
+        "type": "confused-with",
+        "to": "inline-validation",
+        "why": "A toast is a brief message about something that happened, placed apart from any one field and often gone after a few seconds. An error about a field belongs beside that field and stays until fixed."
+       }
+      ],
+      "attributes": {
+       "blocks the page": "No",
+       "stays": "Usually a few seconds"
+      },
+      "sources": [
+       {
+        "title": "Toasts overview",
+        "publisher": "Android Developers",
+        "url": "https://developer.android.com/guide/topics/ui/notifiers/toasts",
+        "accessed": "2026-12-25"
+       },
+       {
+        "title": "Snackbar",
+        "publisher": "Android Developers",
+        "url": "https://developer.android.com/develop/ui/compose/components/snackbar",
+        "accessed": "2026-12-25"
+       },
+       {
+        "title": "WCAG 2.2, 4.1.3 Status Messages",
+        "publisher": "W3C",
+        "url": "https://www.w3.org/TR/WCAG22/#status-messages",
+        "accessed": "2026-12-25"
+       },
+       {
+        "title": "Understanding SC 2.2.1 Timing Adjustable",
+        "publisher": "W3C",
+        "url": "https://www.w3.org/WAI/WCAG22/Understanding/timing-adjustable.html",
+        "accessed": "2026-12-25"
+       },
+       {
+        "title": "Accessibility: Toasts",
+        "publisher": "GitHub Primer",
+        "url": "https://primer.style/accessibility/toasts/",
+        "accessed": "2026-12-25"
+       },
+       {
+        "title": "Component Gallery: Toast, other names",
+        "publisher": "Component Gallery",
+        "url": "https://component.gallery/components/toast/",
+        "accessed": "2026-12-25"
+       }
+      ]
+     },
+     {
+      "id": "skeleton-screen",
+      "name": "Skeleton screen",
+      "aliases": [
+       "skeleton loader"
+      ],
+      "short": "Plain placeholder shapes laid out like the coming content, shown while a page or section loads.",
+      "everyday": [
+       "gray boxes where the text and pictures will be",
+       "a faded outline of the page before it fills in",
+       "blank shimmering bars while things load"
+      ],
+      "glance": "Gray shapes hold the places until content arrives.",
+      "words": {
+       "text": "While {content} loads, show a skeleton screen (skeleton loader): gray shapes laid out exactly like the coming content. When the content is ready, it takes the place of the shapes with a short fade of about 250 ms. If reduced motion is on, use no shimmer and no fade. A skeleton does not make loading faster, and for waits over about 10 seconds show real progress instead.",
+       "choices": {
+        "content": [
+         "my inbox page",
+         "my dashboard",
+         "a page of product cards",
+         "[the page or area]"
+        ]
+       }
+      },
+      "detail": "Use it when a whole page or a content area takes a short while to load. For waits over about 10 seconds, show progress instead.",
+      "note": "It does not make loading faster. Small studies disagree on whether it even feels faster, and one industry test found that it felt slower than a spinner.",
+      "related": [],
+      "attributes": {
+       "shows": "Layout of what is coming"
+      },
+      "sources": [
+       {
+        "title": "Skeleton Screens 101",
+        "publisher": "Nielsen Norman Group",
+        "url": "https://www.nngroup.com/articles/skeleton-screens/",
+        "accessed": "2026-12-25"
+       },
+       {
+        "title": "A Bone to Pick with Skeleton Screens",
+        "publisher": "Viget",
+        "url": "https://www.viget.com/articles/a-bone-to-pick-with-skeleton-screens/",
+        "accessed": "2026-12-25"
+       },
+       {
+        "title": "Skeleton screens vs spinners, review of studies",
+        "publisher": "Lunchbox Hands",
+        "url": "https://lunchboxhands.com/blog/skeleton-screens-vs-spinners/",
+        "accessed": "2026-12-25"
+       },
+       {
+        "title": "Component Gallery: Skeleton, other names",
+        "publisher": "Component Gallery",
+        "url": "https://component.gallery/components/skeleton/",
+        "accessed": "2026-12-25"
+       }
+      ]
+     },
+     {
+      "id": "inline-validation",
+      "name": "Inline validation",
+      "aliases": [],
+      "short": "Checking a form field while the form is still being filled in and showing the result right beside that field.",
+      "everyday": [
+       "red words under a box as soon as I leave it",
+       "the form says a box is filled in wrong before I press send",
+       "a green tick next to a username that is free",
+       "a message by the box that says what I typed is too short"
+      ],
+      "glance": "The error shows right under the field.",
+      "words": {
+       "text": "Add inline validation to {field}: check it when the person leaves the field, and put a short message right under it that says how to fix the problem. Fade the message in over about 200 ms, or show it at once if reduced motion is on, link it to the field for screen readers, and clear it once fixed. Do not show errors while someone is still typing, and do not rely on red alone.",
+       "choices": {
+        "field": [
+         "the email field",
+         "the password field",
+         "the username field",
+         "[the form field]"
+        ]
+       }
+      },
+      "detail": "It lets people fix a problem where it is. Usually wait until they finish the field. A live check while typing can help when the rules are hard to guess.",
+      "note": "Errors shown too early annoy people. GOV.UK advises checking when people submit, unless research shows that earlier checks help. An error must be described in words, not only shown by color.",
+      "related": [],
+      "links": [
+       {
+        "type": "confused-with",
+        "to": "toast",
+        "why": "Inline validation puts the message next to the field that has the problem. A toast appears apart from the field and may vanish before the problem is fixed."
+       }
+      ],
+      "attributes": {
+       "where the message appears": "Beside the field"
+      },
+      "sources": [
+       {
+        "title": "Design guidelines for errors in forms",
+        "publisher": "Nielsen Norman Group",
+        "url": "https://www.nngroup.com/articles/errors-forms-design-guidelines/",
+        "accessed": "2026-12-25"
+       },
+       {
+        "title": "Validation pattern",
+        "publisher": "GOV.UK Design System",
+        "url": "https://design-system.service.gov.uk/patterns/validation/",
+        "accessed": "2026-12-25"
+       },
+       {
+        "title": "WCAG 2.2, 3.3.1 Error Identification",
+        "publisher": "W3C",
+        "url": "https://www.w3.org/TR/WCAG22/#error-identification",
+        "accessed": "2026-12-25"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "accessible-color",
+    "title": "Accessible color",
+    "question": "Can everyone read it and understand the colors?",
+    "concepts": [
+     {
+      "id": "text-contrast",
+      "name": "Text contrast",
+      "aliases": [],
+      "short": "How strongly text stands out from its background in relative luminance.",
+      "everyday": [
+       "text is hard to read",
+       "letters too light for the background",
+       "pale gray words on white",
+       "faint text"
+      ],
+      "glance": "Pale words are hard to read. Darken them.",
+      "words": {
+       "text": "Check the text contrast (contrast ratio) of {target}. Darken or lighten the text until ordinary text reaches at least 4.5:1 against its background, and large text at least 3:1, as WCAG 2.2 level AA asks. Do not stop there and call the page accessible, since a passing ratio covers only this one thing.",
+       "choices": {
+        "target": [
+         "the gray text on my page",
+         "the labels and hints in my form",
+         "the words on my buttons",
+         "[the text]"
+        ]
+       }
+      },
+      "detail": "WCAG 2.2 sets a minimum ratio of 4.5:1 for ordinary text and images of text at Level AA. For large text the minimum is 3:1.",
+      "note": "Incidental text, including text in inactive controls, and logotypes are exceptions. A passing ratio alone cannot establish accessibility.",
+      "related": [
+       "use-of-color"
+      ],
+      "attributes": {
+       "measure": "Text and background contrast ratio",
+       "threshold": "4.5:1 for ordinary text, 3:1 for large text"
+      },
+      "sources": [
+       {
+        "title": "Web Content Accessibility Guidelines (WCAG) 2.2, 1.4.3 Contrast (Minimum)",
+        "publisher": "W3C",
+        "url": "https://www.w3.org/TR/WCAG22/#contrast-minimum",
+        "accessed": "2026-12-21"
+       },
+       {
+        "title": "WebAIM: Contrast and Color Accessibility",
+        "publisher": "WebAIM",
+        "url": "https://webaim.org/articles/contrast/",
+        "accessed": "2026-12-21"
+       }
+      ]
+     },
+     {
+      "id": "use-of-color",
+      "name": "Use of color",
+      "aliases": [],
+      "short": "Color should not be the only visual cue that conveys information.",
+      "everyday": [
+       "only the color tells you the status",
+       "status shown by a colored dot",
+       "color-blind people cannot tell them apart",
+       "red and green only"
+      ],
+      "glance": "Color alone is not enough. Add words or shapes.",
+      "words": {
+       "text": "Check the use of color in {target}: wherever color alone carries the meaning, such as a red or green dot, add words, a pattern or a clearly different shape so it still reads without color (WCAG 1.4.1). Keep the color as extra help, and do not count a brighter shade as a fix.",
+       "choices": {
+        "target": [
+         "my status dots",
+         "my chart",
+         "my form errors",
+         "[the screen or part]"
+        ]
+       }
+      },
+      "detail": "Status dots, charts and form errors often rely on red and green alone. WCAG 2.2 requires a visual cue beyond color at Level A.",
+      "note": "Color can reinforce a message. Even a bright dot can leave its meaning unclear. Pair it with words, a pattern or a recognizable shape.",
+      "related": [
+       "text-contrast"
+      ],
+      "attributes": {
+       "principle": "Pair color with another visual means of conveying information",
+       "example": "Status dots with explicit text labels"
+      },
+      "sources": [
+       {
+        "title": "Web Content Accessibility Guidelines (WCAG) 2.2, 1.4.1 Use of Color",
+        "publisher": "W3C",
+        "url": "https://www.w3.org/TR/WCAG22/#use-of-color",
+        "accessed": "2026-12-21"
+       },
+       {
+        "title": "WebAIM: Contrast and Color Accessibility",
+        "publisher": "WebAIM",
+        "url": "https://webaim.org/articles/contrast/",
+        "accessed": "2026-12-21"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "game-development",
+  "title": "Game development",
+  "lead": "Describe a game: what the player does, sees and works toward.",
+  "planned": [
+   {
+    "title": "Mechanics",
+    "question": "What can the player do?"
+   },
+   {
+    "title": "View",
+    "question": "How does the player see the world?"
+   },
+   {
+    "title": "Progression",
+    "question": "What changes as the player continues?"
+   },
+   {
+    "title": "Game feel",
+    "question": "How does the game react to each action?"
+   }
+  ],
+  "groups": []
+ },
+ {
+  "id": "software-engineering",
+  "title": "Software engineering",
+  "lead": "Describe a system: its parts, its data and what happens when something fails.",
+  "planned": [
+   {
+    "title": "Structure",
+    "question": "How is the system divided into parts?"
+   },
+   {
+    "title": "Data",
+    "question": "What is stored, and where?"
+   },
+   {
+    "title": "Communication",
+    "question": "How do the parts talk to each other?"
+   },
+   {
+    "title": "Reliability",
+    "question": "What happens when a part fails?"
+   }
+  ],
+  "groups": []
+ },
+ {
+  "id": "business",
+  "title": "Business",
+  "lead": "Describe a decision: what it costs, who it serves and what you give up.",
+  "planned": [
+   {
+    "title": "Trade-offs",
+    "question": "What do you give up when you choose?"
+   },
+   {
+    "title": "Pricing",
+    "question": "How do people pay, and for what?"
+   },
+   {
+    "title": "Customers",
+    "question": "Who is it for, and why do they pick it?"
+   },
+   {
+    "title": "Money",
+    "question": "What comes in, what goes out and when?"
+   }
+  ],
+  "groups": []
+ },
+ {
+  "id": "reasoning",
+  "title": "Reasoning",
+  "lead": "Describe how you think: what you assume, what you know and what follows from it.",
+  "planned": [
+   {
+    "title": "Evidence",
+    "question": "How do you know it is true?"
+   },
+   {
+    "title": "Arguments",
+    "question": "Does the conclusion follow?"
+   },
+   {
+    "title": "Causes",
+    "question": "What made it happen?"
+   },
+   {
+    "title": "Bias",
+    "question": "What could mislead your judgment?"
+   }
+  ],
+  "groups": []
+ }
+]

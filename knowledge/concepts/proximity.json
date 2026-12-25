@@ -1,0 +1,62 @@
+{
+  "id": "proximity",
+  "name": "Proximity",
+  "aliases": [
+    "law of proximity",
+    "proximity principle"
+  ],
+  "glance": "Things that sit close look like they belong together.",
+  "meaning": "People see items that are near each other as one group.",
+  "words": {
+    "text": "Use proximity (also called the law of proximity) to tidy {what}: each label, caption or price must sit clearly closer to its own item than to any other. Change only the spacing first, keep the gaps consistent, and {first}. Spacing shows what belongs together but cannot repair unclear words, so tell me where the wording is still the problem.",
+    "choices": {
+      "what": [
+        "my sign-up form",
+        "my settings screen",
+        "my slide",
+        "[my layout]"
+      ],
+      "first": [
+        "show me before and after",
+        "list each gap you changed",
+        "[what to do first]"
+      ]
+    }
+  },
+  "everyday": [
+    "these look like they belong together",
+    "which box?",
+    "I typed in the wrong field",
+    "the caption seems to go with the other picture"
+  ],
+  "uses": [
+    {
+      "area": "behavior",
+      "category": "attention",
+      "place": 1,
+      "detail": "Compare the gap above a label with the gap below it.",
+      "note": "A long-standing rule of visual grouping. Color and borders can also group things."
+    }
+  ],
+  "links": [
+    {
+      "type": "confused-with",
+      "to": "isolation-effect",
+      "why": "Proximity makes close things look like one group. The isolation effect makes one different thing stand out from its group."
+    }
+  ],
+  "sources": [
+    {
+      "source": "nng-proximity",
+      "cited": "Principle of proximity and the form label example",
+      "accessed": "2026-12-25"
+    },
+    {
+      "source": "wikipedia-grouping",
+      "cited": "Law of proximity",
+      "accessed": "2026-12-25"
+    }
+  ],
+  "evidence": "Long-standing rule of perception",
+  "stage": "published"
+}

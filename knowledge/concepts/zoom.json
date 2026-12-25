@@ -1,0 +1,83 @@
+{
+  "id": "zoom",
+  "name": "Zoom",
+  "aliases": [
+    "zooming",
+    "zoom shot"
+  ],
+  "glance": "The lens magnifies. The camera stays still.",
+  "meaning": "The lens changes its focal length during a shot, so everything grows or shrinks alike while the camera stays put.",
+  "words": {
+    "text": "One continuous shot of about 3 seconds: {who} stands still {place}. Slow zoom in (a lens zoom) to 2 times: the camera does not move at all. The subject, the things close to the camera and the far background all grow by the same amount, and their size relations stay the same. Do not move the camera forward.",
+    "choices": {
+      "who": [
+        "a woman in a light coat",
+        "a man with a backpack",
+        "an old fisherman",
+        "a child holding a balloon",
+        "[the person or thing]"
+      ],
+      "place": [
+        "on a lamp-lit park path at dusk",
+        "on a quiet city street at night",
+        "on a forest trail in the morning",
+        "on a long station platform",
+        "[at the place]"
+      ]
+    }
+  },
+  "everyday": [
+    "make it bigger without moving closer",
+    "like pinching to enlarge on my phone",
+    "the lens magnifies the face",
+    "make it bigger"
+  ],
+  "uses": [
+    {
+      "area": "film",
+      "category": "lens",
+      "place": 3,
+      "detail": "Use it to tighten on a detail from a distance, or to widen from a detail to the whole scene.",
+      "note": "In everyday speech zoom often means any move closer. A camera that travels forward is a push-in.",
+      "attributes": {
+        "camera position": "Stays on one spot",
+        "lens": "Focal length changes"
+      }
+    }
+  ],
+  "links": [
+    {
+      "type": "confused-with",
+      "to": "push-in",
+      "why": "Both make the subject bigger. A push-in moves the camera, so near things grow much more than far things. A zoom only changes the lens, so everything grows alike."
+    },
+    {
+      "type": "confused-with",
+      "to": "pull-out",
+      "why": "Zooming out also shows more. A pull-out moves the camera back, so the size relations between near and far change. A zoom keeps them."
+    },
+    {
+      "type": "confused-with",
+      "to": "dolly-zoom",
+      "why": "A zoom changes the size of everything. A dolly zoom adds an opposite camera move, so the subject keeps its size."
+    },
+    {
+      "type": "confused-with",
+      "to": "rack-focus",
+      "why": "Both change only the lens. A zoom changes how big things look. A rack focus changes which thing is sharp."
+    }
+  ],
+  "sources": [
+    {
+      "source": "wikipedia-zooming",
+      "cited": "Wikipedia: Zooming (filmmaking)",
+      "accessed": "2026-12-25"
+    },
+    {
+      "source": "google-video-prompt-guide",
+      "cited": "Google Cloud: video generation prompt guide, camera movement and lens terms",
+      "accessed": "2026-12-25"
+    }
+  ],
+  "stage": "published"
+}

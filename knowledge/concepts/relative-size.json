@@ -1,0 +1,55 @@
+{
+  "id": "relative-size",
+  "name": "Relative size",
+  "aliases": [],
+  "glance": "Same kind of thing, drawn smaller, looks farther away.",
+  "meaning": "Uses apparent size as a possible cue to depth.",
+  "words": {
+    "text": "A picture that uses relative size to show depth: a row of {things} of the same real size, the nearest one large in the frame and each next one clearly smaller, so the small ones look farther away. Keep the shapes the same.",
+    "choices": {
+      "things": [
+        "street lamps",
+        "trees",
+        "fishing boats",
+        "people in raincoats",
+        "[the things]"
+      ]
+    }
+  },
+  "everyday": [
+    "far things look smaller",
+    "showing how far away something is",
+    "smaller because it is farther away"
+  ],
+  "uses": [
+    {
+      "area": "image-composition",
+      "category": "depth",
+      "place": 1,
+      "detail": "When several objects are known or assumed to be the same size, the smaller ones in the frame may appear farther away.",
+      "note": "A smaller image does not prove greater distance. Actual size and camera framing can differ.",
+      "attributes": {
+        "comparison": "similar or same-sized objects",
+        "cue": "smaller projection may suggest greater distance"
+      }
+    }
+  ],
+  "links": [
+    {
+      "type": "related",
+      "to": "wide-shot"
+    },
+    {
+      "type": "related",
+      "to": "full-shot"
+    }
+  ],
+  "sources": [
+    {
+      "source": "openstax-psychology-vision",
+      "cited": "Psychology, §5.3 Vision",
+      "accessed": "2026-12-21"
+    }
+  ],
+  "stage": "published"
+}

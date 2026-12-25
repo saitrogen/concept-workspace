@@ -1,0 +1,46 @@
+{
+  "id": "low-poly-3d",
+  "name": "Low-poly 3D",
+  "aliases": [],
+  "meaning": "Uses relatively few polygon faces to build forms.",
+  "words": {
+    "text": "{scene} as low-poly 3D: every form is built from a few large flat faces with visible angles, one flat shade for each face and a simple background. No smooth surfaces and no fine texture.",
+    "choices": {
+      "scene": [
+        "A woman in a yellow raincoat on a coastal path",
+        "A lighthouse on a cliff",
+        "A busy street market",
+        "A cat asleep on a chair",
+        "[Your scene]"
+      ]
+    }
+  },
+  "everyday": [
+    "3D made of flat triangles",
+    "simple blocky 3D shapes",
+    "like folded paper shapes"
+  ],
+  "uses": [
+    {
+      "area": "image-composition",
+      "category": "rendering-style",
+      "place": 4,
+      "detail": "Look for the broad angular planes on the shoulders and face. Flat shading makes them easy to see.",
+      "note": "Smooth shading can hide those planes. This simulated look cannot prove a mesh or polygon count.",
+      "phrase": "low-poly 3D with angular forms and flat shading"
+    }
+  ],
+  "links": [
+    {
+      "type": "related",
+      "to": "pixel-art"
+    },
+    {
+      "type": "related",
+      "to": "photorealism"
+    }
+  ],
+  "sources": [],
+  "evidence": "research/evidence/styles.md#low-poly-3d",
+  "stage": "published"
+}

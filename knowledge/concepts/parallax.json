@@ -1,0 +1,60 @@
+{
+  "id": "parallax",
+  "name": "Parallax",
+  "aliases": [
+    "parallax scrolling"
+  ],
+  "glance": "Far things move slower than near things.",
+  "meaning": "A scrolling effect in which layers move at different speeds, so the page seems to have depth.",
+  "words": {
+    "text": "Add parallax (also called parallax scrolling) to {what}: as the page scrolls, the far and middle layers move at 25% and 50% of the front layer speed. If the person has reduced motion turned on, move all layers together.",
+    "choices": {
+      "what": [
+        "the hero section",
+        "the landing page header",
+        "the story page",
+        "[the layered section]"
+      ]
+    }
+  },
+  "everyday": [
+    "background moves slower",
+    "3D scroll",
+    "the picture behind the text drifts at its own speed",
+    "the page feels deep when I scroll"
+  ],
+  "uses": [
+    {
+      "area": "motion",
+      "category": "scroll",
+      "place": 1,
+      "detail": "Use it sparingly on a decorative area to suggest depth. Keep text on the layer that moves normally.",
+      "note": "This kind of motion can make some people feel unwell, so the reduced motion rule matters here."
+    }
+  ],
+  "links": [
+    {
+      "type": "confused-with",
+      "to": "scroll-reveal",
+      "why": "Parallax moves layers at different speeds all the time you scroll. Scroll reveal brings an item in once."
+    }
+  ],
+  "sources": [
+    {
+      "source": "wikipedia-parallax",
+      "cited": "Parallax scrolling: background moves slower than foreground",
+      "accessed": "2026-12-25"
+    },
+    {
+      "source": "animations-dev-vocabulary",
+      "cited": "Animation Vocabulary: Parallax",
+      "accessed": "2026-12-25"
+    },
+    {
+      "source": "mdn-reduced-motion",
+      "cited": "prefers-reduced-motion: the setting that asks for less motion",
+      "accessed": "2026-12-25"
+    }
+  ],
+  "stage": "published"
+}

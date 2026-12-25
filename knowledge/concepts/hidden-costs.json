@@ -1,0 +1,66 @@
+{
+  "id": "hidden-costs",
+  "name": "Hidden costs",
+  "aliases": [
+    "drip pricing"
+  ],
+  "glance": "The price grows just before you pay.",
+  "meaning": "A low price is shown first and unavoidable fees appear only late in the purchase.",
+  "words": {
+    "text": "Find and remove hidden costs (also called drip pricing) in {what}: list every fee, tax or charge that first appears after the advertised price, then show the full total from the first screen. Keep optional extras unticked and {first}. Price display rules differ by country, so do not tell me this makes it legal.",
+    "choices": {
+      "what": [
+        "my checkout",
+        "my booking page",
+        "my service quote",
+        "[my payment steps]"
+      ],
+      "first": [
+        "show me before and after",
+        "rewrite the price display",
+        "[what to do first]"
+      ]
+    }
+  },
+  "everyday": [
+    "the price grew at the end",
+    "extra fees",
+    "it was cheap until the last screen",
+    "service charge I did not see coming"
+  ],
+  "uses": [
+    {
+      "area": "behavior",
+      "category": "tricks",
+      "place": 1,
+      "detail": "Compare the first price you saw with the amount on the pay button.",
+      "note": "The amounts in the scene are made up."
+    }
+  ],
+  "links": [
+    {
+      "type": "confused-with",
+      "to": "default-effect",
+      "why": "The default effect is what happens to a choice already made for you. Hidden costs are fees you could not see until late."
+    }
+  ],
+  "sources": [
+    {
+      "source": "deceptive-hidden-costs",
+      "cited": "Definition and examples",
+      "accessed": "2026-12-25"
+    },
+    {
+      "source": "wikipedia-drip-pricing",
+      "cited": "Definition of drip pricing",
+      "accessed": "2026-12-25"
+    },
+    {
+      "source": "ftc-dark-patterns-2022",
+      "cited": "Burying key terms or junk fees",
+      "accessed": "2026-12-25"
+    }
+  ],
+  "evidence": "Documented trick; named by regulators",
+  "stage": "published"
+}

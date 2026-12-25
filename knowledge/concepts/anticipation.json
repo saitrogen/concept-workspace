@@ -1,0 +1,61 @@
+{
+  "id": "anticipation",
+  "name": "Anticipation",
+  "aliases": [
+    "wind-up"
+  ],
+  "glance": "Pulls back first, then goes.",
+  "meaning": "A small movement the opposite way just before the main movement, which warns the eye what is coming.",
+  "words": {
+    "text": "Add anticipation (also called a wind-up) to {what}: first pull back about 15% of the trip over 200 ms, hold 100 ms, then shoot forward over 300 ms. If the person has reduced motion turned on, skip the pull back.",
+    "choices": {
+      "what": [
+        "the paper plane icon",
+        "the card that flies away",
+        "the rocket icon",
+        "[the thing about to move]"
+      ]
+    }
+  },
+  "everyday": [
+    "it pulls back before it goes",
+    "winds up first",
+    "like drawing a slingshot before letting go",
+    "a tiny step backwards, then off it shoots",
+    "a character crouches before it jumps"
+  ],
+  "uses": [
+    {
+      "area": "motion",
+      "category": "character",
+      "place": 2,
+      "detail": "Use it in playful moments where a move should feel intended, such as sending or launching something.",
+      "note": "It adds waiting time before the action, so keep it off controls that are used all the time. It comes from character animation."
+    }
+  ],
+  "links": [
+    {
+      "type": "confused-with",
+      "to": "overshoot",
+      "why": "Overshoot goes too far at the end. Anticipation goes backwards at the start."
+    }
+  ],
+  "sources": [
+    {
+      "source": "wikipedia-animation-principles",
+      "cited": "Twelve basic principles of animation: Anticipation",
+      "accessed": "2026-12-25"
+    },
+    {
+      "source": "animations-dev-vocabulary",
+      "cited": "Animation Vocabulary: Anticipation",
+      "accessed": "2026-12-25"
+    },
+    {
+      "source": "mdn-reduced-motion",
+      "cited": "prefers-reduced-motion: the setting that asks for less motion",
+      "accessed": "2026-12-25"
+    }
+  ],
+  "stage": "published"
+}

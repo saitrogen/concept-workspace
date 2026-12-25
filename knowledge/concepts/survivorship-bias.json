@@ -1,0 +1,56 @@
+{
+  "id": "survivorship-bias",
+  "name": "Survivorship bias",
+  "aliases": [
+    "survival bias"
+  ],
+  "glance": "You copied the winners and never saw the rest.",
+  "meaning": "Judging only from those that made it, and missing those that did the same and failed.",
+  "words": {
+    "text": "Check my claim for survivorship bias (also called survival bias): my claim is that {claim}. List the cases I do not see, such as those that failed, closed or were lost, say where I could find them, and {first}. Missing cases may not overturn the claim, so tell me what stays unknown instead of guessing.",
+    "choices": {
+      "claim": [
+        "successful shops open early, so I should too",
+        "top founders left school, so it helps",
+        "old buildings were built better",
+        "[what I believe]"
+      ],
+      "first": [
+        "name the data I need",
+        "suggest a fair comparison",
+        "[what to do first]"
+      ]
+    }
+  },
+  "everyday": [
+    "all the successful ones did this",
+    "winners only",
+    "what about the ones who failed",
+    "every rich person I read about took big risks"
+  ],
+  "uses": [
+    {
+      "area": "behavior",
+      "category": "thinking-traps",
+      "place": 1,
+      "detail": "Ask who is not in the list, and why.",
+      "note": "The shops are a made-up example."
+    }
+  ],
+  "links": [
+    {
+      "type": "confused-with",
+      "to": "correlation-is-not-cause",
+      "why": "Survivorship bias judges from the winners only, with the failures missing. Correlation is not cause reads two things that move together as one causing the other."
+    }
+  ],
+  "sources": [
+    {
+      "source": "wikipedia-survivorship",
+      "cited": "Definition, the name survival bias and business examples",
+      "accessed": "2026-12-25"
+    }
+  ],
+  "evidence": "Well-established error in reasoning",
+  "stage": "published"
+}

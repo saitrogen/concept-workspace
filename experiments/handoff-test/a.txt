@@ -1,0 +1,1 @@
+Make one self-contained HTML file, no libraries. It has a button with id "go" and a card with id "card". When I press the button, the card slides 300 px to the right. Make it land in a nice bouncy way. Answer with only the HTML code. Do not ask questions, do not create or read files.

@@ -1,0 +1,72 @@
+{
+  "id": "crane-shot",
+  "name": "Crane shot",
+  "aliases": [
+    "boom shot"
+  ],
+  "glance": "The whole camera rises high or comes down.",
+  "meaning": "The camera itself travels up or down on an arm, and often angles to keep the subject in view.",
+  "words": {
+    "text": "One continuous shot of about 3 seconds: {who} stands still {place}. Crane shot (boom shot) going up: the camera starts at about waist height and rises to about 4.5 metres while tipping down to keep the subject in view. More of the ground and the layout opens up and the subject looks smaller. Do not only tilt from a fixed spot.",
+    "choices": {
+      "who": [
+        "a woman in a light coat",
+        "a man with a backpack",
+        "an old fisherman",
+        "a child holding a balloon",
+        "[the person or thing]"
+      ],
+      "place": [
+        "on a lamp-lit park path at dusk",
+        "on a quiet city street at night",
+        "on a forest trail in the morning",
+        "on a long station platform",
+        "[at the place]"
+      ]
+    }
+  },
+  "everyday": [
+    "rise up above them and look down",
+    "the camera floats upward at the end of the film",
+    "start on the ground and lift into the air",
+    "go up high"
+  ],
+  "uses": [
+    {
+      "area": "film",
+      "category": "camera-moves",
+      "place": 6,
+      "detail": "Use it to open or close a scene, or to show how a person sits in a large place.",
+      "note": "A drone can make a similar rise. A pedestal move raises the camera while keeping it level.",
+      "attributes": {
+        "camera position": "Moves up",
+        "lens": "Does not change"
+      }
+    }
+  ],
+  "links": [
+    {
+      "type": "confused-with",
+      "to": "tilt",
+      "why": "A tilt only angles the camera up or down from one spot. A crane shot raises or lowers the whole camera."
+    }
+  ],
+  "sources": [
+    {
+      "source": "wikipedia-crane-shot",
+      "cited": "Wikipedia: Crane shot",
+      "accessed": "2026-12-25"
+    },
+    {
+      "source": "studiobinder-moves",
+      "cited": "StudioBinder: Types of camera movements",
+      "accessed": "2026-12-25"
+    },
+    {
+      "source": "google-video-prompt-guide",
+      "cited": "Google Cloud: video generation prompt guide, camera movement and lens terms",
+      "accessed": "2026-12-25"
+    }
+  ],
+  "stage": "published"
+}

@@ -1,0 +1,75 @@
+{
+  "id": "rack-focus",
+  "name": "Rack focus",
+  "aliases": [
+    "focus pull",
+    "pulling focus"
+  ],
+  "glance": "Sharpness moves from one thing to another.",
+  "meaning": "The lens changes what is sharp during a shot, moving attention from one distance to another.",
+  "words": {
+    "text": "One continuous shot of about 2 seconds, {place}: {near} is close to the lens and {who} stands a few metres behind. Rack focus (focus pull): the camera stays completely still, the near object starts sharp and the subject soft, then over about 1 second the focus shifts so the subject becomes sharp and the near object soft. Do not move or zoom the camera.",
+    "choices": {
+      "who": [
+        "a woman in a light coat",
+        "a man with a backpack",
+        "an old fisherman",
+        "a child holding a balloon",
+        "[the person or thing]"
+      ],
+      "place": [
+        "on a lamp-lit park path at dusk",
+        "on a quiet city street at night",
+        "on a forest trail in the morning",
+        "on a long station platform",
+        "[at the place]"
+      ],
+      "near": [
+        "a glowing lantern",
+        "a coffee cup",
+        "a ringing phone",
+        "a flower",
+        "[the near object]"
+      ]
+    }
+  },
+  "everyday": [
+    "blurry then clear on the person behind",
+    "the focus jumps from the thing in front to the face",
+    "front goes soft and the back gets sharp",
+    "blur swap"
+  ],
+  "uses": [
+    {
+      "area": "film",
+      "category": "lens",
+      "place": 2,
+      "detail": "Use it to move the eye from one thing to another without a cut.",
+      "note": "It shows best with a shallow depth of field, where only one distance is sharp at a time.",
+      "attributes": {
+        "camera position": "Stays on one spot",
+        "lens": "Focus distance changes"
+      }
+    }
+  ],
+  "links": [
+    {
+      "type": "confused-with",
+      "to": "zoom",
+      "why": "Both change only the lens. A zoom changes how big things look. A rack focus changes which thing is sharp."
+    }
+  ],
+  "sources": [
+    {
+      "source": "studiobinder-rack-focus",
+      "cited": "StudioBinder: The Rack Focus",
+      "accessed": "2026-12-25"
+    },
+    {
+      "source": "google-video-prompt-guide",
+      "cited": "Google Cloud: video generation prompt guide, camera movement and lens terms",
+      "accessed": "2026-12-25"
+    }
+  ],
+  "stage": "published"
+}

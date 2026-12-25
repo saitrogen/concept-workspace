@@ -1,0 +1,78 @@
+{
+  "id": "push-in",
+  "name": "Push-in",
+  "aliases": [
+    "dolly in",
+    "push-in shot"
+  ],
+  "glance": "The camera itself moves closer to the subject.",
+  "meaning": "The camera travels forward toward the subject, so near things grow faster than far things.",
+  "words": {
+    "text": "One continuous shot of about 3 seconds: {who} stands still {place}. Slow push-in (dolly in): the camera itself moves forward from about 6 metres to 3 metres away, so the subject ends twice as tall in the frame. Things close to the camera slide out of view while the far background hardly grows. This is a real camera move, not a lens zoom.",
+    "choices": {
+      "who": [
+        "a woman in a light coat",
+        "a man with a backpack",
+        "an old fisherman",
+        "a child holding a balloon",
+        "[the person or thing]"
+      ],
+      "place": [
+        "on a lamp-lit park path at dusk",
+        "on a quiet city street at night",
+        "on a forest trail in the morning",
+        "on a long station platform",
+        "[at the place]"
+      ]
+    }
+  },
+  "everyday": [
+    "slowly get closer to the face",
+    "the camera creeps toward them",
+    "move in as the moment gets serious",
+    "get closer"
+  ],
+  "uses": [
+    {
+      "area": "film",
+      "category": "camera-moves",
+      "place": 3,
+      "detail": "Use it to pull attention onto a face or an object as a moment grows more important.",
+      "note": "Dolly names the wheeled support. The same forward move can be made handheld or with a stabilizer.",
+      "attributes": {
+        "camera position": "Moves forward",
+        "lens": "Does not change"
+      }
+    }
+  ],
+  "links": [
+    {
+      "type": "confused-with",
+      "to": "zoom",
+      "why": "Both make the subject bigger. A push-in moves the camera, so near things grow much more than far things. A zoom only changes the lens, so everything grows alike."
+    },
+    {
+      "type": "confused-with",
+      "to": "dolly-zoom",
+      "why": "In a push-in the subject grows. In a dolly zoom the lens works against the move, so the subject keeps its size and only the surroundings change."
+    }
+  ],
+  "sources": [
+    {
+      "source": "studiobinder-push-in",
+      "cited": "StudioBinder: Push-In Shot",
+      "accessed": "2026-12-25"
+    },
+    {
+      "source": "libretexts-camera-movements",
+      "cited": "Video Production Handbook 8.3: Camera Movements",
+      "accessed": "2026-12-25"
+    },
+    {
+      "source": "google-video-prompt-guide",
+      "cited": "Google Cloud: video generation prompt guide, camera movement and lens terms",
+      "accessed": "2026-12-25"
+    }
+  ],
+  "stage": "published"
+}

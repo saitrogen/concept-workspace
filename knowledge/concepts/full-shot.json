@@ -1,0 +1,61 @@
+{
+  "id": "full-shot",
+  "name": "Full shot",
+  "aliases": [],
+  "meaning": "Frames the entire person from head to toe.",
+  "words": {
+    "text": "A full shot of {who} {place}: the whole body is in the frame from head to toe, with a small margin above the head and below the shoes. Do not cut off the feet.",
+    "choices": {
+      "who": [
+        "a woman in a yellow raincoat",
+        "a man with a backpack",
+        "an old fisherman",
+        "a child holding a balloon",
+        "[the person]"
+      ],
+      "place": [
+        "on a coastal path",
+        "in a busy street market",
+        "in a quiet kitchen",
+        "at a train station",
+        "[the place]"
+      ]
+    }
+  },
+  "everyday": [
+    "whole body in the picture",
+    "head to toe",
+    "see the person from top to bottom"
+  ],
+  "uses": [
+    {
+      "area": "image-composition",
+      "category": "shot-size",
+      "place": 3,
+      "detail": "Notice the small margins above the head and below the shoes. This framing helps you read posture and movement.",
+      "note": "A wide shot can also include the feet. Compare the space around the person.",
+      "phrase": "a full shot that includes her from head to toe"
+    }
+  ],
+  "links": [
+    {
+      "type": "related",
+      "to": "wide-shot"
+    },
+    {
+      "type": "related",
+      "to": "medium-shot"
+    },
+    {
+      "type": "related",
+      "to": "rule-of-thirds"
+    },
+    {
+      "type": "related",
+      "to": "relative-size"
+    }
+  ],
+  "sources": [],
+  "evidence": "research/evidence/camera.md#shot-size",
+  "stage": "published"
+}

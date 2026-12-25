@@ -1,0 +1,532 @@
+[
+  {
+    "id": "adobe-rule-of-thirds",
+    "publisher": "Adobe",
+    "url": "https://www.adobe.com/creativecloud/photography/discover/rule-of-thirds"
+  },
+  {
+    "id": "lightroom-off-center",
+    "publisher": "Adobe Lightroom Academy",
+    "url": "https://lightroom.adobe.com/academy/principles/composition/off-center"
+  },
+  {
+    "id": "arizona-video-basics",
+    "publisher": "University of Arizona UCATT",
+    "url": "https://ucatt.arizona.edu/news/creating-better-videos-starts-basics"
+  },
+  {
+    "id": "adobe-photo-composition",
+    "publisher": "Adobe",
+    "url": "https://www.adobe.com/creativecloud/photography/discover/photo-composition.html"
+  },
+  {
+    "id": "openstax-psychology-vision",
+    "publisher": "OpenStax",
+    "url": "https://openstax.org/books/psychology/pages/5-3-vision"
+  },
+  {
+    "id": "adobe-portrait-lighting",
+    "publisher": "Adobe",
+    "url": "https://www.adobe.com/creativecloud/photography/discover/portrait-lighting.html"
+  },
+  {
+    "id": "wcag-22",
+    "publisher": "W3C",
+    "url": "https://www.w3.org/TR/WCAG22/"
+  },
+  {
+    "id": "webaim-contrast",
+    "publisher": "WebAIM",
+    "url": "https://webaim.org/articles/contrast/"
+  },
+  {
+    "id": "apg-dialog",
+    "publisher": "W3C",
+    "url": "https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/"
+  },
+  {
+    "id": "apg-tooltip",
+    "publisher": "W3C",
+    "url": "https://www.w3.org/WAI/ARIA/apg/patterns/tooltip/"
+  },
+  {
+    "id": "apg-tabs",
+    "publisher": "W3C",
+    "url": "https://www.w3.org/WAI/ARIA/apg/patterns/tabs/"
+  },
+  {
+    "id": "apg-breadcrumb",
+    "publisher": "W3C",
+    "url": "https://www.w3.org/WAI/ARIA/apg/patterns/breadcrumb/"
+  },
+  {
+    "id": "apg-switch",
+    "publisher": "W3C",
+    "url": "https://www.w3.org/WAI/ARIA/apg/patterns/switch/"
+  },
+  {
+    "id": "apg-combobox",
+    "publisher": "W3C",
+    "url": "https://www.w3.org/WAI/ARIA/apg/patterns/combobox/"
+  },
+  {
+    "id": "wcag-timing",
+    "publisher": "W3C",
+    "url": "https://www.w3.org/WAI/WCAG22/Understanding/timing-adjustable.html"
+  },
+  {
+    "id": "nng-dialog",
+    "publisher": "Nielsen Norman Group",
+    "url": "https://www.nngroup.com/articles/modal-nonmodal-dialog/"
+  },
+  {
+    "id": "nng-tooltip",
+    "publisher": "Nielsen Norman Group",
+    "url": "https://www.nngroup.com/articles/tooltip-guidelines/"
+  },
+  {
+    "id": "nng-tabs",
+    "publisher": "Nielsen Norman Group",
+    "url": "https://www.nngroup.com/articles/tabs-used-right/"
+  },
+  {
+    "id": "nng-breadcrumbs",
+    "publisher": "Nielsen Norman Group",
+    "url": "https://www.nngroup.com/articles/breadcrumbs/"
+  },
+  {
+    "id": "nng-switch",
+    "publisher": "Nielsen Norman Group",
+    "url": "https://www.nngroup.com/articles/toggle-switch-guidelines/"
+  },
+  {
+    "id": "nng-skeleton",
+    "publisher": "Nielsen Norman Group",
+    "url": "https://www.nngroup.com/articles/skeleton-screens/"
+  },
+  {
+    "id": "nng-form-errors",
+    "publisher": "Nielsen Norman Group",
+    "url": "https://www.nngroup.com/articles/errors-forms-design-guidelines/"
+  },
+  {
+    "id": "fluent-drawer",
+    "publisher": "Microsoft",
+    "url": "https://fluent2.microsoft.design/components/web/react/core/drawer/usage"
+  },
+  {
+    "id": "material-side-sheet",
+    "publisher": "Google",
+    "url": "https://raw.githubusercontent.com/material-components/material-components-android/master/docs/components/SideSheet.md"
+  },
+  {
+    "id": "mdn-popover",
+    "publisher": "MDN",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/API/Popover_API"
+  },
+  {
+    "id": "apple-popovers",
+    "publisher": "Apple",
+    "url": "https://developer.apple.com/design/human-interface-guidelines/popovers"
+  },
+  {
+    "id": "govuk-tabs",
+    "publisher": "GOV.UK Design System",
+    "url": "https://design-system.service.gov.uk/components/tabs/"
+  },
+  {
+    "id": "govuk-breadcrumbs",
+    "publisher": "GOV.UK Design System",
+    "url": "https://design-system.service.gov.uk/components/breadcrumbs/"
+  },
+  {
+    "id": "govuk-pagination",
+    "publisher": "GOV.UK Design System",
+    "url": "https://design-system.service.gov.uk/components/pagination/"
+  },
+  {
+    "id": "govuk-validation",
+    "publisher": "GOV.UK Design System",
+    "url": "https://design-system.service.gov.uk/patterns/validation/"
+  },
+  {
+    "id": "android-drawer",
+    "publisher": "Android Developers",
+    "url": "https://developer.android.com/develop/ui/compose/components/drawer"
+  },
+  {
+    "id": "android-toast",
+    "publisher": "Android Developers",
+    "url": "https://developer.android.com/guide/topics/ui/notifiers/toasts"
+  },
+  {
+    "id": "android-snackbar",
+    "publisher": "Android Developers",
+    "url": "https://developer.android.com/develop/ui/compose/components/snackbar"
+  },
+  {
+    "id": "primer-toasts",
+    "publisher": "GitHub Primer",
+    "url": "https://primer.style/accessibility/toasts/"
+  },
+  {
+    "id": "viget-skeleton",
+    "publisher": "Viget",
+    "url": "https://www.viget.com/articles/a-bone-to-pick-with-skeleton-screens/"
+  },
+  {
+    "id": "lunchbox-skeleton",
+    "publisher": "Lunchbox Hands",
+    "url": "https://lunchboxhands.com/blog/skeleton-screens-vs-spinners/"
+  },
+  {
+    "id": "redhat-pagination",
+    "publisher": "Red Hat Design System",
+    "url": "https://ux.redhat.com/elements/pagination/"
+  },
+  {
+    "id": "gallery-modal",
+    "publisher": "Component Gallery",
+    "url": "https://component.gallery/components/modal/"
+  },
+  {
+    "id": "gallery-drawer",
+    "publisher": "Component Gallery",
+    "url": "https://component.gallery/components/drawer/"
+  },
+  {
+    "id": "gallery-tabs",
+    "publisher": "Component Gallery",
+    "url": "https://component.gallery/components/tabs/"
+  },
+  {
+    "id": "gallery-skeleton",
+    "publisher": "Component Gallery",
+    "url": "https://component.gallery/components/skeleton/"
+  },
+  {
+    "id": "gallery-toast",
+    "publisher": "Component Gallery",
+    "url": "https://component.gallery/components/toast/"
+  },
+  {
+    "id": "gallery-toggle",
+    "publisher": "Component Gallery",
+    "url": "https://component.gallery/components/toggle/"
+  },
+  {
+    "id": "gallery-combobox",
+    "publisher": "Component Gallery",
+    "url": "https://component.gallery/components/combobox/"
+  },
+  {
+    "id": "gallery-breadcrumbs",
+    "publisher": "Component Gallery",
+    "url": "https://component.gallery/components/breadcrumbs/"
+  },
+  {
+    "id": "nng-dropdowns",
+    "publisher": "Nielsen Norman Group",
+    "url": "https://www.nngroup.com/articles/drop-down-menus/"
+  },
+  {
+    "id": "easings-net",
+    "publisher": "easings.net",
+    "url": "https://easings.net/"
+  },
+  {
+    "id": "mdn-easing-function",
+    "publisher": "MDN Web Docs",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/easing-function"
+  },
+  {
+    "id": "material1-easing",
+    "publisher": "Google Material Design 1",
+    "url": "https://m1.material.io/motion/duration-easing.html"
+  },
+  {
+    "id": "material1-choreography",
+    "publisher": "Google Material Design 1",
+    "url": "https://m1.material.io/motion/choreography.html"
+  },
+  {
+    "id": "animations-dev-vocabulary",
+    "publisher": "animations.dev",
+    "url": "https://animations.dev/vocabulary"
+  },
+  {
+    "id": "gsap-eases",
+    "publisher": "GSAP",
+    "url": "https://gsap.com/docs/v3/Eases/"
+  },
+  {
+    "id": "motion-transitions",
+    "publisher": "Motion",
+    "url": "https://motion.dev/docs/react-transitions"
+  },
+  {
+    "id": "motion-stagger",
+    "publisher": "Motion",
+    "url": "https://motion.dev/docs/stagger"
+  },
+  {
+    "id": "android-crossfade",
+    "publisher": "Android Developers",
+    "url": "https://developer.android.com/develop/ui/views/animations/reveal-or-hide-view"
+  },
+  {
+    "id": "nng-animation-duration",
+    "publisher": "Nielsen Norman Group",
+    "url": "https://www.nngroup.com/articles/animation-duration/"
+  },
+  {
+    "id": "flutter-hero",
+    "publisher": "Flutter",
+    "url": "https://docs.flutter.dev/ui/animations/hero-animations"
+  },
+  {
+    "id": "mdn-view-transitions",
+    "publisher": "MDN Web Docs",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/API/View_Transition_API"
+  },
+  {
+    "id": "wikipedia-animation-principles",
+    "publisher": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Twelve_basic_principles_of_animation"
+  },
+  {
+    "id": "wikipedia-parallax",
+    "publisher": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Parallax_scrolling"
+  },
+  {
+    "id": "mdn-intersection-observer",
+    "publisher": "MDN Web Docs",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/API/Intersection_Observer_API"
+  },
+  {
+    "id": "aos-library",
+    "publisher": "Michal Sajnog, AOS",
+    "url": "https://github.com/michalsnik/aos"
+  },
+  {
+    "id": "mdn-reduced-motion",
+    "publisher": "MDN Web Docs",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion"
+  },
+  {
+    "id": "studiobinder-moves",
+    "publisher": "StudioBinder",
+    "url": "https://www.studiobinder.com/blog/different-types-of-camera-movements-in-film/"
+  },
+  {
+    "id": "studiobinder-push-in",
+    "publisher": "StudioBinder",
+    "url": "https://www.studiobinder.com/camera-shots/camera-movements/push-in-shot/"
+  },
+  {
+    "id": "studiobinder-tilt",
+    "publisher": "StudioBinder",
+    "url": "https://www.studiobinder.com/camera-shots/camera-movements/tilt-shot/"
+  },
+  {
+    "id": "studiobinder-arc",
+    "publisher": "StudioBinder",
+    "url": "https://www.studiobinder.com/camera-shots/camera-movements/arc-shot/"
+  },
+  {
+    "id": "studiobinder-dolly-zoom",
+    "publisher": "StudioBinder",
+    "url": "https://www.studiobinder.com/camera-shots/camera-movements/dolly-zoom-shot/"
+  },
+  {
+    "id": "studiobinder-rack-focus",
+    "publisher": "StudioBinder",
+    "url": "https://www.studiobinder.com/blog/rack-focus-shot-camera-movement-angle/"
+  },
+  {
+    "id": "studiobinder-whip-pan",
+    "publisher": "StudioBinder",
+    "url": "https://www.studiobinder.com/blog/swish-pan-whip-pan-definition-film/"
+  },
+  {
+    "id": "wikipedia-panning",
+    "publisher": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Panning_(camera)"
+  },
+  {
+    "id": "wikipedia-tracking-shot",
+    "publisher": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Tracking_shot"
+  },
+  {
+    "id": "wikipedia-crane-shot",
+    "publisher": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Crane_shot"
+  },
+  {
+    "id": "wikipedia-whip-pan",
+    "publisher": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Whip_pan"
+  },
+  {
+    "id": "wikipedia-shaky-camera",
+    "publisher": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Shaky_camera"
+  },
+  {
+    "id": "wikipedia-zooming",
+    "publisher": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Zooming_(filmmaking)"
+  },
+  {
+    "id": "wikipedia-dolly-zoom",
+    "publisher": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Dolly_zoom"
+  },
+  {
+    "id": "google-video-prompt-guide",
+    "publisher": "Google Cloud",
+    "url": "https://docs.cloud.google.com/vertex-ai/generative-ai/docs/video/video-gen-prompt-guide"
+  },
+  {
+    "id": "libretexts-camera-movements",
+    "publisher": "Humanities LibreTexts",
+    "url": "https://human.libretexts.org/Courses/City_College_of_San_Francisco/Video_Production_Handbook_I/08:_Video_Aesthetics/8.03:_Camera_Movements"
+  },
+  {
+    "id": "filmdaft-pull-out",
+    "publisher": "FilmDaft",
+    "url": "https://filmdaft.com/what-is-a-pull-out-shot-in-film-definition/"
+  },
+  {
+    "id": "dolly-and-light-orbit",
+    "publisher": "Dolly and Light",
+    "url": "https://dollyandlight.com/camera-moves/orbit-shot/"
+  },
+  {
+    "id": "filmdaft-arc",
+    "publisher": "FilmDaft",
+    "url": "https://filmdaft.com/what-is-an-arc-shot-in-film-definition/"
+  },
+  {
+    "id": "default-meta-bpp",
+    "publisher": "Cambridge University Press, Behavioural Public Policy",
+    "url": "https://www.cambridge.org/core/journals/behavioural-public-policy/article/when-and-why-defaults-influence-decisions-a-metaanalysis-of-default-effects/67AF6972CFB52698A60B6BD94B70C2C0"
+  },
+  {
+    "id": "deceptive-types",
+    "publisher": "Deceptive Patterns",
+    "url": "https://www.deceptive.design/types"
+  },
+  {
+    "id": "nng-anchoring",
+    "publisher": "Nielsen Norman Group",
+    "url": "https://www.nngroup.com/articles/anchoring-principle/"
+  },
+  {
+    "id": "belab-anchoring",
+    "publisher": "Behavioral Economics Lab",
+    "url": "https://www.behavioraleconomicslab.com/biases/anchoring"
+  },
+  {
+    "id": "salganik-music-market",
+    "publisher": "Princeton University, author copy of Science",
+    "url": "https://www.princeton.edu/~mjs3/salganik_dodds_watts06_full.pdf"
+  },
+  {
+    "id": "scheibehenne-towels",
+    "publisher": "Scheibehenne, author copy of Psychological Science",
+    "url": "https://scheibehenne.de/ScheibehenneJamilWagenmakers2016.pdf"
+  },
+  {
+    "id": "wikipedia-social-proof",
+    "publisher": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Social_proof"
+  },
+  {
+    "id": "crossref-limits-of-attraction",
+    "publisher": "Crossref record of the Journal of Marketing Research",
+    "url": "https://api.crossref.org/works/10.1509/jmr.12.0061"
+  },
+  {
+    "id": "wikipedia-decoy",
+    "publisher": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Decoy_effect"
+  },
+  {
+    "id": "nng-proximity",
+    "publisher": "Nielsen Norman Group",
+    "url": "https://www.nngroup.com/articles/gestalt-proximity/"
+  },
+  {
+    "id": "wikipedia-grouping",
+    "publisher": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Principles_of_grouping"
+  },
+  {
+    "id": "wikipedia-von-restorff",
+    "publisher": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Von_Restorff_effect"
+  },
+  {
+    "id": "nng-banner-blindness",
+    "publisher": "Nielsen Norman Group",
+    "url": "https://www.nngroup.com/articles/banner-blindness-old-and-new-findings/"
+  },
+  {
+    "id": "wikipedia-banner-blindness",
+    "publisher": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Banner_blindness"
+  },
+  {
+    "id": "kivetz-goal-gradient",
+    "publisher": "University of Chicago, author copy of Journal of Marketing Research",
+    "url": "https://home.uchicago.edu/ourminsky/Goal-Gradient_Illusionary_Goal_Progress.pdf"
+  },
+  {
+    "id": "conyso-sunk-cost",
+    "publisher": "Conyso",
+    "url": "https://conyso.com/biases/bias/sunk-cost/"
+  },
+  {
+    "id": "wikipedia-sunk-cost",
+    "publisher": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Sunk_cost"
+  },
+  {
+    "id": "deceptive-hidden-costs",
+    "publisher": "Deceptive Patterns",
+    "url": "https://www.deceptive.design/types/hidden-costs"
+  },
+  {
+    "id": "wikipedia-drip-pricing",
+    "publisher": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Drip_pricing"
+  },
+  {
+    "id": "deceptive-fake-urgency",
+    "publisher": "Deceptive Patterns",
+    "url": "https://www.deceptive.design/types/fake-urgency"
+  },
+  {
+    "id": "deceptive-hard-to-cancel",
+    "publisher": "Deceptive Patterns",
+    "url": "https://www.deceptive.design/types/hard-to-cancel"
+  },
+  {
+    "id": "ftc-dark-patterns-2022",
+    "publisher": "US Federal Trade Commission",
+    "url": "https://www.ftc.gov/news-events/news/press-releases/2022/09/ftc-report-shows-rise-sophisticated-dark-patterns-designed-trick-trap-consumers"
+  },
+  {
+    "id": "wikipedia-survivorship",
+    "publisher": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Survivorship_bias"
+  },
+  {
+    "id": "wikipedia-correlation",
+    "publisher": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Correlation_does_not_imply_causation"
+  }
+]

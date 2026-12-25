@@ -1,0 +1,488 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Moving dictionary | Concept Workspace</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#191b28;--sub:#565d6e;--purple:#6741e7;--deep:#4f2ec8;--tint:#f1edff;--line:#e3e4eb;--stage:#f1f1f6}
+body{margin:0;background:#fafafd;color:var(--ink);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+h1,h2,h3,p,figure,ol{margin:0;padding:0}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--purple);outline-offset:3px}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.wrap{width:min(100% - 32px,1344px);margin:auto}
+header{background:#fff;border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:14px 24px;min-height:72px;flex-wrap:wrap;padding:11px 0}
+h1{font-size:20px;letter-spacing:-.04em;margin-right:auto}
+#q{flex:0 1 560px;min-width:0;border:1.5px solid var(--line);background:#f5f5fa;border-radius:13px;padding:11px 16px;font-size:17px}
+#q::placeholder{color:#5f6676;opacity:1}
+#q:focus{background:#fff;border-color:var(--purple)}
+.btn{border:1.5px solid var(--line);background:#fff;border-radius:11px;padding:8px 14px;font-weight:650;font-size:14px;white-space:nowrap}
+.btn:hover{border-color:var(--purple);color:var(--purple)}
+.btn[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.btn.main{background:var(--purple);border-color:var(--purple);color:#fff}
+.btn.main:hover{background:var(--deep);color:#fff}
+
+#grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;padding:20px 0 48px}
+.entry{background:#fff;border:1.5px solid var(--line);border-radius:22px;padding:7px 7px 12px;display:flex;flex-direction:column;min-width:0}
+.pic{display:block;width:100%;padding:0;border:0;background:var(--stage);border-radius:16px;overflow:hidden;line-height:0;touch-action:manipulation}
+svg{display:block;width:100%;height:auto;font-family:inherit}
+.entry .meta{padding:10px 10px 0;display:flex;flex-direction:column;flex:1}
+h2{font-size:31px;letter-spacing:-.045em;line-height:1.05}
+.name{border:0;background:none;padding:0;font:inherit;letter-spacing:inherit;text-align:left}
+.name:hover{color:var(--purple)}
+.aka{font-size:13.5px;color:var(--sub);margin-top:4px}
+.gist{font-size:16px;margin-top:5px;flex:1}
+.acts{display:flex;gap:8px;margin-top:10px}
+.acts .copy{min-width:128px}
+.entry textarea,.words textarea{width:100%;height:130px;margin-top:8px;border:1.5px solid var(--purple);border-radius:10px;padding:10px;font:13px/1.45 ui-monospace,Menlo,monospace}
+.note{font-size:13px;color:var(--deep);font-weight:650;margin-top:6px}
+#none{padding:40px 0;font-size:18px}
+
+dialog{width:min(1320px,100vw - 32px);max-height:calc(100dvh - 24px);border:0;border-radius:24px;padding:22px;background:#fff;color:var(--ink);box-shadow:0 30px 90px #191b2855;overscroll-behavior:contain}
+dialog::backdrop{background:#191b2899}
+.open{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px;align-items:start}
+.colL,.colR{display:flex;flex-direction:column;gap:16px;min-width:0}
+.ohead h2{font-size:52px;margin-right:44px}
+.mean{font-size:19px;line-height:1.35;margin-top:8px}
+.fact{font-size:13.5px;color:var(--sub);margin-top:6px}
+.big{min-width:0}
+.controls{display:flex;align-items:center;gap:10px 18px;flex-wrap:wrap;margin-top:10px;font-size:14px;font-weight:650}
+.controls label{display:flex;align-items:center;gap:8px}
+.controls input{accent-color:var(--purple)}
+.frames{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;list-style:none}
+.frames li{min-width:0}
+.frames .pic{border-radius:11px}
+.frames p{font-size:13.5px;line-height:1.3;margin-top:6px}
+.frames span{color:var(--sub)}
+.frames b{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--ink);color:#fff;font-size:12px;margin-right:3px}
+.words{background:var(--tint);border-radius:18px;padding:16px;min-width:0}
+.words h3{font-size:21px;letter-spacing:-.03em;margin-bottom:8px}
+.request{background:#fff;border-radius:12px;padding:14px 16px;font-size:17px;line-height:1.65}
+.request select{appearance:none;-webkit-appearance:none;border:0;border-radius:7px 7px 3px 3px;border-bottom:2px solid var(--purple);color:var(--deep);font-weight:700;padding:0 20px 0 7px;max-width:100%;cursor:pointer;background-color:var(--tint);background-image:linear-gradient(45deg,transparent 50%,var(--deep) 50%),linear-gradient(135deg,var(--deep) 50%,transparent 50%);background-position:calc(100% - 10px) 55%,calc(100% - 6px) 55%;background-size:4px 4px;background-repeat:no-repeat;text-overflow:ellipsis}
+.words .copy{width:100%;font-size:18px;padding:12px;margin-top:10px}
+.not h3{font-size:15px;margin-bottom:2px}
+.not p{font-size:15px;line-height:1.35;margin-top:6px}
+.not button{border:0;background:none;padding:0;font-weight:750;color:var(--purple);text-decoration:underline}
+.close{position:absolute;right:16px;top:14px;width:40px;height:40px;border-radius:50%;border:0;background:var(--stage);font-size:24px;line-height:1}
+
+@media(max-width:1000px){#grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:860px){
+.open{display:flex;flex-direction:column;align-items:stretch;gap:14px}
+.colL,.colR{display:contents}
+.big{order:1;margin-top:44px}.ohead{order:2}.words{order:3}.frames{order:4}.not{order:5}
+dialog{padding:12px;width:calc(100vw - 16px);max-width:none}
+.ohead h2{font-size:38px;margin:0}
+.frames{grid-template-columns:1fr 1fr}
+}
+@media(max-width:660px){
+#grid{grid-template-columns:minmax(0,1fr);gap:16px;padding-top:16px}
+h1{font-size:18px}
+#q{order:3;flex:1 0 100%;font-size:16px}
+.bar{gap:10px}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap bar">
+  <h1>Moving dictionary</h1>
+  <input id="q" type="search" placeholder="Describe it in your own words" aria-label="Describe it in your own words" autocomplete="off">
+  <button class="btn" id="stop" aria-pressed="false">Stop motion</button>
+</div></header>
+<main class="wrap">
+  <p class="sr" id="found" aria-live="polite"></p>
+  <div id="grid"></div>
+  <p id="none" hidden>No word here matches that yet. Try fewer words, such as “goes too far” or “disappears”.</p>
+</main>
+<dialog id="dlg" aria-labelledby="dlgName"></dialog>
+<p class="sr" id="say" aria-live="polite"></p>
+
+<script>
+'use strict';
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+const PU='#6741e7', INK='#191b28', SUB='#565d6e', LAV='#b5a5f3', PALE='#e6e5ef';
+const pct=v=>Math.round(v*100), secs=ms=>(ms/1000).toFixed(1)+' s';
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)), lerp=(a,b,p)=>a+(b-a)*p;
+const prog=(t,from,len)=>clamp((t-from)/len);
+const out=p=>1-(1-p)**3, inout=p=>p<.5?4*p*p*p:1-(-2*p+2)**3/2;
+const rect=(x,y,w,h,r,fill,a='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}" ${a}/>`;
+const text=(x,y,s,size=13,fill=INK,a='')=>`<text x="${x}" y="${y}" font-size="${size}" fill="${fill}" ${a}>${s}</text>`;
+const cursor=(x,y,down)=>`<g data-cursor transform="translate(${x} ${y}) scale(${down?1.05:1.3})"><path d="M0 0v22l5.5-5 4 9 4.5-2-4-8.5h7.5z" fill="#fff" stroke="${INK}" stroke-width="1.8" stroke-linejoin="round"/></g>`;
+
+/* ---------- movement curves: 0 = start, 1 = end line ---------- */
+function backFor(p){let a=0,b=10;for(let i=0;i<60;i++){const s=(a+b)/2;(4*s**3/(27*(s+1)**2)<p)?a=s:b=s}return +a.toFixed(3)}
+function overshootCurve(past,D){
+  const s=backFor(past), f=t=>{if(t>=D)return 1;const u=t/D-1;return 1+(s+1)*u**3+s*u*u};
+  const tPeak=D*(1-2*s/(3*(s+1)));
+  return {f,end:D,peak:f(tPeak)-1,tPeak,tCross:D*(1-s/(s+1)),y1:+((s+3)/3).toFixed(2)};
+}
+function springCurve(z,time){
+  const w0=4/(z*time/1000), k=Math.round(w0*w0), c=+(2*z*Math.sqrt(k)).toFixed(1);
+  const w=Math.sqrt(k), zz=c/(2*w), wd=w*Math.sqrt(1-zz*zz);
+  const raw=t=>1-Math.exp(-zz*w*t/1000)*(Math.cos(wd*t/1000)+zz*w/wd*Math.sin(wd*t/1000));
+  let settle=0,end=0;for(let t=0;t<8000;t++){const d=Math.abs(raw(t)-1);if(d>.02)settle=t;if(d>.004)end=t}
+  const tPeak=1000*Math.PI/wd;
+  return {f:t=>t>=end?1:raw(t),end,settle,k,c,peak:raw(tPeak)-1,tPeak,tBack:2*tPeak,short:1-raw(2*tPeak)};
+}
+function bounceCurve(q,D){
+  const hops=[q,q*q,q*q*q], Tf=D/(1+2*hops.reduce((a,h)=>a+Math.sqrt(h),0));
+  const f=t=>{
+    if(t<=Tf)return (t/Tf)**2;
+    let at=Tf;
+    for(const h of hops){const half=Tf*Math.sqrt(h);if(t<=at+2*half){const u=(t-at-half)/half;return 1-h*(1-u*u)}at+=2*half}
+    return 1;
+  };
+  return {f,end:D,hops,tHit:Tf,tTop:Tf*(1+Math.sqrt(q))};
+}
+
+/* ---------- the shared movement scene: same object, distance, end line and time axis ---------- */
+const TOP=12, CH=42, TRAVEL=118, LINE=TOP+CH+TRAVEL, X0=162, X1=390, AXIS=1200;
+const yAt=p=>TOP+CH+p*TRAVEL;
+function note(y,a=''){return `<g ${a} transform="translate(16 ${y})">${rect(0,0,134,CH,11,INK,'data-box')}${rect(9,9,24,24,6,'#8f73f0')}<path d="M12 29l6-8 4 5 3-3 5 6z" fill="#fff"/>${text(42,26,'Photo saved',13,'#fff','font-weight="650"')}</g>`}
+function mover(c,t){
+  const T=Math.max(AXIS,c.end), path=upto=>{let d='';for(let s=0;;s+=5){const u=Math.min(s,upto);d+=(d?'L':'M')+(X0+(X1-X0)*u/T).toFixed(1)+' '+yAt(c.f(u)).toFixed(1);if(u>=upto)break}return d};
+  const rest=t===null, p=rest?1:c.f(t), y=yAt(p), x=X0+(X1-X0)*Math.min(rest?0:t,T)/T;
+  return rect(0,LINE,400,250-LINE,0,PALE)
+    +`<line data-line x1="0" x2="400" y1="${LINE}" y2="${LINE}" stroke="${INK}" stroke-width="2.5" stroke-dasharray="7 5"/>`
+    +text(390,242,'end line',14,INK,'text-anchor="end" font-weight="750"')
+    +rect(16,TOP,134,CH,11,'none','stroke="#7d8294" stroke-width="1.5" stroke-dasharray="4 4"')
+    +text(83,TOP+26,'start',13,SUB,'text-anchor="middle"')
+    +`<path d="${path(T)}" fill="none" stroke="${rest?PU:'#cfc6f6'}" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/>`
+    +(rest?'':`<path d="${path(Math.min(t,T))}" fill="none" stroke="${PU}" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/><line x1="150" x2="${x}" y1="${y}" y2="${y}" stroke="${PU}" opacity=".45"/>`)
+    +note((y-CH).toFixed(2),'data-card')
+    +(rest?'':`<circle cx="${x}" cy="${y}" r="6" fill="${PU}" stroke="#fff" stroke-width="2"/>`);
+}
+
+/* ---------- other scenes. draw(t) with t = null gives the resting picture ---------- */
+function staggerScene(gap,t){
+  const rest=t===null, end=gap*4+350, at=rest?end:t; let s='';
+  const names=['Inbox','Drafts','Sent','Archive','Trash'], x0=196, W=188, px=ms=>x0+W*ms/end;
+  for(let i=0;i<5;i++){
+    const p=out(prog(at,i*gap,350)), y=14+i*40;
+    s+=`<g data-row="${i}" opacity="${p.toFixed(3)}" transform="translate(0 ${((1-p)*30).toFixed(2)})">${rect(14,y,160,32,9,'#fff','stroke="#d9dae4"')}${rect(23,y+8,16,16,5,i%2?'#8f73f0':PU)}${text(48,y+21,names[i],15,INK,'font-weight="650"')}</g>`;
+    s+=rect(px(i*gap),y+9,W*350/end,14,7,'#d9d3f5')+rect(px(i*gap),y+9,W*350/end*prog(at,i*gap,350),14,7,PU);
+    if(i)s+=`<line x1="${x0}" x2="${px(i*gap)}" y1="${y+16}" y2="${y+16}" stroke="#7d8294" stroke-width="1.5" stroke-dasharray="3 3"/>`;
+  }
+  s+=`<line x1="${x0}" x2="${x0}" y1="10" y2="212" stroke="${INK}" stroke-width="2"/>`;
+  if(!rest)s+=`<line x1="${px(Math.min(at,end))}" x2="${px(Math.min(at,end))}" y1="10" y2="212" stroke="${PU}" stroke-width="2"/>`;
+  return s+text(x0,235,`each starts ${gap} ms later`,15,INK,'font-weight="750"')+text(14,235,'one after another',15,SUB);
+}
+const DEPTH=[[.6,.8],[.25,.5],[.1,.4]];
+function parallaxScene(level,t){
+  const rest=t===null, u=120*(rest?1:inout(prog(t,0,2200))), [f,m]=DEPTH[level];
+  const hill=(dx,y,h,w,fill)=>{let d=`M${-w+dx%w} 250V${y}`;for(let x=-w+dx%w;x<520;x+=w)d+=`Q${x+w/4} ${y-h} ${x+w/2} ${y}T${x+w} ${y}`;return `<path d="${d}V250z" fill="${fill}"/>`};
+  const peak=(x,fill,a='')=>`<path d="M${x-70} 170L${x} 56L${x+70} 170z" fill="${fill}" ${a}/>`;
+  const house=(x,a='')=>`<g fill="#4a3aa0" ${a}><path d="M${x-30} 143l30-25 30 25z"/><rect x="${x-22}" y="142" width="44" height="34"/></g>`;
+  const tree=(x,a='')=>`<g fill="${INK}" ${a}><rect x="${x-5}" y="178" width="10" height="40"/><circle cx="${x}" cy="166" r="26"/></g>`;
+  const F=150, M=362, N=200, fx=F-u*f, mx=M-u*m, nx=N-u;
+  const arrow=(from,to,y,lx,label)=>`<path d="M${from} ${y}H${to}m9 -7l-9 7 9 7" fill="none" stroke="${INK}" stroke-width="3"/>${rect(lx,y-13,50,26,7,'#fff',`stroke="${INK}"`)}${text(lx+25,y+5,label,15,INK,'text-anchor="middle" font-weight="750"')}`;
+  const trail=(shape,a,b,o)=>rest?shape(a,`opacity="${o}"`)+shape((a+b)/2,`opacity="${o*1.7}"`):'';
+  return rect(0,0,400,250,0,'#e9eefb')
+    +trail((x,a)=>peak(x,'#6741e7',a),F,fx,.12)+peak(fx,'#b9b3e6','data-far')+peak(fx+215,'#c9c5ee')
+    +hill(-u*m,172,22,190,'#9d8ee0')+trail(house,M,mx,.18)+house(mx,'data-mid')
+    +hill(-u,218,10,150,'#cbc5ee')+trail(tree,N,nx,.14)+tree(nx,'data-near')
+    +(rest?arrow(F,fx,34,F+10,pct(f)+'%')+arrow(M,mx,98,mx-58,pct(m)+'%')+arrow(N,nx,235,N+10,'100%'):'');
+}
+/* a real pinhole camera: the subject plane keeps its scale, depth z is scaled d/(d+z) */
+const WALL=8, NEAR_D=2, FAR_D=6;
+const wallRatio=()=>(FAR_D/(FAR_D+WALL))/(NEAR_D/(NEAR_D+WALL));
+function dollyScene(dir,t){
+  const rest=t===null, p=rest?1:inout(prog(t,200,2600)), d=dir?lerp(NEAR_D,FAR_D,p):lerp(FAR_D,NEAR_D,p), K=62, H=105;
+  const P=(X,Y,z,dd=d)=>{const s=dd/(dd+z)*K;return `${(200+X*s).toFixed(1)},${(H+(1.2-Y)*s).toFixed(1)}`};
+  const poly=(pts,fill,a='')=>`<polygon points="${pts.join(' ')}" fill="${fill}" ${a}/>`;
+  const Z=WALL, near=-d*.7;
+  let s=rect(0,0,400,250,0,'#d8d5ee');
+  s+=poly([P(-3,0,near),P(3,0,near),P(3,0,Z),P(-3,0,Z)],'#c2bde0');
+  s+=poly([P(-3,0,near),P(-3,3.4,near),P(-3,3.4,Z),P(-3,0,Z)],'#a79fd3')+poly([P(3,0,near),P(3,3.4,near),P(3,3.4,Z),P(3,0,Z)],'#a79fd3');
+  s+=poly([P(-3,3.4,near),P(3,3.4,near),P(3,3.4,Z),P(-3,3.4,Z)],'#e8e6f6');
+  for(let z=0;z<Z;z+=2){for(const x of[-3,3])s+=poly([P(x,0,z+.4),P(x,2.4,z+.4),P(x,2.4,z+1.3),P(x,0,z+1.3)],'#5b4bb0');s+=`<polyline points="${P(-3,0,z)} ${P(3,0,z)}" stroke="#fff" stroke-width="1.5" fill="none"/>`}
+  for(const x of[-.75,.75])s+=`<polyline points="${P(x,0,near)} ${P(x,0,Z)}" stroke="#fff" stroke-width="1.5" fill="none"/>`;
+  s+=poly([P(-3,0,Z),P(-3,3.4,Z),P(3,3.4,Z),P(3,0,Z)],'#35306b','data-wall')+poly([P(-1,0,Z),P(-1,2.3,Z),P(1,2.3,Z),P(1,0,Z)],'#ffd36a');
+  if(rest){const d0=dir?NEAR_D:FAR_D;s+=poly([P(-3,0,Z,d0),P(-3,3.4,Z,d0),P(3,3.4,Z,d0),P(3,0,Z,d0)],'none',`stroke="#fff" stroke-width="5"`)+poly([P(-3,0,Z,d0),P(-3,3.4,Z,d0),P(3,3.4,Z,d0),P(3,0,Z,d0)],'none',`stroke="${INK}" stroke-width="2.5" stroke-dasharray="7 5"`)}
+  s+=`<g data-person fill="${INK}" stroke="#fff" stroke-width="2"><circle cx="200" cy="88" r="17"/><path data-body d="M174 180v-48c0-36 52-36 52 0v48h-16v45h-8v-45h-4v45h-8v-45z"/></g>`;
+  if(rest){
+    s+=`<path d="M146 71h-10m5 0v154m-5 0h10" stroke="${INK}" stroke-width="2.5" fill="none"/>`+rect(58,140,74,42,8,'#fff',`stroke="${INK}"`)+text(95,158,'same',14,INK,'text-anchor="middle" font-weight="750"')+text(95,175,'size',14,INK,'text-anchor="middle" font-weight="750"');
+    s+=rect(236,8,156,26,7,'#fff',`stroke="${INK}"`)+text(314,26,'dashed: wall before',13,INK,'text-anchor="middle" font-weight="750"');
+  }
+  return s;
+}
+const SECS=[2,3,5];
+const toastEnd=i=>900+SECS[i]*1000+300;
+function toastScene(i,t){
+  const rest=t===null, hold=SECS[i]*1000;
+  const inP=rest?1:out(prog(t,600,300)), outP=rest?0:prog(t,900+hold,300), left=rest?.6:1-prog(t,900,hold);
+  const c=rest?0:inout(prog(t,0,450)), click=!rest&&t>450&&t<620;
+  let s=rect(56,8,288,236,18,'#fff','stroke="#d9dae4"');
+  s+=rect(72,22,256,104,10,'#dbe8f7')+`<circle cx="298" cy="50" r="14" fill="#f4c96b"/><path d="M72 126l78-68 48 44 34-24 66 48z" fill="#7fa08a"/>`;
+  s+=rect(72,136,70,30,9,click?'#4f2ec8':PU)+text(107,156,'Save',14,'#fff','text-anchor="middle" font-weight="700"');
+  s+=`<g data-toast opacity="${(inP*(1-outP)).toFixed(3)}" transform="translate(0 ${((1-inP)*46).toFixed(1)})">${rect(72,188,256,44,11,INK)}${text(90,215,'✓  Photo saved',16,'#fff','font-weight="650"')}${rect(84,225,(232*left).toFixed(1),3,1.5,'#a78bfa')}</g>`;
+  if(rest)s+=text(328,156,`leaves by itself: ${SECS[i]} s`,13,PU,'text-anchor="end" font-weight="750"')+`<path d="M262 163v17m-5-6l5 6 5-6" stroke="${PU}" stroke-width="2.5" fill="none"/>`;
+  else s+=cursor(lerp(290,112,c).toFixed(1),lerp(60,152,c).toFixed(1),click);
+  return s;
+}
+function defaultScene(t){
+  const rest=t===null, T=rest?9999:t;
+  const c=inout(prog(T,150,900)), click=T>1100&&T<1280, r=out(prog(T,1300,400)), hi=prog(T,1850,300);
+  const sx=134,sy=14,ex=126,ey=204;
+  let s=rect(8,8,192,234,14,'#fff','stroke="#d9dae4"')+text(22,34,'Cinema order',15,INK,'font-weight="750"');
+  s+=text(22,62,'2 tickets',14)+text(186,62,'$18.00',14,INK,'text-anchor="end"');
+  s+=rect(22,111,20,20,5,PU,'data-tick')+`<path d="M26 121l4 4 8-9" stroke="#fff" stroke-width="2.5" fill="none"/>`+text(48,126,'Protection',14)+text(186,126,'$1.50',14,INK,'text-anchor="end"');
+  s+=`<line x1="22" x2="186" y1="144" y2="144" stroke="#d9dae4"/>`+text(22,168,'Total',15,INK,'font-weight="750"')+text(186,168,'$19.50',15,INK,'text-anchor="end" font-weight="750"');
+  s+=rect(22,186,164,40,10,click?'#4f2ec8':PU)+text(72,211,'Pay $19.50',15,'#fff','text-anchor="middle" font-weight="700"');
+  s+=`<g data-receipt opacity="${r.toFixed(3)}" transform="translate(${((1-r)*40).toFixed(1)} 0)">${rect(210,24,182,204,12,'#fff',`stroke="${INK}" stroke-width="1.5"`)}${text(224,52,'Receipt',15,INK,'font-weight="750"')}${text(224,86,'2 tickets',14)}${text(378,86,'$18.00',14,INK,'text-anchor="end"')}
+    ${rect(216,99,170,30,7,'#ffe58a',`opacity="${hi.toFixed(2)}"`)}${text(224,119,'Protection',14,INK,'font-weight="750"')}${text(378,119,'$1.50',14,INK,'text-anchor="end" font-weight="750"')}
+    <line x1="224" x2="378" y1="142" y2="142" stroke="#d9dae4"/>${text(224,168,'Paid',15,INK,'font-weight="750"')}${text(378,168,'$19.50',15,INK,'text-anchor="end" font-weight="750"')}
+    <g opacity="${hi.toFixed(2)}">${text(301,197,'Never chosen.',14,PU,'text-anchor="middle" font-weight="750"')}${text(301,215,'Still paid.',14,PU,'text-anchor="middle" font-weight="750"')}</g></g>`;
+  if(rest)s+=`<path d="M${sx} ${sy}L${ex} ${ey}" fill="none" stroke="${INK}" stroke-width="2.5" stroke-dasharray="6 5"/>`+rect(18,75,116,23,7,INK)+text(76,91,'already ticked',13,'#fff','text-anchor="middle" font-weight="750"')+`<path d="M32 98v10" stroke="${INK}" stroke-width="2.5"/>`+cursor(ex,ey,false);
+  else s+=cursor(lerp(sx,ex,c).toFixed(1),lerp(sy,ey,c).toFixed(1),click);
+  return s;
+}
+const STEPS=[6,8,10];
+function visits(n){let t=300;const at=[];for(let i=0;i<n-1;i++){at.push(t);t+=lerp(500,300,i/(n-2))}return at}
+const goalEnd=i=>visits(STEPS[i]).at(-1)+500;
+function goalScene(i,t){
+  const n=STEPS[i], at=visits(n), rest=t===null, T=rest?1e9:t, done=at.filter(a=>T>=a).length;
+  const cols=n/2, cell=Math.min(62,310/cols), x=k=>200-cols*cell/2+cell*(k%cols)+cell/2, y=k=>68+Math.floor(k/cols)*52;
+  let s=rect(30,8,340,160,16,'#fff','stroke="#d9dae4"')+text(48,32,`Coffee card: cup ${n} is free`,15,INK,'font-weight="750"');
+  for(let k=0;k<n;k++){
+    const on=k<done;
+    s+=`<circle cx="${x(k)}" cy="${y(k)}" r="20" fill="${on?PU:'#fff'}" stroke="${on?PU:'#7d8294'}" stroke-width="1.5" ${on?'':'stroke-dasharray="4 3"'}/>`;
+    if(on)s+=`<path d="M${x(k)-9} ${y(k)-6}h14v8a7 7 0 01-14 0zM${x(k)+5} ${y(k)-3}c8-1 8 8-1 8" stroke="#fff" stroke-width="2.2" fill="none"/>`;
+    if(k===n-1)s+=text(x(k),y(k)+4,'FREE',11.5,PU,'text-anchor="middle" font-weight="800"');
+  }
+  const first=at[0], span=at.at(-1)-first, tx=a=>40+320*(a-first)/span;
+  s+=`<line x1="30" x2="370" y1="207" y2="207" stroke="#7d8294" stroke-width="1.5"/>`;
+  at.forEach((a,k)=>{if(k<done)s+=`<circle data-visit cx="${tx(a).toFixed(1)}" cy="207" r="6.5" fill="${PU}"/>`});
+  s+=text(30,192,'each dot is a visit',13,SUB)+text(30,233,'slow at first',14,INK,'font-weight="750"')+text(370,233,'faster near free',14,INK,'text-anchor="end" font-weight="750"')+text(370,192,'drawing, not data',13,SUB,'text-anchor="end"');
+  if(!rest&&done<n-1){const from=done?at[done-1]:0, p=inout(prog(T,from,at[done]-from)), px=done?x(done-1):340, py=done?y(done-1):150;
+    s+=cursor(lerp(px,x(done),p).toFixed(1),lerp(py,y(done),p).toFixed(1),p>.85)}
+  return s;
+}
+
+/* ---------- the nine entries. A text is one short paragraph of strings and choices. ---------- */
+const what={key:'a',label:'What moves',opts:['the notification card','the menu','the popup','the button','[the thing that moves]']};
+const C=(key,label,opts)=>({key,label,opts});
+const E={
+ overshoot:{name:'Overshoot',aka:'back-out easing, pop',gist:'Goes a bit too far, then comes back once.',
+  words:'goes past too far come back once snappy pop jump settle extends beyond playful little extra',
+  mean:'It passes where it should stop once, comes back, and stays.',
+  b:1,time:[300,900,500],
+  curve(o,b=o.b){return overshootCurve([.05,.10,.20][b],o.time)},
+  dur(o){return this.curve(o).end},draw(o,t){return mover(this.curve(o),t)},
+  fact(o){return `In CSS: cubic-bezier(0.333, ${this.curve(o).y1}, 0.667, 1)`},
+  frames(o){const c=this.curve(o);return[[0,'Starts'],[c.tCross,'Reaches the line'],[c.tPeak,`${pct(c.peak)}% past it`],[c.end,'Back on the line']]},
+  text(o){return['Use overshoot (also called back-out easing) for ',what,' when it appears: it passes its stopping point once by ',C('b','How far past',[0,1,2].map(i=>`about ${pct(this.curve(o,i).peak)}%`)),`, comes back and settles, all in ${Math.round(o.time)} ms. If the person has reduced motion turned on, skip the overshoot.`]},
+  not:[['spring','keeps swinging to both sides of the line.'],['bounce','never crosses the line.']]},
+ spring:{name:'Spring',aka:'spring easing, spring animation',gist:'Wobbles past and back until it stops.',
+  words:'wobble jiggle jelly elastic boing swings back forth several times physics stretchy rubber settles bouncy shake',
+  mean:'It passes where it should stop several times, each time by less, as if pulled by a spring.',
+  b:1,time:[600,1600,1000],
+  curve(o,b=o.b){return springCurve([.45,.3,.2][b],o.time)},
+  dur(o){return this.curve(o).end},draw(o,t){return mover(this.curve(o),t)},
+  fact(o){const c=this.curve(o);return `Spring values: mass 1, stiffness ${c.k}, damping ${c.c}`},
+  frames(o){const c=this.curve(o);return[[0,'Starts'],[c.tPeak,`${pct(c.peak)}% past it`],[c.tBack,`Back, ${pct(c.short)}% short`],[c.settle,'As good as still']]},
+  text(o){return['Use a spring animation (also called spring easing) for ',what,' when it appears: it passes its stopping point by ',C('b','How far past at first',[0,1,2].map(i=>`about ${pct(this.curve(o,i).peak)}%`)),`, swings back and forth, smaller each time, and settles in about ${secs(this.curve(o).settle)}. If the person has reduced motion turned on, move it there without the wobble.`]},
+  not:[['overshoot','passes the line only once.'],['bounce','never crosses the line.']]},
+ bounce:{name:'Bounce',aka:'ease-out bounce',gist:'Hits the end and hops back. Never passes it.',
+  words:'hop ball drop falls floor hits lands jumps back up rebound gravity',
+  mean:'It hits where it should stop and hops back, lower each time. It never goes past.',
+  b:1,time:800,
+  curve(o,b=o.b){return bounceCurve([.12,.25,.4][b],o.time)},
+  dur(o){return o.time},draw(o,t){return mover(this.curve(o),t)},
+  fact(){return 'Some tools say “bounce” when they mean spring wobble.'},
+  frames(o){const c=this.curve(o);return[[0,'Starts'],[c.tHit,'Hits the line'],[c.tTop,`Hops back ${pct(c.hops[0])}%`],[c.end,'Rests on the line']]},
+  text(o){const h=i=>{const v=this.curve(o,i).hops.map(x=>Math.max(1,pct(x))+'%');return `${v[0]}, ${v[1]} and ${v[2]}`};return['Use bounce (also called ease-out bounce) for ',what,' when it appears: it falls to its stopping point and hops back three times, by ',C('b','How high it hops',[h(0),h(1),h(2)]),` of the distance, never going past it, all in ${o.time} ms. If the person has reduced motion turned on, skip the hops.`]},
+  not:[['overshoot','goes past the line once.'],['spring','goes past the line several times.']]},
+ stagger:{name:'Stagger',aka:'cascade, sequenced entrance',gist:'Items come in one after another.',
+  words:'one after another by one list rows cards appear in turn sequence delay wave domino ripple',
+  mean:'Each item starts the same movement a moment after the one before.',
+  b:1,gap:[60,120,200],
+  dur(o){return this.gap[o.b]*4+350},draw(o,t){return staggerScene(this.gap[o.b],t)},
+  frames(o){const g=this.gap[o.b];return[[g*.8,'The first starts'],[g*2+40,'Others follow'],[g*3+120,'Like a staircase'],[g*4+350,'All in place']]},
+  text(){return['Stagger ',C('a','What enters',['the list items','the cards','the menu links','[the items]']),' (also called a cascade): each one fades in while rising a short way over 350 ms, starting ',C('b','Gap',['60 ms','120 ms','200 ms']),' after the one before. If the person has reduced motion turned on, show them all at once.']},
+  not:[[null,'<b>All at once:</b> every item moves at the same moment.'],[null,'<b>Loading one by one:</b> items wait for data. Stagger is chosen timing.']]},
+ parallax:{name:'Parallax',aka:'depth scrolling, layered scroll',gist:'Far things move slower than near things.',
+  words:'background moves slower than front layers depth scrolling 3d feel behind scroll speeds',
+  mean:'Layers move at different speeds, so a flat picture feels deep.',
+  b:1,
+  dur(){return 2200},draw(o,t){return parallaxScene(o.b,t)},
+  frames(){return[[0,'Start'],[850,'Near races ahead'],[1350,'Far lags behind'],[2200,'Different distances']]},
+  text(){return['Add parallax (also called depth scrolling) to ',C('a','Where',['the hero section','my landing page','the page header','[the section]']),': as the page scrolls, the far and middle layers move at ',C('b','How deep',DEPTH.map(([f,m])=>`${pct(f)}% and ${pct(m)}%`)),' of the front layer’s speed. If the person has reduced motion turned on, move all layers together.']},
+  not:[['dollyzoom','keeps one subject the same size while the depth behind it changes.'],[null,'<b>Plain scrolling:</b> everything moves at one speed.']]},
+ dollyzoom:{name:'Dolly zoom',aka:'Vertigo effect, zolly',gist:'The person stays. The background stretches.',
+  words:'background stretches grows shrinks person stays same size camera movie dizzy vertigo warp jaws shot',
+  mean:'The camera moves one way while the lens zooms the other. The subject keeps its size.',
+  b:0,
+  dur(){return 2900},draw(o,t){return dollyScene(o.b,t)},
+  frames(o){return[[0,'Start'],[1150,'Person: same size'],[1850,o.b?'Wall closes in':'Wall falls away'],[2900,'Same person, new room']]},
+  text(o){const r=wallRatio().toFixed(1);return['One unbroken shot of about 3 seconds, a dolly zoom (also called the Vertigo effect): ',C('a','Subject',['a person','the main character','a product on a stand','[the subject]']),' stands still in a long corridor while ',C('b','Direction',['the camera moves in','the camera pulls back']),` and the lens zooms ${o.b?'in':'out'}. The subject stays exactly the same size in the frame, while the far wall behind ${o.b?`grows about ${r} times bigger and seems to close in`:`shrinks about ${r} times and seems to stretch away`}. No cuts, and not a plain zoom.`]},
+  not:[[null,'<b>Zoom:</b> subject and background grow together.'],[null,'<b>Push-in:</b> the camera moves closer and the subject gets bigger.']]},
+ toast:{name:'Toast',aka:'snackbar, flash message',gist:'A short message pops up, then leaves by itself.',
+  words:'popup pop up message disappears vanishes notification small note bottom saved sent goes away temporary undo alert',
+  mean:'A short message over the screen that says what just happened. The page stays usable.',
+  b:1,
+  dur(o){return toastEnd(o.b)},draw(o,t){return toastScene(o.b,t)},
+  frames(o){const h=SECS[o.b]*1000;return[[380,'You tap Save'],[760,'It slides up'],[900+h/2,'Stays, page works'],[900+h+300,'Gone by itself']]},
+  text(){return['Show a toast (also called a snackbar) after ',C('a','After what',['I save something','I send a message','I delete an item','[the action]']),': a short message near the bottom that leaves by itself after ',C('b','How long',['2 seconds','3 seconds','5 seconds']),', while the page stays usable and screen readers announce it. If the person has reduced motion turned on, show and hide it without sliding.']},
+  not:[[null,'<b>Dialog:</b> blocks the page until you answer.'],[null,'<b>Inline message:</b> sits next to the thing and stays.']]},
+ default:{name:'Default effect',aka:'preselection, pre-ticked box, opt-out default',gist:'What is already ticked tends to stay ticked.',
+  words:'already ticked checked box preselected chosen for me extra cost did not notice left it pre selected option opt out',
+  mean:'People tend to keep what is already chosen for them.',
+  fact(){return 'Well supported by research. How strong it is varies a lot.'},
+  dur(){return 2600},draw(o,t){return defaultScene(t)},
+  frames(){return[[0,'Box already ticked'],[700,'Straight to Pay'],[1220,'Pays'],[2600,'The extra was paid']]},
+  text(){return['Check ',C('a','What to check',['my checkout page','my sign-up form','my app’s settings','[my app or page]']),' for the default effect (preselection): every choice already made for people, and whether it serves them or me. Leave anything that costs money or shares data unticked, make each preset one click to change, and ',C('b','What to do first',['show me the list first','then show me what changed']),'. How much a default sways people varies a lot, so do not promise me a result.']},
+  not:[[null,'<b>Hidden cost:</b> a fee you could not see until late.'],[null,'<b>Trick wording:</b> the words make you pick wrong.']]},
+ goal:{name:'Goal gradient',aka:'goal-gradient effect; related: endowed progress',gist:'The closer to the reward, the faster people go.',
+  words:'almost there one more faster near end progress bar loyalty stamp card reward finish line motivation closer',
+  mean:'People tend to push harder the closer they are to a goal.',
+  fact(){return 'Medium evidence: original studies, no large review checked.'},
+  b:2,
+  dur(o){return goalEnd(o.b)},draw(o,t){return goalScene(o.b,t)},
+  frames(o){const v=visits(STEPS[o.b]), n=v.length;return[[v[0],'First stamp'],[v[Math.floor(n/3)],'Slow going'],[v[Math.floor(n*2/3)],'Speeding up'],[goalEnd(o.b),'Next one is free']]},
+  text(){return['Use the goal gradient effect (people tend to speed up as a reward gets close) in ',C('a','Where',['my loyalty card','my sign-up steps','my course progress','[my task with steps]']),': show ',C('b','Steps',['6 steps','8 steps','10 steps']),', what is done and how little is left. Count only steps the person really did, and treat the speed-up as likely, not certain.']},
+  not:[[null,'<b>Sunk cost:</b> going on because of what you already spent.'],[null,'<b>Streak:</b> going on so as not to break a run.']]}
+};
+const state={};for(const k in E){const e=E[k];state[k]={a:0,b:e.b??0,time:Array.isArray(e.time)?e.time[2]:e.time}}
+
+const svg=(k,t,label)=>`<svg viewBox="${label&&k==='default'&&t<1300?-96:0} 0 400 250" ${label?`role="img" aria-label="${label}"`:'aria-hidden="true"'}>${E[k].draw(state[k],t)}</svg>`;
+const plain=k=>E[k].text(state[k]).map(s=>typeof s==='string'?s:s.opts[state[k][s.key]]).join('');
+
+/* ---------- playing: once, never looping ---------- */
+let stopped=false;
+const running=new Map();
+function still(el){cancelAnimationFrame(running.get(el));clearTimeout(el._wait);running.delete(el);el.innerHTML=svg(el.dataset.k,null)}
+function play(el){
+  if(stopped||reduced.matches)return;
+  still(el);
+  const k=el.dataset.k, rate=el.dataset.rate?+el.dataset.rate:1, end=E[k].dur(state[k]);let t0;
+  const tick=now=>{
+    t0??=now;const t=(now-t0)*rate;
+    el.innerHTML=svg(k,Math.min(t,end));
+    if(t<end+300)running.set(el,requestAnimationFrame(tick));else still(el);
+  };
+  running.set(el,requestAnimationFrame(tick));
+}
+function wirePic(el){
+  el.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'&&!running.has(el))play(el)});
+  el.addEventListener('focus',()=>{if(el.matches(':focus-visible'))play(el)});
+  el.addEventListener('click',()=>play(el));
+}
+
+/* ---------- copy ---------- */
+async function copy(k,btn,host){
+  const t=plain(k), done=()=>{btn.textContent='Copied';$('#say').textContent=`Copied the words for ${E[k].name}.`;clearTimeout(btn._t);btn._t=setTimeout(()=>btn.textContent='Copy words',2200)};
+  $$('textarea,.note',host).forEach(n=>n.remove());
+  try{await navigator.clipboard.writeText(t);done()}
+  catch{
+    const ta=document.createElement('textarea');ta.readOnly=true;ta.value=t;ta.setAttribute('aria-label','Text to copy');host.append(ta);ta.focus();ta.select();
+    let ok=false;try{ok=document.execCommand('copy')}catch{}
+    if(ok){ta.remove();done();return}
+    const n=document.createElement('p');n.className='note';n.textContent='Not copied yet. The text is selected: press Ctrl+C or ⌘C, or hold and choose Copy.';host.append(n);$('#say').textContent=n.textContent;
+  }
+}
+
+/* ---------- the page ---------- */
+const grid=$('#grid');
+grid.innerHTML=Object.entries(E).map(([k,e])=>`<article class="entry" data-id="${k}">
+ <button class="pic" data-k="${k}" aria-label="Play: ${e.name}"></button>
+ <div class="meta"><h2><button class="name" aria-haspopup="dialog">${e.name}</button></h2>
+ <p class="aka">${e.aka}</p><p class="gist">${e.gist}</p>
+ <div class="acts"><button class="btn main copy" aria-label="Copy words for ${e.name}">Copy words</button><button class="btn more" aria-haspopup="dialog" aria-label="More about ${e.name}">More</button></div></div></article>`).join('');
+$$('.entry').forEach(a=>{
+  const k=a.dataset.id, pic=$('.pic',a);
+  still(pic);wirePic(pic);
+  $('.copy',a).onclick=ev=>copy(k,ev.currentTarget,$('.meta',a));
+  $('.more',a).onclick=$('.name',a).onclick=()=>openEntry(k);
+});
+/* first sight: play once, neighbors a little apart */
+let queue=0;
+const seen=new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting)return;seen.unobserve(e.target);
+  const wait=300+queue*350;queue++;setTimeout(()=>queue--,500);
+  e.target._wait=setTimeout(()=>{if(!$('#dlg').open&&!running.has(e.target))play(e.target)},wait);
+}),{threshold:.7});
+$$('.entry .pic').forEach(p=>seen.observe(p));
+
+/* ---------- opened entry ---------- */
+const dlg=$('#dlg');
+function openEntry(k){
+  const e=E[k];
+  $$('.entry .pic').forEach(still);
+  const slider=k==='overshoot'||k==='spring';
+  dlg.innerHTML=`<button class="close" aria-label="Close">×</button><div class="open">
+   <div class="colL"><div class="big"><button class="pic" data-k="${k}" aria-label="Replay ${e.name}"></button>
+     <div class="controls"><button class="btn main replay">Replay</button>
+     <label><input type="checkbox" class="slow"> Slow motion</label>
+     ${slider?`<label>Time <input type="range" class="time" min="${e.time[0]}" max="${e.time[1]}" step="100" value="${state[k].time}"><output></output></label>`:''}</div></div>
+   <ol class="frames" aria-label="Four still frames"></ol></div>
+   <div class="colR"><div class="ohead"><h2 id="dlgName">${e.name}</h2><p class="aka">Also called: ${e.aka}</p><p class="mean">${e.mean}</p><p class="fact"></p></div>
+   <div class="words"><h3>Words for your AI</h3><div class="request"></div><button class="btn main copy">Copy words</button></div>
+   <div class="not"><h3>Not the same as</h3>${e.not.map(([n,s])=>`<p>${n?`<button data-go="${n}">${E[n].name}</button> `:''}${s}</p>`).join('')}</div></div></div>`;
+  if(!dlg.open)dlg.showModal();
+  const pic=$('.big .pic',dlg);wirePic(pic);
+  $('.close',dlg).onclick=()=>dlg.close();
+  $('.replay',dlg).onclick=()=>play(pic);
+  $('.replay',dlg).hidden=$('.slow',dlg).parentNode.hidden=stopped||reduced.matches;
+  $('.slow',dlg).onchange=ev=>{pic.dataset.rate=ev.target.checked?.25:1;play(pic)};
+  $$('[data-go]',dlg).forEach(b=>b.onclick=()=>openEntry(b.dataset.go));
+  $('.words .copy',dlg).onclick=ev=>copy(k,ev.currentTarget,$('.words',dlg));
+  if(slider){$('.time',dlg).oninput=ev=>{state[k].time=+ev.target.value;refresh(k)};$('.time',dlg).onchange=()=>play(pic)}
+  refresh(k);
+  dlg.scrollTop=0;$('.close',dlg).focus({preventScroll:true});
+  play(pic);
+}
+function refresh(k){
+  const e=E[k], st=state[k], pic=$('.big .pic',dlg), box=$('.request',dlg);
+  still(pic);
+  const focused=box.contains(document.activeElement)?document.activeElement.dataset.key:null;
+  box.textContent='';
+  const p=document.createElement('p');box.append(p);
+  const parts=e.text(st);
+  parts.forEach((s,j)=>{
+    if(typeof s==='string'){p.append(j&&/^[.,:]/.test(s)?s.slice(1):s);return}
+    const sel=document.createElement('select');sel.setAttribute('aria-label',s.label);sel.dataset.key=s.key;
+    s.opts.forEach((o,i)=>sel.add(new Option(o,i,false,i===st[s.key])));
+    const wrap=document.createElement('span'), punct=String(parts[j+1]||'').match(/^[.,:]/);wrap.style.whiteSpace='nowrap';wrap.append(sel,punct?punct[0]:'');p.append(wrap);
+    const m=document.createElement('span');m.textContent=s.opts[st[s.key]];m.style.cssText='position:absolute;white-space:pre;font-weight:700;visibility:hidden';p.append(m);sel.style.width=Math.ceil(m.getBoundingClientRect().width)+30+'px';m.remove();
+    sel.onchange=()=>{st[s.key]=+sel.value;refresh(k);if(s.key==='b')play(pic)};
+  });
+  if(focused)$(`[data-key="${focused}"]`,box)?.focus({preventScroll:true});
+  const o=$('output',dlg);if(o){const c=e.curve(st);o.textContent=k==='spring'?secs(c.settle):st.time+' ms'}
+  $('.fact',dlg).textContent=e.fact?e.fact(st):'';
+  $('.frames',dlg).innerHTML=e.frames(st).map(([t,cap],i)=>`<li><div class="pic">${svg(k,t,`Frame ${i+1}: ${cap}`)}</div><p><b>${i+1}</b> <span>${Math.round(t)} ms</span><br>${cap}</p></li>`).join('');
+  $$('textarea,.note',$('.words',dlg)).forEach(n=>n.remove());
+  still($(`.entry[data-id="${k}"] .pic`));
+}
+dlg.addEventListener('close',()=>{$$('.pic[data-k]',dlg).forEach(p=>cancelAnimationFrame(running.get(p)))});
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+
+/* ---------- stop motion ---------- */
+$('#stop').onclick=e=>{stopped=!stopped;e.currentTarget.setAttribute('aria-pressed',stopped);e.currentTarget.textContent=stopped?'Motion stopped':'Stop motion';if(stopped)$$('.pic[data-k]').forEach(still)};
+const calm=()=>{$('#stop').hidden=reduced.matches;if(reduced.matches)$$('.pic[data-k]').forEach(still)};
+reduced.addEventListener('change',calm);calm();
+
+/* ---------- search: plain word matching ---------- */
+const SKIP=new Set('a an the it its is are was be that this then and or of to in on at my i me you with when where which thing things something like does do not just so as by for but up'.split(' '));
+const stem=w=>w.length>4?w.replace(/(ing|ed|es|s)$/,''):w.replace(/s$/,'');
+const tokens=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,' ').split(' ').filter(w=>w&&!SKIP.has(w)).map(stem);
+const index=Object.fromEntries(Object.entries(E).map(([k,e])=>[k,{strong:tokens(e.name+' '+e.aka+' '+e.gist),all:tokens([e.name,e.aka,e.gist,e.mean,e.words].join(' '))}]));
+$('#q').oninput=ev=>{
+  const q=tokens(ev.target.value);
+  const hit=(list,w)=>list.some(x=>x===w||(w.length>2&&x.startsWith(w)));
+  const score=k=>q.reduce((n,w)=>n+(hit(index[k].all,w)?2:0)+(hit(index[k].strong,w)?1:0),0);
+  const S=Object.keys(E).map(k=>[k,q.length?score(k):1]), best=Math.max(...S.map(x=>x[1]));
+  const order=q.length?S.filter(x=>x[1]>0&&x[1]>=best*.5).sort((a,b)=>b[1]-a[1]).map(x=>x[0]):Object.keys(E);
+  $$('.entry').forEach(a=>a.hidden=!order.includes(a.dataset.id));
+  order.forEach(k=>grid.append($(`.entry[data-id="${k}"]`)));
+  $('#none').hidden=order.length>0;
+  $('#found').textContent=q.length?`${order.length} words match`:'';
+};
+</script>
+</body>
+</html>

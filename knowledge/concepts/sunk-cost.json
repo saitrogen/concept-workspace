@@ -1,0 +1,67 @@
+{
+  "id": "sunk-cost",
+  "name": "Sunk cost",
+  "aliases": [
+    "sunk cost fallacy",
+    "Concorde fallacy"
+  ],
+  "glance": "Staying only because you already paid.",
+  "meaning": "People are more likely to carry on with something because they already spent money, time or effort on it.",
+  "words": {
+    "text": "Check my plan to keep going with {what} for the sunk cost fallacy (also called the Concorde fallacy): put what I already spent in one list and set it aside, then judge only future cost and benefit. {first}. The pull is real but modest, and past work can still have future value, so do not assume that stopping is right.",
+    "choices": {
+      "what": [
+        "this project",
+        "this course",
+        "this subscription",
+        "[my plan]"
+      ],
+      "first": [
+        "List the facts you need from me",
+        "Give me your recommendation",
+        "[Say what to do first]"
+      ]
+    }
+  },
+  "everyday": [
+    "I already paid, so I will finish",
+    "already paid",
+    "we have put too much into it to stop",
+    "I kept watching a film I hated"
+  ],
+  "uses": [
+    {
+      "area": "behavior",
+      "category": "motivation",
+      "place": 2,
+      "detail": "Ask whether you would start it today if you had spent nothing.",
+      "note": "Learning something or keeping a promise can be a good reason to continue. Money already gone is not."
+    }
+  ],
+  "links": [
+    {
+      "type": "confused-with",
+      "to": "goal-gradient",
+      "why": "Sunk cost keeps you going because of what you already spent. The goal gradient speeds you up because the reward is near."
+    },
+    {
+      "type": "confused-with",
+      "to": "hard-to-cancel",
+      "why": "Sunk cost is your own wish not to waste what you paid. Hard to cancel is a service that blocks the way out."
+    }
+  ],
+  "sources": [
+    {
+      "source": "conyso-sunk-cost",
+      "cited": "Many Labs 1 result for the football ticket story: d about 0.3 across 36 samples",
+      "accessed": "2026-12-25"
+    },
+    {
+      "source": "wikipedia-sunk-cost",
+      "cited": "Definition and the name Concorde fallacy",
+      "accessed": "2026-12-25"
+    }
+  ],
+  "evidence": "Real but small",
+  "stage": "published"
+}

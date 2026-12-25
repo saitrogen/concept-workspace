@@ -1,0 +1,58 @@
+{
+  "id": "negative-space",
+  "name": "Negative space",
+  "aliases": [],
+  "glance": "The calm, empty area around the subject.",
+  "meaning": "The area around and between the main shapes in an image.",
+  "words": {
+    "text": "{scene} with a lot of negative space: the subject is small and takes up less than a quarter of the frame, and the area around it is calm and nearly empty, such as plain sky, wall or water. Do not add birds, text or other objects there.",
+    "choices": {
+      "scene": [
+        "A small red boat on still water",
+        "A lighthouse on a cliff",
+        "A cat asleep on a chair",
+        "[Your scene]"
+      ]
+    }
+  },
+  "everyday": [
+    "lots of empty space",
+    "empty area around the subject",
+    "simple picture with room for text"
+  ],
+  "uses": [
+    {
+      "area": "image-composition",
+      "category": "arrangement",
+      "place": 4,
+      "detail": "Take away the clutter and look at the open shape that is left. Less detail around a small subject can give it more emphasis.",
+      "note": "Negative space can contain color, texture or detail. A wide shot can still be crowded.",
+      "attributes": {
+        "cue": "Shapes left around the subject",
+        "change": "Clutter around the boat"
+      }
+    }
+  ],
+  "links": [
+    {
+      "type": "related",
+      "to": "leading-lines"
+    },
+    {
+      "type": "related",
+      "to": "wide-shot"
+    },
+    {
+      "type": "related",
+      "to": "rule-of-thirds"
+    }
+  ],
+  "sources": [
+    {
+      "source": "lightroom-off-center",
+      "cited": "Place the Subject Off Center · Negative Space",
+      "accessed": "2026-12-21"
+    }
+  ],
+  "stage": "published"
+}

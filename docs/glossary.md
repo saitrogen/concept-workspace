@@ -5,8 +5,8 @@ This glossary explains the language used to design the product. Actual domain co
 | Term | Working meaning |
 | --- | --- |
 | Concept | A reusable unit of domain knowledge, e.g. a low-angle shot or opportunity cost. |
-| Domain | An area of practice or knowledge, e.g. image composition or UI/UX. |
-| Category | An organizational grouping of concepts, e.g. camera angle. A category is not inherently a composition control. |
+| Domain | An area of practice or knowledge, e.g. image composition or UI/UX. The interface calls it an area. |
+| Category | An organizational grouping of concepts that answers one plain question, e.g. camera angle. A category is not inherently a composition control. |
 | Attribute | A characteristic of an artifact or composition that can potentially be specified. |
 | Preset | A named configuration of one or more parameter values. |
 | Concept record | The structured representation of a concept and its metadata. |

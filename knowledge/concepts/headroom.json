@@ -1,0 +1,67 @@
+{
+  "id": "headroom",
+  "name": "Headroom",
+  "aliases": [],
+  "glance": "The gap between the head and the top edge.",
+  "meaning": "The gap between the top of a person’s head and the upper frame edge.",
+  "words": {
+    "text": "A portrait of {who} {place} with {amount} headroom, which is the space between the top of the head and the top edge of the frame. Keep the head fully in the picture.",
+    "choices": {
+      "who": [
+        "a woman in a yellow raincoat",
+        "a man with a backpack",
+        "an old fisherman",
+        "a child holding a balloon",
+        "[the person]"
+      ],
+      "place": [
+        "on a coastal path",
+        "in a busy street market",
+        "in a quiet kitchen",
+        "at a train station",
+        "[the place]"
+      ],
+      "amount": [
+        "a lot of",
+        "a little",
+        "[how much]"
+      ]
+    }
+  },
+  "everyday": [
+    "space above the head",
+    "head too close to the top",
+    "head is cut off at the top"
+  ],
+  "uses": [
+    {
+      "area": "image-composition",
+      "category": "arrangement",
+      "place": 2,
+      "detail": "Watch the space above the hair while the face stays the same size. The same person can look different with a little headroom and with a lot.",
+      "note": "A tight close-up can crop the top of the head on purpose. No single margin works for every shot.",
+      "attributes": {
+        "measure": "Vertical space above the head",
+        "fixed": "Subject scale and horizontal position"
+      }
+    }
+  ],
+  "links": [
+    {
+      "type": "related",
+      "to": "speaking-room"
+    },
+    {
+      "type": "related",
+      "to": "medium-shot"
+    }
+  ],
+  "sources": [
+    {
+      "source": "arizona-video-basics",
+      "cited": "Creating better videos starts with the basics",
+      "accessed": "2026-12-21"
+    }
+  ],
+  "stage": "published"
+}

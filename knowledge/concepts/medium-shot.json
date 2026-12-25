@@ -1,0 +1,57 @@
+{
+  "id": "medium-shot",
+  "name": "Medium shot",
+  "aliases": [],
+  "meaning": "Shows the subject from roughly the waist up.",
+  "words": {
+    "text": "A medium shot of {who} {place}, framed from about the waist up, so both the face and the hands can be read and a little of the surroundings shows. Do not crop at the shoulders or show the legs.",
+    "choices": {
+      "who": [
+        "a woman in a yellow raincoat",
+        "a man with a backpack",
+        "an old fisherman",
+        "a child holding a balloon",
+        "[the person]"
+      ],
+      "place": [
+        "on a coastal path",
+        "in a busy street market",
+        "in a quiet kitchen",
+        "at a train station",
+        "[the place]"
+      ]
+    }
+  },
+  "everyday": [
+    "from the waist up",
+    "half of the body",
+    "half body portrait"
+  ],
+  "uses": [
+    {
+      "area": "image-composition",
+      "category": "shot-size",
+      "place": 2,
+      "detail": "You can read a face and still follow hand gestures. The jacket and a little of the landscape give context.",
+      "note": "A shoulder-level crop is closer to a medium close-up.",
+      "phrase": "a medium shot that frames her from the waist up"
+    }
+  ],
+  "links": [
+    {
+      "type": "related",
+      "to": "close-up"
+    },
+    {
+      "type": "related",
+      "to": "full-shot"
+    },
+    {
+      "type": "related",
+      "to": "headroom"
+    }
+  ],
+  "sources": [],
+  "evidence": "research/evidence/camera.md#shot-size",
+  "stage": "published"
+}

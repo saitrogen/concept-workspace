@@ -1,16 +1,16 @@
-import catalog from '../../../knowledge/domains/image-composition/catalog.json' with {type:'json'}
+// Generated from knowledge/ by scripts/knowledge.js. Edit the records there, then run npm run knowledge.
+import library from '../generated/library.json' with {type:'json'}
 
-import ui from '../../../knowledge/domains/ui-ux/catalog.json' with {type:'json'}
-
-export const domains = [
-  {id:'image-composition', title:'Image composition', groups:catalog,
-   lead:'Explore how framing, perspective, light and style change a scene.'},
-  {id:'ui-ux', title:'UI/UX', groups:ui,
-   lead:'Compare how color affects the readability and meaning of a file status.'}
-]
+// Every area follows the same path: area, category, concept. An area without concepts is planned.
+export const domains = library
 export const groups = domains.flatMap(domain => domain.groups)
-export const byId=new Map(groups.flatMap(group=>group.concepts.map(x=>[x.id,x])))
-export const groupOf=new Map(groups.flatMap(group=>group.concepts.map(x=>[x.id,group])))
+// One meaning can have a use in several areas. The first use is the default.
+export const usesOf=new Map()
+for(const area of domains)for(const group of area.groups)for(const concept of group.concepts){
+ usesOf.set(concept.id,[...usesOf.get(concept.id)||[],{area,group,concept}])
+}
+const first=key=>new Map([...usesOf].map(([id,[use]])=>[id,use[key]]))
+export const byId=first('concept'), groupOf=first('group'), domainOf=first('area')
 
 // Frozen storage format used before stable IDs. Never derive this from display order.
 const legacyIds=[
