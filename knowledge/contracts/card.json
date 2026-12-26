@@ -4,10 +4,10 @@
   "area": "ui-ux",
   "category": "layout",
   "place": 2,
-  "meaning": "A boxed block that holds the picture, title, short text and action for one single thing, so that it reads and moves as one unit and often leads to more detail.",
-  "shows": "Two pet adoption boxes sit side by side, each with its own animal picture, name and one line of text. The person presses the picture in the left box; the whole left box, not only the picture, lifts and a fuller page about that pet opens. The newcomer must see that everything inside one border belongs to one thing and acts together.",
-  "moves": "A pointer moves onto the picture of the left box. The whole box rises 4 px with a soft shadow in 150 ms, is pressed, and a detail view of the same pet with more text fades in over 300 ms.",
-  "fixed": "The right box never moves. Inside each box the picture, name and line keep their places relative to the box edge.",
+  "meaning": "A boxed block that holds the picture, title, short text and action for one single thing, so that it reads as one unit and often leads to more detail.",
+  "shows": "Two pet adoption boxes sit side by side, each with its own animal picture, name and one line of text. The person presses the picture in the left box; the whole left box, not only the picture, lifts. Then the screen changes to a page about that pet, with a page header and a back arrow. The newcomer must see that everything inside one border belongs to one thing and acts together, and that the page is a new place and not a bigger card.",
+  "moves": "A pointer moves onto the picture of the left box. The whole box rises 4 px with a soft shadow in 150 ms and is pressed. Then both boxes give way in 300 ms to a page about the same pet, with a header, a back arrow and more text.",
+  "fixed": "The right box does not move or change while the left one lifts. Inside each box the picture, name and line keep their places relative to the box edge.",
   "facts": [
     "one single thing",
     "whole card"
@@ -15,7 +15,7 @@
   "confusedWith": [
     "bento-grid"
   ],
-  "worker": "Turn a list of three events (image, title, date, one line, a Save button) into cards. Pass: each event is one bordered or shaded container; the whole card opens the event by mouse, and the title is a real link for keyboard users; the Save button works by itself without opening the event; no control is nested inside a link; focus is visible; with reduced motion on, the card does not lift.",
+  "worker": "Turn a list of three events (image, title, date, one line, a Save button) into cards. Pass: each event is one bordered or shaded container; the date stays its own line; the whole card opens the event by click or tap, and the title is a real link for keyboard users; the Save button works by itself without opening the event; no control is nested inside a link; focus is visible; with reduced motion on, the card does not lift.",
   "sources": [
     "https://www.nngroup.com/articles/cards-component/",
     "https://component.gallery/components/card/"

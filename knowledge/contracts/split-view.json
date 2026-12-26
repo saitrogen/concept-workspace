@@ -4,8 +4,8 @@
   "area": "ui-ux",
   "category": "layout",
   "place": 6,
-  "meaning": "A screen divided into side by side panes where choosing something in one pane shows its content in the next, while both stay visible.",
-  "shows": "A mail screen has a narrow list of three senders on the left and one open letter on the right. The person presses the second sender; that row stays highlighted and the right side changes to that letter, while the list stays where it was. The newcomer must see the list and the chosen item at the same time, side by side.",
+  "meaning": "A screen divided into panes, usually side by side, where choosing something in one pane typically shows its content in the next, while both stay visible.",
+  "shows": "A mail screen has a narrow list of three senders, each with an envelope, on the left and one open letter with a subject line on the right. The person presses the second sender; that row stays highlighted and the right side changes to that letter, while the list stays where it was. The newcomer must see the list and the chosen item at the same time, side by side. Nothing may look like dragging the row to the right.",
   "moves": "A pointer presses the second row. The highlight moves from the first row to the second and the right pane content crossfades in 200 ms.",
   "fixed": "The divider, the width of both panes and the list itself. Nothing slides over the screen and nothing covers the list.",
   "facts": [

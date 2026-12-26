@@ -7,7 +7,7 @@
   "meaning": "A row of slides shown in one window, usually one at a time, that the visitor moves through with previous and next controls.",
   "shows": "One wide frame shows a beach photo, with an arrow at each side and three dots below, the first dot filled. The person presses the right arrow; the beach slides out to the left and a mountain photo slides in from the right into the same frame, and the second dot fills. The newcomer must see that more pictures wait to the side and that the arrow brings them into the same spot.",
   "moves": "A pointer presses the right arrow. Both photos travel one frame width to the left in 300 ms and the filled dot moves from first to second.",
-  "fixed": "The frame size and position, the two arrows, the number of dots and the page around the frame. Nothing advances by itself.",
+  "fixed": "The frame size and position, the two arrows, the number of dots and the page around the frame. Nothing advances by itself. The arrows wrap around from the last slide to the first, so both always look active. The dots only show the position.",
   "facts": [
     "5 or fewer slides",
     "previous and next buttons"
@@ -16,7 +16,7 @@
     "tabs",
     "hero-section"
   ],
-  "worker": "Build a carousel of four product photos with captions. Pass: previous and next are real buttons with accessible names and work by keyboard; the current position is shown and announced; slides that are off screen cannot be focused; it does not rotate by itself, or if asked to rotate it has a stop button and stops on hover and on keyboard focus; with reduced motion on, slides change without sliding.",
+  "worker": "Build a carousel of four product photos with captions. Pass: previous and next are real buttons with accessible names and work by keyboard; what they do at the first and last slide is stated and works; it is clear whether the dots are buttons or only show the position; the current position is shown and announced; slides that are off screen cannot be focused; it does not rotate by itself, or if asked to rotate it has a stop button and stops on hover and on keyboard focus; with reduced motion on, slides change without sliding.",
   "sources": [
     "https://www.w3.org/WAI/ARIA/apg/patterns/carousel/",
     "https://www.nngroup.com/articles/designing-effective-carousels/",

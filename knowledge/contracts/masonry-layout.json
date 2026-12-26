@@ -5,7 +5,7 @@
   "category": "layout",
   "place": 7,
   "meaning": "Columns of equal width filled with items of different heights, each placed in the column that is currently shortest, so that no row gaps are left.",
-  "shows": "A photo wall has three columns of pictures with clearly different heights and an uneven bottom edge. A Load more button is pressed; three new pictures arrive one by one and each drops into whichever column is shortest at that moment. The newcomer must see that pictures pack upward like stacked bricks and do not line up in rows.",
+  "shows": "A photo wall has three columns of pictures with clearly different heights and an uneven bottom edge. A Load more button is pressed; three new pictures arrive one by one and each drops into whichever column is shortest at that moment. The shortest column changes at least once, by a gap that is easy to see at 230 px wide, and an empty slot marks it before the picture lands. The newcomer must see that pictures pack together like stacked bricks and do not line up in rows.",
   "moves": "The button is pressed. Three pictures of different heights fall into place one after another, 300 ms each, each into the shortest column.",
   "fixed": "Column count and width, the spacing between items, every picture already on the wall and each picture shape, with no cropping or stretching.",
   "facts": [
