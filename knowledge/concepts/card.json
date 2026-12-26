@@ -1,0 +1,30 @@
+{
+  "id": "card",
+  "name": "Card",
+  "aliases": [],
+  "glance": "",
+  "meaning": "A boxed block that holds the picture, title, short text and action for one single thing, so that it reads and moves as one unit and often leads to more detail.",
+  "words": {
+    "text": "",
+    "choices": {}
+  },
+  "everyday": [],
+  "uses": [
+    {
+      "area": "ui-ux",
+      "category": "layout",
+      "place": 2,
+      "detail": "",
+      "note": ""
+    }
+  ],
+  "links": [
+    {
+      "type": "confused-with",
+      "to": "bento-grid",
+      "why": ""
+    }
+  ],
+  "sources": [],
+  "stage": "candidate"
+}

@@ -1,0 +1,30 @@
+{
+  "id": "sticky-header",
+  "name": "Sticky header",
+  "aliases": [],
+  "glance": "",
+  "meaning": "A top bar that scrolls normally until it reaches the top edge and then stays there while the rest of the page slides under it.",
+  "words": {
+    "text": "",
+    "choices": {}
+  },
+  "everyday": [],
+  "uses": [
+    {
+      "area": "ui-ux",
+      "category": "layout",
+      "place": 5,
+      "detail": "",
+      "note": ""
+    }
+  ],
+  "links": [
+    {
+      "type": "confused-with",
+      "to": "hero-section",
+      "why": ""
+    }
+  ],
+  "sources": [],
+  "stage": "candidate"
+}

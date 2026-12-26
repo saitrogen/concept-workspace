@@ -528,5 +528,25 @@
     "id": "wikipedia-correlation",
     "publisher": "Wikipedia",
     "url": "https://en.wikipedia.org/wiki/Correlation_does_not_imply_causation"
+  },
+  {
+    "id": "apg-accordion",
+    "publisher": "W3C",
+    "url": "https://www.w3.org/WAI/ARIA/apg/patterns/accordion/"
+  },
+  {
+    "id": "gallery-accordion",
+    "publisher": "Component Gallery",
+    "url": "https://component.gallery/components/accordion/"
+  },
+  {
+    "id": "govuk-accordion",
+    "publisher": "GOV.UK Design System",
+    "url": "https://design-system.service.gov.uk/components/accordion/"
+  },
+  {
+    "id": "nng-accordion",
+    "publisher": "Nielsen Norman Group",
+    "url": "https://www.nngroup.com/articles/accordions-on-desktop/"
   }
 ]

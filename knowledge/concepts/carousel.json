@@ -1,0 +1,35 @@
+{
+  "id": "carousel",
+  "name": "Carousel",
+  "aliases": [],
+  "glance": "",
+  "meaning": "A row of slides shown in one window, usually one at a time, that the visitor moves through with previous and next controls.",
+  "words": {
+    "text": "",
+    "choices": {}
+  },
+  "everyday": [],
+  "uses": [
+    {
+      "area": "ui-ux",
+      "category": "layout",
+      "place": 3,
+      "detail": "",
+      "note": ""
+    }
+  ],
+  "links": [
+    {
+      "type": "confused-with",
+      "to": "tabs",
+      "why": ""
+    },
+    {
+      "type": "confused-with",
+      "to": "hero-section",
+      "why": ""
+    }
+  ],
+  "sources": [],
+  "stage": "candidate"
+}

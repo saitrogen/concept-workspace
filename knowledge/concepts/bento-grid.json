@@ -1,0 +1,35 @@
+{
+  "id": "bento-grid",
+  "name": "Bento grid",
+  "aliases": [],
+  "glance": "",
+  "meaning": "A grid of boxed tiles in a few different sizes that fit together into one tidy rectangle, where a bigger tile marks the more important item.",
+  "words": {
+    "text": "",
+    "choices": {}
+  },
+  "everyday": [],
+  "uses": [
+    {
+      "area": "ui-ux",
+      "category": "layout",
+      "place": 8,
+      "detail": "",
+      "note": ""
+    }
+  ],
+  "links": [
+    {
+      "type": "confused-with",
+      "to": "masonry-layout",
+      "why": ""
+    },
+    {
+      "type": "confused-with",
+      "to": "card",
+      "why": ""
+    }
+  ],
+  "sources": [],
+  "stage": "candidate"
+}

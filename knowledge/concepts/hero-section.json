@@ -1,0 +1,35 @@
+{
+  "id": "hero-section",
+  "name": "Hero section",
+  "aliases": [],
+  "glance": "",
+  "meaning": "The large opening band at the top of a page that states what the page is for, usually with a big headline, a picture and one main button, and scrolls away with the page.",
+  "words": {
+    "text": "",
+    "choices": {}
+  },
+  "everyday": [],
+  "uses": [
+    {
+      "area": "ui-ux",
+      "category": "layout",
+      "place": 4,
+      "detail": "",
+      "note": ""
+    }
+  ],
+  "links": [
+    {
+      "type": "confused-with",
+      "to": "sticky-header",
+      "why": ""
+    },
+    {
+      "type": "confused-with",
+      "to": "carousel",
+      "why": ""
+    }
+  ],
+  "sources": [],
+  "stage": "candidate"
+}

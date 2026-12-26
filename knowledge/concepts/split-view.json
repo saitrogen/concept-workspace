@@ -1,0 +1,35 @@
+{
+  "id": "split-view",
+  "name": "Split view",
+  "aliases": [],
+  "glance": "",
+  "meaning": "A screen divided into side by side panes where choosing something in one pane shows its content in the next, while both stay visible.",
+  "words": {
+    "text": "",
+    "choices": {}
+  },
+  "everyday": [],
+  "uses": [
+    {
+      "area": "ui-ux",
+      "category": "layout",
+      "place": 6,
+      "detail": "",
+      "note": ""
+    }
+  ],
+  "links": [
+    {
+      "type": "confused-with",
+      "to": "drawer",
+      "why": ""
+    },
+    {
+      "type": "confused-with",
+      "to": "tabs",
+      "why": ""
+    }
+  ],
+  "sources": [],
+  "stage": "candidate"
+}

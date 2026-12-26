@@ -45,6 +45,11 @@
       "type": "confused-with",
       "to": "pagination",
       "why": "Tabs split content into different named groups. Pagination splits one long set of content into pages, often numbered."
+    },
+    {
+      "type": "confused-with",
+      "to": "accordion",
+      "why": "Tabs sit in a row and swap one panel in the same place. An accordion stacks headings, opens content under each one and pushes later headings down."
     }
   ],
   "sources": [

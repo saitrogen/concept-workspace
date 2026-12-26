@@ -1,0 +1,30 @@
+{
+  "id": "masonry-layout",
+  "name": "Masonry layout",
+  "aliases": [],
+  "glance": "",
+  "meaning": "Columns of equal width filled with items of different heights, each placed in the column that is currently shortest, so that no row gaps are left.",
+  "words": {
+    "text": "",
+    "choices": {}
+  },
+  "everyday": [],
+  "uses": [
+    {
+      "area": "ui-ux",
+      "category": "layout",
+      "place": 7,
+      "detail": "",
+      "note": ""
+    }
+  ],
+  "links": [
+    {
+      "type": "confused-with",
+      "to": "bento-grid",
+      "why": ""
+    }
+  ],
+  "sources": [],
+  "stage": "candidate"
+}

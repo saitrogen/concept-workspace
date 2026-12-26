@@ -621,8 +621,8 @@ Repository root: ${top}
 Run commands in app/. Paths below are from the root.
 
 Write only:
-- ${paths.record} and ${paths.scene} (if missing: npm run road -- start ${id})
-- ${published.length ? published.map(other => `knowledge/concepts/${other}.json: only add a confused-with link back to ${id}, with why`).join('\n- ') : 'no other record'}
+- ${paths.record} and ${paths.scene} (start made them as empty forms to fill in)
+- ${published.length ? published.map(other => `knowledge/concepts/${other}.json: only add a confused-with link back to ${id}, with why. The check of ${id} covers it`).join('\n- ') : 'no other record'}
 - knowledge/sources.json, only through the source command
 Never edit the contract, knowledge/checks/, app/tests/, app/scripts/, kit.js or generated files. Do not read knowledge/checks/ (check reports what fails). Do not set the stage; publish does that. Do not commit.
 
@@ -640,7 +640,7 @@ Record fields. Plain text: no < > or straight double quotes, no spaces at the en
 - aliases: other names a source uses, or [].
 - glance: one line, at most ${limits.glance} characters, without the name. It sits under the picture.
 - words: {"text", "choices"}. One to three natural sentences an AI can act on with no other context. Name the term, and one other name if a source has it. Use the same numbers as the picture. A {slot} has 2 to 5 choices, the last in [brackets]; with no slot, leave choices out. Every contract fact appears in text exactly.
-  - Moving interface part: say what happens under reduced motion.
+  - Moving interface part: say what happens under reduced motion, for every part that moves (a turning arrow too).
   - Behavior: ask about the person's own work and end with an honest limit.
   - A trick that pushes people unfairly: ask to find and remove it.
 - everyday: two to five phrases a person says before knowing the name. Say what the idea is, never what it is not. No name or alias, no sourced claim. Search uses them, and each must find this entry first.
@@ -652,6 +652,7 @@ Scene:
 - One file, imports only ../kit.js and _ helpers in its folder. viewBox 0 0 400 250, under 60 KB for each drawing, no id attributes.
 - draw(t) is pure. draw(null) is the resting picture and must explain the idea alone, for people with motion off.
 - end: at most 6000 ms. frames: four [ms, caption], each caption at most four words. label: one sentence that says what happens.
+- When a person presses, drags or types, show it in the scene and in a frame, for example with a ring or a pressed state. A pointer that only rests there reads as hover.
 - Show the thing moving: what changes is obvious, what stays fixed is visibly fixed. Large shapes and type, little text, readable on a small card. Never write the name in the picture.
 
 Commands:
@@ -671,7 +672,8 @@ function testerBrief(contract) {
 ${mission}
 ${existsSync(at(paths.checks)) ? wrong.length ? `\nYOUR FILE HAS PROBLEMS:\n${wrong.join('\n')}\n` : '\nYour file is valid.\n' : ''}
 Repository root: ${top}
-Write only ${paths.checks}.
+Run commands in app/. Paths are from the root.
+Write only ${paths.checks}. Make the folder if it is missing.
 Never open knowledge/concepts/${id}.json, app/src/scenes/, tmp/ or knowledge/verdicts/, and do not run check or look: they show the build. Do not commit.
 
 Format:

@@ -1,0 +1,69 @@
+{
+  "id": "accordion",
+  "name": "Accordion",
+  "aliases": [
+    "collapsible sections",
+    "expander"
+  ],
+  "glance": "Headings that open their own content right below.",
+  "meaning": "A stack of headings where each one opens or closes its own content right below it, pushing the later headings down.",
+  "words": {
+    "text": "Build an accordion (also called collapsible sections) for {content}: each heading contains a real button, and pressing it grows that section from 0 to the height of its content (about 70 px for a two-line answer) directly below in 200 ms, turns its chevron 180 degrees and pushes the later headings down, and pressing it again reverses this. It must work by click and with Enter or Space, keep aria-expanded matching what is visible, keep closed content out of reach of Tab, leave the other sections as they are, and never hide anything that everyone needs to read. If reduced motion is on, open and close instantly, with no sliding or chevron rotation.",
+    "choices": {
+      "content": [
+        "a list of common questions",
+        "product details such as size and care",
+        "the sections of a long help page",
+        "[the sections]"
+      ]
+    }
+  },
+  "everyday": [
+    "click a question and the answer drops down under it",
+    "a list of titles where each one unfolds to show more",
+    "rows with little arrows that open up and push the rest down",
+    "hide each answer until someone taps its question"
+  ],
+  "uses": [
+    {
+      "area": "ui-ux",
+      "category": "layout",
+      "place": 1,
+      "detail": "Use it when people need an overview of several related sections and will open only the few that matter to them. Each heading holds a real button, works with Enter or Space, and reports open or closed with aria-expanded. This is a form of progressive disclosure.",
+      "note": "Closed content is easy to miss, and opening many sections one by one is tiring. When people need most of it, show it all on the page. Some versions keep only one section open at a time, which makes sections hard to compare.",
+      "attributes": {
+        "shows": "Any number of sections, or one in some versions"
+      }
+    }
+  ],
+  "links": [
+    {
+      "type": "confused-with",
+      "to": "tabs",
+      "why": "An accordion opens content under its own heading and pushes later headings down, and several sections can usually be open at once; some versions allow only one. Tabs sit in a row and swap one panel in the same place."
+    }
+  ],
+  "sources": [
+    {
+      "source": "apg-accordion",
+      "cited": "ARIA Authoring Practices: Accordion pattern",
+      "accessed": "2026-12-26"
+    },
+    {
+      "source": "gallery-accordion",
+      "cited": "Component Gallery: Accordion, other names",
+      "accessed": "2026-12-26"
+    },
+    {
+      "source": "govuk-accordion",
+      "cited": "Accordion component",
+      "accessed": "2026-12-26"
+    },
+    {
+      "source": "nng-accordion",
+      "cited": "Accordions on Desktop: When and How to Use",
+      "accessed": "2026-12-26"
+    }
+  ],
+  "stage": "candidate"
+}
