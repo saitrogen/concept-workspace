@@ -73,7 +73,7 @@ Run in `app/`: `npm run road -- <command>`. Each one can run again without harm.
 | `publish <id>` | Refuses unless every step has passed. Then sets the stage and runs the knowledge build |
 | `scope <role> <base>` | Fails if the Git changes since `base`, including uncommitted and new files, touch a file that the role may not write |
 
-`next` inspects several entries at the same time, so that 24 unfinished entries take less than a minute. The steps, in order: `start`, `build`, `test`, `newcomer`, `worker`, `review`, `publish`. A step comes from the files alone. No list of states is kept by hand. A failed review goes back to `build` and shows the reason. `build` is finished when `check` passes without the checks file. `test` is finished when the checks file is valid and `check` passes with it. If `finds` fails, the next step is `build`.
+`next` inspects several entries at the same time, so that 24 unfinished entries take less than a minute. The steps, in order: `start`, `build`, `test`, `newcomer`, `worker`, `review`, `publish`. A step comes from the files alone. No list of states is kept by hand. A failed review goes back to `build` and shows the reason. `build` is finished when `check` passes without the checks file. `test` is finished when the checks file is valid and `check` passes with it. If `finds` fails, the next step is `build`, and the message names the record, because that is the file to fix.
 
 `check` also requires that:
 
@@ -93,7 +93,7 @@ Run in `app/`: `npm run road -- <command>`. Each one can run again without harm.
 | Worker | A folder with numbered copied words. No name of the project | Nothing in the project |
 | Reviewer | Contract, checks, answers, pictures, record and sources | Nothing in the project |
 
-`brief newcomer` and `brief worker` take several IDs and make the folder in `road-packets/` in the temporary folder of the operating system. It must be outside the repository, because tools show an agent the guides of the repository that it reads in. The printed brief gives the absolute path of the folder and never the IDs or the repository. A separate file in the repository, `tmp/packets/<folder name>.key.json`, maps the numbers to IDs. The script prints the place of the key on stderr, so the brief on stdout stays blind.
+The builder, tester and reviewer briefs take one ID. `brief newcomer` and `brief worker` take several IDs and make the folder in `road-packets/` in the temporary folder of the operating system. It must be outside the repository, because tools show an agent the guides of the repository that it reads in. The printed brief gives the absolute path of the folder and never the IDs or the repository. A separate file in the repository, `tmp/packets/<folder name>.key.json`, maps the numbers to IDs. The script prints the place of the key on stderr, so the brief on stdout stays blind.
 
 ## Other repairs
 

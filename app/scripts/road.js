@@ -10,7 +10,7 @@ import {tmpdir} from 'node:os'
 import {join, resolve} from 'node:path'
 import {fileURLToPath} from 'node:url'
 import {promisify} from 'node:util'
-import {build, checkScenes, limits, plain, promote, root, save, slug, slugged, vectorsOf, web} from './knowledge.js'
+import {build, checkScenes, limits, plain, promote, root, save, searchTexts, slug, slugged, vectorsOf, web} from './knowledge.js'
 import {copyText} from '../src/features/explorer/words.js'
 
 const top = fileURLToPath(root), app = join(top, 'app'), script = fileURLToPath(import.meta.url)
@@ -211,7 +211,13 @@ async function findProblems(contract, library, {search, matcher}) {
   const {finds} = json(files(contract.id, contract.area).checks)
   const {concepts} = await vectorsOf(library)
   const {embedder} = await import('./model.js')
-  const match = matcher({size:384, concepts}, await embedder())
+  // The texts of the library already have vectors, so only new descriptions need the model.
+  const size = 384, saved = new Map(), embed = await embedder()
+  for (const [id, texts] of searchTexts(library)) {
+    const bytes = new Int8Array(Buffer.from(concepts[id].data, 'base64'))
+    texts.forEach((text, i) => saved.set(text, Float32Array.from(bytes.subarray(i * size, (i + 1) * size), value => value / 127)))
+  }
+  const match = matcher({size, concepts}, async text => saved.get(text) || embed(text))
   // Names and everyday phrases of every concept must stay exact matches, as the catalog check asks.
   const lost = []
   for (const concept of library.flatMap(area => area.groups).flatMap(group => group.concepts)) for (const query of [concept.name, ...concept.everyday]) {
