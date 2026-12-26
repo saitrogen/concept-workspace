@@ -200,7 +200,7 @@ export function build({publish} = {}) {
   // While another entry is being made, its new source may not be cited yet.
   for (const id of sources.keys()) if (!cited.has(id)) {
     if (drafts.size) warnings.push(`Unused source ${id}`)
-    else expect(false, `Unused source ${id}`)
+    else expect(false, `Unused source ${id}. Cite it in a record or run npm run road -- source --remove ${id}`)
   }
   const shownLinks = record => record.links.filter(link => !drafts.has(link.to))
 
