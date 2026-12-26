@@ -18,10 +18,10 @@
     }
   },
   "everyday": [
-    "the word inside the box slides up when I click",
-    "the field name shrinks to the top and does not vanish",
-    "the gray hint moves above what I type",
-    "a title that hops to the corner of the input"
+    "the label inside the text box moves up when I click to type",
+    "placeholder text that becomes a small label above what I type",
+    "form field name that shrinks to the top and stays when I start typing",
+    "the gray hint in the input slides up instead of disappearing"
   ],
   "uses": [
     {

@@ -20,10 +20,10 @@
     }
   },
   "everyday": [
-    "a box where I drop photos from my computer",
-    "drag a document from my desktop onto the website",
-    "a dashed area for adding attachments to send",
-    "drop files here or click to pick them"
+    "a box on a page where I drop files to upload them",
+    "drag a photo or document from my computer onto the website",
+    "an upload area with a dashed border for attaching files",
+    "drop files here or click to choose a file"
   ],
   "uses": [
     {
