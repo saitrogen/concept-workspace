@@ -1,25 +1,25 @@
 // Reads knowledge/, checks it and joins it into the library that the client loads.
 // Run directly to write the generated files. The catalog check calls build() to find stale ones.
 import {createHash} from 'node:crypto'
-import {existsSync, readFileSync, readdirSync, writeFileSync, mkdirSync} from 'node:fs'
+import {existsSync, readFileSync, readdirSync, renameSync, writeFileSync, mkdirSync} from 'node:fs'
 import {options, slot} from '../src/features/composer/options.js'
 import {diagrams} from '../src/features/explorer/diagrams.js'
 import {panels, studies, tools} from '../src/shared/presentation.js'
 import {scenes, sceneFiles} from '../src/scenes/registry.js'
 
-const root = new URL('../../', import.meta.url)
+export const root = new URL('../../', import.meta.url)
 export const libraryFile = new URL('app/src/generated/library.json', root)
 export const vectorsFile = new URL('app/public/search/vectors.json', root)
 const read = path => {
   try { return JSON.parse(readFileSync(new URL(path, root), 'utf8')) }
   catch (error) { throw new Error(`${path}: ${error.message}`) }
 }
-const slug = value => typeof value === 'string' && /^[a-z0-9]+(-[a-z0-9]+)*$/.test(value)
-const web = value => typeof value === 'string' && /^https:\/\/[^\s"<>]+$/.test(value)
+export const slug = value => typeof value === 'string' && /^[a-z0-9]+(-[a-z0-9]+)*$/.test(value)
+export const web = value => typeof value === 'string' && /^https:\/\/[^\s"<>]+$/.test(value)
 // Rejects impossible days, such as 2026-02-30.
 const date = value => /^\d{4}-\d\d-\d\d$/.test(value) && !Number.isNaN(Date.parse(value)) && new Date(value).toISOString().startsWith(value)
 // The client places this text in HTML, so markup and straight double quotes never pass. Outer spaces would hide a repeat.
-const plain = value => typeof value === 'string' && !!value && value === value.trim() && !/[<>"]/.test(value)
+export const plain = value => typeof value === 'string' && !!value && value === value.trim() && !/[<>"]/.test(value)
 const plainMap = value => !!value && typeof value === 'object' && !Array.isArray(value) && Object.entries(value).length > 0 && Object.entries(value).flat().every(plain)
 export const limits = {glance:60, evidence:120}
 const limited = field => [value => plain(value) && value.length <= limits[field], `needs plain text of at most ${limits[field]} characters`]
@@ -49,7 +49,32 @@ const shapes = {
   citation:{source:[() => true], cited:text, 'url?':[web, 'must start with https', 'a cited address'], accessed:[date, 'needs a date such as 2026-12-23']}
 }
 
-export function build() {
+// Entries that are on the road (specs/015-road.md). One that is not published yet is a draft.
+const contracts = () => {
+  const folder = new URL('knowledge/contracts/', root)
+  return new Set(existsSync(folder) ? readdirSync(folder).filter(name => name.endsWith('.json')).map(name => name.slice(0, -5)) : [])
+}
+export const slugged = title => title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+// The first concept of a planned category moves it into the categories.
+export function promote(areas, {area:areaId, category}) {
+  const area = areas.find(area => area.id === areaId)
+  if (!area || area.categories.some(({id}) => id === category)) return false
+  const at = area.planned.findIndex(({title}) => slugged(title) === category)
+  if (at < 0) return false
+  area.categories.push({id:category, ...area.planned.splice(at, 1)[0]})
+  return true
+}
+// A file is complete or absent for other commands that run at the same time.
+export function save(file, content) {
+  const path = file instanceof URL ? file.pathname : file
+  const part = `${decodeURIComponent(path)}.${process.pid}.tmp`
+  writeFileSync(part, content)
+  renameSync(part, decodeURIComponent(path))
+}
+
+// Drafts stay out, so that one unfinished entry never stops the others.
+// publish names one entry to treat as published, which the check of a draft needs.
+export function build({publish} = {}) {
   const problems = [], warnings = []
   const expect = (ok, message) => { if (!ok) problems.push(message) }
   // Each group of checks relies on the one before it.
@@ -74,11 +99,26 @@ export function build() {
 
   const areas = table('knowledge/areas.json', 'area', 'Area')
   const sourceList = table('knowledge/sources.json', 'source', 'Source')
-  const records = readdirSync(new URL('knowledge/concepts/', root)).filter(name => name.endsWith('.json')).map(name => {
-    const record = read('knowledge/concepts/' + name), at = name + ':'
+  const onRoad = contracts()
+  const drafts = new Set([...onRoad].filter(id => id !== publish && !existsSync(new URL(`knowledge/concepts/${id}.json`, root))))
+  const draftSources = []
+  const records = readdirSync(new URL('knowledge/concepts/', root)).filter(name => name.endsWith('.json')).flatMap(name => {
+    const id = name.slice(0, -5), path = 'knowledge/concepts/' + name, at = name + ':'
+    let record
+    try { record = read(path) }
+    catch (error) {
+      // A draft may be half written. A published record must always be readable.
+      if (!onRoad.has(id) || id === publish || /"stage"\s*:\s*"published"/.test(readFileSync(new URL(path, root), 'utf8'))) throw error
+    }
+    if (onRoad.has(id) && id !== publish && record?.stage !== 'published') {
+      drafts.add(id)
+      if (Array.isArray(record?.sources)) draftSources.push(...record.sources.map(citation => citation?.source))
+      return []
+    }
+    if (id === publish && object(record)) record = {...record, stage:'published'}
     check(record, 'record', at)
     expect(record?.id + '.json' === name, `${at} the file name must match the ID`)
-    return {name, record}
+    return [{name, record}]
   })
   stop()
   for (const area of areas) {
@@ -111,6 +151,8 @@ export function build() {
   }
   stop()
 
+  if (publish && onRoad.has(publish)) promote(areas, read(`knowledge/contracts/${publish}.json`))
+
   unique(areas.map(area => area.id), id => `knowledge/areas.json: Area ${id}: the ID must be unique`)
   unique(areas.flatMap(area => area.categories.map(category => category.id)), id => `knowledge/areas.json: Category ${id}: the ID must be a unique one in all areas`)
   unique(sourceList.map(source => source.id), id => `knowledge/sources.json: Source ${id}: the ID must be unique`)
@@ -132,7 +174,7 @@ export function build() {
     expect(stages.includes(record.stage), `${at}: unknown stage ${record.stage}`)
     for (const {type, to, why} of record.links) {
       expect(linkTypes.includes(type), `${at}: unknown link type ${type}`)
-      expect(to !== at && ids.has(to), `${at}: link to missing concept ${to}`)
+      expect(to !== at && (ids.has(to) || drafts.has(to)), `${at}: link to missing concept ${to}`)
       expect(type === 'related' || why, `${at}: a ${type} link needs a reason in why`)
       expect(!published.has(at) || !ids.has(to) || published.has(to), `${at}: links to unpublished concept ${to}`)
     }
@@ -154,8 +196,13 @@ export function build() {
       if (published.has(at)) place?.push({record, use})
     }
   }
-  const cited = new Set(records.flatMap(({record}) => record.sources.map(({source}) => source)))
-  for (const id of sources.keys()) expect(cited.has(id), `Unused source ${id}`)
+  const cited = new Set([...records.flatMap(({record}) => record.sources.map(({source}) => source)), ...draftSources])
+  // While another entry is being made, its new source may not be cited yet.
+  for (const id of sources.keys()) if (!cited.has(id)) {
+    if (drafts.size) warnings.push(`Unused source ${id}`)
+    else expect(false, `Unused source ${id}`)
+  }
+  const shownLinks = record => record.links.filter(link => !drafts.has(link.to))
 
   const library = areas.map(({categories, ...area}) => ({...area, groups:categories.map(category => {
     const members = places.get(area.id + '/' + category.id).sort((a, b) => a.use.place - b.use.place)
@@ -167,8 +214,8 @@ export function build() {
       ...(record.glance && {glance:record.glance}),
       ...(record.words && {words:{text:record.words.text, ...(record.words.choices && {choices:record.words.choices})}}),
       ...(record.evidence && !notePath(record.evidence) && {evidence:record.evidence}),
-      detail:use.detail, note:use.note, related:record.links.filter(link => link.type === 'related').map(link => link.to),
-      ...(record.links.some(link => link.type !== 'related') && {links:record.links.filter(link => link.type !== 'related')}),
+      detail:use.detail, note:use.note, related:shownLinks(record).filter(link => link.type === 'related').map(link => link.to),
+      ...(shownLinks(record).some(link => link.type !== 'related') && {links:shownLinks(record).filter(link => link.type !== 'related')}),
       ...(use.attributes && {attributes:use.attributes}), ...(use.phrase && {phrase:use.phrase}),
       ...(record.sources.length && {sources:record.sources.map(({source, cited, url, accessed}) =>
         ({title:cited, publisher:sources.get(source)?.publisher, url:url || sources.get(source)?.url, accessed}))})
@@ -231,12 +278,9 @@ export function searchTexts(library) {
 }
 export const fingerprint = texts => createHash('sha256').update(JSON.stringify(texts)).digest('hex').slice(0, 16)
 
-if (import.meta.main) {
-  const {library, warnings, text} = build()
-  for (const warning of [...warnings, ...await checkScenes(library)]) console.warn('Warning:', warning)
+// The search vectors of a library. Only new or changed concepts need the model.
+export async function vectorsOf(library, known = existsSync(vectorsFile) ? JSON.parse(readFileSync(vectorsFile, 'utf8')).concepts || {} : {}) {
   const {embedder} = await import('./model.js')
-  // Only new or changed concepts need the model.
-  const known = existsSync(vectorsFile) ? JSON.parse(readFileSync(vectorsFile, 'utf8')).concepts || {} : {}
   const concepts = {}
   let embed, changed = 0
   for (const [id, texts] of searchTexts(library)) {
@@ -248,11 +292,18 @@ if (import.meta.main) {
     concepts[id] = {fingerprint:mark, data:Buffer.from(Int8Array.from(rows).buffer).toString('base64')}
     changed++
   }
+  return {concepts, changed}
+}
+
+if (import.meta.main) {
+  const {library, warnings, text} = build()
+  for (const warning of [...warnings, ...await checkScenes(library)]) console.warn('Warning:', warning)
+  const {concepts, changed} = await vectorsOf(library)
   // Write only when every step has worked, so a bad record never reaches the client.
   for (const file of [libraryFile, vectorsFile]) mkdirSync(new URL('./', file), {recursive:true})
-  writeFileSync(libraryFile, text)
+  save(libraryFile, text)
   // One line for each concept keeps changes small in Git.
-  writeFileSync(vectorsFile, '{"size":384,"concepts":{\n' +
+  save(vectorsFile, '{"size":384,"concepts":{\n' +
     Object.entries(concepts).map(([id, entry]) => JSON.stringify(id) + ':' + JSON.stringify(entry)).join(',\n') + '\n}}\n')
   console.log(`Library ready with ${Object.keys(concepts).length} concepts. Search updated for ${changed}`)
 }

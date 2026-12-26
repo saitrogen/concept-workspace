@@ -1,0 +1,798 @@
+// The road for adding one entry (specs/015-road.md). Usage, in app/: npm run road -- <command>
+// next | start <id> | source <source-id> <publisher> <url> | brief <role> <id...> | check <id> | look <id>
+// record <id> <newcomer|worker|review> <file> | publish <id> | scope <role> <base>
+// No list of states is kept. Every step comes from the files.
+import {createHash, randomBytes} from 'node:crypto'
+import {existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync} from 'node:fs'
+import {execFileSync, spawnSync} from 'node:child_process'
+import {registerHooks} from 'node:module'
+import {tmpdir} from 'node:os'
+import {join, resolve} from 'node:path'
+import {fileURLToPath} from 'node:url'
+import {build, checkScenes, limits, plain, promote, root, save, slug, slugged, vectorsFile, vectorsOf, web} from './knowledge.js'
+import {copyText} from '../src/features/explorer/words.js'
+
+const top = fileURLToPath(root), app = join(top, 'app'), script = fileURLToPath(import.meta.url)
+const steps = ['start', 'build', 'test', 'newcomer', 'worker', 'review', 'publish', 'done']
+const roles = ['builder', 'tester', 'newcomer', 'worker', 'reviewer']
+const answers = ['newcomer', 'worker', 'review']
+export class Refusal extends Error {}
+const fail = message => { throw new Refusal(message) }
+
+const at = path => join(top, path)
+const text = path => readFileSync(at(path), 'utf8')
+const json = path => {
+  try { return JSON.parse(text(path)) }
+  catch (error) { fail(`${path}: ${error.code === 'ENOENT' ? 'the file is missing. Write it' : error.message + '. Make it valid JSON'}`) }
+}
+const write = (path, data) => {
+  mkdirSync(join(at(path), '..'), {recursive:true})
+  save(at(path), typeof data === 'string' ? data : JSON.stringify(data, null, 2) + '\n')
+}
+const files = (id, area) => ({
+  contract:`knowledge/contracts/${id}.json`, record:`knowledge/concepts/${id}.json`, scene:`app/src/scenes/${area}/${id}.js`,
+  checks:`knowledge/checks/${id}.json`, verdict:`knowledge/verdicts/${id}.json`
+})
+const records = () => readdirSync(at('knowledge/concepts')).filter(name => name.endsWith('.json')).flatMap(name => {
+  try { return [JSON.parse(text('knowledge/concepts/' + name))] } catch { return [] }
+})
+export const contractIds = () => existsSync(at('knowledge/contracts'))
+  ? readdirSync(at('knowledge/contracts')).filter(name => name.endsWith('.json')).map(name => name.slice(0, -5)).sort() : []
+// Lower case words between spaces, so that a whole word or phrase can be looked for.
+const flat = value => ' ' + String(value).toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim() + ' '
+const holds = (value, term) => ['', 's', 'es'].some(end => flat(value).includes(flat(term).trimEnd() + end + ' '))
+
+// --- Contract and checks ---
+
+const object = value => !!value && typeof value === 'object' && !Array.isArray(value)
+const listOf = (valid, least = 0, most = Infinity) => value => Array.isArray(value) && value.length >= least && value.length <= most && value.every(valid)
+function shape(value, fields, path, problems, prefix = '') {
+  if (!object(value)) return problems.push(`${path}: ${prefix || 'the file'} must be an object`)
+  for (const name of Object.keys(value)) if (!(name in fields)) problems.push(`${path}: remove the unknown field ${prefix}${name}`)
+  for (const [name, [valid, need]] of Object.entries(fields)) if (!valid(value[name])) problems.push(`${path}: ${prefix}${name} ${need}`)
+}
+const one = [plain, 'needs plain text: no < > or straight double quote, no spaces at the ends']
+const contractFields = {
+  id:[slug, 'needs lowercase words joined by hyphens'], name:one, area:one, category:[slug, 'needs the ID of a category'],
+  place:[value => Number.isInteger(value) && value > 0, 'needs a whole number above 0'],
+  meaning:one, shows:one, moves:one, fixed:one, facts:[listOf(plain), 'needs a list of plain texts, or an empty list'],
+  confusedWith:[listOf(slug), 'needs a list of concept IDs, or an empty list'], worker:one,
+  sources:[listOf(web, 1), 'needs a list with at least one https address']
+}
+
+export function loadContract(id) {
+  const path = `knowledge/contracts/${id}.json`
+  if (!slug(id)) fail(`${path}: "${id}" is not an ID. Use lowercase words joined by hyphens`)
+  const contract = json(path), problems = []
+  shape(contract, contractFields, path, problems)
+  if (!problems.length) {
+    const say = message => problems.push(`${path}: ${message}`)
+    if (contract.id !== id) say(`id must be ${id}, the file name`)
+    const area = json('knowledge/areas.json').find(area => area.id === contract.area)
+    if (!area) say(`area ${contract.area} is not in knowledge/areas.json. Use an area from that file`)
+    else if (!area.categories.some(category => category.id === contract.category) && !area.planned.some(entry => slugged(entry.title) === contract.category))
+      say(`category ${contract.category} is not in ${area.id}. Use a category ID, or add it to "planned" in knowledge/areas.json`)
+    const others = records().filter(record => record.id !== id)
+    for (const other of contract.confusedWith)
+      if (other === id || !others.some(record => record.id === other)) say(`confusedWith names ${other}, which is not another concept in knowledge/concepts/`)
+    for (const record of others) {
+      if (record.stage !== 'published') continue
+      if (flat(record.meaning) === flat(contract.meaning)) say(`meaning repeats knowledge/concepts/${record.id}.json. Say what makes this one different`)
+      if ([record.name, ...record.aliases || []].some(name => flat(name) === flat(contract.name))) say(`name is already used by ${record.id}. Choose another`)
+      for (const use of record.uses || []) if (use.area === contract.area && use.category === contract.category && use.place === contract.place)
+        say(`place ${contract.place} is taken by ${record.id}. Choose a free place`)
+    }
+  }
+  if (problems.length) fail(problems.join('\n'))
+  return contract
+}
+
+function checkProblems(contract) {
+  const {checks:path, record:recordPath} = files(contract.id, contract.area), problems = []
+  if (!existsSync(at(path))) return [`${path}: the file is missing. Write it`]
+  let checks
+  try { checks = json(path) } catch (error) { return [error.message] }
+  const items = (least, most) => [listOf(plain, least, most), `needs ${least} to ${most} plain texts`]
+  const part = [object, 'needs must and mustNot']
+  shape(checks, {id:[value => value === contract.id, `must be ${contract.id}`], finds:items(3, 6), newcomer:part, worker:part}, path, problems)
+  if (problems.length) return problems
+  for (const name of ['newcomer', 'worker'])
+    shape(checks[name], {must:items(1, 5), mustNot:[listOf(plain), 'needs a list of plain texts, or an empty list']}, path, problems, name + '.')
+  let record = {}
+  try { record = JSON.parse(text(recordPath)) } catch {}
+  const names = [contract.name, ...record.aliases || [], contract.id.replaceAll('-', ' ')]
+  checks.finds.forEach((find, i) => {
+    if (names.some(name => holds(find, name))) problems.push(`${path}: finds[${i}] holds the name or another name. Describe it as a visitor who does not know it`)
+    if ((record.everyday || []).some(phrase => flat(phrase).trim() && flat(find).includes(flat(phrase))))
+      problems.push(`${path}: finds[${i}] repeats an everyday phrase of the record. Use other words`)
+  })
+  if (new Set(checks.finds.map(flat)).size !== checks.finds.length) problems.push(`${path}: finds repeats a description. Write different ones`)
+  return problems
+}
+
+// --- The check of one entry ---
+
+// The client code reads the library from a file. This gives it the library in memory instead.
+async function searchOver(library) {
+  registerHooks({load:(url, context, next) => url.endsWith('/src/generated/library.json')
+    ? {format:'json', source:JSON.stringify(library), shortCircuit:true} : next(url, context)})
+  const [{search}, {matcher}] = await Promise.all([import('../src/shared/search.js'), import('../src/shared/meaning.js')])
+  return {search, matcher}
+}
+
+// Says which file a message of the knowledge build is about.
+function located(line, contract) {
+  if (/^(knowledge|app)\//.test(line)) return line
+  if (line.startsWith('Unused source')) return `knowledge/sources.json: ${line}. Cite it in a record or remove it`
+  if (line.includes('repeated place')) return `knowledge/contracts/${contract.id}.json: ${line}. Choose a free place`
+  const id = line.match(/^([a-z0-9-]+)(?:\.json)?:/)?.[1]
+  if (id) return `knowledge/concepts/${id}.json: ${line.slice(line.indexOf(':') + 2)}. Fix this file`
+  return `knowledge/areas.json: ${line}`
+}
+const lines = error => error.message.split('\n').filter(line => !/^(Knowledge|Scene) problems:$/.test(line))
+
+function libraryWith(contract) {
+  try { return build({publish:contract.id}) }
+  catch (error) { fail(lines(error).map(line => located(line, contract)).join('\n')) }
+}
+const entryIn = (library, id) => library.flatMap(area => area.groups).flatMap(group => group.concepts).find(concept => concept.id === id)
+const sceneOf = async path => (await import(new URL(path, root))).default
+
+// Everything that must hold without the checks file.
+async function entryProblems(contract, library, warnings, search) {
+  const {id} = contract, {record:recordPath, scene:scenePath} = files(id, contract.area)
+  const record = json(recordPath), problems = []
+  const say = (ok, path, message) => { if (!ok) problems.push(`${path}: ${message}`) }
+  const inRecord = (ok, message) => say(ok, recordPath, message)
+  const entry = entryIn(library, id)
+  for (const warning of warnings) if (warning.startsWith(id + ':')) inRecord(false, warning.slice(id.length + 2))
+  try { await checkScenes([{groups:[{concepts:[entry]}]}]) }
+  catch (error) { problems.push(...lines(error)) }
+
+  for (const field of ['name', 'meaning']) inRecord(record[field] === contract[field], `${field} must equal the contract: ${contract[field]}`)
+  const use = record.uses.find(use => use.area === contract.area)
+  inRecord(use && use.category === contract.category && use.place === contract.place,
+    `uses needs area ${contract.area}, category ${contract.category}, place ${contract.place}, as in the contract`)
+  for (const fact of contract.facts)
+    inRecord(record.words?.text.toLowerCase().includes(fact.toLowerCase()), `words.text must hold the fact "${fact}" exactly`)
+  for (const other of contract.confusedWith) {
+    const linked = (from, to) => from?.links?.some(link => link.type === 'confused-with' && link.to === to && link.why)
+    inRecord(linked(record, other), `add a confused-with link to ${other} with a reason in why`)
+    say(linked(records().find(item => item.id === other), id), `knowledge/concepts/${other}.json`, `add a confused-with link back to ${id} with a reason in why`)
+  }
+  inRecord(record.words, 'words is missing. Add the words to copy')
+  inRecord(record.glance || contract.area === 'image-composition', `glance is missing. Add one line of at most ${limits.glance} characters`)
+  inRecord(record.evidence || contract.area !== 'behavior', 'evidence is missing. A behavior entry says how solid it is')
+  inRecord(record.sources.length, 'sources is empty. Cite at least one source from knowledge/sources.json')
+  inRecord(!record.links.some(link => link.type === 'related'), 'do not add related links. Use confused-with or helps with a reason')
+
+  const concepts = library.flatMap(area => area.groups).flatMap(group => group.concepts)
+  const names = [record.name, ...record.aliases]
+  for (const other of concepts) if (other.id !== id) for (const name of names)
+    inRecord(![other.name, ...other.aliases].some(term => flat(term) === flat(name)), `the name "${name}" is already used by ${other.id}. Remove or change it`)
+  for (const phrase of record.everyday) for (const name of names)
+    inRecord(!holds(phrase, name), `the everyday phrase "${phrase}" holds "${name}". Say it without the name`)
+
+  // Every phrase must still lead to its own concept, the new ones and the older ones.
+  for (const concept of concepts) for (const query of concept.id === id ? [concept.name, ...concept.everyday] : concept.everyday) {
+    const result = search(query), first = result.concepts[0]?.id
+    if (result.exact && first === concept.id) continue
+    if (concept.id === id) inRecord(false, `a search for "${query}" finds ${first || 'nothing'} first. Use words that only this idea has`)
+    else inRecord(false, `"${query}" no longer finds ${concept.id} first. Change the name, aliases or everyday phrases here`)
+  }
+
+  const source = text(scenePath)
+  for (const [, from] of source.matchAll(/(?:\bfrom\s*|\bimport\s*\(?\s*)['"]([^'"]+)['"]/g))
+    say(from === '../kit.js' || /^\.\/_[\w-]+\.js$/.test(from), scenePath, `remove the import of ${from}. Import only ../kit.js and ./_ helpers`)
+  if (!problems.some(problem => problem.startsWith(scenePath))) {
+    const scene = await sceneOf(scenePath)
+    const drawn = [null, 0, ...scene.frames.map(([t]) => t), scene.end].map(t => scene.draw(t))
+    say(drawn.every(svg => svg.length <= 60000), scenePath, 'one drawing is over 60 KB. Draw fewer shapes')
+    const shown = drawn.flatMap(svg => [...svg.matchAll(/<text[^>]*>([^<]*)</g)].map(match => match[1])).join(' | ')
+    for (const name of names) {
+      say(!holds(shown, name), scenePath, `the picture writes "${name}". A newcomer must get the idea without the name`)
+      inRecord(!holds(record.glance || '', name), `glance holds "${name}". Say the idea without the name`)
+    }
+  }
+  return [...new Set(problems)]
+}
+
+async function findProblems(contract, library, {search, matcher}) {
+  const {finds} = json(files(contract.id, contract.area).checks)
+  const {concepts} = await vectorsOf(library)
+  const {embedder} = await import('./model.js')
+  const match = matcher({size:384, concepts}, await embedder())
+  // Names and everyday phrases of every concept must stay exact matches, as the catalog check asks.
+  const lost = []
+  for (const concept of library.flatMap(area => area.groups).flatMap(group => group.concepts)) for (const query of [concept.name, ...concept.everyday]) {
+    const result = await match(query, search(query))
+    if (result.exact && result.concepts[0]?.id === concept.id) continue
+    lost.push(`knowledge/concepts/${contract.id}.json: with this entry, "${query}" is no longer a sure match for ${concept.id}. Change the name, aliases, everyday or glance here`)
+  }
+  if (lost.length) return [...new Set(lost)]
+  const missed = []
+  for (const find of finds) {
+    const first = (await match(find, search(find))).concepts[0]?.id
+    if (first !== contract.id) missed.push(`"${find}" finds ${first || 'nothing'} first`)
+  }
+  const need = Math.ceil(finds.length * 2 / 3)
+  return finds.length - missed.length >= need ? [] : [
+    `knowledge/concepts/${contract.id}.json: search finds this entry for ${finds.length - missed.length} of ${finds.length} descriptions and needs ${need}. ` +
+    `Add the plain words that people use to everyday or glance, in your own words. Missed: ${missed.join('; ')}`]
+}
+
+// Runs in its own process: the client code can read only one library in each.
+// stage says where a problem lies: the entry (build), the checks file (test) or search (finds).
+async function examine(id) {
+  const contract = loadContract(id)
+  const {record, scene} = files(id, contract.area)
+  const missing = [record, scene].filter(path => !existsSync(at(path)))
+  if (missing.length) return {stage:'start', problems:missing.map(path => `${path}: the file is missing. Run npm run road -- start ${id}`)}
+  let library, warnings, search
+  try {
+    ({library, warnings} = libraryWith(contract))
+    search = await searchOver(library)
+    const problems = await entryProblems(contract, library, warnings, search.search)
+    if (problems.length) return {stage:'build', problems}
+  } catch (error) {
+    if (error instanceof Refusal) return {stage:'build', problems:error.message.split('\n')}
+    return {stage:'build', problems:[`${existsSync(at(scene)) ? scene + ' or ' : ''}${record}: ${error.message}. Fix this file`]}
+  }
+  const wrong = checkProblems(contract)
+  if (wrong.length) return {stage:'test', problems:wrong}
+  const unfound = await findProblems(contract, library, search)
+  return unfound.length ? {stage:'finds', problems:unfound} : {stage:'ok', problems:[]}
+}
+
+// --- Verdicts and steps ---
+
+export function fingerprintOf(id, area) {
+  const paths = files(id, area), hash = createHash('sha256')
+  const bytes = path => existsSync(at(path)) ? text(path) : ''
+  // The stage is left out: publishing changes it and must not void the verdicts.
+  let record = bytes(paths.record)
+  try { const {stage, ...rest} = JSON.parse(record); record = JSON.stringify(rest) } catch {}
+  for (const part of [bytes(paths.contract), record, bytes(paths.scene), bytes(paths.checks)]) hash.update(part + '\0')
+  return hash.digest('hex').slice(0, 16)
+}
+// The verdicts that still count, or none.
+export function verdictOf(id, area) {
+  const path = files(id, area).verdict
+  if (!existsSync(at(path))) return undefined
+  const verdict = json(path)
+  return verdict.fingerprint === fingerprintOf(id, area) ? verdict : undefined
+}
+
+function inspect(id) {
+  const run = spawnSync(process.execPath, [script, '_examine', id], {encoding:'utf8', cwd:app, maxBuffer:1e8, timeout:300000})
+  const out = run.stdout.split('\n@result ')[1]
+  if (!out) fail(`knowledge/concepts/${id}.json: the check stopped.\n${run.stderr || run.stdout}`)
+  return JSON.parse(out)
+}
+
+export function stepOf(id) {
+  const contract = loadContract(id), paths = files(id, contract.area)
+  if (!existsSync(at(paths.record)) || !existsSync(at(paths.scene))) return {step:'start', contract, problems:[]}
+  const verdict = verdictOf(id, contract.area)
+  if (verdict?.review?.verdict === 'fail') return {step:'build', contract, verdict, problems:[`${paths.verdict}: review failed. Fix what it says: ${verdict.review.why}`], note:'review failed: ' + verdict.review.why}
+  let published = false
+  try { published = json(paths.record).stage === 'published' } catch {}
+  if (published && verdict?.newcomer && verdict.worker && verdict.review?.verdict === 'pass') return {step:'done', contract, verdict, problems:[]}
+  const {stage, problems} = inspect(id)
+  if (stage === 'start') return {step:'start', contract, problems}
+  if (stage === 'build') return {step:'build', contract, problems}
+  if (stage === 'finds') return {step:'build', contract, problems, note:'search does not find it yet, see check'}
+  if (stage === 'test') return {step:'test', contract, problems, note:existsSync(at(paths.checks)) ? problems[0] : undefined}
+  const step = !verdict?.newcomer ? 'newcomer' : !verdict.worker ? 'worker' : !verdict.review ? 'review' : 'publish'
+  return {step, contract, verdict, problems:[]}
+}
+
+const command = (step, id) => 'npm run road -- ' + {
+  start:`start ${id}`, build:`brief builder ${id}`, test:`brief tester ${id}`, newcomer:`brief newcomer ${id}`,
+  worker:`brief worker ${id}`, review:`brief reviewer ${id}`, publish:`publish ${id}`
+}[step]
+
+function next() {
+  const rows = contractIds().flatMap(id => {
+    try {
+      const {step, note} = stepOf(id)
+      return step === 'done' ? [] : [`${id}  ${step}  ${command(step, id)}${note ? '  # ' + note.replace(/\s+/g, ' ') : ''}`]
+    } catch (error) {
+      if (!(error instanceof Refusal)) throw error
+      return [`${id}  start  npm run road -- start ${id}  # ${error.message.split('\n')[0]}`]
+    }
+  })
+  console.log(rows.join('\n') || 'Nothing to do')
+  if (rows.length) console.error('Each brief is for one fresh agent of its own. Give it the printed text and nothing else, then run next again.')
+}
+
+// --- Commands that write ---
+
+// One writer at a time for the files that entries share. A lock whose owner is gone is taken over.
+async function locked(work) {
+  const lock = at('tmp/road.lock'), steal = lock + '.steal', owner = join(lock, 'owner')
+  mkdirSync(at('tmp'), {recursive:true})
+  const age = path => { try { return Date.now() - statSync(path).mtimeMs } catch { return 0 } }
+  const alive = () => {
+    let pid
+    try { pid = Number(readFileSync(owner, 'utf8')) } catch { return age(lock) < 5000 }
+    try { process.kill(pid, 0); return age(lock) < 600000 } catch (error) { return error.code === 'EPERM' }
+  }
+  for (const start = Date.now();; await new Promise(done => setTimeout(done, 20 + Math.random() * 60))) {
+    try { mkdirSync(lock); break } catch (error) { if (error.code !== 'EEXIST') throw error }
+    if (!alive()) {
+      // Only one command may remove a dead lock, and it looks again first.
+      try {
+        mkdirSync(steal)
+        if (!alive()) rmSync(lock, {recursive:true, force:true})
+        rmSync(steal, {recursive:true, force:true})
+      } catch { if (age(steal) > 10000) rmSync(steal, {recursive:true, force:true}) }
+    }
+    if (Date.now() - start > 120000) fail(`tmp/road.lock: another command holds it for too long. Remove this folder if no road command runs`)
+  }
+  try {
+    writeFileSync(owner, String(process.pid))
+    return await work()
+  } finally {
+    rmSync(lock, {recursive:true, force:true})
+  }
+}
+
+function start(id) {
+  const contract = loadContract(id), paths = files(id, contract.area)
+  const record = {
+    id, name:contract.name, aliases:[], glance:'', meaning:contract.meaning, words:{text:'', choices:{}}, everyday:[],
+    uses:[{area:contract.area, category:contract.category, place:contract.place, detail:'', note:''}],
+    links:contract.confusedWith.map(to => ({type:'confused-with', to, why:''})), sources:[],
+    ...(contract.area === 'behavior' && {evidence:''}), stage:'candidate'
+  }
+  const scene = `import {PU, INK, rect, text, prog, out} from '../kit.js'
+// viewBox 0 0 400 250. draw(t) is a pure function of the time in ms. draw(null) is the resting picture.
+function view(t) {
+  return ''
+}
+export default {
+  end: 0,
+  draw: view,
+  frames: [], // four [ms, 'at most four words']
+  label: ''
+}
+`
+  for (const [path, content] of [[paths.record, record], [paths.scene, scene]]) {
+    if (existsSync(at(path))) console.log('Kept', path)
+    else { write(path, content); console.log('Created', path) }
+  }
+  console.log(`Next: npm run road -- brief builder ${id}`)
+}
+
+async function source([id, publisher, url, ...rest]) {
+  const path = 'knowledge/sources.json'
+  if (!url || rest.length) fail(`${path}: usage: npm run road -- source <source-id> "<publisher>" <url>`)
+  if (!slug(id)) fail(`${path}: the source ID "${id}" must use lowercase words joined by hyphens`)
+  if (!plain(publisher)) fail(`${path}: the publisher needs plain text without < > or straight double quotes`)
+  if (!web(url)) fail(`${path}: the address must start with https`)
+  await locked(() => {
+    const list = json(path), same = list.find(item => item.url === url)
+    if (same) return console.log(`${path} already holds this address. Cite the source ID ${same.id}`)
+    if (list.some(item => item.id === id)) fail(`${path}: the ID ${id} is taken by another address. Choose another ID`)
+    write(path, [...list, {id, publisher, url}])
+    console.log(`Added ${id} to ${path}`)
+  })
+}
+
+async function check(id) {
+  if (!id) fail('knowledge/contracts/: give one ID: npm run road -- check <id>')
+  const contract = loadContract(id)
+  const {stage, problems} = inspect(id)
+  // Without a checks file there is nothing more to check. A wrong one fails the check.
+  const without = stage === 'test' && !existsSync(at(files(id, contract.area).checks))
+  if (stage !== 'ok' && !without) fail(problems.join('\n'))
+  console.log(`${id} passes${without ? '. There is no checks file yet' : ', with its checks'}`)
+}
+
+async function record([id, kind, file]) {
+  if (!answers.includes(kind) || !file) fail('knowledge/verdicts/: usage: npm run road -- record <id> <newcomer|worker|review> <file>')
+  const path = resolve(file)
+  if (!existsSync(path)) fail(`${path}: the file is missing. Save the answer there first`)
+  const content = readFileSync(path, 'utf8').trim()
+  if (!content) fail(`${path}: the file is empty. Save the full answer in it`)
+  let value = content
+  if (kind === 'review') {
+    const [first, ...why] = content.split('\n')
+    if (!['PASS', 'FAIL'].includes(first.trim())) fail(`${path}: the first line must be PASS or FAIL`)
+    value = {verdict:first.trim().toLowerCase(), why:why.join('\n').trim()}
+    if (value.verdict === 'fail' && !value.why) fail(`${path}: a FAIL needs the reason on the lines after it`)
+  }
+  await locked(() => {
+    const {step, verdict, contract, problems, note} = stepOf(id), paths = files(id, contract.area)
+    const stored = verdict || verdictOf(id, contract.area)
+    if (stored && JSON.stringify(stored[kind]) === JSON.stringify(value)) return console.log(`${paths.verdict} already holds this ${kind}`)
+    if (steps.indexOf(step) < steps.indexOf(kind))
+      fail(`${paths.verdict}: ${kind} cannot be stored at the step ${step}. First run ${command(step, id)}${problems.length ? '\n' + problems.join('\n') : note ? '\n' + note : ''}`)
+    const now = {id, fingerprint:fingerprintOf(id, contract.area), ...stored, [kind]:value}
+    // A new answer needs a new review.
+    if (kind !== 'review') delete now.review
+    write(paths.verdict, now)
+    console.log(`Stored ${kind} in ${paths.verdict}`)
+  })
+}
+
+const knowledgeBuild = () => spawnSync(process.execPath, [join(app, 'scripts/knowledge.js')], {cwd:app, encoding:'utf8', timeout:300000})
+
+async function publish(id) {
+  if (!id) fail('knowledge/contracts/: give one ID: npm run road -- publish <id>')
+  await locked(() => {
+    const {step, contract, problems, note} = stepOf(id), paths = files(id, contract.area)
+    if (step !== 'publish' && step !== 'done')
+      fail(`${paths.verdict}: ${id} is at the step ${step}, so it cannot be published. Run ${command(step, id)}${problems.length ? '\n' + problems.join('\n') : note ? '\n' + note : ''}`)
+    const before = [paths.record, 'knowledge/areas.json'].map(path => [path, text(path)])
+    if (step === 'publish') {
+      const areas = json('knowledge/areas.json')
+      if (promote(areas, contract)) write('knowledge/areas.json', areas)
+      const record = json(paths.record)
+      if (record.stage !== 'published') write(paths.record, {...record, stage:'published'})
+    }
+    const run = knowledgeBuild()
+    if (run.status !== 0) {
+      for (const [path, content] of before) write(path, content)
+      fail(`${paths.record}: the knowledge build failed, so nothing was published. Fix this and publish again.\n${run.stderr.trim()}`)
+    }
+    console.log(step === 'done' ? `${id} is already published` : `${id} is published`)
+    console.log(run.stdout.trim())
+  })
+}
+
+// --- Pictures ---
+
+const pageFont = "-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif"
+const escape = value => String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;')
+const svg = (scene, t, width) => `<svg viewBox="0 0 400 250" width="${width}" height="${width * .625}" style="background:#fff;border:1px solid #ccc">${scene.draw(t)}</svg>`
+// The resting picture and the four frames. Captions are left out for a newcomer.
+const sheet = (scene, captions) => `<div style="display:grid;grid-template-columns:repeat(3,400px);gap:12px">${[[null, 'At rest'], ...scene.frames].map(([t, caption], i) =>
+  `<figure style="margin:0">${svg(scene, t, 400)}<figcaption>${i ? i + (captions ? '. ' + escape(caption) : '') : captions ? caption : 'At rest'}</figcaption></figure>`).join('')}</div>`
+const sheetPage = body => `<body style="margin:0;padding:12px;width:max-content;background:#eee;font:15px ${pageFont}">${body}</body>`
+
+async function withBrowser(work) {
+  const {chromium} = await import('playwright-core')
+  const browser = await chromium.launch({channel:'chrome'})
+  try { return await work(browser) } finally { await browser.close() }
+}
+async function shoot(browser, html, path) {
+  const page = await browser.newPage({viewport:{width:800, height:600}})
+  await page.setContent(sheetPage(html))
+  await page.screenshot({path, fullPage:true})
+  await page.close()
+}
+
+async function loadScene(id, path) {
+  if (!existsSync(at(path))) fail(`${path}: the file is missing. Run npm run road -- start ${id}`)
+  const scene = await sceneOf(path).catch(error => fail(`${path}: ${error.message}. Fix this file`))
+  if (!(scene?.end > 0 && scene.frames?.length === 4)) fail(`${path}: end and four frames are needed before a picture. Fill in the scene`)
+  return scene
+}
+
+// The sheet and the open entry, in one PNG.
+async function look(id) {
+  if (!id) fail('knowledge/contracts/: give one ID: npm run road -- look <id>')
+  const contract = loadContract(id), paths = files(id, contract.area)
+  const scene = await loadScene(id, paths.scene)
+  const {library} = libraryWith(contract)
+  const {createServer} = await import('vite')
+  const cache = mkdtempSync(join(tmpdir(), 'road-vite-'))
+  // The app runs with the draft in its library. No generated file is written.
+  const draft = {name:'draft-library', enforce:'pre', load:file => file.split('?')[0].endsWith('/src/generated/library.json') ? JSON.stringify(library) : undefined}
+  const server = await createServer({root:app, configFile:false, cacheDir:cache, logLevel:'error', plugins:[draft], server:{host:'127.0.0.1', port:0, hmr:false, watch:null}})
+  const out = at(`tmp/look/${id}.png`), errors = []
+  mkdirSync(at('tmp/look'), {recursive:true})
+  try {
+    await server.listen()
+    await withBrowser(async browser => {
+      const entry = []
+      for (const [width, height] of [[1440, 900], [375, 812]]) {
+        const page = await browser.newPage({viewport:{width, height}})
+        page.on('pageerror', error => errors.push(error.message))
+        await page.goto(`${server.resolvedUrls.local[0]}#explore/${contract.area}/${contract.category}/${id}`)
+        await page.locator('dialog[open] .frames li').nth(3).waitFor({timeout:30000})
+        await page.waitForTimeout(500)
+        await page.waitForFunction(() => !document.querySelector('dialog [data-playing]'), null, {timeout:30000})
+        entry.push(`data:image/png;base64,${(await page.screenshot()).toString('base64')}`)
+        await page.close()
+      }
+      await shoot(browser, `${sheet(scene, true)}<p>The open entry at 1440 px and 375 px</p>
+        <div style="display:flex;gap:12px;align-items:flex-start"><img src="${entry[0]}" width="890"><img src="${entry[1]}" width="322"></div>`, out)
+    })
+  } finally {
+    await server.close()
+    rmSync(cache, {recursive:true, force:true})
+  }
+  if (errors.length) fail(`${paths.scene}: the open entry reports errors: ${errors.join('; ')}`)
+  console.log('Saved', out)
+}
+
+// --- Briefs ---
+
+// A blind packet: numbered files only. The key that maps numbers to IDs lies outside the folder.
+async function packet(role, ids) {
+  const items = []
+  for (const id of ids) {
+    const path = `knowledge/concepts/${id}.json`
+    if (!slug(id) || !existsSync(at(path))) fail(`${path}: the file is missing. Run npm run road -- start ${id}`)
+    const record = json(path), area = record.uses?.[0]?.area
+    if (role === 'worker') {
+      if (!record.words?.text) fail(`${path}: words.text is empty. Write the words to copy first`)
+      items.push({id, text:copyText({id, words:record.words})})
+    } else {
+      if (!record.glance && area !== 'image-composition') fail(`${path}: glance is empty. Write it first`)
+      items.push({id, text:record.glance || '', scene:await loadScene(id, files(id, area).scene)})
+    }
+  }
+  const name = randomBytes(5).toString('hex'), folder = at('tmp/packets/' + name)
+  mkdirSync(folder, {recursive:true})
+  items.forEach((item, i) => writeFileSync(join(folder, `${i + 1}.txt`), item.text + '\n'))
+  if (role === 'newcomer') await withBrowser(async browser => {
+    for (const [i, item] of items.entries()) await shoot(browser, sheet(item.scene, false), join(folder, `${i + 1}.png`))
+  })
+  const key = `tmp/packets/${name}.key.json`
+  write(key, Object.fromEntries(items.map((item, i) => [i + 1, item.id])))
+  console.error(`Key: ${at(key)} (keep it from the reader)\nGive the brief to a fresh agent. Save its reply for each number to its own file, then run:\n` +
+    ids.map((id, i) => `  number ${i + 1}: npm run road -- record ${id} ${role} <file>`).join('\n'))
+  // A path from app/ names no project.
+  return {folder:'../tmp/packets/' + name, count:items.length}
+}
+
+function newcomerBrief({folder, count}) {
+  return `You are new to this subject. We test whether a picture alone gets an idea across.
+Read only the folder ${folder} (path from your working folder, or from the app folder of this repository).
+It holds ${count} item(s). Item N is N.png and N.txt. N.png shows one picture at rest, then four moments of its movement, numbered 1 to 4. N.txt is the one line shown under it.
+Open each PNG with your file viewer. Open nothing else: no other folder, no search, no web. Write nothing.
+
+For each item, answer from what you see, in your own words:
+1. What happens, step by step?
+2. What is the one idea a person should take from it?
+3. What changes, and what stays the same?
+4. When would someone use this, or meet it?
+5. What is unclear or could be read another way? Say "unsure" instead of guessing.
+
+Reply with one section for each number, headed "Item N". Plain words. Under 150 words for each item.`
+}
+function workerBrief({folder, count}) {
+  return `Read only the folder ${folder} (path from your working folder, or from the app folder of this repository).
+It holds ${count} text file(s), N.txt. Each is a request that a person pasted to you with no other context.
+Open nothing else: no other folder, no search, no web. Write no file.
+
+For each request, do the job it asks as well as you can:
+- If it asks you to make something, give the actual result: short code, markup or a concrete description precise enough to build from.
+- If it asks about the person's own work and none is given, say what you would look for and how you would answer.
+- Say what you assumed, and what you could not tell from the text.
+
+Reply with one section for each number, headed "Item N". Under 250 words for each item.`
+}
+
+const mission = 'The mission: a person recognizes the idea from a moving picture in seconds, and takes the exact professional words, which must make an AI agent do the right thing. The picture must be clear to a newcomer. The words stay precise and professional. Never simplify a term away.'
+
+function example(contract) {
+  const published = records().filter(record => record.id !== contract.id && record.stage === 'published' && record.words && record.glance)
+    .filter(record => record.uses.some(use => use.area === contract.area && existsSync(at(files(record.id, use.area).scene))))
+  const inCategory = published.find(record => record.uses.some(use => use.category === contract.category))
+  const found = inCategory || published.find(record => record.id === 'toast') || published[0]
+  return found ? files(found.id, contract.area) : files('toast', 'ui-ux')
+}
+
+function builderBrief(contract) {
+  const {id, area} = contract, paths = files(id, area), sample = example(contract)
+  const helper = `app/src/scenes/${area}/_shared.js`
+  const {verdict} = existsSync(at(paths.record)) ? {verdict:verdictOf(id, area)} : {}
+  const sources = json('knowledge/sources.json').filter(source => contract.sources.includes(source.url))
+  return `You build one dictionary entry: ${contract.name}. You are done when \`npm run road -- check ${id}\` passes and you have looked at the picture.
+${mission}
+${verdict?.review?.verdict === 'fail' ? `\nA REVIEW FAILED. Fix this first:\n${verdict.review.why}\n` : ''}
+Repository root: ${top}
+Run commands in app/. Paths below are from the root.
+
+Write only:
+- ${paths.record} and ${paths.scene} (if missing: npm run road -- start ${id})
+- ${contract.confusedWith.length ? contract.confusedWith.map(other => `knowledge/concepts/${other}.json: only add a confused-with link back to ${id}, with why`).join('\n- ') : 'no other record'}
+- knowledge/sources.json, only through the source command
+Never edit the contract, knowledge/checks/, app/tests/, app/scripts/, kit.js or generated files. Do not read knowledge/checks/ (check reports what fails). Do not set the stage; publish does that. Do not commit.
+
+Read these first:
+- ${sample.record} (a good record)
+- ${sample.scene} (a good scene)
+- app/src/scenes/kit.js${existsSync(at(helper)) ? ` and ${helper}` : ''}
+
+Sources: open every address in the contract and check each claim against it. Keep claims to what they say.
+Add each one: npm run road -- source <source-id> "<publisher>" <url>${sources.length ? `\nAlready listed: ${sources.map(source => source.id).join(', ')}` : ''}
+Cite in the record: {"source":"<source-id>","cited":"<page or section title>","accessed":"YYYY-MM-DD"}, with "url" when the part has its own address.
+
+Record fields. Plain text: no < > or straight double quotes, no spaces at the ends.
+- id, name, meaning, uses area, category and place: as in the contract.
+- aliases: other names a source uses, or [].
+- glance: one line, at most ${limits.glance} characters, without the name. It sits under the picture.
+- words: {"text", "choices"}. One to three natural sentences an AI can act on with no other context. Name the term, and one other name if a source has it. Use the same numbers as the picture. A {slot} has 2 to 5 choices, the last in [brackets]; with no slot, leave choices out. Every contract fact appears in text exactly.
+  - Moving interface part: say what happens under reduced motion.
+  - Behavior: ask about the person's own work and end with an honest limit.
+  - A trick that pushes people unfairly: ask to find and remove it.
+- everyday: two to five phrases a person says before knowing the name. Say what the idea is, never what it is not. No name or alias, no sourced claim. Search uses them, and each must find this entry first.
+- uses[0]: detail (when and how to use it), note (a limit, exception or distinction); optional attributes {"label":"value"}.
+- links: confused-with or helps, each with why. No related links. A confused-with goes both ways.
+- ${area === 'behavior' ? `evidence: how solid the finding is, at most ${limits.evidence} characters, honest.` : 'evidence: leave out unless a claim needs a note on how solid it is.'}
+
+Scene:
+- One file, imports only ../kit.js and _ helpers in its folder. viewBox 0 0 400 250, under 60 KB for each drawing, no id attributes.
+- draw(t) is pure. draw(null) is the resting picture and must explain the idea alone, for people with motion off.
+- end: at most 6000 ms. frames: four [ms, caption], each caption at most four words. label: one sentence that says what happens.
+- Show the thing moving: what changes is obvious, what stays fixed is visibly fixed. Large shapes and type, little text, readable on a small card. Never write the name in the picture.
+
+Commands:
+- npm run road -- check ${id}
+- npm run road -- look ${id} (then open tmp/look/${id}.png and fix what is unclear, clipped or small)
+
+Done: check passes, the picture shows "shows", "moves" and "fixed" to someone who has never heard of this, and the words would make an AI do "worker". Reply with what you changed and any doubt.
+
+Contract:
+${text(paths.contract).trim()}`
+}
+
+function testerBrief(contract) {
+  const {id} = contract, paths = files(id, contract.area)
+  const wrong = existsSync(at(paths.checks)) ? checkProblems(contract) : []
+  return `You write the checks for one dictionary entry, from its contract alone. Someone else builds it. Fresh judges are measured against your checks, so write what a correct entry must achieve, not how it was made.
+${mission}
+${existsSync(at(paths.checks)) ? wrong.length ? `\nYOUR FILE HAS PROBLEMS:\n${wrong.join('\n')}\n` : '\nYour file is valid.\n' : ''}
+Repository root: ${top}
+Write only ${paths.checks}.
+Never open knowledge/concepts/${id}.json, app/src/scenes/, tmp/ or knowledge/verdicts/, and do not run check or look: they show the build. Do not commit.
+
+Format:
+{
+  "id": "${id}",
+  "finds": [three to six descriptions],
+  "newcomer": {"must": [...], "mustNot": [...]},
+  "worker": {"must": [...], "mustNot": [...]}
+}
+All texts are plain: no < > or straight double quotes.
+
+- finds: what a visitor types who has seen the thing but does not know its name. Their own everyday words, different angles, never the name or another name for it, no jargon. Search must put this entry first for two of three, so describe this idea and not a neighbor (see confusedWith).
+- newcomer.must: one to five ideas that a person who only sees the moving picture and one line has to state. Draw them from shows, moves and fixed. Each one is a single testable idea in plain words.
+- newcomer.mustNot: wrong readings that would mean the picture misleads, such as reading it as a neighbor. May be empty.
+- worker.must: one to five things that the result of an AI has to do when it gets only the copied words. Draw them from worker and facts. Each one can be judged yes or no.
+- worker.mustNot: what that result may not do. May be empty.
+Open the sources if a claim is unclear. Do not ask for more than the contract and sources support.
+
+Done: save the file, then run \`npm run road -- brief tester ${id}\` again. It says near the top whether the file is valid. Fix until it is.
+
+Contract:
+${text(paths.contract).trim()}`
+}
+
+async function reviewerBrief(contract, verdict) {
+  const {id} = contract, paths = files(id, contract.area)
+  // Keep the brief alone on stdout.
+  const say = console.log
+  console.log = console.error
+  try { await look(id) } finally { console.log = say }
+  const record = json(paths.record), list = json('knowledge/sources.json')
+  const sources = record.sources.map(citation => `- ${citation.url || list.find(source => source.id === citation.source)?.url} (${citation.cited})`)
+  return `You review one dictionary entry that others made: ${contract.name}. Try to prove it wrong. Pass it only if you cannot.
+${mission}
+
+Change nothing in the repository. Do all of this:
+1. Open every source below and the addresses in the contract. Check each claim of meaning, words, detail, note and evidence, and each number. A claim that no source supports fails.
+2. Open ${at(`tmp/look/${id}.png`)} with your file viewer: the resting picture, four frames and the open entry at 1440 and 375 px. Fail it if the idea is unclear to a newcomer, text is clipped or too small, or something changes that should stay fixed.
+3. Judge the newcomer answer against checks.newcomer and the worker answer against checks.worker: every must is met, no mustNot happens. A newcomer or worker who had to guess counts against the entry.
+4. Attack it: a counterexample to the meaning; a confusedWith idea that the picture or words fit just as well; words that would lead an AI to the wrong thing; a moving part whose words say nothing of reduced motion; a behavior claim stated more strongly than the evidence; a trick whose words do not ask to remove it.
+
+Reply with the first line exactly PASS or FAIL. Then for a FAIL, each defect: the file, what is wrong, and the fix. For a PASS, the weakest point you found. Under 300 words.
+
+Sources:
+${sources.join('\n')}
+
+Contract:
+${text(paths.contract).trim()}
+
+Checks:
+${text(paths.checks).trim()}
+
+Record (${paths.record}):
+${text(paths.record).trim()}
+
+Newcomer answer:
+${verdict.newcomer}
+
+Worker answer:
+${verdict.worker}`
+}
+
+async function brief([role, ...ids]) {
+  if (!roles.includes(role) || !ids.length) fail(`knowledge/contracts/: usage: npm run road -- brief <${roles.join('|')}> <id...>`)
+  if (role === 'newcomer') return console.log(newcomerBrief(await packet(role, ids)))
+  if (role === 'worker') return console.log(workerBrief(await packet(role, ids)))
+  if (ids.length > 1) fail(`knowledge/contracts/: the ${role} brief takes one ID`)
+  const [id] = ids
+  if (role === 'builder') return console.log(builderBrief(loadContract(id)))
+  if (role === 'tester') return console.log(testerBrief(loadContract(id)))
+  const {step, contract, verdict, problems, note} = stepOf(id)
+  if (steps.indexOf(step) < steps.indexOf('review'))
+    fail(`${files(id, contract.area).verdict}: ${id} is at the step ${step}, so it cannot be reviewed. Run ${command(step, id)}${problems.length ? '\n' + problems.join('\n') : note ? '\n' + note : ''}`)
+  console.log(await reviewerBrief(contract, verdict))
+  console.error(`Give the brief to a fresh agent. Save its reply to a file, then run: npm run road -- record ${id} review <file>`)
+}
+
+// --- Scope ---
+
+const writable = {
+  contract:[/^knowledge\/contracts\//, /^knowledge\/areas\.json$/],
+  builder:[/^knowledge\/concepts\//, /^knowledge\/sources\.json$/, /^app\/src\/scenes\/[^/]+\//, /^app\/src\/generated\//, /^app\/public\/search\/vectors\.json$/],
+  tester:[/^knowledge\/checks\//, /^app\/tests\//],
+  newcomer:[], worker:[], reviewer:[]
+}
+function scope([role, base]) {
+  if (!Object.hasOwn(writable, role) || !base) fail(`app/scripts/road.js: usage: npm run road -- scope <${Object.keys(writable).join('|')}> <base>`)
+  const git = (...args) => {
+    try { return execFileSync('git', ['-c', 'core.quotePath=false', ...args], {cwd:top, encoding:'utf8', stdio:'pipe'}).split('\0').filter(Boolean) }
+    catch (error) { fail(`${top}: Git failed. Give a commit that exists as the base. ${String(error.stderr).trim()}`) }
+  }
+  const changed = new Set([
+    ...git('diff', '--name-only', '--no-renames', '--relative', '-z', base, '--'),
+    ...git('ls-files', '--others', '--exclude-standard', '-z')
+  ])
+  const outside = [...changed].filter(path => !writable[role].some(rule => rule.test(path)))
+  if (outside.length) fail(outside.map(path => `${path}: the ${role} may not write this file. Undo the change: git checkout ${base} -- :/${path}, or remove it if it is new`).join('\n'))
+  console.log(`${changed.size} changed file(s), all inside the scope of the ${role}`)
+}
+
+// --- Audit for verify ---
+
+// Every published entry that is newer than the road has all four files and passing verdicts.
+export function audit() {
+  const problems = [], notes = []
+  const path = 'app/tests/legacy-entries.json'
+  let legacy
+  if (existsSync(at(path))) {
+    const data = json(path)
+    legacy = new Map(Array.isArray(data) ? data.map(item => [item.id, item.area])
+      : Object.entries(data).flatMap(([key, value]) => Array.isArray(value) ? value.map(id => [id, key]) : [[key, value]]))
+  } else notes.push(`${path} is missing, so only entries with a contract are audited`)
+  const contracted = new Set(contractIds())
+  const all = records()
+  for (const [id, area] of legacy || []) {
+    const record = all.find(record => record.id === id)
+    if (!record?.uses.some(use => use.area === area)) problems.push(`knowledge/concepts/${id}.json: ${id} must stay in the area ${area}`)
+  }
+  for (const record of all) {
+    const {id} = record
+    if (record.stage !== 'published' || legacy?.has(id) || (!legacy && !contracted.has(id))) continue
+    if (!contracted.has(id)) { problems.push(`knowledge/contracts/${id}.json: the file is missing. A new published entry needs a contract, checks and verdicts`); continue }
+    try {
+      const contract = loadContract(id), paths = files(id, contract.area)
+      for (const file of [paths.scene, paths.checks, paths.verdict]) if (!existsSync(at(file))) problems.push(`${file}: the file is missing. Run npm run road -- next`)
+      const verdict = verdictOf(id, contract.area)
+      if (existsSync(at(paths.verdict)) && !(verdict?.newcomer && verdict.worker && verdict.review?.verdict === 'pass'))
+        problems.push(`${paths.verdict}: no passing verdicts for the present files. Run npm run road -- next`)
+    } catch (error) { problems.push(error.message) }
+  }
+  return {problems, notes}
+}
+
+const commands = {
+  next, start:([id]) => id ? start(id) : fail('knowledge/contracts/: give one ID: npm run road -- start <id>'),
+  source, brief, check:([id]) => check(id), look:([id]) => look(id), record, publish:([id]) => publish(id), scope,
+  _examine:async ([id]) => {
+    const result = await examine(id).catch(error => {
+      if (!(error instanceof Refusal)) throw error
+      return {stage:'build', problems:error.message.split('\n')}
+    })
+    process.stdout.write('\n@result ' + JSON.stringify(result))
+  }
+}
+
+if (import.meta.main) {
+  const [name, ...args] = process.argv.slice(2)
+  try {
+    if (!Object.hasOwn(commands, name)) fail(`app/scripts/road.js: unknown command. Use one of: ${Object.keys(commands).filter(key => !key.startsWith('_')).join(', ')}`)
+    await commands[name](args)
+  } catch (error) {
+    console.error(error instanceof Refusal ? error.message : error.stack)
+    process.exitCode = 1
+  }
+}
