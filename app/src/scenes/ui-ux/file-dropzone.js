@@ -18,8 +18,8 @@ function row(name,p){
 export default {
   end: 4200,
   draw(t){
-    if(t===null)return page()+zone(false)+row('photo.jpg',.6)
-      +doc(34,52,1,'data-file')+arrow(92,78,206,58,PU,7)+cursor(62,86,true)
+    if(t===null)return page()+zone(false)+row('report.pdf',.6)
+      +doc(18,92,1,'data-file')+arrow(74,100,136,70,PU,7)
     const [x,y]=path(t,[[GO,18,92],[GO+MOVE,212,36]])
     const inside=x+25>104
     let s=page()+zone(inside&&t<DROP)
@@ -33,7 +33,7 @@ export default {
       // The file leaves the pointer and turns up as the named row below, without crossing the wording.
       const p=prog(t,DROP,200)
       if(p<1)s+=doc(212,36,1,`data-file opacity="${n(1-p)}"`)
-      s+=hand(t,[[DROP,242,72],[2900,242,72],[3500,378,232]],[DROP])
+      if(t<3000)s+=hand(t,[[DROP,242,72]],[DROP])
     }
     return s
   },

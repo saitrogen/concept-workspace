@@ -29,7 +29,8 @@ export default {
       if(t>=c)s+=pizza(x,.4+.6*out(p)+.12*Math.sin(Math.PI*p))
       s+=tag(x,t>=c&&t<c+800?1:0)
     }
-    return s+hand(t,[[0,372,232],[700,318,Y+37],[2500,318,Y+37],[3100,374,232]],[ONE,TWO])
+    // The pointer leaves after the second press, so it is never cut off.
+    return s+(t<2600?hand(t,[[0,350,196],[700,318,Y+37]],[ONE,TWO]):'')
   },
   frames: [[500,'One pizza ordered'],[1000,'Press plus once'],[2000,'Press plus again'],[3400,'Exactly three now']],
   label: 'With one pizza and the number 1 between minus and plus, a pointer presses plus twice, the number goes to 2 and then 3, one pizza is added each time and minus stops being faded.'

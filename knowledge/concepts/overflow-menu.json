@@ -4,14 +4,14 @@
   "aliases": [
     "More button"
   ],
-  "glance": "Three dots hold the actions that did not fit.",
-  "meaning": "A button, usually three dots, that opens the extra actions there was no room to show as buttons.",
+  "glance": "Three dots hold extra or less important actions.",
+  "meaning": "A button, usually three dots, that opens a menu of extra or less important actions, often because there is no room to show them all as buttons.",
   "words": {
-    "text": "Use an overflow menu (a More button) for {place}: keep the two or three most used actions visible and put the rest in one menu opened by a three dots button with an accessible name such as More actions, opening from the dots in 200 ms. The keyboard opens it, arrow keys move, Escape closes it and returns focus to the dots, a destructive item sits apart at the end, and no action is lost. If reduced motion is on, show and hide the menu at once.",
+    "text": "Use an overflow menu (a More button) for {place}: keep the two or three most used actions visible and put the extra or less important ones in a menu that opens in 200 ms from a three dots button with an accessible name such as More actions, or with no motion if reduced motion is on. The keyboard opens it, arrow keys move, Escape closes it and returns focus to the dots, and no action is lost. Put any destructive item apart at the end, mark it as destructive, and confirm it or offer undo.",
     "choices": {
       "place": [
-        "a file row",
         "a toolbar on a narrow phone screen",
+        "a file row",
         "a card",
         "[the crowded place]"
       ]
@@ -28,8 +28,8 @@
       "area": "ui-ux",
       "category": "actions",
       "place": 3,
-      "detail": "Use it where space is tight, such as table rows, cards and narrow toolbars. Keep the most used actions outside it as buttons.",
-      "note": "Hidden actions are harder to find. Apple warns that the dots do not help people guess what is inside.",
+      "detail": "Use it for extra or less important actions, often where space is tight, such as table rows, cards and narrow toolbars. Keep the most used actions outside it as buttons.",
+      "note": "Hidden actions are harder to find. Apple says the dots do not necessarily help people guess what is inside.",
       "attributes": {
         "looks like": "Usually three dots"
       }
@@ -44,7 +44,7 @@
     {
       "type": "confused-with",
       "to": "split-button",
-      "why": "An overflow menu holds extra actions that had no room as buttons. A split button holds other ways of doing the one job named on it."
+      "why": "An overflow menu holds extra or less important actions. A split button holds other ways of doing the one job named on it."
     }
   ],
   "sources": [
@@ -66,6 +66,16 @@
     {
       "source": "apg-menu-button",
       "cited": "ARIA Authoring Practices: Menu Button pattern",
+      "accessed": "2026-12-26"
+    },
+    {
+      "source": "apg-menubar",
+      "cited": "ARIA Authoring Practices: Menu and Menubar pattern",
+      "accessed": "2026-12-26"
+    },
+    {
+      "source": "apple-context-menus",
+      "cited": "Context menus",
       "accessed": "2026-12-26"
     }
   ],

@@ -7,13 +7,19 @@
   "glance": "The texted code goes in with one tap.",
   "meaning": "A field for a short code sent to you for one use, set up so the phone can suggest it and the whole code can be pasted or filled in one go.",
   "words": {
-    "text": "Build a one-time code field (an OTP input) for {step}: one labelled text input, even if drawn as six slots, with autocomplete=one-time-code and inputmode=numeric, so the phone can suggest the 6 digit code from a text message and one tap fills it all at once. Make paste of the whole code work, keep leading zeros and normal Backspace, offer a way to get a new code and write errors in text.",
+    "text": "Build a one-time code field (an OTP input) for {step}, taking a {length} digit code sent by text message: one labelled input of type text, even if drawn as separate slots, with autocomplete=one-time-code and inputmode=numeric, so Safari on iOS, iPadOS and macOS can suggest the code and one tap fills it all at once. For browsers on Android that support it, such as Chrome, also use the WebOTP API over HTTPS, and end the text message with the line @your-domain #the-code, using the real domain and code. Make paste of the whole code work, keep leading zeros and normal Backspace, offer a way to get a new code and write errors in text.",
     "choices": {
       "step": [
         "signing in",
         "confirming a phone number",
         "approving a payment",
         "[the step]"
+      ],
+      "length": [
+        "6",
+        "5",
+        "4",
+        "[number of]"
       ]
     }
   },
@@ -29,7 +35,7 @@
       "category": "entry",
       "place": 3,
       "detail": "Use it when a short code is sent to someone to sign in or confirm something. Keep it as one real input so the code can be suggested, pasted or filled in one go.",
-      "note": "Whether the phone suggests the code depends on the device, browser and message, so pasting and typing must still work. Codes sent by text message are not the most secure way to check who someone is."
+      "note": "The autocomplete suggestion works only in Safari. Some Android browsers can read the code through the WebOTP API when the message ends with the @domain #code line. Elsewhere there may be no suggestion, so pasting and typing must still work. Codes sent by text message are not the most secure way to check who someone is."
     }
   ],
   "links": [

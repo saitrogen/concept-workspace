@@ -13,14 +13,15 @@ function app(dark){
     +rect(116,66,122,84,10,side)+rect(250,66,122,84,10,side)+rect(116,160,256,64,10,side)
     +bar(130,82,84,10,block)+bar(264,82,70,10,block)+bar(130,178,200,10,block)+bar(130,200,150,10,block)
 }
+// The box is much smaller than the app: the header, the right side and the bottom stay in sight.
 function box(typed,opacity){
   const list=COMMANDS.filter(c=>c.toLowerCase().includes(typed))
-  let s=`<g data-box opacity="${n(opacity)}">`+rect(106,22,270,206,16,INK,'opacity=".25"')
-    +rect(108,20,262,200,14,'#fff',`stroke="${INK}" stroke-width="3"`)
-    +dot(132,44,8,'none',`stroke="${INK}" stroke-width="3"`)+line('M138 50l7 7',INK,3)
-    +bold(156,54,typed,26)+rect(158+typed.length*14,31,3,28,0,PU)
-    +line('M110 68h258',EDGE,2)
-  list.forEach((c,i)=>{s+=(i?'':rect(116,76,246,34,8,PU))+bold(130,100+i*35,c,22,i?INK:'#fff')})
+  let s=`<g data-box opacity="${n(opacity)}">`+rect(16,14,368,222,16,INK,'opacity=".16"')+rect(116,56,192,150,14,INK,'opacity=".25"')
+    +rect(118,54,192,150,12,'#fff',`stroke="${INK}" stroke-width="3"`)
+    +dot(136,73,7,'none',`stroke="${INK}" stroke-width="3"`)+line('M141 78l6 6',INK,3)
+    +bold(156,83,typed,24)+rect(158+typed.length*13,63,3,24,0,PU)
+    +line('M120 94h188',EDGE,2)
+  list.forEach((c,i)=>{s+=(i?'':rect(124,99,180,26,7,PU))+bold(134,118+i*26,c,18,i?INK:'#fff')})
   return s+'</g>'
 }
 const down=(t,at,len=260)=>t>=at&&t<at+len
@@ -32,17 +33,14 @@ function view(t){
   let s=app(dark)
   if(fade>0)s+=box(typed,fade)
   const call=rest||down(t,KEYS,400)
-  s+=key(22,34,72,'Ctrl',call)+bold(58,108,'+',26,dark?'#fff':INK,mid)+key(34,116,48,'K',call)
-  if(!rest&&t>=TYPE[0]&&t<ENTER-300){
-    const i=TYPE.filter(at=>t>=at).length-1
-    if(down(t,TYPE[i]))s+=key(34,176,48,'DAR'[i],true)
-  }
-  if(!rest&&t>=ENTER-300)s+=key(20,176,78,'Enter',down(t,ENTER,400),22)
+  // Only the shortcut is drawn as keys on the left. Typed letters show in the search field alone.
+  s+=key(28,70,72,'Ctrl',call)+bold(64,144,'+',26,dark?'#fff':INK,mid)+key(40,152,48,'K',call)
+  if(!rest&&t>=ENTER-300)s+=key(312,90,70,'Enter',down(t,ENTER,400),20)
   return s
 }
 export default {
   end: 4600,
   draw: view,
-  frames: [[800,'Keys call a box'],[2600,'Type what you want'],[3350,'Press Enter'],[4600,'The command runs']],
+  frames: [[550,'Press Ctrl and K'],[2600,'Type what you want'],[3350,'Press Enter'],[4600,'The command runs']],
   label: 'Pressing Ctrl and K calls up a search box over the app, typing d, a, r narrows the commands to Dark mode, and Enter turns the whole screen dark.'
 }

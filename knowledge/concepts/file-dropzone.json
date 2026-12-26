@@ -3,8 +3,7 @@
   "name": "File dropzone",
   "aliases": [
     "dropzone",
-    "drop zone",
-    "file uploader"
+    "drop zone"
   ],
   "glance": "Drop a file from your computer into the box.",
   "meaning": "A marked area where you can drop files from your computer to upload them, and also press to browse for them.",

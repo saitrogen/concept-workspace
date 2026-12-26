@@ -33,12 +33,14 @@ export default {
     const gx=110, gy=22
     if(t>=GRAB&&t<DROP){
       const cx=n(x+gx), cy=n(y+gy), r=prog(t,GRAB,320)
-      s+=`<circle cx="${cx}" cy="${cy}" r="${n(t<GRAB+320?8+20*out(r):15)}" fill="none" stroke="${PU}" stroke-width="3.5"/>`+cursor(cx,cy,true)
+      s+=`<circle cx="${cx}" cy="${cy}" r="${n(t<GRAB+320?8+20*out(r):15)}" fill="${PU}" fill-opacity=".22" stroke="${PU}" stroke-width="4.5"/>`+cursor(cx,cy,true)
     }else{
-      s+=hand(t,t<GRAB?[[0,330,225],[550,from[0]+gx,from[1]+gy]]:[[DROP,to[0]+gx-8,to[1]+gy-12],[2650,to[0]+gx-8,to[1]+gy-12],[3200,350,220]],[DROP])
+      s+=hand(t,t<GRAB?[[0,330,225],[550,from[0]+gx,from[1]+gy]]:[[DROP,to[0]+gx-8,to[1]+gy-12],[2600,318,196],[2850,318,196],[3300,350,220]])
+      // Release has its own sign: short marks burst from the note, and the pointer comes away.
+      if(t>=DROP&&t<DROP+450)s+=line('M204 118l-10-9M204 168l-10 9M374 118l10-9M374 168l10 9M289 116v-12M250 168v12',PU,4,'data-release')
     }
     return s
   },
-  frames: [[700,'Grab a note'],[1700,'Carry it across'],[2450,'Let go'],[3600,'It stays there']],
+  frames: [[700,'Grab a note'],[1700,'Carry it across'],[2600,'Let go'],[3600,'It stays there']],
   label: 'A pointer grabs a yellow note in the To do column, carries it tilted to a dashed gap in the Done column and releases it, and the note settles there.'
 }

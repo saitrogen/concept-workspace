@@ -7,7 +7,7 @@
   "glance": "The field name moves up and stays in sight.",
   "meaning": "A field name that starts inside an empty field like a hint and moves to a small spot at the top when you focus or fill it, so it stays visible.",
   "words": {
-    "text": "Use a floating label (an adaptive placeholder) on {form}: each field has a real label element that starts inside the empty box, and on focus it moves up, shrinks to 75 percent in 200 ms and stays visible while the field has a value, browser autofill included. It never overlaps the typed text and keeps at least 4.5 to 1 contrast, and with reduced motion on it changes position without animation.",
+    "text": "Use a floating label (an adaptive placeholder) on {form}: each field has a real label element that starts inside the empty box, and on focus it moves up, shrinks to 75 percent in 200 ms. It stays visible: it stays at the top while the field has focus or a value, browser autofill included. It never overlaps the typed text and keeps at least 4.5 to 1 contrast, and with reduced motion on it changes position without animation.",
     "choices": {
       "form": [
         "my sign-up form",
@@ -29,7 +29,7 @@
       "category": "entry",
       "place": 5,
       "detail": "Use it when space is tight and each field still needs a name people can read after they start typing. The name moves to the top of the box on focus and stays there while the field is filled.",
-      "note": "Nielsen Norman Group advises that a label outside the field is still better when there is room. A filled field can be harder to notice, and people may think text inside it is already filled in."
+      "note": "Nielsen Norman Group advises that a label outside the field is still better when there is room. Because the name sits inside the empty box, the box can look already filled, so people may notice it less or skip it."
     }
   ],
   "links": [],
@@ -42,6 +42,11 @@
     {
       "source": "nng-placeholders",
       "cited": "Placeholders in Form Fields Are Harmful: Floating Labels",
+      "accessed": "2026-12-26"
+    },
+    {
+      "source": "wcag-contrast-minimum",
+      "cited": "Understanding 1.4.3: Contrast (Minimum)",
       "accessed": "2026-12-26"
     }
   ],

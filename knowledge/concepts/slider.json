@@ -7,13 +7,13 @@
   "glance": "Drag the knob along the line to set how much.",
   "meaning": "A handle dragged along a track to set a value within a range, best when the rough amount matters more than the exact number.",
   "words": {
-    "text": "Use a slider (the native range input) for {setting}: a labelled track from 0 to 100 with a round handle and a filled part, showing the current value and changing the result while the handle moves. Dragging it or clicking anywhere on the track sets it, arrow keys change it one step, Home and End jump to the ends, screen readers hear the value, and if reduced motion is on, the handle and fill jump with no easing. If the exact number matters, also offer a number field, and test with touch screen readers because support can be uneven.",
+    "text": "Use a slider (the native range input) for {setting}: a labelled track with a round handle and a filled part, showing the current value with its unit and changing the result smoothly while the handle moves. Dragging it or clicking anywhere on the track sets it, arrow keys change it one step, Home and End jump to the ends, screen readers hear the value, and if reduced motion is on, the handle and fill jump with no easing. If the exact number matters, also offer a number field. The ARIA slider pattern warns that some touch screen reader users may have trouble with sliders built on that pattern, so if you build a custom one instead, test it on touch devices.",
     "choices": {
       "setting": [
-        "volume",
-        "brightness",
-        "a price limit",
-        "[the setting]"
+        "volume, from 0 to 100 percent",
+        "brightness, from 0 to 100 percent",
+        "text size, from 12 to 24 pixels",
+        "[the setting, from lowest to highest, with its unit]"
       ]
     }
   },
@@ -29,7 +29,7 @@
       "category": "entry",
       "place": 1,
       "detail": "Use it for an amount where near enough is fine, such as volume or brightness. Show the result changing while the handle moves.",
-      "note": "A slider is imprecise, so give a number field when the exact value matters. Clicking the track gives people who cannot drag another way. Some touch screen reader users may have trouble with custom sliders, so test them.",
+      "note": "A slider is imprecise, so give a number field when the exact value matters. Clicking the track gives people who cannot drag another way. The ARIA slider pattern warns that some users of touch screen assistive technology may have trouble with widgets built on that pattern, so test those on touch devices.",
       "attributes": {
         "precision": "Rough"
       }

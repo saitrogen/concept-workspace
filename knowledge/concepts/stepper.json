@@ -13,10 +13,10 @@
     "text": "Use a number stepper (a spinbutton, not a row of process stages) for {count}: a labelled field showing the number between minus and plus buttons with accessible names, where each press changes it by exactly 1, minus is disabled at the lowest value and plus at the highest. Let people type the value too and change it with arrow keys, give a clear message for a typed value out of range, have screen readers hear the new value, and if reduced motion is on, change the number and anything tied to it without animation. It suits small changes, so for large jumps rely on typing.",
     "choices": {
       "count": [
-        "pizzas in an order",
-        "guests in a booking",
-        "items in a cart",
-        "[the count]"
+        "guests in a booking, from 1 to 8",
+        "pizzas in an order, from 1 to 10",
+        "items in a cart, from 1 to 99",
+        "[the count, from lowest to highest]"
       ]
     }
   },
@@ -32,7 +32,7 @@
       "category": "entry",
       "place": 2,
       "detail": "Use it for small changes to a count, such as items in an order. Show the number it changes and let people type it when values can vary widely.",
-      "note": "Here the word means the number control, not a row of numbered stages in a process. Reaching a far value one press at a time is slow.",
+      "note": "Here the word means the number control, not a row of numbered stages in a process. Reaching a far value one press at a time is slow. Show any lowest or highest value. Graying out the button at a limit is one way; NN/g shows Expedia doing this with plus.",
       "attributes": {
         "step": "One fixed amount"
       }
@@ -59,6 +59,11 @@
     {
       "source": "apg-spinbutton",
       "cited": "ARIA Authoring Practices: Spinbutton pattern",
+      "accessed": "2026-12-26"
+    },
+    {
+      "source": "nng-input-steppers",
+      "cited": "Input Steppers, design guidelines",
       "accessed": "2026-12-26"
     }
   ],

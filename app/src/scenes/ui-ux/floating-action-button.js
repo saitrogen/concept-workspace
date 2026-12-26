@@ -1,8 +1,10 @@
-import {PU,INK,SOFT,rect,prog,out,inout,lerp,path,pressed,stage,bar,bold,line,arrow,dot,raised,n,finger} from './_shared.js'
+import {PU,INK,SOFT,rect,prog,out,inout,lerp,path,pressed,stage,bar,bold,line,dot,n,finger} from './_shared.js'
 // A finger scrolls the list under a fixed round plus button, then presses it: an empty note grows out of it.
 const PRESS=2500, GROW=PRESS+100, BX=256, BY=196
 const colors=['#f4c96b','#7fb77e','#e58a6c','#5b86d6','#c58ad6']
-const card=(i,y)=>rect(104,y,192,40,10,'#f0f1f6')+rect(114,y+9,22,22,6,colors[i%5])+bar(146,y+11,100+(i%3)*14,8,'#9298ac')+bar(146,y+25,80+(i%2)*30,7)
+const titles=['Shopping','Trip plan','Ideas','Recipe','Books','Garden','Gifts','Music']
+// A written page on each card, so the list reads as notes like the new one.
+const card=(i,y)=>rect(104,y,192,42,10,'#f0f1f6')+rect(113,y+7,22,28,4,colors[i%5])+line(`M118 ${y+15}h12M118 ${y+21}h12M118 ${y+27}h8`,'#fff',2.5)+bold(145,y+20,titles[i],16)+bar(145,y+28,80+(i%3)*22,6,'#b9bdcb')
 function view(t){
   const rest=t===null
   const s2=rest?58:120*inout(prog(t,200,1800))
@@ -23,8 +25,7 @@ function view(t){
 export default {
   end: 4200,
   draw(t){
-    if(t===null)return view(t)+arrow(62,190,62,70,INK,7)+line('M256 162C262 120 300 100 320 96',PU,4,'stroke-dasharray="7 6"')
-      +raised(318,44,62,78,'#fff',9)+line('M330 66h38M330 82h38M330 98h24','#9298ac',4)+line('M352 112l3-10 24-24 7 7-24 24Z',PU,3.5)
+    if(t===null)return view(t)
     let s=view(t)
     const [x,y]=path(t,[[0,150,205],[200,150,205],[2000,150,85],[2450,BX+4,BY+4],[2750,BX+4,BY+4],[3400,350,240]])
     const down=(t>=200&&t<2000)||pressed(t,PRESS)

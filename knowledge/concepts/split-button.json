@@ -7,13 +7,13 @@
   "glance": "Do the usual thing, or pick another way.",
   "meaning": "One button in two joined parts: the main part does the usual action at once, and a small arrow part opens a menu of related choices.",
   "words": {
-    "text": "Use a split button (a combo button) for {action}: one button in two parts, where the main part does the usual action at once and a small part with a down arrow opens a menu of related choices. On press, turn the arrow 180 degrees and open the menu downward in 200 ms, or do both at once without motion if reduced motion is on. Make both parts real, separately focusable buttons, give the arrow one an accessible name, aria-haspopup and aria-expanded, open the menu on Enter with focus on the first item, move with arrow keys, and close on Escape with focus back on the arrow.",
+    "text": "Use a split button (a combo button) for {actions}. If you do not know which other choices belong in the menu, ask me instead of inventing any. It is one button in two parts: the main part does its action at once, and a small part with a down arrow opens the menu downward in 200 ms while the arrow turns 180 degrees, both without motion if reduced motion is on. Make both parts real, separately focusable buttons, give the arrow one an accessible name, aria-haspopup and aria-expanded, open the menu on Enter with focus on the first item, move with arrow keys, and close on Escape with focus back on the arrow.",
     "choices": {
-      "action": [
-        "saving a draft",
-        "sending a message",
-        "merging a change",
-        "[the usual action]"
+      "actions": [
+        "Save, with Save as draft and Save and close in its menu",
+        "Send, with Send later and Send quietly in its menu",
+        "Merge, with Squash and merge and Rebase and merge in its menu",
+        "[the usual action, with the other choices in its menu]"
       ]
     }
   },
@@ -39,7 +39,7 @@
     {
       "type": "confused-with",
       "to": "overflow-menu",
-      "why": "A split button holds other ways of doing the one job named on it. An overflow menu, usually three dots, holds extra actions that had no room as buttons."
+      "why": "A split button holds other ways of doing the one job named on it. An overflow menu, usually three dots, holds extra or less important actions."
     },
     {
       "type": "confused-with",

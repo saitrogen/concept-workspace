@@ -4,15 +4,15 @@
   "aliases": [
     "input masking"
   ],
-  "glance": "The spaces appear by themselves as you type.",
+  "glance": "Spaces appear by themselves. Letters are refused.",
   "meaning": "A field rule that shapes what you type into a set pattern as you go, adding the spaces or symbols for you and refusing characters that do not fit.",
   "words": {
-    "text": "Add an input mask (input masking) to {field}: while digits are typed, show them in groups of 4 by adding each space for the person, ignore letters, and store digits only. Make paste with spaces or dashes work, keep the cursor in place when editing in the middle, bring up the numeric keyboard, keep autofill, accept longer or shorter card numbers and show a format hint as visible text.",
+    "text": "Add an input mask (input masking) to {field}: while digits are typed, group them as they are printed on that card type (4-4-4-4 for most, 4-6-5 for American Express) by adding each space for the person, ignore letters, and store digits only. Make paste with spaces or dashes work, keep the cursor in place when editing in the middle, bring up the numeric keyboard, keep autofill, accept longer or shorter card numbers and show a format hint as visible text.",
     "choices": {
       "field": [
         "the payment card number field",
         "the gift card number field",
-        "[the number field]"
+        "[the card number field]"
       ]
     }
   },
@@ -28,7 +28,7 @@
       "category": "entry",
       "place": 6,
       "detail": "Use it for values with a known pattern, such as card numbers, so people do not type spaces or symbols themselves and can check what they typed more easily.",
-      "note": "A mask that does not fit a real value can stop people finishing the form. Use it only for formats you have checked, which matters for phone numbers from different countries. The U.S. Web Design System reports that its own input mask failed WCAG 2.1 AA testing."
+      "note": "A mask that does not fit a real value can stop people finishing the form. Use it only for formats you have checked, which matters for phone numbers from different countries. GOV.UK advises against masking phone numbers at all. The U.S. Web Design System reports that its own input mask failed WCAG 2.1 AA testing."
     }
   ],
   "links": [

@@ -5,7 +5,7 @@
   "glance": "Grab it, carry it over, let go.",
   "meaning": "Moving or copying something by pressing on it, carrying it to another place and letting go there.",
   "words": {
-    "text": "Add drag and drop to {items}: a pressed item lifts with a slight tilt and shadow and follows the pointer, a dashed gap shows where it will land, it settles there in 200 ms on release, and dropping outside puts it back. Show by a handle or cursor that it can be grabbed, let the same move be done without dragging, by single clicks and by keyboard, for example a Move to menu, announce the result, offer undo, and if reduced motion is on, move things without tilting or sliding.",
+    "text": "Add drag and drop to {items}: a pressed item lifts with a slight tilt and shadow and follows the pointer, the valid target is highlighted, with a dashed gap where order matters, it settles there in 200 ms on release, and dropping outside puts it back. A drop moves the item within one place; if a drop would copy it, make that clear before the release. Show by a handle or cursor that it can be grabbed, let the same move be done without dragging, by single clicks and by keyboard, for example a Move to menu, announce the result and offer undo, and if reduced motion is on, move things without tilting or sliding.",
     "choices": {
       "items": [
         "the cards on my task board",

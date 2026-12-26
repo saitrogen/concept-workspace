@@ -4,10 +4,10 @@
   "aliases": [
     "token field"
   ],
-  "glance": "Each word becomes a piece you can remove.",
+  "glance": "Press Enter and the entry becomes a removable piece.",
   "meaning": "A text field that turns each finished entry into a small removable chip inside the field, so it holds a list of values.",
   "words": {
-    "text": "Build a tag input (a token field) for {list}: pressing Enter or typing a comma turns valid text into a chip inside the field in 150 ms, pasting several values makes several chips, and Backspace in an empty field removes the last chip. Give each chip a remove button named with its value, announce additions and removals, keep invalid entries editable with a written error, give the field a visible label, and with reduced motion on add, remove and move chips without animation.",
+    "text": "Build a tag input (a token field) for {list}: pressing Enter or typing a comma turns valid text into a chip inside the field, pasting several values makes several chips, and Backspace in an empty field removes the last chip. Give each chip a remove button named with its value, announce additions and removals, keep invalid entries editable with a written error, give the field a visible label, and with reduced motion on add, remove and move chips without animation.",
     "choices": {
       "list": [
         "email recipients",
@@ -53,6 +53,11 @@
     {
       "source": "material-chip",
       "cited": "Chips: Input chip",
+      "accessed": "2026-12-26"
+    },
+    {
+      "source": "blueprint-tag-input",
+      "cited": "Tag input",
       "accessed": "2026-12-26"
     }
   ],

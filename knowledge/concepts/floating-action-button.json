@@ -4,14 +4,14 @@
   "aliases": [
     "FAB"
   ],
-  "glance": "A round button stays on top and starts something new.",
-  "meaning": "A raised button, often round, that floats above the content near the bottom corner and starts the main action of that screen.",
+  "glance": "One button floats on top for the screen's main action.",
+  "meaning": "A raised button, usually round or a rounded square, that floats above the content near the bottom corner and starts the main action of that screen.",
   "words": {
-    "text": "Add a floating action button (FAB) for {action}: one round plus button that floats above the content near the bottom right, stays put while the list scrolls under it and starts the main action of the screen, with its new sheet growing out of the button in 300 ms. Make it a real button with an accessible name and a target of at least 24 by 24 CSS pixels, never let it permanently cover the last row or a focused item, and if reduced motion is on, open the sheet without the growing animation.",
+    "text": "Add a floating action button (FAB) for {action}, the main action of this screen: one button that floats above the content near the bottom right and stays put while the content scrolls under it, with an icon that fits that action (a plus for creating something) and the shape that the design system of the platform gives it. If it opens a new surface, grow it from the button in 300 ms, or open it without the growing animation when reduced motion is on. Make it a real button with an accessible name and a target of at least 24 by 24 CSS pixels, and never let it permanently cover the last row or a focused item.",
     "choices": {
       "action": [
-        "writing a new note",
         "composing a new message",
+        "writing a new note",
         "adding a contact",
         "[the main action]"
       ]
@@ -29,7 +29,7 @@
       "category": "actions",
       "place": 1,
       "detail": "Use one for the single most common or most important thing people do on a screen, such as writing a note or adding a contact. Keep it in the same corner while the content scrolls.",
-      "note": "It sits on top of content, so leave room below the last row. It need not be round: Material often draws it as a rounded square.",
+      "note": "It sits on top of content, so leave room below the last row. It need not be round: Material describes it as typically boxy.",
       "attributes": {
         "how many": "One main one per screen",
         "place": "Bottom right"

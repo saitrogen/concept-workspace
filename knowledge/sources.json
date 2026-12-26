@@ -868,5 +868,30 @@
     "id": "gallery-file-upload",
     "publisher": "Component Gallery",
     "url": "https://component.gallery/components/file-upload/"
+  },
+  {
+    "id": "ui5-hero-banner",
+    "publisher": "SAP UI5 Web Components",
+    "url": "https://ui5.github.io/webcomponents/components/fiori/HeroBanner/"
+  },
+  {
+    "id": "nng-input-steppers",
+    "publisher": "Nielsen Norman Group",
+    "url": "https://www.nngroup.com/articles/input-steppers/"
+  },
+  {
+    "id": "wcag-use-of-color",
+    "publisher": "W3C",
+    "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html"
+  },
+  {
+    "id": "wcag-contrast-minimum",
+    "publisher": "W3C",
+    "url": "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html"
+  },
+  {
+    "id": "blueprint-tag-input",
+    "publisher": "Blueprint",
+    "url": "https://blueprintjs.com/docs/#core/components/tag-input"
   }
 ]

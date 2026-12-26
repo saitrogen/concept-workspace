@@ -8,11 +8,11 @@
   "glance": "Drag a row aside to find its hidden buttons.",
   "meaning": "Action buttons hidden behind a list row that show when you drag that row sideways with a finger.",
   "words": {
-    "text": "Add swipe actions (also called contextual swipe) to {list}: on a swipe left the row follows the finger up to 140 px and uncovers Archive and Delete buttons that sit still behind it, only one row is open at a time and vertical scrolling still works. Offer the same actions without swiping, through a visible button or menu that also works by keyboard and screen reader, let a delete be undone or confirmed, and if reduced motion is on, show the row open or closed without sliding.",
+    "text": "Add swipe actions (also called contextual swipe) to {list}: on a swipe left the row follows the finger up to 140 px, keeping part of its name in view, and uncovers one or two usual actions for that kind of list (Done and Delete for tasks, Archive and Delete for mail) as buttons that sit still behind it, only one row is open at a time and vertical scrolling still works. Offer the same actions without swiping, through a visible button or menu that also works by keyboard and screen reader, let a delete be undone or confirmed, and if reduced motion is on, show the row open or closed without sliding.",
     "choices": {
       "list": [
-        "my inbox",
         "my task list",
+        "my mail inbox",
         "my list of saved items",
         "[the list]"
       ]
@@ -29,7 +29,7 @@
       "area": "ui-ux",
       "category": "actions",
       "place": 7,
-      "detail": "Use it on list rows as a shortcut for a few common actions on that one row. Keep the actions to the ones people expect, such as delete or archive.",
+      "detail": "Use it on list rows as a shortcut to act on that one row. Nielsen Norman Group advises limiting it to destructive actions such as Delete and Remove, because that is what most people expect to find there.",
       "note": "Nothing on screen shows that a row can be swiped, so it cannot be the only way. In SwiftUI a full swipe performs the first action by default, so turn that off where a slip would cost something.",
       "attributes": {
         "signal on screen": "Usually none",

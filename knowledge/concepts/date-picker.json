@@ -7,13 +7,19 @@
   "glance": "Press a day on a small calendar to fill in the date.",
   "meaning": "A small calendar opened from a date field so you can choose a day by pressing it.",
   "words": {
-    "text": "Add a date picker (a calendar picker) for {date}: a labelled date field where people can type the date, plus a calendar button with an accessible name that opens one month in about 200 ms, and pressing a day such as 12 March writes it in the field and closes the calendar. In the calendar, arrow keys move by day and week, Page Up and Page Down change month, Enter chooses, Escape closes and returns focus to the button, unavailable days are marked by more than color, and if reduced motion is on, it opens and closes without animation. Do not force calendar browsing for a date people already know, such as a date of birth.",
+    "text": "Add a date picker (a calendar picker) for {date} {range}: a labelled date field where people can type the date, plus a calendar button with an accessible name that opens one month with weekday headings and named previous and next month buttons. Pressing a day writes it in the field and closes the calendar. Days outside the allowed range cannot be chosen, and a typed date outside it gets a written error. In the calendar, arrow keys move by day and week, Page Up and Page Down change month, Enter chooses, Escape closes and returns focus to the button, unavailable days are marked by more than color, and if reduced motion is on, it opens, closes and changes month without animation. Do not force calendar browsing for a date people already know, such as a date of birth.",
     "choices": {
       "date": [
         "booking a table",
         "a delivery day",
         "the start of a trip",
         "[the date]"
+      ],
+      "range": [
+        "within the next three months",
+        "within the next two weeks",
+        "within the next year",
+        "[from the first to the last allowed day]"
       ]
     }
   },
@@ -28,8 +34,8 @@
       "area": "ui-ux",
       "category": "entry",
       "place": 4,
-      "detail": "Use it for days near the present, such as a booking, where seeing weekdays helps. Always let people type the date as well.",
-      "note": "For a date far away, or one people know by heart, typing is faster. GOV.UK uses plain day, month and year fields for such dates.",
+      "detail": "Use it for days near the present, such as a booking. Show the weekdays across the top of the month, and always let people type the date as well.",
+      "note": "For a date far in the past or future, typing is often faster. GOV.UK offers plain day, month and year fields for dates people already know or can look up without a calendar. Color must not be the only thing that marks an unavailable day.",
       "attributes": {
         "typing": "Also allowed"
       }
@@ -61,6 +67,11 @@
     {
       "source": "govuk-date-input",
       "cited": "Date input",
+      "accessed": "2026-12-26"
+    },
+    {
+      "source": "wcag-use-of-color",
+      "cited": "Understanding SC 1.4.1 Use of Color",
       "accessed": "2026-12-26"
     }
   ],

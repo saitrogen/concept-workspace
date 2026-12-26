@@ -5,12 +5,12 @@
   "glance": "See-through, quieter, and still a button.",
   "meaning": "A button with no filled background, often only a thin outline and text, used for a less important action next to a solid one.",
   "words": {
-    "text": "Make {button} a ghost button: a transparent background with a thin outline and a text label, used for the less important action beside one solid button for the main action, with a faint fill fading in over 150 ms on hover. Keep its text at least 4.5 to 1 against everything behind it and its outline clearly visible, give hover, keyboard focus and pressed their own clearly different looks, and use real buttons.",
+    "text": "Make {button} a ghost button: a transparent background with a thin outline and a text label, used for the less important action beside one solid button for the main action, with a faint fill fading in over 150 ms on hover, or changing at once with reduced motion. Look at what is behind it first, and if that is a photo, a gradient or unknown, keep its text at least 4.5 to 1 and its outline clearly visible at every point, adding a shade behind the buttons if needed. Give hover, keyboard focus and pressed their own clearly different looks, and use real buttons.",
     "choices": {
       "button": [
+        "the Maybe later button",
         "the Cancel button",
         "the Learn more button",
-        "the Maybe later button",
         "[the less important button]"
       ]
     }
@@ -39,6 +39,12 @@
     {
       "source": "carbon-button",
       "cited": "Button usage: Ghost button",
+      "accessed": "2026-12-26"
+    },
+    {
+      "source": "carbon-button",
+      "cited": "Button style: Tertiary and Ghost button color",
+      "url": "https://carbondesignsystem.com/components/button/style/",
       "accessed": "2026-12-26"
     },
     {

@@ -25,6 +25,6 @@ export default {
   draw: t => view(t)+(t===null
     ?arrow(124,164,176,164,PU,5)+bold(76,171,'the rest',22,PU,mid)+hand(0,[[0,DOTX+4,DOTY+6]])
     :hand(t,[[0,110,200],[750,DOTX+4,DOTY+6],[1800,DOTX+4,DOTY+6],[2600,130,190]],[PRESS])),
-  frames: [[500,'Only two buttons fit'],[960,'Press three dots'],[1700,'The rest opens'],[3200,'Row stays put']],
+  frames: [[500,'Two buttons, then dots'],[960,'Press three dots'],[1700,'The rest opens'],[3200,'Row stays put']],
   label: 'A file row shows Open, Share and three dots, and pressing the dots opens a small list from them with Rename, Move and Delete.'
 }
