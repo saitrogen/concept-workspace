@@ -148,7 +148,7 @@ async function checkExplore(browser,url){
    for(const id of uiIds){
     await page.click(`article [data-open="${id}"]`)
     await page.locator('dialog .frames li').nth(3).waitFor()
-    assert.equal(await page.locator('dialog .stage .pic.scene svg').count(),1,id)
+    assert.equal(await page.locator('dialog .stage .pic.scene>svg').count(),1,id)
     assert.equal(await page.locator('dialog [data-use], dialog .photo-link').count(),0)
     await fits(id)
     await escape()
@@ -368,7 +368,7 @@ async function checkExplore(browser,url){
    for (const id of ['rule-of-thirds','headroom','speaking-room','negative-space','leading-lines','relative-size','side-lighting']) {
     await click(`article [data-open="${id}"]`)
     await page.locator('dialog .frames li').nth(3).waitFor()
-    assert.equal(await page.locator('dialog .stage .pic.scene svg').count(),1,id)
+    assert.equal(await page.locator('dialog .stage .pic.scene>svg').count(),1,id)
     assert.equal(await page.locator('dialog [data-use]').count(),0)
     await fits(id)
     await escape()
@@ -1026,7 +1026,7 @@ async function checkParts(browser,url){
         await page.locator('#panel .frames li').nth(3).waitFor({timeout:5000}).catch(async()=>assert.fail(width+' px: no four frames in '+id+': '+
           (await page.evaluate(()=>[location.hash,document.querySelector('dialog').open,document.querySelector('#panel h2')?.textContent,document.querySelectorAll('#panel .frames li').length].join(' ')))+'; click log: '+
           (await page.evaluate(()=>'first paint '+Math.round(performance.getEntriesByName('first-contentful-paint')[0]?.startTime)+', '+window.clickLog.join(' | ')))))
-        assert.equal(await page.locator('#panel .stage .pic.scene svg').count(),1,id)
+        assert.equal(await page.locator('#panel .stage .pic.scene>svg').count(),1,id)
         await fits(id)
         await closeEntry(page)
         // By keyboard: open, close, and return to the card.
