@@ -19,7 +19,7 @@ function view(t){
   if(p>0){
     s+=`<g data-menu opacity="${n(p)}">`
       +rect(X,Y,150,128,12,'#fff',`stroke="${INK}" stroke-width="3"`)
-      +rect(X+7,Y+8,136,36,8,SOFT)
+      +(t>=2600?rect(X+7,Y+47,136,36,8,SOFT):'')
       +bold(X+22,Y+34,'Copy',22)+bold(X+22,Y+73,'Rename',22)+bold(X+22,Y+112,'Delete',22,'#b3261e')+'</g>'
     s+=dot(X,Y,8,PU,'data-click stroke="#fff" stroke-width="3"')
   }

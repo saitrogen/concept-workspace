@@ -5,7 +5,7 @@
   "category": "layout",
   "place": 7,
   "meaning": "Columns of equal width filled with items of different heights, each placed in the column that is currently shortest, so that no row gaps are left.",
-  "shows": "Six pictures with the same width and clearly different heights first stand in two straight rows, and marked holes gape under the short ones. The lower pictures move up until every hole is closed, so the rows are gone and the bottom edge is uneven. Then a dashed slot marks the column that is now shortest, and one more picture takes it. The newcomer must see that pictures pack together like stacked bricks, with no holes and no straight rows.",
+  "shows": "Six pictures with the same width and clearly different heights first stand in two straight rows, and marked holes gape under the short ones. The lower pictures move up until every hole is closed, so the rows are gone and the bottom edge is uneven. Then a dashed slot marks the column that is now shortest, and one more picture takes it. The newcomer must see that pictures pack together like stacked bricks, with no holes and no straight rows. Each picture stands in the column that was shortest when its turn came. At rest the wall is packed, with no empty slot.",
   "moves": "The rows stand for about one second. The lower pictures move up in 900 ms and close the holes. The slot shows under the shortest column, then the new picture lands in it in about 300 ms.",
   "fixed": "Column count and width, the spacing between items, and each picture shape, with no cropping or stretching. The rows at the start are the ordinary grid that this layout is compared with.",
   "facts": [

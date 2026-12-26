@@ -25,7 +25,7 @@ function page(o){
 }
 function view(t){
   const rest=t===null
-  const up=rest?1:out(prog(t,OVER,150)), o=rest?0:out(prog(t,OPEN,300))
+  const up=rest?0:out(prog(t,OVER,150)), o=rest?0:out(prog(t,OPEN,300))
   const held=!rest&&t>=PRESS&&t<PRESS+200
   let s=rect(0,0,400,250,0,'#dbe8f7')+header('Adopt a pet',20)
   s+=box(210,60,dog,'#cfe5d4','Bo','Likes to run')
@@ -38,7 +38,7 @@ function view(t){
 }
 export default {
   end: 4000,
-  draw: t => view(t)+(t===null?hand(0,[[0,150,214]]):hand(t,[[0,196,212],[500,196,212],[OVER+100,156,121],[1400,156,121],[1800,150,214],[2500,150,214],[3200,368,190]],[PRESS])),
+  draw: t => view(t)+(t===null?'':hand(t,[[0,196,212],[500,196,212],[OVER+100,156,121],[1400,156,121],[1800,150,214],[2500,150,214],[3200,368,190]],[PRESS])),
   frames: [[500,'Two separate boxes'],[1300,'Only this box rises'],[2100,'Press anywhere on it'],[4000,'A new page']],
   label: 'A pointer over the left pet box lifts that whole box, while the right box stays where it is. A press on its text changes the screen to a page about that pet with a back arrow.'
 }

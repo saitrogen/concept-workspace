@@ -24,21 +24,22 @@ export default {
       +file(18,92)+arrow(74,100,136,70,PU,7)
     const [x,y]=path(t,[[GO,18,92],[GO+MOVE,212,29]])
     const inside=x+25>104
-    let s=page()+zone(inside&&t<DROP)
+    // The original stays on the computer. A pale copy travels.
+    let s=page()+file(18,92)+zone(inside&&t<DROP)
     if(t>=DROP+60)s+=row('report.pdf',inout(prog(t,FILL,1000)))
     const hx=n(x+30), hy=n(y+36)
     if(t<DROP){
-      s+=file(x,y)
+      if(t>=GRAB)s+=file(x,y,'opacity=".75"')
       if(t>=GRAB)s+=dot(hx,hy,t<GRAB+300?n(8+22*prog(t,GRAB,300)):30,'none',`stroke="${inside?PU:'#fff'}" stroke-width="3.5"`)+cursor(hx,hy,true)
       else s+=hand(t,[[0,70,220],[450,48,128]])
     }else{
       // The file leaves the pointer and turns up as the named row below, without crossing the wording.
       const p=prog(t,DROP,200)
-      if(p<1)s+=file(212,29,`opacity="${n(1-p)}"`)
+      if(p<1)s+=file(212,29,`opacity="${n(.75*(1-p))}"`)
       if(t<3000)s+=hand(t,[[DROP,242,65]],[DROP])
     }
     return s
   },
   frames: [[600,'Grab a file outside'],[1900,'The box lights up'],[2650,'Let go'],[4200,'It uploads']],
-  label: 'A pointer drags the document report.pdf from outside the page onto a dashed box, the box lights up with a solid border, the file is let go and appears below as report.pdf with a bar that fills.'
+  label: 'A pointer drags a copy of the document report.pdf from outside the page onto a dashed box, the box lights up with a solid border, the file is let go and appears below as report.pdf with a bar that fills.'
 }
