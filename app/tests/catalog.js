@@ -16,37 +16,49 @@ import {diagrams} from '../src/features/explorer/diagrams.js'
 import {uiColor} from '../src/features/explorer/ui-color.js'
 import {scenes} from '../src/scenes/registry.js'
 import {checkMovingContract} from './scenes.js'
+import {checkExpected,originalAreas} from './expected.js'
 
 const areas = JSON.parse(readFileSync(new URL('../../knowledge/areas.json', import.meta.url)))
-assert.equal(areas.length, 9)
+// Areas and categories may be added. The earlier ones must stay, in their order.
+assert.deepEqual(originalAreas.filter(id => areas.some(area => area.id === id)), originalAreas, 'An area is gone')
+assert.deepEqual(areas.map(area => area.id).filter(id => originalAreas.includes(id)), originalAreas, 'The areas changed order')
 assert.deepEqual(domains.map(domain => domain.id), areas.map(area => area.id))
 assert.equal(new Set(areas.map(area => area.id)).size, areas.length, 'Duplicate area ID')
 assert(!areas.some(area => area.id === 'saved'), '"saved" is a reserved address')
-assert.deepEqual(domains.filter(domain => domain.groups.length).map(domain => domain.id), ['motion','film','behavior','image-composition','ui-ux'])
 assert.deepEqual(groups, domains.flatMap(domain => domain.groups))
 const area = id => domains.find(domain => domain.id === id)
-for (const [id,total] of [['motion',16],['film',12],['behavior',14],['image-composition',21],['ui-ux',14]])
-  assert.equal(area(id).groups.flatMap(group => group.concepts).length, total, id)
-assert.equal(groups.flatMap(group => group.concepts).length, 77)
+// Every entry of legacy-entries.json and of a published contract is there, in its area, and nothing else is.
+checkExpected(domains)
+const listed = (list, wanted, id = x => x.id) => list.filter(x => wanted.includes(id(x)))
 // Specification 014: areas, categories and questions of the new areas.
-assert.deepEqual(['motion','film','behavior'].map(id => area(id).groups.map(group => [group.id, group.question])), [
+const questions = [['easing','transitions','character','scroll'],['camera-moves','lens'],['deciding','attention','motivation','tricks','thinking-traps']]
+assert.deepEqual(['motion','film','behavior'].map((id,i) => listed(area(id).groups, questions[i]).map(group => [group.id, group.question])), [
   [['easing','How does it start and stop?'],['transitions','How does one thing become another?'],['character','What makes it feel alive?'],['scroll','What moves while you scroll?']],
   [['camera-moves','How does the camera move?'],['lens','What does the lens do?']],
   [['deciding','What tips a choice?'],['attention','What do people notice?'],['motivation','What keeps people going?'],['tricks','What pushes people unfairly?'],['thinking-traps','What leads to a wrong conclusion?']]])
 // Specification 011: fixed IDs, categories, questions and order.
 const ui = JSON.parse(JSON.stringify(area('ui-ux')))
-assert.deepEqual(ui.groups.map(group => [group.id, group.question, group.concepts.map(x => x.id)]).slice(0,4), [
+const screenParts = [
   ['overlays','What opens on top of the page?',['modal-dialog','drawer','popover','tooltip']],
   ['navigation','How do people move between places?',['tabs','breadcrumbs','pagination']],
   ['choices','How do people pick from options?',['switch','combobox']],
-  ['feedback','How does the screen show what just happened?',['toast','skeleton-screen','inline-validation']]])
-assert.deepEqual(ui.groups.map(group => group.id), ['overlays','navigation','choices','feedback','accessible-color'])
-assert.deepEqual(ui.groups[4].concepts.map(x => x.id), ['text-contrast','use-of-color'])
-const planned = areas.find(area => area.id === 'ui-ux').planned
-assert.deepEqual(planned.map(entry => entry.title), ['Layout','Actions','Entry'])
-assert.deepEqual(planned.slice(1).map(entry => entry.question),
-  ['What do people press to make something happen?','Where do people type or set a value?'])
-export const parts = ui.groups.slice(0,4).flatMap(group => group.concepts.map(x => x.id))
+  ['feedback','How does the screen show what just happened?',['toast','skeleton-screen','inline-validation']]]
+const uiOrder = [...screenParts.map(([id]) => id), 'accessible-color']
+assert.deepEqual(listed(ui.groups, uiOrder).map(group => group.id), uiOrder)
+assert.deepEqual(screenParts.map(([id,,ids]) => {
+  const group = ui.groups.find(group => group.id === id)
+  return [group.id, group.question, listed(group.concepts, ids).map(x => x.id)]
+}), screenParts)
+assert.deepEqual(listed(ui.groups.find(group => group.id === 'accessible-color').concepts, ['text-contrast','use-of-color']).map(x => x.id),
+  ['text-contrast','use-of-color'])
+// A planned category becomes a category when it gets its first entry, so it may be in either list.
+const uiRecord = areas.find(area => area.id === 'ui-ux')
+for (const [title,question] of [['Layout'],['Actions','What do people press to make something happen?'],['Entry','Where do people type or set a value?']]) {
+  const found = uiRecord.planned.find(entry => entry.title === title) || uiRecord.categories.find(category => category.id === title.toLowerCase())
+  assert(found, title+' is neither a planned category nor a category of UI/UX')
+  if (question) assert.equal(found.question, question, title)
+}
+export const parts = screenParts.flatMap(([,,ids]) => ids)
 const concepts = groups.flatMap(group => group.concepts)
 assert.equal(new Set(concepts.map(x => x.id)).size, concepts.length, 'A concept appears twice')
 const slug = /^[a-z0-9]+(-[a-z0-9]+)*$/
@@ -258,6 +270,11 @@ try {
   const isolated = await import(pathToFileURL(join(copy,'app/scripts/knowledge.js')))
   assert.equal(isolated.build().text, built.text)
   const path = name => join(copy,'knowledge',name)
+  const prepared = JSON.parse(readFileSync(path('areas.json'),'utf8'))
+  const pictures = prepared.find(area => area.id === 'image-composition')
+  while (pictures.planned.length < 2) pictures.planned.push({title:'Spare '+pictures.planned.length, question:'Spare?'})
+  writeFileSync(path('areas.json'), JSON.stringify(prepared))
+  const baseline = isolated.build().text
   const attempt = (name,file,change,message) => {
     const original = readFileSync(path(file),'utf8')
     const data = JSON.parse(original)
@@ -299,14 +316,13 @@ try {
   attempt('invalid record JSON', concept, '{ "id": ', /knowledge\/concepts\/text-contrast\.json: /)
   attempt('invalid areas JSON', 'areas.json', '[', /knowledge\/areas\.json: /)
   attempt('invalid sources JSON', 'sources.json', '[', /knowledge\/sources\.json: /)
-  attempt('repeated category ID', 'areas.json', a => { const i = a.findIndex(area => area.planned.length); a[i+1].categories.push({...a[i].categories[0]}) }, /Category shot-size: the ID must be a unique/)
+  attempt('repeated category ID', 'areas.json', a => a.find(area => area.id === 'film').categories.push({...a.find(area => area.id === 'image-composition').categories[0]}), /Category shot-size: the ID must be a unique/)
   attempt('repeated name in an area', concept, r => r.name='Use of color', /ui-ux: two concepts are named use of color/)
   attempt('http source address', 'sources.json', s => s[0].url=s[0].url.replace('https','http'), /Source .*https/)
 
   // Every object in the records rejects a missing, wrong or unknown field and a null entry, and says where.
   const areaList = JSON.parse(readFileSync(path('areas.json'),'utf8'))
-  const planned = areaList.findIndex(area => area.planned.length)
-  assert.equal(areaList[planned].id, 'image-composition')
+  const planned = areaList.findIndex(area => area.id === 'image-composition')
   const words = record => record.words
   const inRecord = /text-contrast/
   for (const [shape,file,pick,required,optional,where] of [
@@ -457,7 +473,7 @@ try {
     const renamed = project('renamed '+id, renameCategory(id,id+'-new'))
     assert(renamed?.library.some(area => area.groups.some(group => group.id === id+'-new' && group.concepts.length)), id)
   }
-  assert.equal(isolated.build().text, built.text, 'The copy was not restored')
+  assert.equal(isolated.build().text, baseline, 'The copy was not restored')
 
   // npm run knowledge recomputes changed concepts only, and writes nothing when a record is wrong.
   const run = () => execFileSync(process.execPath, [join(copy,'app/scripts/knowledge.js')], {encoding:'utf8', stdio:'pipe', timeout:120000})

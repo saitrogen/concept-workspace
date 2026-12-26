@@ -4,12 +4,15 @@ import {readFileSync} from 'node:fs'
 import {domains} from '../src/shared/library.js'
 import {scenes} from '../src/scenes/registry.js'
 import {panels} from '../src/shared/presentation.js'
+import {checkExpected} from './expected.js'
 
 const older = JSON.parse(readFileSync(new URL('older-concepts.json', import.meta.url)))
 const entries = domains.flatMap(area => area.groups.flatMap(group => group.concepts.map(x => ({x, area, group, address:`#explore/${area.id}/${group.id}/${x.id}`}))))
 const fill = (x, pick) => x.words.text.replace(/\{([^{}]+)\}/g, (slot, name) => x.words.choices[name].at(pick))
 
 export async function checkMoving(browser, url, part, soft, closeEntry, reload) {
+  // The parts below walk the library, so a lost entry would be skipped without this.
+  await soft('expected entries', () => checkExpected(domains))
   async function open(options = {}, setup) {
     const context = await browser.newContext({viewport:{width:1440, height:900}, permissions:['clipboard-read','clipboard-write'], ...options})
     const page = await context.newPage()
