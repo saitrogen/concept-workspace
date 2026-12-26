@@ -3887,6 +3887,11 @@
         "type": "confused-with",
         "to": "modal-dialog",
         "why": "A popover leaves the page usable and usually closes when you click outside it. A modal dialog makes you deal with it first."
+       },
+       {
+        "type": "confused-with",
+        "to": "context-menu",
+        "why": "A popover is a small panel, usually opened by pressing a visible control. A context menu is a list of actions for one thing, opened by a right-click or long press."
        }
       ],
       "attributes": {
@@ -4688,6 +4693,55 @@
       ]
      },
      {
+      "id": "card",
+      "name": "Card",
+      "aliases": [
+       "tile"
+      ],
+      "short": "A bordered or shaded box that groups a few short, related pieces about one single thing, often a picture, title, short text and action, so that it reads as one unit and often leads to more detail.",
+      "everyday": [
+       "a box with a picture and a title that you click to see more",
+       "each item in its own clickable box",
+       "the whole box lifts when I point at its picture"
+      ],
+      "glance": "One box for one thing, often opened as a whole.",
+      "words": {
+       "text": "Show each {item} in the list as a card (also called a tile): one bordered or shaded box for one single thing, holding whichever of picture, title, short text and action it has, with any key fact such as a date on its own line. Make the whole card open its detail page by click or tap, make the title a real link for keyboard users with visible focus, and let any other button, such as Save, work by itself, with no control nested inside a link. On hover, lift the card 4 px with a soft shadow in 150 ms, and after a click or tap fade to the detail page, with its own header and a back arrow, in 300 ms; with reduced motion on, do not lift or fade.",
+       "choices": {
+        "item": [
+         "event",
+         "product",
+         "pet for adoption",
+         "[item]"
+        ]
+       }
+      },
+      "detail": "Use it to summarize one thing and lead to more detail, above all when people browse. Keep the content that belongs together inside one border or background.",
+      "note": "Cards play down the ranking of items. When people search for or compare specific items, a list is often the better choice.",
+      "related": [],
+      "links": [
+       {
+        "type": "confused-with",
+        "to": "bento-grid",
+        "why": "A card is one unit about one thing. A bento grid is the planned arrangement of several tiles of different sizes into one rectangle."
+       }
+      ],
+      "sources": [
+       {
+        "title": "Cards: UI-Component Definition",
+        "publisher": "Nielsen Norman Group",
+        "url": "https://www.nngroup.com/articles/cards-component/",
+        "accessed": "2026-12-26"
+       },
+       {
+        "title": "Card, description and other names",
+        "publisher": "Component Gallery",
+        "url": "https://component.gallery/components/card/",
+        "accessed": "2026-12-26"
+       }
+      ]
+     },
+     {
       "id": "carousel",
       "name": "Carousel",
       "aliases": [
@@ -4946,6 +5000,59 @@
       ]
      },
      {
+      "id": "masonry-layout",
+      "name": "Masonry layout",
+      "aliases": [],
+      "short": "Columns of equal width filled with items of different heights, each placed in the column that is currently shortest, so that no row gaps are left.",
+      "everyday": [
+       "photos of different heights stacked in columns with no gaps",
+       "pictures packed together like stacked bricks",
+       "an uneven photo wall where the bottom does not line up"
+      ],
+      "glance": "No holes, no rows: each item takes the shortest column.",
+      "words": {
+       "text": "Show {items} as a masonry layout: columns of the same width, each item at its natural height without cropping or stretching, placed in the shortest column, with fewer columns on narrow screens and alternative text on every image. Keep the source order sensible for keyboard and screen reader users, and do not depend only on experimental CSS masonry or grid-lanes support. Add no loading controls. If this code already adds items later, keep its way of loading and place only the new ones, each in the shortest column in 300 ms without moving the others, or at once if reduced motion is on.",
+       "choices": {
+        "items": [
+         "my photos of mixed heights",
+         "twelve gallery images",
+         "text notes of different lengths",
+         "[the items]"
+        ]
+       }
+      },
+      "detail": "Use it for items whose heights differ, such as a photo gallery. Because each item goes where the column is shortest, reading order can jump between columns, so it suits sets where strict order matters little. Keep every column the same width and reduce the column count on narrow screens.",
+      "note": "Native CSS for this, now called grid lanes, is experimental and does not work in some widely used browsers, so plan a fallback. Items placed by height may not read left to right in order.",
+      "related": [],
+      "links": [
+       {
+        "type": "confused-with",
+        "to": "bento-grid",
+        "why": "Masonry packs items of equal width and unequal height into the shortest column, so the bottom is uneven. A bento grid has planned tile sizes that fill a rectangle."
+       }
+      ],
+      "sources": [
+       {
+        "title": "React Masonry component",
+        "publisher": "MUI",
+        "url": "https://mui.com/material-ui/react-masonry/",
+        "accessed": "2026-12-26"
+       },
+       {
+        "title": "Grid lanes layout",
+        "publisher": "MDN",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_grid_layout/Masonry_layout",
+        "accessed": "2026-12-26"
+       },
+       {
+        "title": "Grid layout and accessibility",
+        "publisher": "MDN",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_grid_layout/Grid_layout_and_accessibility",
+        "accessed": "2026-12-26"
+       }
+      ]
+     },
+     {
       "id": "bento-grid",
       "name": "Bento grid",
       "aliases": [
@@ -4972,6 +5079,18 @@
       "detail": "Use it when a few items matter more than others, such as a feature overview. Rank the items first, give the most important one the single large tile, and write them in that order in the source.",
       "note": "Skip it when every item deserves the same weight, or for long reading content. Unlike masonry, you choose both the width and the height of each tile.",
       "related": [],
+      "links": [
+       {
+        "type": "confused-with",
+        "to": "masonry-layout",
+        "why": "In a bento grid every tile size is planned and the tiles close into a rectangle. Masonry has equal column widths, lets content set the heights and leaves an uneven bottom edge."
+       },
+       {
+        "type": "confused-with",
+        "to": "card",
+        "why": "A card is one box about one thing. A bento grid is how tiles of different sizes are arranged together."
+       }
+      ],
       "sources": [
        {
         "title": "Bento Grid: Layout Examples, CSS and Figma Guide",
@@ -5154,6 +5273,11 @@
       "links": [
        {
         "type": "confused-with",
+        "to": "context-menu",
+        "why": "An overflow menu opens from a button you can see, usually three dots. A context menu has no button and opens where you right-click or long press."
+       },
+       {
+        "type": "confused-with",
         "to": "split-button",
         "why": "An overflow menu holds extra or less important actions. A split button holds other ways of doing the one job named on it."
        }
@@ -5196,6 +5320,70 @@
         "title": "Context menus",
         "publisher": "Apple",
         "url": "https://developer.apple.com/design/human-interface-guidelines/context-menus",
+        "accessed": "2026-12-26"
+       }
+      ]
+     },
+     {
+      "id": "context-menu",
+      "name": "Context menu",
+      "aliases": [
+       "contextual menu"
+      ],
+      "short": "A hidden menu that opens right at the thing you right-click or long press, listing actions for that thing, or for the whole selection that it is part of.",
+      "everyday": [
+       "the menu that pops up when I right-click something",
+       "press and hold a photo to get options for it",
+       "right-clicking a file shows copy rename delete",
+       "a hidden list of actions that appears where my mouse is"
+      ],
+      "glance": "Right-click a thing and its actions open right there.",
+      "words": {
+       "text": "Add a context menu (a contextual menu) to {thing}: a right-click, a long press on touch, or the menu key or Shift+F10 on the focused item opens a menu at that spot in 100 ms with actions for what you clicked (the item, or the whole selection when the item is part of it), shown and hidden with no animation if reduced motion is on. Arrow keys move, Escape closes it and returns focus, the menu stays inside the screen edges, and the browser menu is left alone elsewhere. Put destructive actions last, marked as destructive, with a confirm step or undo that you build if there is none, make every action also reachable somewhere visible, and add a visible control for them if none exists.",
+       "choices": {
+        "thing": [
+         "files in a file list",
+         "photos in a gallery",
+         "messages in an inbox",
+         "[the item]"
+        ]
+       }
+      },
+      "detail": "Use it as a shortcut to the few actions people most likely need for what they clicked: one thing, or the selection that it is part of.",
+      "note": "It is hidden, so people may not know it is there: keep every action available in the visible interface too. MDN says the browser contextmenu event does not work in some widely used browsers, so test long press on real devices.",
+      "related": [],
+      "links": [
+       {
+        "type": "confused-with",
+        "to": "overflow-menu",
+        "why": "A context menu has no button and opens where you right-click or long press a thing. An overflow menu opens from a button you can see, usually three dots."
+       },
+       {
+        "type": "confused-with",
+        "to": "popover",
+        "why": "A context menu is a list of actions called up by a right-click or long press. A popover is a small panel, usually opened by pressing a visible control, that can hold many kinds of content."
+       }
+      ],
+      "attributes": {
+       "visible button": "None"
+      },
+      "sources": [
+       {
+        "title": "Context menus",
+        "publisher": "Apple",
+        "url": "https://developer.apple.com/design/human-interface-guidelines/context-menus",
+        "accessed": "2026-12-26"
+       },
+       {
+        "title": "Element: contextmenu event",
+        "publisher": "MDN",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/Element/contextmenu_event",
+        "accessed": "2026-12-26"
+       },
+       {
+        "title": "ARIA Authoring Practices: Menu and Menubar pattern",
+        "publisher": "W3C",
+        "url": "https://www.w3.org/WAI/ARIA/apg/patterns/menubar/",
         "accessed": "2026-12-26"
        }
       ]
@@ -5323,6 +5511,73 @@
       ]
      },
      {
+      "id": "swipe-actions",
+      "name": "Swipe actions",
+      "aliases": [
+       "contextual swipe",
+       "swipe to reveal"
+      ],
+      "short": "Action buttons hidden behind a list row that show when you drag that row sideways with a finger.",
+      "everyday": [
+       "slide an email sideways to get a delete button",
+       "drag a list row left and buttons appear behind it",
+       "hidden buttons under a message when I slide it",
+       "push a line aside with my finger to remove it"
+      ],
+      "glance": "Drag a row aside to find its hidden buttons.",
+      "words": {
+       "text": "Add swipe actions (also called contextual swipe) to {list}: on a swipe left the row follows the finger up to 146 px, keeping part of its name in view, and uncovers one or two usual actions for that kind of list (Done and Delete for tasks, Archive and Delete for mail) as buttons that sit still behind it, only one row is open at a time and vertical scrolling still works. Offer the same actions without swiping, through a visible button or menu that also works by keyboard and screen reader, let a delete be undone or confirmed, and if reduced motion is on, show the row open or closed without sliding.",
+       "choices": {
+        "list": [
+         "my task list",
+         "my mail inbox",
+         "my list of saved items",
+         "[the list]"
+        ]
+       }
+      },
+      "detail": "Use it on list rows as a shortcut to act on that one row. The advice differs: Nielsen Norman Group limits it to destructive actions such as Delete and Remove, while an Apple SwiftUI example also puts Flag beside Delete.",
+      "note": "Nothing on screen shows that a row can be swiped, so it cannot be the only way. In SwiftUI a full swipe performs the first action by default, so turn that off where a slip would cost something.",
+      "related": [],
+      "links": [
+       {
+        "type": "confused-with",
+        "to": "drag-and-drop",
+        "why": "Swipe actions slide a row aside to uncover buttons, and the row stays in its list. Drag and drop carries a thing to another place, where it stays."
+       }
+      ],
+      "attributes": {
+       "signal on screen": "Usually none",
+       "what moves": "Only that row"
+      },
+      "sources": [
+       {
+        "title": "Using Swipe to Trigger Contextual Actions",
+        "publisher": "Nielsen Norman Group",
+        "url": "https://www.nngroup.com/articles/contextual-swipe/",
+        "accessed": "2026-12-26"
+       },
+       {
+        "title": "swipeActions(edge:allowsFullSwipe:content:)",
+        "publisher": "Apple Developer",
+        "url": "https://developer.apple.com/documentation/swiftui/view/swipeactions(edge:allowsfullswipe:content:)",
+        "accessed": "2026-12-26"
+       },
+       {
+        "title": "Understanding SC 2.5.1 Pointer Gestures",
+        "publisher": "W3C",
+        "url": "https://www.w3.org/WAI/WCAG22/Understanding/pointer-gestures.html",
+        "accessed": "2026-12-26"
+       },
+       {
+        "title": "Understanding SC 2.5.7 Dragging Movements",
+        "publisher": "W3C",
+        "url": "https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements.html",
+        "accessed": "2026-12-26"
+       }
+      ]
+     },
+     {
       "id": "drag-and-drop",
       "name": "Drag and drop",
       "aliases": [],
@@ -5348,6 +5603,18 @@
       "detail": "Use it to move, reorder or group things that people can see, when seeing the move helps. Make the grabbed state and the valid landing place obvious while dragging.",
       "note": "It can be slow, imprecise and physically hard, so give another way to do the same move. A drop may move or copy: within one place people usually expect a move.",
       "related": [],
+      "links": [
+       {
+        "type": "confused-with",
+        "to": "swipe-actions",
+        "why": "Drag and drop carries a thing to another place, where it stays. Swipe actions only slide a row aside to uncover buttons, and the row stays in its list."
+       },
+       {
+        "type": "confused-with",
+        "to": "file-dropzone",
+        "why": "Drag and drop is the whole move from grab to release. A file dropzone is only a marked area that accepts files dropped or picked there."
+       }
+      ],
       "attributes": {
        "ends with": "Letting go",
        "the thing": "Ends up in the new place"
@@ -5767,6 +6034,66 @@
         "title": "Phone numbers: Allow different formats",
         "publisher": "GOV.UK Design System",
         "url": "https://design-system.service.gov.uk/patterns/phone-numbers/",
+        "accessed": "2026-12-26"
+       }
+      ]
+     },
+     {
+      "id": "file-dropzone",
+      "name": "File dropzone",
+      "aliases": [
+       "dropzone",
+       "drop zone"
+      ],
+      "short": "A marked area where you can drop files from your computer to upload them, and usually also press to browse for them.",
+      "everyday": [
+       "a box on a page where I drop files to upload them",
+       "drag a photo or document from my computer onto the website",
+       "an upload area with a dashed border for attaching files",
+       "drop files here or click to choose a file"
+      ],
+      "glance": "Drop a file from your computer into the box.",
+      "words": {
+       "text": "Build a file dropzone (a drop zone for uploads) for {files}: a large dashed box reading Drop files here or choose a file, backed by a real file input so that pressing it, also by keyboard, opens the file chooser; during drag and drop the border turns solid and tinted, and the browser must not open a dropped file. Write and check the accepted types and size limit, list each file with its name, a progress bar, errors in text and a remove control, and if reduced motion is on, change the highlight and progress without animation.",
+       "choices": {
+        "files": [
+         "photos",
+         "documents",
+         "a spreadsheet import",
+         "[the files]"
+        ]
+       }
+      },
+      "detail": "Use it where people send their own files to a site. Keep a way to choose files without dragging, and show what happened to each one.",
+      "note": "Dragging is only one way in. Without extra code, a browser may open or download a dropped file instead of uploading it.",
+      "related": [],
+      "links": [
+       {
+        "type": "confused-with",
+        "to": "drag-and-drop",
+        "why": "A file dropzone is the marked target that takes files from outside the page and uploads them. Drag and drop is the general gesture of moving or copying something by carrying it and letting go."
+       }
+      ],
+      "attributes": {
+       "without dragging": "Choose a file"
+      },
+      "sources": [
+       {
+        "title": "File drag and drop",
+        "publisher": "MDN",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/HTML_Drag_and_Drop_API/File_drag_and_drop",
+        "accessed": "2026-12-26"
+       },
+       {
+        "title": "File upload",
+        "publisher": "GOV.UK Design System",
+        "url": "https://design-system.service.gov.uk/components/file-upload/",
+        "accessed": "2026-12-26"
+       },
+       {
+        "title": "Component Gallery: File upload, other names",
+        "publisher": "Component Gallery",
+        "url": "https://component.gallery/components/file-upload/",
         "accessed": "2026-12-26"
        }
       ]
