@@ -579,6 +579,10 @@ const inScene = (from, to) => copy => {
 const drawing = words => inScene("+bar(56,168,200,10,GRAY)", `+'<text x="56" y="240">${words}</text>'+bar(56,168,200,10,GRAY)`)
 failing('the name drawn and split by tags', drawing('Prog<tspan>ress</tspan> <tspan>bar</tspan>'), S)
 failing('an alias drawn and split by tags', drawing('Progress <tspan>indi</tspan>cator'), S)
+failing('the name drawn without spaces', drawing('Progressbar'), S)
+failing('an alias drawn without spaces', drawing('Progressindicator'), S)
+failing('the name without spaces in a frame caption', inScene("'It moves'", "'The progressbar'"), S)
+failing('the name without spaces in the glance line', inRecord(r => r.glance = 'A progressbar fills.'), R)
 failing('the name in a frame caption', inScene("'It moves'", "'The progress bar'"), S)
 failing('an alias in a frame caption', inScene("'It moves'", "'Progress indicator'"), S)
 failing('the name in the glance line', inRecord(r => r.glance = 'A progress bar fills.'), R)
@@ -1235,6 +1239,130 @@ test('scope of the contract author', async () => {
   await ok(copy, 'scope', role, base)
   change(copy, 'knowledge/concepts/toast.json')
   await refused(copy, ['scope', role, base], 'knowledge/concepts/toast.json')
+})
+
+// Unreviewed work: a published entry whose present files have no passed review must not ride into the
+// library with the publish of another entry. The accordion is published, the progress bar is judged.
+const NOTE = ' Keep the headings short.'
+const changeNote = copy => edit(copy, file.record(ACC), r => r.uses[0].note += NOTE)
+const twoReviewed = once(async () => {
+  const copy = await clone(publishedPlanned())
+  addEntry(copy, PB)
+  await judgeFrom(copy, (await answered()).packets, PB)
+  return copy
+})
+// The refusal names the other entry, its record file and the command of its next step, and writes nothing.
+async function refusesForTheOther(copy, step, mine = PB, other = ACC) {
+  await isAt(copy, mine, 'publish')
+  const {found} = await isAt(copy, other, step)
+  const command = found[other].command.replace(/\s+#.*$/, '').trim()
+  const before = state(copy)
+  const r = await refused(copy, ['publish', mine])
+  for (const words of [other, `concepts/${other}.json`, command]) assert(r.all.includes(words), `the refusal lacks "${words}"\n${shown(r)}`)
+  assert.deepEqual(state(copy), before, 'a refused publish changed a file')
+}
+const changedNote = once(async () => { const copy = await clone(twoReviewed()); changeNote(copy); return copy })
+test('unreviewed: publish refuses while a published entry has a changed record', async () => {
+  const copy = await clone(changedNote())
+  await refusesForTheOther(copy, 'newcomer')
+  // The other commands still work, so that the entry can be repaired.
+  await ok(copy, 'check', ACC)
+  await ok(copy, 'check', PB)
+})
+const judgedAgain = once(async () => { const copy = await clone(changedNote()); await judge(copy, ACC); return copy })
+for (const [first, second] of [[PB, ACC], [ACC, PB]]) test(`unreviewed: after the new review both publish, ${first} first`, async () => {
+  const copy = await clone(judgedAgain())
+  await ok(copy, 'publish', first)
+  await ok(copy, 'publish', second)
+  assert(published(copy, PB) && published(copy, ACC))
+  assert(text(copy, LIBRARY).includes(NOTE.trim()), 'the library lacks the reviewed change')
+  const r = await ok(copy, 'next')
+  assert.match(r.out, /Nothing to do/, shown(r))
+})
+test('unreviewed: publish refuses while a published entry has a changed scene', async () => {
+  const copy = await clone(twoReviewed())
+  put(copy, file.scene(ACC), fixtures[ACC].scene.replace("'Done'", "'All done'"))
+  await refusesForTheOther(copy, 'newcomer')
+})
+// The draft gets its failed review while it is a candidate, then someone sets its stage by hand.
+async function publishedByHand(copy, id) {
+  const {packets} = await (id === PB ? answered() : pairAnswered())
+  await stored(copy, part(packets.newcomer, id))
+  await stored(copy, part(packets.worker, id))
+  await stored(copy, part(packets.reviewer, id), 'FAIL\nThe picture reads as something else.')
+  edit(copy, file.record(id), r => r.stage = 'published')
+}
+// The draft of the accordion is also in a category that is only planned.
+for (const [mine, draft] of [[ACC, PB], [PB, ACC]]) test(`unreviewed: a draft ${draft} with a failed review, set to published by hand, does not reach the library`, async () => {
+  let copy
+  if (mine === PB) copy = await clone(ready())
+  else {
+    copy = await clone(planned())
+    await judgeFrom(copy, (await pairAnswered()).packets, ACC)
+  }
+  addEntry(copy, draft)
+  await publishedByHand(copy, draft)
+  await refusesForTheOther(copy, 'build', mine, draft)
+  assert(!published(copy, draft), 'the draft is in the library')
+})
+
+// An uncited source is only a warning for the road and for the knowledge build.
+const UNCITED = 'road-uncited'
+const addUncited = copy => ok(copy, 'source', UNCITED, 'Road Press', 'https://example.com/road/uncited')
+const node = (copy, script) => slot(() => new Promise(done => execFile(process.execPath, [script],
+  {cwd:join(copy, 'app'), timeout:600000, maxBuffer:64 << 20, env:{...process.env, TMPDIR:osTemp + '/', FORCE_COLOR:'0', NO_COLOR:'1'}},
+  (error, out, err) => done({code:error ? error.code ?? 1 : 0, out, err, all:out + err, args:script}))))
+const passes = async (copy, script) => { const r = await node(copy, script); assert.equal(r.code, 0, shown(r)); return r }
+test('uncited source: nothing to do, and the build, check and publish work', async () => {
+  const copy = await clone(publishedPlanned())
+  await addUncited(copy)
+  const r = await ok(copy, 'next')
+  assert.match(r.out, /Nothing to do/, shown(r))
+  await passes(copy, 'scripts/knowledge.js')
+  await ok(copy, 'check', ACC)
+  await ok(copy, 'publish', ACC)
+  const other = await clone(ready())
+  await addUncited(other)
+  await isAt(other, PB, 'publish')
+  await ok(other, 'publish', PB)
+  assert(published(other, PB))
+})
+
+// check:catalog. Each case first brings the generated files up to date, so that only the named fault is left.
+async function catalogRefuses(copy, ...names) {
+  await passes(copy, 'scripts/knowledge.js')
+  const r = await node(copy, 'tests/catalog.js')
+  assert.notEqual(r.code, 0, 'the catalog check passed\n' + shown(r))
+  for (const words of names) assert(r.all.includes(words), `the catalog check does not say "${words}"\n${shown(r)}`)
+}
+test('catalog check passes when every published entry is reviewed', async () => {
+  await passes(await clone(publishedPlanned()), 'tests/catalog.js')
+})
+test('catalog check fails for an unreviewed entry and names it', async () => {
+  const copy = await clone(publishedPlanned())
+  changeNote(copy)
+  await catalogRefuses(copy, ACC)
+})
+for (const [what, change] of [
+  ['verdicts', copy => remove(copy, file.verdicts(ACC))],
+  ['checks', copy => remove(copy, file.checks(ACC))],
+  ['passed review', copy => edit(copy, file.verdicts(ACC), v => v.review.verdict = 'fail')]
+]) test(`catalog check fails for a published entry without ${what}`, async () => {
+  const copy = await clone(publishedPlanned())
+  change(copy)
+  await catalogRefuses(copy, ACC)
+})
+test('catalog check fails for an uncited source and names the command that removes it', async () => {
+  const copy = await clone(publishedPlanned())
+  await addUncited(copy)
+  await catalogRefuses(copy, UNCITED, 'source --remove ' + UNCITED)
+})
+
+test('brief reviewer tells the reviewer not to quote or describe the checks', async () => {
+  const {r, folder} = (await pairAnswered()).packet
+  const all = [r.out, ...walk(folder).filter(path => /\.(md|txt)$/.test(path)).map(path => readFileSync(path, 'utf8'))].join('\n').replace(/\s+/g, ' ')
+  assert(all.split(/(?<=[.!?]) /).some(line => /\b(not|never)\b/i.test(line) && /quot/i.test(line) && /describ/i.test(line) && /\bchecks?\b/i.test(line)),
+    'no sentence of the brief says it')
 })
 
 // next with many entries. It is timed, so it runs after all other tests.

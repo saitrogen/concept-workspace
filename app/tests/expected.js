@@ -29,12 +29,9 @@ export function checkExpected(domains) {
     else if (found.get(id).area !== area) faults.push(`${id} moved from ${area} to ${found.get(id).area}`)
   }
   for (const id of found.keys()) if (!expected.has(id)) faults.push(id + ' is published without a contract and is not in legacy-entries.json')
-  for (const {id, category, area} of published) {
+  // Their files and passed review are the work of audit() in catalog.js, which is stricter.
+  for (const {id, category} of published) {
     if (found.has(id) && found.get(id).category !== category) faults.push(`${id}: the contract says category ${category}, the library ${found.get(id).category}`)
-    for (const path of [`app/src/scenes/${area}/${id}.js`, `knowledge/checks/${id}.json`, `knowledge/verdicts/${id}.json`])
-      if (!there(path)) faults.push(`${id} is published without ${path}`)
-    if (there(`knowledge/verdicts/${id}.json`) && read(`knowledge/verdicts/${id}.json`).review?.verdict !== 'pass')
-      faults.push(id + ' is published without a passed review')
   }
   // A verdict is written for a record, so this entry has lost its record.
   for (const {id} of added) if (stage(id) === undefined && there(`knowledge/verdicts/${id}.json`)) faults.push(id + ' has a verdict and no record')

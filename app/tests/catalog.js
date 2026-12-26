@@ -17,6 +17,7 @@ import {uiColor} from '../src/features/explorer/ui-color.js'
 import {scenes} from '../src/scenes/registry.js'
 import {checkMovingContract} from './scenes.js'
 import {checkExpected,originalAreas} from './expected.js'
+import {audit} from '../scripts/road.js'
 
 const areas = JSON.parse(readFileSync(new URL('../../knowledge/areas.json', import.meta.url)))
 // Areas and categories may be added. The earlier ones must stay, in their order.
@@ -27,6 +28,9 @@ assert.equal(new Set(areas.map(area => area.id)).size, areas.length, 'Duplicate 
 assert(!areas.some(area => area.id === 'saved'), '"saved" is a reserved address')
 assert.deepEqual(groups, domains.flatMap(domain => domain.groups))
 const area = id => domains.find(domain => domain.id === id)
+// No published entry without a passed review of its present files, and no uncited source (specification 015).
+const {problems} = await audit()
+assert(!problems.length, 'Entries on the road\n' + problems.join('\n'))
 // Every entry of legacy-entries.json and of a published contract is there, in its area, and nothing else is.
 checkExpected(domains)
 const listed = (list, wanted, id = x => x.id) => list.filter(x => wanted.includes(id(x)))
