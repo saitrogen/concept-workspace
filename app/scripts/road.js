@@ -1,6 +1,6 @@
 // The road for adding one entry (specs/015-road.md). Usage, in app/: npm run road -- <command>
 // next | start <id> | source <source-id> <publisher> <url> | source --remove <source-id> | brief <role> <id...>
-// check <id> | look <id> | record <packet> <file> | publish <id> | scope <role> <base>
+// check <id> | look <id> | record <packet> [file] | publish <id> | scope <role> <base>
 // No list of states is kept. Every step comes from the files.
 import {createHash, randomBytes} from 'node:crypto'
 import {existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync} from 'node:fs'
@@ -527,11 +527,11 @@ async function store({id, fingerprint:seen}, role, value) {
 }
 
 async function record([name, file, ...rest]) {
-  if (!file || rest.length) fail('tmp/packets/: usage: npm run road -- record <packet> <file>')
+  if (!name || rest.length) fail('tmp/packets/: usage: npm run road -- record <packet> [file]')
   const key = `tmp/packets/${name}.key.json`
   if (!/^\w+$/.test(name) || !existsSync(at(key))) fail(`${key}: there is no such packet. Use the name that brief printed`)
   const {role, items} = json(key)
-  const path = resolve(file)
+  const path = file ? resolve(file) : join(packetFolder(name), 'reply.md')
   if (!existsSync(path)) fail(`${path}: the file is missing. Save the whole reply there first`)
   const values = sections(readFileSync(path, 'utf8').trim(), path, items.length)
     .map((section, i) => role === 'reviewer' ? reviewOf(section, path, i + 1) : section)
@@ -640,10 +640,13 @@ async function look(id) {
 // --- Briefs ---
 
 // The key says which entry each number is and what it looked like. Judges never see it.
+// Outside the repository: tools show an agent the guides of the repository that it reads in.
+const packetFolder = name => join(tmpdir(), 'road-packets', name)
+const reply = folder => `Save your whole reply in ${join(folder, 'reply.md')} and write no other file. Then answer only: done.`
 function keep(name, role, items) {
   const key = `tmp/packets/${name}.key.json`
   write(key, {role, items})
-  console.error(`Packet: ${name}\nKey: ${at(key)} (keep it from the reader)\nGive the brief to a fresh agent. Save its whole reply to a file, then run: npm run road -- record ${name} <file>`)
+  console.error(`Packet: ${name}\nKey: ${at(key)} (keep it from the reader)\nGive the brief to a fresh agent, which saves its reply in the packet. Then run: npm run road -- record ${name}`)
 }
 const packetName = () => randomBytes(5).toString('hex')
 
@@ -662,8 +665,7 @@ async function packet(role, ids) {
       items.push({id, fingerprint:seen, text:record.glance || '', scene:await loadScene(id, files(id, area).scene)})
     }
   }
-  // Outside the repository: tools show an agent the guides of the repository that it reads in.
-  const name = packetName(), folder = join(tmpdir(), 'road-packets', name)
+  const name = packetName(), folder = packetFolder(name)
   mkdirSync(folder, {recursive:true})
   items.forEach((item, i) => writeFileSync(join(folder, `${i + 1}.txt`), item.text + '\n'))
   if (role === 'newcomer') await withBrowser(async browser => {
@@ -677,7 +679,7 @@ function newcomerBrief({folder, count}) {
   return `You are new to this subject. We test whether a picture alone gets an idea across.
 Read only the folder ${folder}
 It holds ${count} item(s). Item N is N.png and N.txt. N.png shows one picture at rest, then four moments of its movement, numbered 1 to 4. N.txt is the one line shown under it.
-Open each PNG with your file viewer. Open nothing else: no other folder, no search, no web. Write nothing.
+Open each PNG with your file viewer. Open nothing else: no other folder, no search, no web.
 
 For each item, answer from what you see, in your own words:
 1. What happens, step by step?
@@ -686,19 +688,21 @@ For each item, answer from what you see, in your own words:
 4. When would someone use this, or meet it?
 5. What is unclear or could be read another way? Say "unsure" instead of guessing.
 
-Reply with one section for each number, each under a line that holds only "Item N". Plain words. Under 150 words for each item.`
+Reply with one section for each number, each under a line that holds only "Item N". Plain words. Under 150 words for each item.
+${reply(folder)}`
 }
 function workerBrief({folder, count}) {
   return `Read only the folder ${folder}
 It holds ${count} text file(s), N.txt. Each is a request that a person pasted to you with no other context.
-Open nothing else: no other folder, no search, no web. Write no file.
+Open nothing else: no other folder, no search, no web.
 
 For each request, do the job it asks as well as you can:
 - If it asks you to make something, give the actual result: short code, markup or a concrete description precise enough to build from.
 - If it asks about the person's own work and none is given, say what you would look for and how you would answer.
 - Say what you assumed, and what you could not tell from the text.
 
-Reply with one section for each number, each under a line that holds only "Item N". Under 250 words for each item.`
+Reply with one section for each number, each under a line that holds only "Item N". Under 250 words for each item.
+${reply(folder)}`
 }
 
 const mission = 'The mission: a person recognizes the idea from a moving picture in seconds, and takes the exact professional words, which must make an AI agent do the right thing. The picture must be clear to a newcomer. The words stay precise and professional. Never simplify a term away.'
@@ -839,7 +843,9 @@ ${verdict?.newcomer}
 Worker answer:
 ${verdict?.worker}`)
   }
-  keep(packetName(), 'reviewer', items)
+  const name = packetName()
+  mkdirSync(packetFolder(name), {recursive:true})
+  keep(name, 'reviewer', items)
   return `You review ${ids.length} dictionary ${ids.length > 1 ? 'entries' : 'entry'} that others made. Try to prove each wrong. Pass one only if you cannot.
 ${mission}
 
@@ -850,6 +856,7 @@ Change nothing in the repository. For each item:
 4. Attack it: a counterexample to the meaning; a confusedWith idea that the picture or words fit just as well; words that would lead an AI to the wrong thing; a moving part whose words say nothing of reduced motion; a behavior claim stated more strongly than the evidence; a trick whose words do not ask to remove it.
 
 Reply with one section for each item, each under a line that holds only "Item N". The first line under it is exactly PASS or FAIL. Then for a FAIL, each defect: the file, what is wrong, and the fix. For a PASS, the weakest point you found. Under 300 words for each item. The builder reads your reply, so never quote the checks.
+${reply(packetFolder(name))}
 
 ${sections.join('\n\n')}`
 }

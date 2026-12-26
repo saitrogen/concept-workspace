@@ -70,7 +70,7 @@ Run in `app/`: `npm run road -- <command>`. Each one can run again without harm.
 | `brief <role> <id...>` | Prints everything that the role needs, and only that. Roles: `builder`, `tester`, `newcomer`, `worker`, `reviewer` |
 | `check <id>` | Checks this entry in seconds: contract, record, scene, words, links and search. Treats the entry as published for this check |
 | `look <id>` | Makes `tmp/look/<id>.png`, one sheet with the resting picture and the four frames, and the open entry at 1440 and 375 px |
-| `record <packet> <file>` | Stores the whole reply of one judge. The packet says the role, the entries and the fingerprint that each one had. See [judges](#judges) |
+| `record <packet> [file]` | Stores the whole reply of one judge, by default `reply.md` in the packet's folder, where the brief tells the judge to save it. The packet says the role, the entries and the fingerprint that each one had. See [judges](#judges) |
 | `publish <id>` | Refuses unless every step has passed. Then sets the stage and runs the knowledge build |
 | `scope <role> <base>` | Fails if the Git changes since `base`, including uncommitted and new files, touch a file that the role may not write |
 
@@ -91,17 +91,17 @@ Run in `app/`: `npm run road -- <command>`. Each one can run again without harm.
 | Contract author | Sources, `areas.json`, names and meanings of present entries | `knowledge/contracts/`, `knowledge/areas.json` |
 | Builder | Contract, record and scene rules, one good example | `knowledge/concepts/`, `knowledge/sources.json`, `app/src/scenes/<area>/`, generated files |
 | Tester | Contract, checks rules. Never the record or the scene | `knowledge/checks/`, `app/tests/` |
-| Newcomer | A folder with numbered pictures and their glance lines. No name, ID or meaning | Nothing in the project |
-| Worker | A folder with numbered copied words. No name of the project | Nothing in the project |
-| Reviewer | Contract, checks, answers, pictures, record and sources | Nothing in the project |
+| Newcomer | A folder with numbered pictures and their glance lines. No name, ID or meaning | Only `reply.md` in its folder |
+| Worker | A folder with numbered copied words. No name of the project | Only `reply.md` in its folder |
+| Reviewer | Contract, checks, answers, pictures, record and sources | Only `reply.md` in its folder |
 
 The builder and tester briefs take one ID. The other three take several. `brief newcomer` and `brief worker` make the folder in `road-packets/` in the temporary folder of the operating system. It must be outside the repository, because tools show an agent the guides of the repository that it reads in. The printed brief gives the absolute path of the folder and never the IDs or the repository. A separate file in the repository, `tmp/packets/<folder name>.key.json`, holds the role and, for each number, the ID and the fingerprint. The script prints the name of the packet and the command to store the reply on stderr, so the brief on stdout stays blind.
 
 ### Judges
 
 - `brief reviewer <id...>` makes a packet key in the same way. It numbers the entries too, because one reviewer may take up to four.
-- A judge replies with one section for each number, headed `Item N`. In a review, the first line of each section after the heading is `PASS` or `FAIL`. With one entry the heading may be missing.
-- `record <packet> <file>` splits the reply and stores each section for its entry. It stores nothing at all if a section is missing, empty or not expected, or if a review has no `PASS` or `FAIL`, or if a `FAIL` has no reason.
+- Each judge has a folder in `road-packets/`, also a reviewer. A judge replies with one section for each number, headed `Item N`. In a review, the first line of each section after the heading is `PASS` or `FAIL`. With one entry the heading may be missing.
+- `record <packet> [file]` splits the reply and stores each section for its entry. It stores nothing at all if a section is missing, empty or not expected, or if a review has no `PASS` or `FAIL`, or if a `FAIL` has no reason.
 - An entry that changed since the packet was made is refused and named. The others are stored.
 - An answer for an entry that is past that step is refused, so a published entry keeps its review. An answer can be replaced only after the entry changed.
 
