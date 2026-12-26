@@ -40,7 +40,9 @@ const contractIds = () => existsSync(at('knowledge/contracts'))
   ? readdirSync(at('knowledge/contracts')).filter(name => name.endsWith('.json')).map(name => name.slice(0, -5)).sort() : []
 // Lower case words between spaces, so that a whole word or phrase can be looked for.
 const flat = value => ' ' + String(value).toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim() + ' '
-const holds = (value, term) => ['', 's', 'es'].some(end => flat(value).includes(flat(term).trimEnd() + end + ' '))
+// Also finds a term of several words that is written as one.
+const holds = (value, term) => [flat(term).trimEnd(), ' ' + flat(term).replaceAll(' ', '')]
+  .some(word => ['', 's', 'es'].some(end => flat(value).includes(word + end + ' ')))
 
 // --- Contract and checks ---
 
@@ -143,7 +145,6 @@ async function searchOver(library) {
 // Says which file a message of the knowledge build is about.
 function located(line, contract) {
   if (/^(knowledge|app)\//.test(line)) return line
-  if (line.startsWith('Unused source')) return `knowledge/sources.json: ${line}`
   if (line.includes('repeated place')) return `knowledge/contracts/${contract.id}.json: ${line}. Choose a free place`
   const id = line.match(/^([a-z0-9-]+)(?:\.json)?:/)?.[1]
   if (id) return `knowledge/concepts/${id}.json: ${line.slice(line.indexOf(':') + 2)}. Fix this file`
@@ -309,6 +310,17 @@ async function verdictOf(id, area) {
 }
 const passed = verdict => !!(verdict?.newcomer && verdict.worker && verdict.review?.verdict === 'pass')
 
+// Entries with a contract that are published without a passed review of their present files. The build would carry them.
+async function unreviewed() {
+  const found = []
+  for (const id of contractIds()) {
+    const read = path => { try { return JSON.parse(text(path)) } catch {} }
+    const {contract, record} = files(id)
+    if (read(record)?.stage === 'published' && !passed(await verdictOf(id, read(contract)?.area))) found.push(id)
+  }
+  return found
+}
+
 // Why the generated files do not hold the present record of a published entry, or nothing.
 function unbuilt(id) {
   const present = library => JSON.stringify(library.flatMap(area => area.groups.flatMap(group =>
@@ -356,6 +368,12 @@ async function stepOf(id) {
   return {step, contract, verdict, problems:[]}
 }
 
+// An entry whose check stops is one to build.
+const stateOf = id => stepOf(id).catch(error => {
+  if (!(error instanceof Refusal)) throw error
+  return {step:'build', note:error.message}
+})
+
 const command = (step, id) => 'npm run road -- ' + {
   contract:`check ${id}`, start:`start ${id}`, build:`brief builder ${id}`, test:`brief tester ${id}`, newcomer:`brief newcomer ${id}`,
   worker:`brief worker ${id}`, review:`brief reviewer ${id}`, publish:`publish ${id}`
@@ -370,13 +388,8 @@ async function next() {
   const ids = contractIds(), rows = []
   let taken = 0
   const row = async id => {
-    try {
-      const {step, note} = await stepOf(id)
-      return step === 'done' ? '' : `${id}  ${step}  ${command(step, id)}${note ? '  # ' + note.replace(/\s+/g, ' ') : ''}`
-    } catch (error) {
-      if (!(error instanceof Refusal)) throw error
-      return `${id}  build  ${command('build', id)}  # ${error.message.replace(/\s+/g, ' ')}`
-    }
+    const {step, note} = await stateOf(id)
+    return step === 'done' ? '' : `${id}  ${step}  ${command(step, id)}${note ? '  # ' + note.replace(/\s+/g, ' ') : ''}`
   }
   await Promise.all(Array.from({length:5}, async () => {
     while (taken < ids.length) { const i = taken++; rows[i] = await row(ids[i]) }
@@ -445,16 +458,20 @@ export default {
   console.log(`Next: npm run road -- brief builder ${id}`)
 }
 
+// Read as text, so that a half written record still counts.
+const citing = id => {
+  const cites = new RegExp(`"source"\\s*:\\s*"${id}"`)
+  return readdirSync(at('knowledge/concepts')).filter(name => name.endsWith('.json') && cites.test(text('knowledge/concepts/' + name)))
+}
+
 async function unsource(id, rest) {
   const path = 'knowledge/sources.json'
   if (!slug(id) || rest.length) fail(`${path}: usage: npm run road -- source --remove <source-id>`)
   await locked(() => {
     const list = json(path)
     if (!list.some(item => item.id === id)) return console.log(`${path} does not hold ${id}`)
-    // Read as text, so that a half written record still counts.
-    const cites = new RegExp(`"source"\\s*:\\s*"${id}"`)
-    const citing = readdirSync(at('knowledge/concepts')).filter(name => name.endsWith('.json') && cites.test(text('knowledge/concepts/' + name)))
-    if (citing.length) fail(citing.map(name => `knowledge/concepts/${name}: cites ${id}, so it stays. Remove the citation first`).join('\n'))
+    const cited = citing(id)
+    if (cited.length) fail(cited.map(name => `knowledge/concepts/${name}: cites ${id}, so it stays. Remove the citation first`).join('\n'))
     write(path, list.filter(item => item.id !== id))
     console.log(`Removed ${id} from ${path}`)
   })
@@ -553,6 +570,10 @@ async function publish(id) {
   await locked(async () => {
     const state = await stepOf(id), {step, contract} = state, paths = files(id, contract.area)
     if (step !== 'publish' && step !== 'done') fail(`${paths.verdict}: ${id} cannot be published, because ${blocked(id, state)}`)
+    const others = []
+    for (const other of await unreviewed()) if (other !== id)
+      others.push(`${files(other).record}: ${other} is published but unreviewed, so ${id} cannot be published. Run ${command((await stateOf(other)).step, other)}`)
+    if (others.length) fail(others.join('\n'))
     const before = [paths.record, 'knowledge/areas.json'].map(path => [path, text(path)])
     if (step === 'publish') {
       const areas = json('knowledge/areas.json')
@@ -567,6 +588,7 @@ async function publish(id) {
     }
     console.log(step === 'done' ? `${id} is already published` : `${id} is published`)
     console.log(run.stdout.trim())
+    if (run.stderr.trim()) console.warn(run.stderr.trim())
   })
 }
 
@@ -858,7 +880,7 @@ Change nothing in the repository. For each item:
 3. Judge the newcomer answer against checks.newcomer and the worker answer against checks.worker: every must is met, no mustNot happens. The newcomer answers open questions: a must counts as met if the answer shows it in any words, or if nothing in the answer goes against it and the picture shows it plainly. A wrong idea, or a guess about the main idea, fails. A doubt about a side matter is a weak point, not a fail. A worker who had to guess counts against the entry.
 4. Attack it: a counterexample to the meaning; a confusedWith idea that the picture or words fit just as well; words that would lead an AI to the wrong thing; a moving part whose words say nothing of reduced motion; a behavior claim stated more strongly than the evidence; a trick whose words do not ask to remove it.
 
-Reply with one section for each item, each under a line that holds only "Item N". The first line under it is exactly PASS or FAIL. Then for a FAIL, each defect: the file, what is wrong, and the fix. For a PASS, the weakest point you found. Under 300 words for each item. The builder reads your reply, so never quote the checks.
+Reply with one section for each item, each under a line that holds only "Item N". The first line under it is exactly PASS or FAIL. Then for a FAIL, each defect: the file, what is wrong, and the fix. For a PASS, the weakest point you found. Under 300 words for each item. The builder reads your reply and must not learn the checks, so in a FAIL reason never quote or describe them. Say what is wrong in the entry.
 ${reply(packetFolder(name))}
 
 ${sections.join('\n\n')}`
@@ -902,7 +924,7 @@ function scope([role, base]) {
 
 // --- Audit for verify ---
 
-// Every published entry that is newer than the road has all four files and passing verdicts.
+// Every published entry that is newer than the road has all four files and passing verdicts, and every source is cited.
 export async function audit() {
   const problems = [], notes = []
   const path = 'app/tests/legacy-entries.json'
@@ -918,16 +940,21 @@ export async function audit() {
     const record = all.find(record => record.id === id)
     if (!record?.uses.some(use => use.area === area)) problems.push(`knowledge/concepts/${id}.json: ${id} must stay in the area ${area}`)
   }
+  try {
+    for (const {id} of json('knowledge/sources.json')) if (!citing(id).length)
+      problems.push(`knowledge/sources.json: Unused source ${id}. Cite it in a record or run npm run road -- source --remove ${id}`)
+  } catch (error) { problems.push(error.message) }
+  const open = new Set(await unreviewed())
+  for (const id of open) problems.push(`${files(id).record}: ${id} is published but unreviewed. No passing verdicts for its present files. Run npm run road -- next`)
   for (const record of all) {
     const {id} = record
-    if (record.stage !== 'published' || legacy?.has(id) || (!legacy && !contracted.has(id))) continue
+    if (record.stage !== 'published' || (!contracted.has(id) && (!legacy || legacy.has(id)))) continue
     if (!contracted.has(id)) { problems.push(`knowledge/contracts/${id}.json: the file is missing. A new published entry needs a contract, checks and verdicts`); continue }
     try {
       const contract = loadContract(id), paths = files(id, contract.area)
       for (const file of [paths.scene, paths.checks, paths.verdict]) if (!existsSync(at(file))) problems.push(`${file}: the file is missing. Run npm run road -- next`)
-      if (existsSync(at(paths.verdict)) && !passed(await verdictOf(id, contract.area)))
-        problems.push(`${paths.verdict}: no passing verdicts for the present files. Run npm run road -- next`)
-      const why = unbuilt(id)
+      // An unreviewed entry is not to be published as it is, so no advice to do that.
+      const why = !open.has(id) && unbuilt(id)
       if (why) problems.push(`app/src/generated/library.json: ${why} of ${id}. Run npm run road -- publish ${id}`)
     } catch (error) { problems.push(error.message) }
   }

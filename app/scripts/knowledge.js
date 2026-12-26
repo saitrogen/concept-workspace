@@ -197,11 +197,8 @@ export function build({publish} = {}) {
     }
   }
   const cited = new Set([...records.flatMap(({record}) => record.sources.map(({source}) => source)), ...draftSources])
-  // While an entry is being made, a new source may not be cited yet. The check of one entry never fails for the source of another.
-  for (const id of sources.keys()) if (!cited.has(id)) {
-    if (drafts.size || publish) warnings.push(`Unused source ${id}`)
-    else expect(false, `Unused source ${id}. Cite it in a record or run npm run road -- source --remove ${id}`)
-  }
+  // A new source may not be cited yet, so this never stops a build. The audit of the road fails for it.
+  for (const id of sources.keys()) if (!cited.has(id)) warnings.push(`Unused source ${id}`)
   const shownLinks = record => record.links.filter(link => !drafts.has(link.to))
 
   const library = areas.map(({categories, ...area}) => ({...area, groups:categories.map(category => {
