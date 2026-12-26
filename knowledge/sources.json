@@ -748,5 +748,125 @@
     "id": "apple-hig-drag-drop",
     "publisher": "Apple",
     "url": "https://developer.apple.com/design/human-interface-guidelines/drag-and-drop"
+  },
+  {
+    "id": "webdev-sms-otp",
+    "publisher": "web.dev",
+    "url": "https://web.dev/articles/sms-otp-form"
+  },
+  {
+    "id": "govuk-confirm-phone",
+    "publisher": "GOV.UK Design System",
+    "url": "https://design-system.service.gov.uk/patterns/confirm-a-phone-number/"
+  },
+  {
+    "id": "mdn-autocomplete",
+    "publisher": "MDN",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/autocomplete"
+  },
+  {
+    "id": "apg-slider",
+    "publisher": "W3C",
+    "url": "https://www.w3.org/WAI/ARIA/apg/patterns/slider/"
+  },
+  {
+    "id": "wcag-accessible-auth",
+    "publisher": "W3C",
+    "url": "https://www.w3.org/WAI/WCAG22/Understanding/accessible-authentication-minimum.html"
+  },
+  {
+    "id": "mdn-input-range",
+    "publisher": "MDN",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/range"
+  },
+  {
+    "id": "uswds-input-mask",
+    "publisher": "U.S. Web Design System",
+    "url": "https://designsystem.digital.gov/components/input-mask/"
+  },
+  {
+    "id": "gallery-stepper",
+    "publisher": "Component Gallery",
+    "url": "https://component.gallery/components/stepper/"
+  },
+  {
+    "id": "baymard-input-masking",
+    "publisher": "Baymard Institute",
+    "url": "https://baymard.com/blog/input-masking-form-field"
+  },
+  {
+    "id": "apple-steppers",
+    "publisher": "Apple",
+    "url": "https://developer.apple.com/design/human-interface-guidelines/steppers"
+  },
+  {
+    "id": "nng-eas-forms",
+    "publisher": "Nielsen Norman Group",
+    "url": "https://www.nngroup.com/articles/eas-framework-simplify-forms/"
+  },
+  {
+    "id": "apg-spinbutton",
+    "publisher": "W3C",
+    "url": "https://www.w3.org/WAI/ARIA/apg/patterns/spinbutton/"
+  },
+  {
+    "id": "govuk-phone-numbers",
+    "publisher": "GOV.UK Design System",
+    "url": "https://design-system.service.gov.uk/patterns/phone-numbers/"
+  },
+  {
+    "id": "material-text-field",
+    "publisher": "Material Components for Android",
+    "url": "https://github.com/material-components/material-components-android/blob/master/docs/components/TextField.md"
+  },
+  {
+    "id": "apg-datepicker-dialog",
+    "publisher": "W3C",
+    "url": "https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/examples/datepicker-dialog/"
+  },
+  {
+    "id": "nng-date-input",
+    "publisher": "Nielsen Norman Group",
+    "url": "https://www.nngroup.com/articles/date-input/"
+  },
+  {
+    "id": "nng-placeholders",
+    "publisher": "Nielsen Norman Group",
+    "url": "https://www.nngroup.com/articles/form-design-placeholders/"
+  },
+  {
+    "id": "primer-text-input-tokens",
+    "publisher": "GitHub Primer",
+    "url": "https://primer.style/product/components/text-input-with-tokens/"
+  },
+  {
+    "id": "govuk-date-input",
+    "publisher": "GOV.UK Design System",
+    "url": "https://design-system.service.gov.uk/components/date-input/"
+  },
+  {
+    "id": "apple-token-fields",
+    "publisher": "Apple",
+    "url": "https://developer.apple.com/design/human-interface-guidelines/token-fields"
+  },
+  {
+    "id": "mdn-file-drag-drop",
+    "publisher": "MDN",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/API/HTML_Drag_and_Drop_API/File_drag_and_drop"
+  },
+  {
+    "id": "material-chip",
+    "publisher": "Material Components for Android",
+    "url": "https://github.com/material-components/material-components-android/blob/master/docs/components/Chip.md"
+  },
+  {
+    "id": "govuk-file-upload",
+    "publisher": "GOV.UK Design System",
+    "url": "https://design-system.service.gov.uk/components/file-upload/"
+  },
+  {
+    "id": "gallery-file-upload",
+    "publisher": "Component Gallery",
+    "url": "https://component.gallery/components/file-upload/"
   }
 ]

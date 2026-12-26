@@ -1,0 +1,69 @@
+{
+  "id": "input-mask",
+  "name": "Input mask",
+  "aliases": [
+    "input masking"
+  ],
+  "glance": "The spaces appear by themselves as you type.",
+  "meaning": "A field rule that shapes what you type into a set pattern as you go, adding the spaces or symbols for you and refusing characters that do not fit.",
+  "words": {
+    "text": "Add an input mask (input masking) to {field}: while digits are typed, show them in groups of 4 by adding each space for the person, ignore letters, and store digits only. Make paste with spaces or dashes work, keep the cursor in place when editing in the middle, bring up the numeric keyboard, keep autofill, accept longer or shorter card numbers and show a format hint as visible text.",
+    "choices": {
+      "field": [
+        "the payment card number field",
+        "the gift card number field",
+        "[the number field]"
+      ]
+    }
+  },
+  "everyday": [
+    "the card number gets spaces on its own while I type",
+    "the box adds the dashes for me",
+    "typing is arranged into a set pattern automatically",
+    "the field will not let me type letters in a number"
+  ],
+  "uses": [
+    {
+      "area": "ui-ux",
+      "category": "entry",
+      "place": 6,
+      "detail": "Use it for values with a known pattern, such as card numbers, so people do not type spaces or symbols themselves and can check what they typed more easily.",
+      "note": "A mask that does not fit a real value can stop people finishing the form. Use it only for formats you have checked, which matters for phone numbers from different countries. The U.S. Web Design System reports that its own input mask failed WCAG 2.1 AA testing."
+    }
+  ],
+  "links": [
+    {
+      "type": "confused-with",
+      "to": "one-time-code-field",
+      "why": "An input mask shapes what you type yourself, adding spaces or symbols as you go. A one-time code field takes a code that was sent to you, often in one go from the message."
+    },
+    {
+      "type": "confused-with",
+      "to": "date-picker",
+      "why": "An input mask shapes a value you type into a set pattern. A date picker lets you choose a date from a calendar."
+    }
+  ],
+  "sources": [
+    {
+      "source": "uswds-input-mask",
+      "cited": "Input mask",
+      "accessed": "2026-12-26"
+    },
+    {
+      "source": "baymard-input-masking",
+      "cited": "Consider Using Localized Input Masks",
+      "accessed": "2026-12-26"
+    },
+    {
+      "source": "nng-eas-forms",
+      "cited": "EAS framework: Be Flexible with Formatting",
+      "accessed": "2026-12-26"
+    },
+    {
+      "source": "govuk-phone-numbers",
+      "cited": "Phone numbers: Allow different formats",
+      "accessed": "2026-12-26"
+    }
+  ],
+  "stage": "candidate"
+}

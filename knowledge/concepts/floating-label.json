@@ -1,0 +1,49 @@
+{
+  "id": "floating-label",
+  "name": "Floating label",
+  "aliases": [
+    "adaptive placeholder"
+  ],
+  "glance": "The field name moves up and stays in sight.",
+  "meaning": "A field name that starts inside an empty field like a hint and moves to a small spot at the top when you focus or fill it, so it stays visible.",
+  "words": {
+    "text": "Use a floating label (an adaptive placeholder) on {form}: each field has a real label element that starts inside the empty box, and on focus it moves up, shrinks to 75 percent in 200 ms and stays visible while the field has a value, browser autofill included. It never overlaps the typed text and keeps at least 4.5 to 1 contrast, and with reduced motion on it changes position without animation.",
+    "choices": {
+      "form": [
+        "my sign-up form",
+        "my sign-in form",
+        "my checkout form",
+        "[the form]"
+      ]
+    }
+  },
+  "everyday": [
+    "the word inside the box slides up when I click",
+    "the field name shrinks to the top and does not vanish",
+    "the gray hint moves above what I type",
+    "a title that hops to the corner of the input"
+  ],
+  "uses": [
+    {
+      "area": "ui-ux",
+      "category": "entry",
+      "place": 5,
+      "detail": "Use it when space is tight and each field still needs a name people can read after they start typing. The name moves to the top of the box on focus and stays there while the field is filled.",
+      "note": "Nielsen Norman Group advises that a label outside the field is still better when there is room. A filled field can be harder to notice, and people may think text inside it is already filled in."
+    }
+  ],
+  "links": [],
+  "sources": [
+    {
+      "source": "material-text-field",
+      "cited": "Text fields: floating label",
+      "accessed": "2026-12-26"
+    },
+    {
+      "source": "nng-placeholders",
+      "cited": "Placeholders in Form Fields Are Harmful: Floating Labels",
+      "accessed": "2026-12-26"
+    }
+  ],
+  "stage": "candidate"
+}

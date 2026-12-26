@@ -1,0 +1,65 @@
+{
+  "id": "one-time-code-field",
+  "name": "One-time code field",
+  "aliases": [
+    "OTP input"
+  ],
+  "glance": "The texted code goes in with one tap.",
+  "meaning": "A field for a short code sent to you for one use, set up so the phone can suggest it and the whole code can be pasted or filled in one go.",
+  "words": {
+    "text": "Build a one-time code field (an OTP input) for {step}: one labelled text input, even if drawn as six slots, with autocomplete=one-time-code and inputmode=numeric, so the phone can suggest the 6 digit code from a text message and one tap fills it all at once. Make paste of the whole code work, keep leading zeros and normal Backspace, offer a way to get a new code and write errors in text.",
+    "choices": {
+      "step": [
+        "signing in",
+        "confirming a phone number",
+        "approving a payment",
+        "[the step]"
+      ]
+    }
+  },
+  "everyday": [
+    "the boxes where I type the code they texted me",
+    "the phone offers the code from the message above the keyboard",
+    "fill in the verification code without typing it",
+    "six little squares for the number sent by SMS"
+  ],
+  "uses": [
+    {
+      "area": "ui-ux",
+      "category": "entry",
+      "place": 3,
+      "detail": "Use it when a short code is sent to someone to sign in or confirm something. Keep it as one real input so the code can be suggested, pasted or filled in one go.",
+      "note": "Whether the phone suggests the code depends on the device, browser and message, so pasting and typing must still work. Codes sent by text message are not the most secure way to check who someone is."
+    }
+  ],
+  "links": [
+    {
+      "type": "confused-with",
+      "to": "input-mask",
+      "why": "A one-time code field takes a code that was sent to you, often in one go from the message. An input mask shapes what you type yourself, adding spaces or symbols as you go."
+    }
+  ],
+  "sources": [
+    {
+      "source": "webdev-sms-otp",
+      "cited": "SMS OTP form best practices",
+      "accessed": "2026-12-26"
+    },
+    {
+      "source": "govuk-confirm-phone",
+      "cited": "Confirm a phone number",
+      "accessed": "2026-12-26"
+    },
+    {
+      "source": "mdn-autocomplete",
+      "cited": "HTML attribute: autocomplete, one-time-code",
+      "accessed": "2026-12-26"
+    },
+    {
+      "source": "wcag-accessible-auth",
+      "cited": "Understanding SC 3.3.8 Accessible Authentication (Minimum)",
+      "accessed": "2026-12-26"
+    }
+  ],
+  "stage": "candidate"
+}

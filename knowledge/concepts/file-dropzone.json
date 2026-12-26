@@ -1,0 +1,65 @@
+{
+  "id": "file-dropzone",
+  "name": "File dropzone",
+  "aliases": [
+    "dropzone",
+    "drop zone",
+    "file uploader"
+  ],
+  "glance": "Drop a file from your computer into the box.",
+  "meaning": "A marked area where you can drop files from your computer to upload them, and also press to browse for them.",
+  "words": {
+    "text": "Build a file dropzone (a drop zone for uploads) for {files}: a large dashed box reading Drop files here or choose a file, backed by a real file input so that pressing it, also by keyboard, opens the file chooser; during drag and drop the border turns solid and tinted, and the browser must not open a dropped file. Write and check the accepted types and size limit, list each file with its name, a progress bar, errors in text and a remove control, and if reduced motion is on, change the highlight and progress without animation. Ask for an upload only when the task truly needs it.",
+    "choices": {
+      "files": [
+        "photos",
+        "documents",
+        "a spreadsheet import",
+        "[the files]"
+      ]
+    }
+  },
+  "everyday": [
+    "a box where I drop photos from my computer",
+    "drag a document from my desktop onto the website",
+    "a dashed area for adding attachments to send",
+    "drop files here or click to pick them"
+  ],
+  "uses": [
+    {
+      "area": "ui-ux",
+      "category": "entry",
+      "place": 7,
+      "detail": "Use it where people send their own files to a site. Keep a way to choose files without dragging, and show what happened to each one.",
+      "note": "Dragging is only one way in. Without extra code, a browser may open or download a dropped file instead of uploading it.",
+      "attributes": {
+        "without dragging": "Choose a file"
+      }
+    }
+  ],
+  "links": [
+    {
+      "type": "confused-with",
+      "to": "drag-and-drop",
+      "why": "A file dropzone receives a file from outside the page and uploads it. Drag and drop moves an item from one place to another."
+    }
+  ],
+  "sources": [
+    {
+      "source": "mdn-file-drag-drop",
+      "cited": "File drag and drop",
+      "accessed": "2026-12-26"
+    },
+    {
+      "source": "govuk-file-upload",
+      "cited": "File upload",
+      "accessed": "2026-12-26"
+    },
+    {
+      "source": "gallery-file-upload",
+      "cited": "Component Gallery: File upload, other names",
+      "accessed": "2026-12-26"
+    }
+  ],
+  "stage": "candidate"
+}

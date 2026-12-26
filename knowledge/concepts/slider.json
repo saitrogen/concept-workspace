@@ -1,0 +1,63 @@
+{
+  "id": "slider",
+  "name": "Slider",
+  "aliases": [
+    "range input"
+  ],
+  "glance": "Drag the knob along the line to set how much.",
+  "meaning": "A handle dragged along a track to set a value within a range, best when the rough amount matters more than the exact number.",
+  "words": {
+    "text": "Use a slider (the native range input) for {setting}: a labelled track from 0 to 100 with a round handle and a filled part, showing the current value and changing the result while the handle moves. Dragging it or clicking anywhere on the track sets it, arrow keys change it one step, Home and End jump to the ends, screen readers hear the value, and if reduced motion is on, the handle and fill jump with no easing. If the exact number matters, also offer a number field, and test with touch screen readers because support can be uneven.",
+    "choices": {
+      "setting": [
+        "volume",
+        "brightness",
+        "a price limit",
+        "[the setting]"
+      ]
+    }
+  },
+  "everyday": [
+    "a knob I drag along a line to set how much",
+    "the volume bar where I slide the dot left or right",
+    "drag a dot to make it brighter or dimmer",
+    "a line with a round handle to choose an amount"
+  ],
+  "uses": [
+    {
+      "area": "ui-ux",
+      "category": "entry",
+      "place": 1,
+      "detail": "Use it for an amount where near enough is fine, such as volume or brightness. Show the result changing while the handle moves.",
+      "note": "A slider is imprecise, so give a number field when the exact value matters. Clicking the track gives people who cannot drag another way. Some touch screen reader users may have trouble with custom sliders, so test them.",
+      "attributes": {
+        "precision": "Rough"
+      }
+    }
+  ],
+  "links": [
+    {
+      "type": "confused-with",
+      "to": "stepper",
+      "why": "A slider sets a rough amount by where the handle sits on a line. A stepper changes a number by exactly one fixed step per press."
+    }
+  ],
+  "sources": [
+    {
+      "source": "apg-slider",
+      "cited": "ARIA Authoring Practices: Slider pattern",
+      "accessed": "2026-12-26"
+    },
+    {
+      "source": "mdn-input-range",
+      "cited": "input type range",
+      "accessed": "2026-12-26"
+    },
+    {
+      "source": "wcag-dragging",
+      "cited": "Understanding SC 2.5.7 Dragging Movements",
+      "accessed": "2026-12-26"
+    }
+  ],
+  "stage": "candidate"
+}
