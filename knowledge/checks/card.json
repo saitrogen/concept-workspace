@@ -15,13 +15,14 @@
     ],
     "mustNot": [
       "The boxes are one tidy arrangement where size shows which item is more important",
-      "Only the picture is a button or only the picture zooms, apart from the text"
+      "Only the picture is a button or only the picture zooms, apart from the text",
+      "The page that opens is only the same box made bigger, not a new place"
     ]
   },
   "worker": {
     "must": [
-      "Each of the three events is its own single bordered or shaded container holding its image, title, date, line and Save button",
-      "Clicking the event container with a mouse opens that event, and the title is a real link that opens it by keyboard",
+      "Each of the three events is its own single bordered or shaded container holding its image, title, date on its own line, one line of text and Save button",
+      "Clicking or tapping the event container opens that event, and the title is a real link that opens it by keyboard",
       "The Save button works on its own without opening the event",
       "Keyboard focus is visibly shown on the link and the Save button",
       "With reduced motion turned on the container does not lift"

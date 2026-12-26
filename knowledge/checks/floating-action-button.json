@@ -20,7 +20,7 @@
   "worker": {
     "must": [
       "There is exactly one button floating near the bottom right of the inbox, and using it opens the message composer",
-      "It is a real button element or control with an accessible name for composing, not only an icon",
+      "It is a real button element or control with an accessible name for composing, not only an icon, its icon fits composing, and its shape follows the design system of the platform",
       "The last list row and a focused item can always be scrolled or shown clear of the button, so it never permanently covers them",
       "The target is at least 24 by 24 CSS pixels",
       "With reduced motion turned on, there is no growing animation"

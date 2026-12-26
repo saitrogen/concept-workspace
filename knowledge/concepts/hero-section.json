@@ -6,9 +6,9 @@
     "jumbotron"
   ],
   "glance": "The big first impression, which scrolls away.",
-  "meaning": "The large opening band at the top of a page that states what the page is for, usually with a big headline, a picture and one main button, and scrolls away with the page.",
+  "meaning": "The large opening band at the top of a page that states what the page is for, often with a big headline and a picture, and sometimes one main button. It is part of the page, so it scrolls away with it.",
   "words": {
-    "text": "Design a hero section (also called a hero banner) for {page}: one large band at the top of the page with a level one heading, one supporting line, a picture and one main button, with a sign of the content below still visible on a 375 by 667 screen and small text over the picture at a contrast of at least 4.5 to 1. It scrolls away with the page like normal content and has no auto rotating slides; the heading and button may fade in once in 300 ms, but if reduced motion is on, show them at once.",
+    "text": "Design a hero section (also called a hero banner) for {page}: one large band at the top of the page with a level one heading, one supporting line, a picture and one main button, with a sign of the content below still visible on a 375 by 667 screen and text over the picture at a contrast of at least 4.5 to 1, or 3 to 1 for large text. It scrolls away with the page like normal content and has no auto rotating slides; the heading and button may fade in once in 300 ms, but if reduced motion is on, show them at once.",
     "choices": {
       "page": [
         "the landing page of a local bike repair shop",
@@ -62,6 +62,11 @@
     {
       "source": "gallery-hero",
       "cited": "Component Gallery: Hero, other names",
+      "accessed": "2026-12-26"
+    },
+    {
+      "source": "ui5-hero-banner",
+      "cited": "Hero Banner, Structure: not sticky, scrolls away with the page content",
       "accessed": "2026-12-26"
     },
     {

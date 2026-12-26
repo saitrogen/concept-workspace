@@ -23,7 +23,7 @@
     "must": [
       "There is one band at the top with one level one heading, one supporting line and one primary button",
       "Some sign of the content below is visible on a 375 by 667 screen",
-      "Small text over the picture has a contrast of at least 4.5 to 1",
+      "Text over the picture has a contrast of at least 4.5 to 1, or at least 3 to 1 if it is large text",
       "The band scrolls away normally with the page"
     ],
     "mustNot": [

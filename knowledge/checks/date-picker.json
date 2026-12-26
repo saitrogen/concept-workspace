@@ -20,9 +20,9 @@
   "worker": {
     "must": [
       "The booking date can be typed as well as picked from a calendar, and the calendar button has an accessible name",
-      "In the calendar, arrow keys move by day and week, and Page Up and Page Down change month",
+      "In the calendar, previous and next month are named buttons, arrow keys move by day and week, and Page Up and Page Down change month",
       "Enter chooses the day, and Escape closes the calendar and returns focus",
-      "Days that cannot be booked, including those beyond the next three months, are marked in more than color"
+      "Days that cannot be booked, including those beyond the next three months, cannot be chosen and are marked in more than color"
     ],
     "mustNot": [
       "Forces browsing the calendar with no way to type the date"

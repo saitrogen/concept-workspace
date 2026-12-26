@@ -21,12 +21,9 @@ function view(t){
   for(let i=0;i<3;i++)s+=dot(174+i*26,218,8,i===second?PU:'#fff',`stroke="${i===second?PU:EDGE}" stroke-width="3"`)
   return s
 }
-// At rest, the next picture waits outside the frame.
-const waiting=`<svg x="352" y="${Y}" width="32" height="${H}" viewBox="0 0 32 ${H}" opacity=".6">`+mountain(-78)+'</svg>'
-  +rect(352,Y,40,H,3,'none',`stroke="${PU}" stroke-width="3" stroke-dasharray="7 5"`)
 export default {
   end: 2800,
-  draw: t => view(t)+(t===null?waiting+hand(0,[[0,321,128]]):hand(t,[[0,210,232],[750,317,123],[1600,317,123],[2500,370,190]],[PRESS])),
+  draw: t => view(t)+(t===null?hand(0,[[0,321,128]]):hand(t,[[0,210,232],[750,317,123],[1600,317,123],[2500,370,190]],[PRESS])),
   frames: [[500,'One picture shows'],[960,'Press the arrow'],[1200,'Next slides in'],[2800,'Same frame, new']],
   label: 'Pressing the right arrow slides the beach photo out to the left and a mountain photo into the same frame, and the filled dot moves from first to second.'
 }

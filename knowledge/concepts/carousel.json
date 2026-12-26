@@ -9,7 +9,7 @@
   "glance": "Press an arrow and the next picture slides into view.",
   "meaning": "A row of slides shown in one window, usually one at a time, that the visitor moves through with previous and next controls.",
   "words": {
-    "text": "Build a carousel (also called a content slider) of {items}, with 5 or fewer slides shown one at a time in one frame, previous and next buttons that have accessible names and work by keyboard, and dots that show which slide is current; each press slides the next one in sideways in about 300 ms. Announce the current position to screen readers, keep off-screen slides out of focus, never rotate it automatically, and if reduced motion is on, change slides without sliding.",
+    "text": "Build a carousel (also called a content slider) of {items}, with 5 or fewer slides shown one at a time in one frame, previous and next buttons that have accessible names, work by keyboard and wrap around between the last and first slides, and dots that only show the current position and are not buttons; each press slides the next one in sideways in about 300 ms. Announce the current position to screen readers, keep off-screen slides out of focus, never rotate it automatically, and if reduced motion is on, change slides without sliding.",
     "choices": {
       "items": [
         "product photos with captions",
@@ -46,7 +46,7 @@
     {
       "type": "confused-with",
       "to": "hero-section",
-      "why": "A hero section is the whole opening band, with one message and one main button. A carousel is one frame that holds several slides, and it can sit inside such a band."
+      "why": "A hero section is the opening band of a page. A carousel is one frame that holds several slides, and it can be used as or inside that band."
     }
   ],
   "sources": [

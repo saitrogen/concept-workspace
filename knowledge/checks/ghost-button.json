@@ -22,7 +22,7 @@
       "Only Maybe later is a ghost button, and Subscribe is the stronger filled one",
       "The ghost button text has at least 4.5 to 1 contrast against what is behind it, everywhere on the photo",
       "Its outline stays clearly visible over the whole photo",
-      "Hover, keyboard focus and pressed states are each clearly different",
+      "Hover, keyboard focus and pressed states are each clearly different, and with reduced motion on the fill changes at once",
       "Both controls are real buttons"
     ],
     "mustNot": [

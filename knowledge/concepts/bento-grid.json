@@ -7,7 +7,7 @@
   "glance": "Planned tile sizes fill one rectangle; the big one leads.",
   "meaning": "A grid of boxed tiles in a few different sizes that fit together into one tidy rectangle, where a bigger tile marks the more important item.",
   "words": {
-    "text": "Lay out {content} as a bento grid (also called a bento box layout) with CSS grid: tiles in a few planned sizes fill one rectangle with no holes and an even gap, with one large 2 by 2 tile for the most important item. On a phone, make it one column with every span removed, keep the source order as the reading order, and let no text overflow a tile. Tiles may fade in while scaling from 95 percent, the large one first and then 150 ms apart, but with reduced motion on, show them at once.",
+    "text": "Lay out {content} as a bento grid (also called a bento box layout) with CSS grid: tiles in a few planned sizes fill one rectangle with no holes and an even gap, with one large 2 by 2 tile for the most important item. Use two columns on a tablet. On a phone, make it one column with every span removed, keep the source order as the reading order, and let no text overflow a tile. If you animate the entrance, fade each tile in over 300 ms while scaling from 95 percent, the large one first and then the others starting 150 ms apart, and with reduced motion on, show them at once.",
     "choices": {
       "content": [
         "five product facts",

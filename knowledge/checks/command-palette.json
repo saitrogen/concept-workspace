@@ -19,7 +19,7 @@
   },
   "worker": {
     "must": [
-      "Ctrl+K, and Cmd+K on a Mac, opens a labelled dialog with focus in the search field, holding eight commands",
+      "Ctrl+K, and Cmd+K on a Mac, opens a labelled dialog with focus in the search field, listing eight commands of this app, each of which runs its real action",
       "Typing filters the list, arrow keys move the highlight, and Enter runs the highlighted command",
       "Escape closes it and returns focus to where it was",
       "Screen readers are told the highlighted option, and an empty result shows and announces a message",

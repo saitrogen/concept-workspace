@@ -23,8 +23,8 @@
       "On desktop the five facts form a single rectangle with no holes, built with CSS grid",
       "One tile is clearly the largest and holds the most important fact",
       "The gaps between tiles are even",
-      "On a phone it becomes one column with all spans removed, and the reading order equals the source order",
-      "No text overflows its tile, and any entrance animation is off with reduced motion"
+      "It has two columns on a tablet, and on a phone one column with all spans removed and the reading order equal to the source order",
+      "No text overflows its tile, and any entrance animation has a stated start gap and length and is off with reduced motion"
     ],
     "mustNot": [
       "Leave a hole or a tile sticking out of the rectangle on desktop"

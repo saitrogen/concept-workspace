@@ -10,7 +10,7 @@
     "must": [
       "The menu is called up by the right mouse button on the thing itself",
       "The menu appears right where the pointer is",
-      "The actions belong to that one photo only",
+      "The actions are for the photo that was right-clicked",
       "No menu button was visible on the screen"
     ],
     "mustNot": [
@@ -20,11 +20,11 @@
   },
   "worker": {
     "must": [
-      "It opens at the pointer on right-click of a file, and by long press on touch",
+      "It opens at the pointer on right-click of a file and by long press on touch, stays inside the screen edges, and leaves the browser menu alone outside the files",
       "The menu key or Shift+F10 opens it for the focused file, arrow keys move, and Escape closes it and returns focus",
-      "Every action in the menu is also reachable somewhere visible",
-      "The browser's own context menu still works outside the files",
-      "The menu stays inside the screen edges"
+      "Every action in the menu is also reachable somewhere visible, and a visible way is added if none exists",
+      "With several files selected, an action from the menu of one of them acts on the whole selection",
+      "A destructive action comes last, is marked as destructive, and can be undone or asks first"
     ],
     "mustNot": [
       "Offers the actions only through the right-click or long press menu"

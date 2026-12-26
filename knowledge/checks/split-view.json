@@ -15,7 +15,8 @@
     ],
     "mustNot": [
       "A panel slides in over the screen and covers the list",
-      "It switches between whole pages or views so only one is seen at a time"
+      "It switches between whole pages or views so only one is seen at a time",
+      "The chosen row is being dragged across to the right side"
     ]
   },
   "worker": {

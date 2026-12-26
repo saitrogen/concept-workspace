@@ -4,7 +4,7 @@
   "aliases": [
     "grid lanes layout"
   ],
-  "glance": "Uneven heights pack upward into the shortest column.",
+  "glance": "Each new item goes into the shortest column.",
   "meaning": "Columns of equal width filled with items of different heights, each placed in the column that is currently shortest, so that no row gaps are left.",
   "words": {
     "text": "Show {items} as a masonry layout: columns of the same width, each item at its natural height without cropping or stretching, placed in the shortest column, with fewer columns on narrow screens and alternative text on every image. Keep the source order sensible for keyboard and screen reader users, and do not depend only on experimental CSS masonry or grid-lanes support. When Load more adds items, drop each into place in 300 ms without moving those already there, and with reduced motion on, show them at once.",
@@ -19,7 +19,7 @@
   },
   "everyday": [
     "photos of different heights stacked in columns with no gaps",
-    "pictures packed upward like a brick wall",
+    "pictures packed together like stacked bricks",
     "an uneven photo wall where the bottom does not line up"
   ],
   "uses": [
@@ -27,7 +27,7 @@
       "area": "ui-ux",
       "category": "layout",
       "place": 7,
-      "detail": "Use it for items whose heights differ and whose strict order matters little, such as a photo gallery. Keep every column the same width and reduce the column count on narrow screens.",
+      "detail": "Use it for items whose heights differ, such as a photo gallery. Because each item goes where the column is shortest, reading order can jump between columns, so it suits sets where strict order matters little. Keep every column the same width and reduce the column count on narrow screens.",
       "note": "Native CSS for this, now called grid lanes, is experimental and does not work in some widely used browsers, so plan a fallback. Items placed by height may not read left to right in order."
     }
   ],

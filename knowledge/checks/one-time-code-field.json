@@ -20,7 +20,7 @@
   "worker": {
     "must": [
       "There is one single labelled input of type text for the whole 6 digit code, even if drawn as six slots",
-      "The input has autocomplete=one-time-code and inputmode=numeric",
+      "The input has autocomplete=one-time-code and inputmode=numeric for Safari, and WebOTP with its message format is provided or explained for browsers on Android",
       "Pasting and autofilling the whole code work, leading zeros are kept, and Backspace behaves normally",
       "There is a way to get a new code",
       "Errors are written in text"

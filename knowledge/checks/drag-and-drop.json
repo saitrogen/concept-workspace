@@ -20,7 +20,7 @@
   },
   "worker": {
     "must": [
-      "Cards on a three column board can be dragged between columns, with a handle or cursor showing they can be grabbed",
+      "Cards on a three column board can be dragged between columns, with a handle or cursor showing they can be grabbed, and a drop moves the card, or if it would copy that is made clear before the release",
       "The valid target is highlighted during the drag, and dropping outside returns the card",
       "The same move can be done without dragging, by single clicks and by keyboard, for example a Move to menu",
       "The result of a move is announced to screen readers",

@@ -26,7 +26,8 @@
       "Arrow keys move between items, and Escape closes the menu and returns focus to the arrow"
     ],
     "mustNot": [
-      "Uses one button or a select box where a press on the main part opens the choices"
+      "Uses one button or a select box where a press on the main part opens the choices",
+      "Invents other menu choices beyond the named ones"
     ]
   }
 }

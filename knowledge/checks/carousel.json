@@ -21,8 +21,8 @@
   },
   "worker": {
     "must": [
-      "Previous and next are real buttons with accessible names that work by keyboard",
-      "The current position among the four slides is visibly shown and announced to screen readers",
+      "Previous and next are real buttons with accessible names that work by keyboard, and what they do at the first and last slide is stated and works",
+      "The current position among the four slides is visibly shown and announced to screen readers, and it is clear whether the dots are buttons or only show the position",
       "Slides that are off screen cannot receive focus",
       "It does not rotate by itself, or if rotation was asked for it has a stop button and stops on hover and on keyboard focus",
       "With reduced motion on, slides change without sliding"

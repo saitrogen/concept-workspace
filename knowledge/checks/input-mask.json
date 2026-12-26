@@ -19,7 +19,7 @@
   },
   "worker": {
     "must": [
-      "Digits are shown in groups of 4 while the stored value is digits only",
+      "Digits are grouped as printed on that type of card, 4-4-4-4 for most and 4-6-5 for American Express, while the stored value is digits only",
       "Pasting a number with spaces or dashes works, and autofill works",
       "Editing or deleting in the middle keeps the cursor where expected",
       "A numeric keyboard appears, and a format hint is visible as text",

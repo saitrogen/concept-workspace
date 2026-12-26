@@ -22,7 +22,7 @@
       "At 375 px wide, the two or three most used actions stay visible and the rest are in one menu",
       "The menu is opened by a three dots button with an accessible name such as More actions",
       "Keyboard opens the menu and arrow keys move through it, and Escape closes it and returns focus to the button",
-      "A destructive item is placed at the end and separated from the others",
+      "A destructive item is placed at the end, separated and marked as destructive, and it can be undone or asks first",
       "All six actions are still available, either visible or in the menu"
     ],
     "mustNot": [

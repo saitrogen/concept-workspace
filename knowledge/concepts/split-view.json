@@ -3,7 +3,7 @@
   "name": "Split view",
   "aliases": [],
   "glance": "Pick on one side, read it on the other.",
-  "meaning": "A screen divided into side by side panes where choosing something in one pane shows its content in the next, while both stay visible.",
+  "meaning": "A screen divided into panes, usually side by side, where choosing something in one pane typically shows its content in the next, while both stay visible.",
   "words": {
     "text": "Lay out {app} as a split view on wide screens, with two panes side by side: the list on the left and the chosen item on the right, where choosing a row changes only the right pane with a 200 ms crossfade, and the chosen row stays highlighted, is marked as selected for screen readers and can be chosen by keyboard. On a 375 px phone show one pane at a time with a clear way back to the list, and if reduced motion is on, change the highlight and the content at once.",
     "choices": {
@@ -37,7 +37,7 @@
     {
       "type": "confused-with",
       "to": "drawer",
-      "why": "A drawer is a panel that slides in from an edge when opened. The panes of a split view sit side by side and stay visible."
+      "why": "A drawer is a panel that slides in from an edge when opened. The panes of a split view are part of the screen, usually side by side, and stay visible."
     },
     {
       "type": "confused-with",
