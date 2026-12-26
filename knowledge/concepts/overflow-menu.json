@@ -1,0 +1,73 @@
+{
+  "id": "overflow-menu",
+  "name": "Overflow menu",
+  "aliases": [
+    "More button"
+  ],
+  "glance": "Three dots hold the actions that did not fit.",
+  "meaning": "A button, usually three dots, that opens the extra actions there was no room to show as buttons.",
+  "words": {
+    "text": "Use an overflow menu (a More button) for {place}: keep the two or three most used actions visible and put the rest in one menu opened by a three dots button with an accessible name such as More actions, opening from the dots in 200 ms. The keyboard opens it, arrow keys move, Escape closes it and returns focus to the dots, a destructive item sits apart at the end, and no action is lost. If reduced motion is on, show and hide the menu at once.",
+    "choices": {
+      "place": [
+        "a file row",
+        "a toolbar on a narrow phone screen",
+        "a card",
+        "[the crowded place]"
+      ]
+    }
+  },
+  "everyday": [
+    "the three little dots that show more choices",
+    "there is no room for all the buttons so hide the extra ones behind dots",
+    "the dots at the end of a row with rename and delete inside",
+    "a button for all the leftover actions"
+  ],
+  "uses": [
+    {
+      "area": "ui-ux",
+      "category": "actions",
+      "place": 3,
+      "detail": "Use it where space is tight, such as table rows, cards and narrow toolbars. Keep the most used actions outside it as buttons.",
+      "note": "Hidden actions are harder to find. Apple warns that the dots do not help people guess what is inside.",
+      "attributes": {
+        "looks like": "Usually three dots"
+      }
+    }
+  ],
+  "links": [
+    {
+      "type": "confused-with",
+      "to": "context-menu",
+      "why": "An overflow menu opens from a button you can see, usually three dots. A context menu has no button and opens where you right-click or long press."
+    },
+    {
+      "type": "confused-with",
+      "to": "split-button",
+      "why": "An overflow menu holds extra actions that had no room as buttons. A split button holds other ways of doing the one job named on it."
+    }
+  ],
+  "sources": [
+    {
+      "source": "carbon-menu-buttons",
+      "cited": "Menu buttons: usage",
+      "accessed": "2026-12-26"
+    },
+    {
+      "source": "windows-command-bar",
+      "cited": "Command bar",
+      "accessed": "2026-12-26"
+    },
+    {
+      "source": "apple-pull-down-buttons",
+      "cited": "Pull-down buttons",
+      "accessed": "2026-12-26"
+    },
+    {
+      "source": "apg-menu-button",
+      "cited": "ARIA Authoring Practices: Menu Button pattern",
+      "accessed": "2026-12-26"
+    }
+  ],
+  "stage": "candidate"
+}

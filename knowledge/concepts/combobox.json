@@ -35,7 +35,18 @@
       }
     }
   ],
-  "links": [],
+  "links": [
+    {
+      "type": "confused-with",
+      "to": "split-button",
+      "why": "A combobox is a field that takes a value from a list. A split button does its usual action at once and its arrow part lists related actions."
+    },
+    {
+      "type": "confused-with",
+      "to": "command-palette",
+      "why": "A combobox is a field in the page that takes a value from a list. A command palette is called up over the app by a shortcut and runs commands."
+    }
+  ],
   "sources": [
     {
       "source": "apg-combobox",

@@ -44,6 +44,11 @@
       "type": "confused-with",
       "to": "modal-dialog",
       "why": "A popover leaves the page usable and usually closes when you click outside it. A modal dialog makes you deal with it first."
+    },
+    {
+      "type": "confused-with",
+      "to": "context-menu",
+      "why": "A popover is a small panel, usually opened by pressing a visible control. A context menu is a list of actions for one thing, opened by a right-click or long press."
     }
   ],
   "sources": [

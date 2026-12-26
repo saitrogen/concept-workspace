@@ -1,0 +1,65 @@
+{
+  "id": "floating-action-button",
+  "name": "Floating action button",
+  "aliases": [
+    "FAB"
+  ],
+  "glance": "A round button stays on top and starts something new.",
+  "meaning": "A raised button, often round, that floats above the content near the bottom corner and starts the main action of that screen.",
+  "words": {
+    "text": "Add a floating action button (FAB) for {action}: one round plus button that floats above the content near the bottom right, stays put while the list scrolls under it and starts the main action of the screen, with its new sheet growing out of the button in 300 ms. Make it a real button with an accessible name and a target of at least 24 by 24 CSS pixels, never let it permanently cover the last row or a focused item, and if reduced motion is on, open the sheet without the growing animation.",
+    "choices": {
+      "action": [
+        "writing a new note",
+        "composing a new message",
+        "adding a contact",
+        "[the main action]"
+      ]
+    }
+  },
+  "everyday": [
+    "the round plus button floating in the corner",
+    "the big circle button that stays while I scroll",
+    "the plus button at the bottom right that makes a new one",
+    "a round button hovering over my list"
+  ],
+  "uses": [
+    {
+      "area": "ui-ux",
+      "category": "actions",
+      "place": 1,
+      "detail": "Use one for the single most common or most important thing people do on a screen, such as writing a note or adding a contact. Keep it in the same corner while the content scrolls.",
+      "note": "It sits on top of content, so leave room below the last row. It need not be round: Material often draws it as a rounded square.",
+      "attributes": {
+        "how many": "One main one per screen",
+        "place": "Bottom right"
+      }
+    }
+  ],
+  "links": [],
+  "sources": [
+    {
+      "source": "material-fab",
+      "cited": "Floating action buttons (FABs)",
+      "accessed": "2026-12-26"
+    },
+    {
+      "source": "android-fab",
+      "cited": "Floating action button",
+      "accessed": "2026-12-26"
+    },
+    {
+      "source": "wcag-22",
+      "cited": "WCAG 2.2, 2.5.8 Target Size (Minimum)",
+      "url": "https://www.w3.org/TR/WCAG22/#target-size-minimum",
+      "accessed": "2026-12-26"
+    },
+    {
+      "source": "wcag-22",
+      "cited": "WCAG 2.2, 2.4.11 Focus Not Obscured (Minimum)",
+      "url": "https://www.w3.org/TR/WCAG22/#focus-not-obscured-minimum",
+      "accessed": "2026-12-26"
+    }
+  ],
+  "stage": "candidate"
+}

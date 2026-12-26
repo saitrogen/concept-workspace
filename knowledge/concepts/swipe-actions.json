@@ -1,0 +1,70 @@
+{
+  "id": "swipe-actions",
+  "name": "Swipe actions",
+  "aliases": [
+    "contextual swipe",
+    "swipe to reveal"
+  ],
+  "glance": "Drag a row aside to find its hidden buttons.",
+  "meaning": "Action buttons hidden behind a list row that show when you drag that row sideways with a finger.",
+  "words": {
+    "text": "Add swipe actions (also called contextual swipe) to {list}: on a swipe left the row follows the finger up to 140 px and uncovers Archive and Delete buttons that sit still behind it, only one row is open at a time and vertical scrolling still works. Offer the same actions without swiping, through a visible button or menu that also works by keyboard and screen reader, let a delete be undone or confirmed, and if reduced motion is on, show the row open or closed without sliding.",
+    "choices": {
+      "list": [
+        "my inbox",
+        "my task list",
+        "my list of saved items",
+        "[the list]"
+      ]
+    }
+  },
+  "everyday": [
+    "slide an email sideways to get a delete button",
+    "drag a list row left and buttons appear behind it",
+    "hidden buttons under a message when I slide it",
+    "push a line aside with my finger to remove it"
+  ],
+  "uses": [
+    {
+      "area": "ui-ux",
+      "category": "actions",
+      "place": 7,
+      "detail": "Use it on list rows as a shortcut for a few common actions on that one row. Keep the actions to the ones people expect, such as delete or archive.",
+      "note": "Nothing on screen shows that a row can be swiped, so it cannot be the only way. In SwiftUI a full swipe performs the first action by default, so turn that off where a slip would cost something.",
+      "attributes": {
+        "signal on screen": "Usually none",
+        "what moves": "Only that row"
+      }
+    }
+  ],
+  "links": [
+    {
+      "type": "confused-with",
+      "to": "drag-and-drop",
+      "why": "Swipe actions slide a row aside to uncover buttons, and the row stays in its list. Drag and drop carries a thing to another place, where it stays."
+    }
+  ],
+  "sources": [
+    {
+      "source": "nng-contextual-swipe",
+      "cited": "Using Swipe to Trigger Contextual Actions",
+      "accessed": "2026-12-26"
+    },
+    {
+      "source": "apple-swipe-actions",
+      "cited": "swipeActions(edge:allowsFullSwipe:content:)",
+      "accessed": "2026-12-26"
+    },
+    {
+      "source": "wcag-pointer-gestures",
+      "cited": "Understanding SC 2.5.1 Pointer Gestures",
+      "accessed": "2026-12-26"
+    },
+    {
+      "source": "wcag-dragging",
+      "cited": "Understanding SC 2.5.7 Dragging Movements",
+      "accessed": "2026-12-26"
+    }
+  ],
+  "stage": "candidate"
+}
