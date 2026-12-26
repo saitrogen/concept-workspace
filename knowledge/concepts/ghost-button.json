@@ -1,0 +1,57 @@
+{
+  "id": "ghost-button",
+  "name": "Ghost button",
+  "aliases": [],
+  "glance": "See-through, quieter, and still a button.",
+  "meaning": "A button with no filled background, often only a thin outline and text, used for a less important action next to a solid one.",
+  "words": {
+    "text": "Make {button} a ghost button: a transparent background with a thin outline and a text label, used for the less important action beside one solid button for the main action, with a faint fill fading in over 150 ms on hover. Keep its text at least 4.5 to 1 against everything behind it and its outline clearly visible, give hover, keyboard focus and pressed their own clearly different looks, and use real buttons.",
+    "choices": {
+      "button": [
+        "the Cancel button",
+        "the Learn more button",
+        "the Maybe later button",
+        "[the less important button]"
+      ]
+    }
+  },
+  "everyday": [
+    "a see-through button with just a thin border",
+    "the button with no fill next to the solid one",
+    "an empty looking button that shows the background",
+    "a quiet second button that is only an edge line"
+  ],
+  "uses": [
+    {
+      "area": "ui-ux",
+      "category": "actions",
+      "place": 6,
+      "detail": "Use it for a less important action next to a solid button, so the main choice stands out. On a photo or a busy background, check the text and the edge over every part of it.",
+      "note": "Nielsen Norman Group advises against ghost buttons because they can look unclickable. Design systems differ: in Carbon the ghost button has no outline at rest, and its outlined style is called tertiary.",
+      "attributes": {
+        "fill at rest": "None",
+        "emphasis": "Low"
+      }
+    }
+  ],
+  "links": [],
+  "sources": [
+    {
+      "source": "carbon-button",
+      "cited": "Button usage: Ghost button",
+      "accessed": "2026-12-26"
+    },
+    {
+      "source": "nng-flat-design",
+      "cited": "Flat-Design Best Practices",
+      "accessed": "2026-12-26"
+    },
+    {
+      "source": "wcag-22",
+      "cited": "WCAG 2.2, 1.4.3 Contrast (Minimum)",
+      "url": "https://www.w3.org/TR/WCAG22/#contrast-minimum",
+      "accessed": "2026-12-26"
+    }
+  ],
+  "stage": "candidate"
+}

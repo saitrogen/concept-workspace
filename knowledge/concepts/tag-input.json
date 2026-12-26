@@ -1,0 +1,60 @@
+{
+  "id": "tag-input",
+  "name": "Tag input",
+  "aliases": [
+    "token field"
+  ],
+  "glance": "Each word becomes a piece you can remove.",
+  "meaning": "A text field that turns each finished entry into a small removable chip inside the field, so it holds a list of values.",
+  "words": {
+    "text": "Build a tag input (a token field) for {list}: pressing Enter or typing a comma turns valid text into a chip inside the field in 150 ms, pasting several values makes several chips, and Backspace in an empty field removes the last chip. Give each chip a remove button named with its value, announce additions and removals, keep invalid entries editable with a written error, give the field a visible label, and with reduced motion on add, remove and move chips without animation.",
+    "choices": {
+      "list": [
+        "email recipients",
+        "the skills on a profile",
+        "the ingredients of a recipe",
+        "[the list of values]"
+      ]
+    }
+  },
+  "everyday": [
+    "words turn into little bubbles with an x when I press enter",
+    "a box where I add several emails one after another",
+    "type a word and it becomes a removable pill",
+    "a field that holds a list of labels I can delete one by one"
+  ],
+  "uses": [
+    {
+      "area": "ui-ux",
+      "category": "entry",
+      "place": 8,
+      "detail": "Use it when one field has to hold a list of values that people add and remove one at a time, such as email recipients.",
+      "note": "Apple turns text into a token at a comma by default and lets an app add Return. It does not support token fields on iOS or iPadOS. Primer has deprecated its own version of this component."
+    }
+  ],
+  "links": [
+    {
+      "type": "confused-with",
+      "to": "combobox",
+      "why": "A tag input keeps several finished entries as removable chips inside the field. A combobox is a field joined to a list of choices that narrows as you type."
+    }
+  ],
+  "sources": [
+    {
+      "source": "primer-text-input-tokens",
+      "cited": "TextInputWithTokens",
+      "accessed": "2026-12-26"
+    },
+    {
+      "source": "apple-token-fields",
+      "cited": "Token fields",
+      "accessed": "2026-12-26"
+    },
+    {
+      "source": "material-chip",
+      "cited": "Chips: Input chip",
+      "accessed": "2026-12-26"
+    }
+  ],
+  "stage": "candidate"
+}

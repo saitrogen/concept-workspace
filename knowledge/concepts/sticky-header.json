@@ -1,0 +1,63 @@
+{
+  "id": "sticky-header",
+  "name": "Sticky header",
+  "aliases": [
+    "persistent header"
+  ],
+  "glance": "One bar stays at the top while the page moves under it.",
+  "meaning": "A top bar that scrolls normally until it reaches the top edge and then stays there while the rest of the page slides under it.",
+  "words": {
+    "text": "Give {page} a sticky header (also called a persistent header): a small, opaque bar that scrolls normally until it reaches the top edge and then stays there using position: sticky with top set to 0, without hiding or shrinking, while the content passes under it. Set scroll-padding at the top to the height of the bar, so that a control focused with Tab or Shift and Tab is never completely hidden behind it and a heading reached by a link stays visible below it; do not animate the bar, and if reduced motion is on, jump to headings without smooth scrolling.",
+    "choices": {
+      "page": [
+        "a long article page",
+        "a news site",
+        "a product listing page",
+        "[my page]"
+      ]
+    }
+  },
+  "everyday": [
+    "the menu stays at the top when I scroll",
+    "a bar that stops at the top and does not leave",
+    "keep the navigation visible while reading a long page",
+    "the page text slides underneath the top menu"
+  ],
+  "uses": [
+    {
+      "area": "ui-ux",
+      "category": "layout",
+      "place": 5,
+      "detail": "Use it when people need the navigation or search from anywhere on a long page. Keep it small, opaque and clearly different from the content.",
+      "note": "It takes screen space all the time. It sticks only inside its parent, and a parent with overflow hidden, scroll or auto can stop it from sticking to the page.",
+      "attributes": {
+        "stays on scroll": "Yes, at the top edge"
+      }
+    }
+  ],
+  "links": [
+    {
+      "type": "confused-with",
+      "to": "hero-section",
+      "why": "Both are at the top of a page. A sticky header is a slim bar that stays at the top edge. A hero section is a large band that scrolls out of sight."
+    }
+  ],
+  "sources": [
+    {
+      "source": "mdn-position",
+      "cited": "position: sticky",
+      "accessed": "2026-12-26"
+    },
+    {
+      "source": "nng-sticky-headers",
+      "cited": "Sticky Headers: 5 Ways to Make Them Better",
+      "accessed": "2026-12-26"
+    },
+    {
+      "source": "wcag-focus-obscured",
+      "cited": "Understanding SC 2.4.11 Focus Not Obscured (Minimum)",
+      "accessed": "2026-12-26"
+    }
+  ],
+  "stage": "candidate"
+}

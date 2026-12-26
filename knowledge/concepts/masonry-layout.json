@@ -1,0 +1,59 @@
+{
+  "id": "masonry-layout",
+  "name": "Masonry layout",
+  "aliases": [
+    "grid lanes layout"
+  ],
+  "glance": "Uneven heights pack upward into the shortest column.",
+  "meaning": "Columns of equal width filled with items of different heights, each placed in the column that is currently shortest, so that no row gaps are left.",
+  "words": {
+    "text": "Show {items} as a masonry layout: columns of the same width, each item at its natural height without cropping or stretching, placed in the shortest column, with fewer columns on narrow screens and alternative text on every image. Keep the source order sensible for keyboard and screen reader users, and do not depend only on experimental CSS masonry or grid-lanes support. When Load more adds items, drop each into place in 300 ms without moving those already there, and with reduced motion on, show them at once.",
+    "choices": {
+      "items": [
+        "my photos of mixed heights",
+        "twelve gallery images",
+        "text notes of different lengths",
+        "[the items]"
+      ]
+    }
+  },
+  "everyday": [
+    "photos of different heights stacked in columns with no gaps",
+    "pictures packed upward like a brick wall",
+    "an uneven photo wall where the bottom does not line up"
+  ],
+  "uses": [
+    {
+      "area": "ui-ux",
+      "category": "layout",
+      "place": 7,
+      "detail": "Use it for items whose heights differ and whose strict order matters little, such as a photo gallery. Keep every column the same width and reduce the column count on narrow screens.",
+      "note": "Native CSS for this, now called grid lanes, is experimental and does not work in some widely used browsers, so plan a fallback. Items placed by height may not read left to right in order."
+    }
+  ],
+  "links": [
+    {
+      "type": "confused-with",
+      "to": "bento-grid",
+      "why": "Masonry packs items of equal width and unequal height into the shortest column, so the bottom is uneven. A bento grid has planned tile sizes that fill a rectangle."
+    }
+  ],
+  "sources": [
+    {
+      "source": "mui-masonry",
+      "cited": "React Masonry component",
+      "accessed": "2026-12-26"
+    },
+    {
+      "source": "mdn-grid-lanes",
+      "cited": "Grid lanes layout",
+      "accessed": "2026-12-26"
+    },
+    {
+      "source": "mdn-grid-accessibility",
+      "cited": "Grid layout and accessibility",
+      "accessed": "2026-12-26"
+    }
+  ],
+  "stage": "candidate"
+}

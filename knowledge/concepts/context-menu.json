@@ -1,0 +1,66 @@
+{
+  "id": "context-menu",
+  "name": "Context menu",
+  "aliases": [],
+  "glance": "Right-click a thing to see what you can do to it.",
+  "meaning": "A hidden menu that opens right at the thing you right-click or long press, listing actions for that thing only.",
+  "words": {
+    "text": "Add a context menu to {thing}: a right-click, a long press on touch, or the menu key or Shift+F10 on the focused item opens a menu at that spot with actions for that thing only, appearing in 100 ms. Arrow keys move, Escape closes it and returns focus, every action is also reachable somewhere visible, the browser menu is left alone elsewhere, and the menu stays inside the screen edges. If reduced motion is on, show and hide it with no animation.",
+    "choices": {
+      "thing": [
+        "files in a file list",
+        "photos in a gallery",
+        "messages in an inbox",
+        "[the item]"
+      ]
+    }
+  },
+  "everyday": [
+    "the menu that pops up when I right-click something",
+    "press and hold a photo to get options for it",
+    "right-clicking a file shows copy rename delete",
+    "a hidden list of actions that appears where my mouse is"
+  ],
+  "uses": [
+    {
+      "area": "ui-ux",
+      "category": "actions",
+      "place": 4,
+      "detail": "Use it as a shortcut to the few actions people most likely need for that one thing.",
+      "note": "It is hidden, so people may not know it is there: keep every action available in the visible interface too. MDN says the browser contextmenu event does not work in some widely used browsers, so test long press on real devices.",
+      "attributes": {
+        "visible button": "None"
+      }
+    }
+  ],
+  "links": [
+    {
+      "type": "confused-with",
+      "to": "overflow-menu",
+      "why": "A context menu has no button and opens where you right-click or long press a thing. An overflow menu opens from a button you can see, usually three dots."
+    },
+    {
+      "type": "confused-with",
+      "to": "popover",
+      "why": "A context menu is a list of actions called up by a right-click or long press. A popover is a small panel, usually opened by pressing a visible control, that can hold many kinds of content."
+    }
+  ],
+  "sources": [
+    {
+      "source": "apple-context-menus",
+      "cited": "Context menus",
+      "accessed": "2026-12-26"
+    },
+    {
+      "source": "mdn-contextmenu",
+      "cited": "Element: contextmenu event",
+      "accessed": "2026-12-26"
+    },
+    {
+      "source": "apg-menubar",
+      "cited": "ARIA Authoring Practices: Menu and Menubar pattern",
+      "accessed": "2026-12-26"
+    }
+  ],
+  "stage": "candidate"
+}

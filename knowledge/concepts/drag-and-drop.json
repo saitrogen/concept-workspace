@@ -1,0 +1,73 @@
+{
+  "id": "drag-and-drop",
+  "name": "Drag and drop",
+  "aliases": [],
+  "glance": "Grab it, carry it over, let go.",
+  "meaning": "Moving or copying something by pressing on it, carrying it to another place and letting go there.",
+  "words": {
+    "text": "Add drag and drop to {items}: a pressed item lifts with a slight tilt and shadow and follows the pointer, a dashed gap shows where it will land, it settles there in 200 ms on release, and dropping outside puts it back. Show by a handle or cursor that it can be grabbed, let the same move be done without dragging, by single clicks and by keyboard, for example a Move to menu, announce the result, offer undo, and if reduced motion is on, move things without tilting or sliding.",
+    "choices": {
+      "items": [
+        "the cards on my task board",
+        "the files and folders",
+        "the rows of my list",
+        "[the things to move]"
+      ]
+    }
+  },
+  "everyday": [
+    "pick something up and put it somewhere else",
+    "grab a card and move it to another column",
+    "hold the mouse button and carry a file into a folder",
+    "pull a task across and let go"
+  ],
+  "uses": [
+    {
+      "area": "ui-ux",
+      "category": "actions",
+      "place": 8,
+      "detail": "Use it to move, reorder or group things that people can see, when seeing the move helps. Make the grabbed state and the valid landing place obvious while dragging.",
+      "note": "It can be slow, imprecise and physically hard, so give another way to do the same move. A drop may move or copy: within one place people usually expect a move.",
+      "attributes": {
+        "ends with": "Letting go",
+        "the thing": "Ends up in the new place"
+      }
+    }
+  ],
+  "links": [
+    {
+      "type": "confused-with",
+      "to": "swipe-actions",
+      "why": "Drag and drop carries a thing to another place, where it stays. Swipe actions only slide a row aside to uncover buttons, and the row stays in its list."
+    },
+    {
+      "type": "confused-with",
+      "to": "file-dropzone",
+      "why": "Drag and drop is the whole move from grab to release. A file dropzone is only a marked area that accepts files dropped or picked there."
+    }
+  ],
+  "sources": [
+    {
+      "source": "nng-drag-drop",
+      "cited": "Drag-and-Drop: How to Design for Ease of Use",
+      "accessed": "2026-12-26"
+    },
+    {
+      "source": "apple-hig-drag-drop",
+      "cited": "Drag and drop",
+      "accessed": "2026-12-26"
+    },
+    {
+      "source": "wcag-dragging",
+      "cited": "Understanding SC 2.5.7 Dragging Movements",
+      "accessed": "2026-12-26"
+    },
+    {
+      "source": "wcag-22",
+      "cited": "WCAG 2.2, 4.1.3 Status Messages",
+      "url": "https://www.w3.org/TR/WCAG22/#status-messages",
+      "accessed": "2026-12-26"
+    }
+  ],
+  "stage": "candidate"
+}

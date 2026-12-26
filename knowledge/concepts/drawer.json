@@ -42,6 +42,11 @@
       "type": "confused-with",
       "to": "modal-dialog",
       "why": "A drawer is a panel attached to one edge. A modal dialog is any dialog that blocks the page, often a box in the middle. A drawer that blocks the page behaves as a modal dialog too."
+    },
+    {
+      "type": "confused-with",
+      "to": "split-view",
+      "why": "A drawer slides in from an edge when opened. The panes of a split view sit side by side and stay visible."
     }
   ],
   "sources": [

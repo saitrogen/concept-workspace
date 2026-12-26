@@ -45,6 +45,21 @@
       "type": "confused-with",
       "to": "pagination",
       "why": "Tabs split content into different named groups. Pagination splits one long set of content into pages, often numbered."
+    },
+    {
+      "type": "confused-with",
+      "to": "accordion",
+      "why": "Tabs sit in a row and swap one panel in the same place. An accordion stacks headings, opens content under each one and pushes later headings down."
+    },
+    {
+      "type": "confused-with",
+      "to": "carousel",
+      "why": "Tabs show every label, so people pick a panel by name. A carousel steps through slides with previous and next controls."
+    },
+    {
+      "type": "confused-with",
+      "to": "split-view",
+      "why": "Tabs swap panels in one place from a row of labels. A split view shows the list and the chosen content side by side."
     }
   ],
   "sources": [

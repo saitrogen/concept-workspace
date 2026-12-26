@@ -1,0 +1,54 @@
+{
+  "id": "card",
+  "name": "Card",
+  "aliases": [
+    "tile"
+  ],
+  "glance": "One box for one thing: it lifts and opens as a whole.",
+  "meaning": "A boxed block that holds the picture, title, short text and action for one single thing, so that it reads and moves as one unit and often leads to more detail.",
+  "words": {
+    "text": "Show each {item} as a card (also called a tile): one bordered or shaded box that holds the picture, title, one line of text and action for one single thing. Make the whole card open its detail view by mouse, make the title a real link for keyboard users with visible focus, and let any other button, such as Save, work by itself, with no control nested inside a link. On hover, lift the card 4 px with a soft shadow in 150 ms and fade the detail view in over 300 ms after a click; with reduced motion on, do not lift or fade.",
+    "choices": {
+      "item": [
+        "event",
+        "product",
+        "pet for adoption",
+        "[item]"
+      ]
+    }
+  },
+  "everyday": [
+    "a box with a picture and a title that you click to see more",
+    "each item in its own clickable box",
+    "the whole box lifts when I point at its picture"
+  ],
+  "uses": [
+    {
+      "area": "ui-ux",
+      "category": "layout",
+      "place": 2,
+      "detail": "Use it to summarize one thing and lead to more detail, above all when people browse. Keep the content that belongs together inside one border or background.",
+      "note": "Cards play down the ranking of items. When people search for or compare specific items, a list is often the better choice."
+    }
+  ],
+  "links": [
+    {
+      "type": "confused-with",
+      "to": "bento-grid",
+      "why": "A card is one unit about one thing. A bento grid is the planned arrangement of several tiles of different sizes into one rectangle."
+    }
+  ],
+  "sources": [
+    {
+      "source": "nng-cards",
+      "cited": "Cards: UI-Component Definition",
+      "accessed": "2026-12-26"
+    },
+    {
+      "source": "gallery-card",
+      "cited": "Card, description and other names",
+      "accessed": "2026-12-26"
+    }
+  ],
+  "stage": "candidate"
+}

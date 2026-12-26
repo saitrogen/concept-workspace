@@ -1,0 +1,75 @@
+{
+  "id": "hero-section",
+  "name": "Hero section",
+  "aliases": [
+    "hero banner",
+    "jumbotron"
+  ],
+  "glance": "The big first impression, which scrolls away.",
+  "meaning": "The large opening band at the top of a page that states what the page is for, usually with a big headline, a picture and one main button, and scrolls away with the page.",
+  "words": {
+    "text": "Design a hero section (also called a hero banner) for {page}: one large band at the top of the page with a level one heading, one supporting line, a picture and one main button, with a sign of the content below still visible on a 375 by 667 screen and small text over the picture at a contrast of at least 4.5 to 1. It scrolls away with the page like normal content and has no auto rotating slides; the heading and button may fade in once in 300 ms, but if reduced motion is on, show them at once.",
+    "choices": {
+      "page": [
+        "the landing page of a local bike repair shop",
+        "the home page of a bakery",
+        "the launch page of an app",
+        "[my page]"
+      ]
+    }
+  },
+  "everyday": [
+    "the huge picture and headline you see first on a website",
+    "the big welcome area with one button before you scroll",
+    "a giant title over a photo when the page opens",
+    "the large top part of a landing page"
+  ],
+  "uses": [
+    {
+      "area": "ui-ux",
+      "category": "layout",
+      "place": 4,
+      "detail": "Use it on a landing page or main topic page to state the purpose of the page at once, with one clear action.",
+      "note": "Leave it out where people need the content quickly, such as a dashboard or search results, or where the page has no single clear message.",
+      "attributes": {
+        "stays on scroll": "No"
+      }
+    }
+  ],
+  "links": [
+    {
+      "type": "confused-with",
+      "to": "sticky-header",
+      "why": "Both are at the top of a page. A hero section is a large band that scrolls out of sight. A sticky header is a slim bar that stays at the top edge."
+    },
+    {
+      "type": "confused-with",
+      "to": "carousel",
+      "why": "A carousel is one frame that holds several slides moved by previous and next controls. A hero section is a band with one message and one main button."
+    }
+  ],
+  "sources": [
+    {
+      "source": "uswds-landing-page",
+      "cited": "Landing page template",
+      "accessed": "2026-12-26"
+    },
+    {
+      "source": "ons-hero",
+      "cited": "Hero",
+      "accessed": "2026-12-26"
+    },
+    {
+      "source": "gallery-hero",
+      "cited": "Component Gallery: Hero, other names",
+      "accessed": "2026-12-26"
+    },
+    {
+      "source": "wcag-22",
+      "cited": "WCAG 2.2, 1.4.3 Contrast (Minimum)",
+      "url": "https://www.w3.org/TR/WCAG22/#contrast-minimum",
+      "accessed": "2026-12-26"
+    }
+  ],
+  "stage": "candidate"
+}

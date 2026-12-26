@@ -528,5 +528,345 @@
     "id": "wikipedia-correlation",
     "publisher": "Wikipedia",
     "url": "https://en.wikipedia.org/wiki/Correlation_does_not_imply_causation"
+  },
+  {
+    "id": "apg-accordion",
+    "publisher": "W3C",
+    "url": "https://www.w3.org/WAI/ARIA/apg/patterns/accordion/"
+  },
+  {
+    "id": "gallery-accordion",
+    "publisher": "Component Gallery",
+    "url": "https://component.gallery/components/accordion/"
+  },
+  {
+    "id": "govuk-accordion",
+    "publisher": "GOV.UK Design System",
+    "url": "https://design-system.service.gov.uk/components/accordion/"
+  },
+  {
+    "id": "nng-accordion",
+    "publisher": "Nielsen Norman Group",
+    "url": "https://www.nngroup.com/articles/accordions-on-desktop/"
+  },
+  {
+    "id": "nng-cards",
+    "publisher": "Nielsen Norman Group",
+    "url": "https://www.nngroup.com/articles/cards-component/"
+  },
+  {
+    "id": "gallery-card",
+    "publisher": "Component Gallery",
+    "url": "https://component.gallery/components/card/"
+  },
+  {
+    "id": "better-design-bento",
+    "publisher": "Better Design",
+    "url": "https://better-design.com/blog/bento-grid"
+  },
+  {
+    "id": "freedesignmd-bento",
+    "publisher": "freedesignmd",
+    "url": "https://freedesignmd.com/lexicon/bento-grid"
+  },
+  {
+    "id": "mui-masonry",
+    "publisher": "MUI",
+    "url": "https://mui.com/material-ui/react-masonry/"
+  },
+  {
+    "id": "mdn-grid-lanes",
+    "publisher": "MDN",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_grid_layout/Masonry_layout"
+  },
+  {
+    "id": "mdn-grid-accessibility",
+    "publisher": "MDN",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_grid_layout/Grid_layout_and_accessibility"
+  },
+  {
+    "id": "apg-carousel",
+    "publisher": "W3C",
+    "url": "https://www.w3.org/WAI/ARIA/apg/patterns/carousel/"
+  },
+  {
+    "id": "nng-carousel",
+    "publisher": "Nielsen Norman Group",
+    "url": "https://www.nngroup.com/articles/designing-effective-carousels/"
+  },
+  {
+    "id": "gallery-carousel",
+    "publisher": "Component Gallery",
+    "url": "https://component.gallery/components/carousel/"
+  },
+  {
+    "id": "uswds-landing-page",
+    "publisher": "U.S. Web Design System",
+    "url": "https://designsystem.digital.gov/templates/landing-page/"
+  },
+  {
+    "id": "ons-hero",
+    "publisher": "Office for National Statistics",
+    "url": "https://service-manual.ons.gov.uk/design-system/components/hero"
+  },
+  {
+    "id": "gallery-hero",
+    "publisher": "Component Gallery",
+    "url": "https://component.gallery/components/hero/"
+  },
+  {
+    "id": "mdn-position",
+    "publisher": "MDN",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/position"
+  },
+  {
+    "id": "nng-sticky-headers",
+    "publisher": "Nielsen Norman Group",
+    "url": "https://www.nngroup.com/articles/sticky-headers/"
+  },
+  {
+    "id": "wcag-focus-obscured",
+    "publisher": "W3C",
+    "url": "https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-minimum.html"
+  },
+  {
+    "id": "apple-split-views",
+    "publisher": "Apple",
+    "url": "https://developer.apple.com/design/human-interface-guidelines/split-views"
+  },
+  {
+    "id": "apg-windowsplitter",
+    "publisher": "W3C",
+    "url": "https://www.w3.org/WAI/ARIA/apg/patterns/windowsplitter/"
+  },
+  {
+    "id": "material-split-button",
+    "publisher": "Google",
+    "url": "https://github.com/material-components/material-components-android/blob/master/docs/components/SplitButton.md"
+  },
+  {
+    "id": "carbon-menu-buttons",
+    "publisher": "IBM Carbon Design System",
+    "url": "https://carbondesignsystem.com/components/menu-buttons/usage/"
+  },
+  {
+    "id": "apg-menu-button",
+    "publisher": "W3C",
+    "url": "https://www.w3.org/WAI/ARIA/apg/patterns/menu-button/"
+  },
+  {
+    "id": "primer-button-group",
+    "publisher": "GitHub Primer",
+    "url": "https://primer.style/product/components/button-group/"
+  },
+  {
+    "id": "windows-command-bar",
+    "publisher": "Microsoft",
+    "url": "https://learn.microsoft.com/en-us/windows/apps/design/controls/command-bar"
+  },
+  {
+    "id": "apple-pull-down-buttons",
+    "publisher": "Apple",
+    "url": "https://developer.apple.com/design/human-interface-guidelines/pull-down-buttons"
+  },
+  {
+    "id": "apple-context-menus",
+    "publisher": "Apple",
+    "url": "https://developer.apple.com/design/human-interface-guidelines/context-menus"
+  },
+  {
+    "id": "mdn-contextmenu",
+    "publisher": "MDN",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/API/Element/contextmenu_event"
+  },
+  {
+    "id": "apg-menubar",
+    "publisher": "W3C",
+    "url": "https://www.w3.org/WAI/ARIA/apg/patterns/menubar/"
+  },
+  {
+    "id": "vscode-ui",
+    "publisher": "Microsoft",
+    "url": "https://code.visualstudio.com/docs/getstarted/userinterface"
+  },
+  {
+    "id": "cmdk",
+    "publisher": "Paco Coursey",
+    "url": "https://github.com/pacocoursey/cmdk"
+  },
+  {
+    "id": "powertoys-command-palette",
+    "publisher": "Microsoft",
+    "url": "https://learn.microsoft.com/en-us/windows/powertoys/command-palette/overview"
+  },
+  {
+    "id": "material-fab",
+    "publisher": "Google",
+    "url": "https://github.com/material-components/material-components-android/blob/master/docs/components/FloatingActionButton.md"
+  },
+  {
+    "id": "android-fab",
+    "publisher": "Android Developers",
+    "url": "https://developer.android.com/develop/ui/compose/components/fab"
+  },
+  {
+    "id": "carbon-button",
+    "publisher": "IBM Carbon Design System",
+    "url": "https://carbondesignsystem.com/components/button/usage/"
+  },
+  {
+    "id": "nng-flat-design",
+    "publisher": "Nielsen Norman Group",
+    "url": "https://www.nngroup.com/articles/flat-design-best-practices/"
+  },
+  {
+    "id": "nng-contextual-swipe",
+    "publisher": "Nielsen Norman Group",
+    "url": "https://www.nngroup.com/articles/contextual-swipe/"
+  },
+  {
+    "id": "apple-swipe-actions",
+    "publisher": "Apple Developer",
+    "url": "https://developer.apple.com/documentation/swiftui/view/swipeactions(edge:allowsfullswipe:content:)"
+  },
+  {
+    "id": "wcag-dragging",
+    "publisher": "W3C",
+    "url": "https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements.html"
+  },
+  {
+    "id": "wcag-pointer-gestures",
+    "publisher": "W3C",
+    "url": "https://www.w3.org/WAI/WCAG22/Understanding/pointer-gestures.html"
+  },
+  {
+    "id": "nng-drag-drop",
+    "publisher": "Nielsen Norman Group",
+    "url": "https://www.nngroup.com/articles/drag-drop/"
+  },
+  {
+    "id": "apple-hig-drag-drop",
+    "publisher": "Apple",
+    "url": "https://developer.apple.com/design/human-interface-guidelines/drag-and-drop"
+  },
+  {
+    "id": "webdev-sms-otp",
+    "publisher": "web.dev",
+    "url": "https://web.dev/articles/sms-otp-form"
+  },
+  {
+    "id": "govuk-confirm-phone",
+    "publisher": "GOV.UK Design System",
+    "url": "https://design-system.service.gov.uk/patterns/confirm-a-phone-number/"
+  },
+  {
+    "id": "mdn-autocomplete",
+    "publisher": "MDN",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/autocomplete"
+  },
+  {
+    "id": "apg-slider",
+    "publisher": "W3C",
+    "url": "https://www.w3.org/WAI/ARIA/apg/patterns/slider/"
+  },
+  {
+    "id": "wcag-accessible-auth",
+    "publisher": "W3C",
+    "url": "https://www.w3.org/WAI/WCAG22/Understanding/accessible-authentication-minimum.html"
+  },
+  {
+    "id": "mdn-input-range",
+    "publisher": "MDN",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/range"
+  },
+  {
+    "id": "uswds-input-mask",
+    "publisher": "U.S. Web Design System",
+    "url": "https://designsystem.digital.gov/components/input-mask/"
+  },
+  {
+    "id": "gallery-stepper",
+    "publisher": "Component Gallery",
+    "url": "https://component.gallery/components/stepper/"
+  },
+  {
+    "id": "baymard-input-masking",
+    "publisher": "Baymard Institute",
+    "url": "https://baymard.com/blog/input-masking-form-field"
+  },
+  {
+    "id": "apple-steppers",
+    "publisher": "Apple",
+    "url": "https://developer.apple.com/design/human-interface-guidelines/steppers"
+  },
+  {
+    "id": "nng-eas-forms",
+    "publisher": "Nielsen Norman Group",
+    "url": "https://www.nngroup.com/articles/eas-framework-simplify-forms/"
+  },
+  {
+    "id": "apg-spinbutton",
+    "publisher": "W3C",
+    "url": "https://www.w3.org/WAI/ARIA/apg/patterns/spinbutton/"
+  },
+  {
+    "id": "govuk-phone-numbers",
+    "publisher": "GOV.UK Design System",
+    "url": "https://design-system.service.gov.uk/patterns/phone-numbers/"
+  },
+  {
+    "id": "material-text-field",
+    "publisher": "Material Components for Android",
+    "url": "https://github.com/material-components/material-components-android/blob/master/docs/components/TextField.md"
+  },
+  {
+    "id": "apg-datepicker-dialog",
+    "publisher": "W3C",
+    "url": "https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/examples/datepicker-dialog/"
+  },
+  {
+    "id": "nng-date-input",
+    "publisher": "Nielsen Norman Group",
+    "url": "https://www.nngroup.com/articles/date-input/"
+  },
+  {
+    "id": "nng-placeholders",
+    "publisher": "Nielsen Norman Group",
+    "url": "https://www.nngroup.com/articles/form-design-placeholders/"
+  },
+  {
+    "id": "primer-text-input-tokens",
+    "publisher": "GitHub Primer",
+    "url": "https://primer.style/product/components/text-input-with-tokens/"
+  },
+  {
+    "id": "govuk-date-input",
+    "publisher": "GOV.UK Design System",
+    "url": "https://design-system.service.gov.uk/components/date-input/"
+  },
+  {
+    "id": "apple-token-fields",
+    "publisher": "Apple",
+    "url": "https://developer.apple.com/design/human-interface-guidelines/token-fields"
+  },
+  {
+    "id": "mdn-file-drag-drop",
+    "publisher": "MDN",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/API/HTML_Drag_and_Drop_API/File_drag_and_drop"
+  },
+  {
+    "id": "material-chip",
+    "publisher": "Material Components for Android",
+    "url": "https://github.com/material-components/material-components-android/blob/master/docs/components/Chip.md"
+  },
+  {
+    "id": "govuk-file-upload",
+    "publisher": "GOV.UK Design System",
+    "url": "https://design-system.service.gov.uk/components/file-upload/"
+  },
+  {
+    "id": "gallery-file-upload",
+    "publisher": "Component Gallery",
+    "url": "https://component.gallery/components/file-upload/"
   }
 ]

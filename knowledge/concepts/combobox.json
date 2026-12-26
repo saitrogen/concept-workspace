@@ -35,7 +35,28 @@
       }
     }
   ],
-  "links": [],
+  "links": [
+    {
+      "type": "confused-with",
+      "to": "split-button",
+      "why": "A combobox is a field that takes a value from a list. A split button does its usual action at once and its arrow part lists related actions."
+    },
+    {
+      "type": "confused-with",
+      "to": "command-palette",
+      "why": "A combobox is a field in the page that takes a value from a list. A command palette is called up over the app by a shortcut and runs commands."
+    },
+    {
+      "type": "confused-with",
+      "to": "date-picker",
+      "why": "A combobox takes a value from a list of choices that typing can narrow. A date picker chooses a day from a calendar grid."
+    },
+    {
+      "type": "confused-with",
+      "to": "tag-input",
+      "why": "A combobox is a field joined to a list of choices that narrows as you type. A tag input keeps several finished entries as removable chips inside the field."
+    }
+  ],
   "sources": [
     {
       "source": "apg-combobox",

@@ -22,7 +22,7 @@ function part(name, ...args) {
   })
 }
 
-const {problems, notes} = audit()
+const {problems, notes} = await audit()
 for (const note of notes) console.log('note    ' + note)
 console.log(`${problems.length ? 'FAILED' : 'passed'}  entries on the road`)
 if (problems.length) { failed.push('entries on the road'); console.log(problems.join('\n')) }

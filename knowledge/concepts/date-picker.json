@@ -1,0 +1,68 @@
+{
+  "id": "date-picker",
+  "name": "Date picker",
+  "aliases": [
+    "calendar picker"
+  ],
+  "glance": "Press a day on a small calendar to fill in the date.",
+  "meaning": "A small calendar opened from a date field so you can choose a day by pressing it.",
+  "words": {
+    "text": "Add a date picker (a calendar picker) for {date}: a labelled date field where people can type the date, plus a calendar button with an accessible name that opens one month in about 200 ms, and pressing a day such as 12 March writes it in the field and closes the calendar. In the calendar, arrow keys move by day and week, Page Up and Page Down change month, Enter chooses, Escape closes and returns focus to the button, unavailable days are marked by more than color, and if reduced motion is on, it opens and closes without animation. Do not force calendar browsing for a date people already know, such as a date of birth.",
+    "choices": {
+      "date": [
+        "booking a table",
+        "a delivery day",
+        "the start of a trip",
+        "[the date]"
+      ]
+    }
+  },
+  "everyday": [
+    "a little calendar that opens so I can click a day",
+    "choose a day from a month grid",
+    "press the calendar icon and tap the day",
+    "a pop up calendar for filling in when"
+  ],
+  "uses": [
+    {
+      "area": "ui-ux",
+      "category": "entry",
+      "place": 4,
+      "detail": "Use it for days near the present, such as a booking, where seeing weekdays helps. Always let people type the date as well.",
+      "note": "For a date far away, or one people know by heart, typing is faster. GOV.UK uses plain day, month and year fields for such dates.",
+      "attributes": {
+        "typing": "Also allowed"
+      }
+    }
+  ],
+  "links": [
+    {
+      "type": "confused-with",
+      "to": "combobox",
+      "why": "A date picker chooses a day from a calendar grid. A combobox takes a value from a list of choices that typing can narrow."
+    },
+    {
+      "type": "confused-with",
+      "to": "input-mask",
+      "why": "A date picker opens a calendar to press a day. An input mask only shapes what you type into the field."
+    }
+  ],
+  "sources": [
+    {
+      "source": "apg-datepicker-dialog",
+      "cited": "Date Picker Dialog Example",
+      "accessed": "2026-12-26"
+    },
+    {
+      "source": "nng-date-input",
+      "cited": "Date-Input Form Fields: UX Design Guidelines",
+      "accessed": "2026-12-26"
+    },
+    {
+      "source": "govuk-date-input",
+      "cited": "Date input",
+      "accessed": "2026-12-26"
+    }
+  ],
+  "stage": "candidate"
+}

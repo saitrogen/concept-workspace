@@ -1,0 +1,33 @@
+{
+  "id": "bento-grid",
+  "finds": [
+    "boxes of a few different sizes that fit together into one neat rectangle, with one big one for the main thing",
+    "a product page where a large square with the camera sits among smaller squares and a wide one showing other features",
+    "feature blocks packed like compartments in a lunch box, some big and some small, with even spaces and nothing sticking out",
+    "a tidy mosaic of highlights where the biggest square is the most important one"
+  ],
+  "newcomer": {
+    "must": [
+      "The pieces come in different sizes and fit together into one complete rectangle",
+      "The biggest tile is the most important one",
+      "The spaces between the tiles are even and nothing sticks out, so the arrangement is planned",
+      "Once the tiles land they stay where they are"
+    ],
+    "mustNot": [
+      "The pieces pack loosely by their own height and leave an uneven bottom edge",
+      "All tiles are equal in size and importance"
+    ]
+  },
+  "worker": {
+    "must": [
+      "On desktop the five facts form a single rectangle with no holes, built with CSS grid",
+      "One tile is clearly the largest and holds the most important fact",
+      "The gaps between tiles are even",
+      "On a phone it becomes one column with all spans removed, and the reading order equals the source order",
+      "No text overflows its tile, and any entrance animation is off with reduced motion"
+    ],
+    "mustNot": [
+      "Leave a hole or a tile sticking out of the rectangle on desktop"
+    ]
+  }
+}

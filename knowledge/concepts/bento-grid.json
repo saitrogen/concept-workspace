@@ -1,0 +1,59 @@
+{
+  "id": "bento-grid",
+  "name": "Bento grid",
+  "aliases": [
+    "bento box layout"
+  ],
+  "glance": "Planned tile sizes fill one rectangle; the big one leads.",
+  "meaning": "A grid of boxed tiles in a few different sizes that fit together into one tidy rectangle, where a bigger tile marks the more important item.",
+  "words": {
+    "text": "Lay out {content} as a bento grid (also called a bento box layout) with CSS grid: tiles in a few planned sizes fill one rectangle with no holes and an even gap, with one large 2 by 2 tile for the most important item. On a phone, make it one column with every span removed, keep the source order as the reading order, and let no text overflow a tile. Tiles may fade in while scaling from 95 percent, the large one first and then 150 ms apart, but with reduced motion on, show them at once.",
+    "choices": {
+      "content": [
+        "five product facts",
+        "the features of my app",
+        "my portfolio projects",
+        "[the content]"
+      ]
+    }
+  },
+  "everyday": [
+    "one big box and smaller boxes fitted into a neat rectangle",
+    "feature tiles in different sizes like a lunch box",
+    "a feature page with one huge square and little squares around it"
+  ],
+  "uses": [
+    {
+      "area": "ui-ux",
+      "category": "layout",
+      "place": 8,
+      "detail": "Use it when a few items matter more than others, such as a feature overview. Rank the items first, give the most important one the single large tile, and write them in that order in the source.",
+      "note": "Skip it when every item deserves the same weight, or for long reading content. Unlike masonry, you choose both the width and the height of each tile."
+    }
+  ],
+  "links": [
+    {
+      "type": "confused-with",
+      "to": "masonry-layout",
+      "why": "In a bento grid every tile size is planned and the tiles close into a rectangle. Masonry has equal column widths, lets content set the heights and leaves an uneven bottom edge."
+    },
+    {
+      "type": "confused-with",
+      "to": "card",
+      "why": "A card is one box about one thing. A bento grid is how tiles of different sizes are arranged together."
+    }
+  ],
+  "sources": [
+    {
+      "source": "better-design-bento",
+      "cited": "Bento Grid: Layout Examples, CSS and Figma Guide",
+      "accessed": "2026-12-26"
+    },
+    {
+      "source": "freedesignmd-bento",
+      "cited": "What Is a Bento Grid? A Layout Explained Simply",
+      "accessed": "2026-12-26"
+    }
+  ],
+  "stage": "candidate"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "accordion",
+  "finds": [
+    "I tap a question and its answer appears right underneath, pushing the other questions down",
+    "help page where the answers stay hidden until you click each question",
+    "row with a little arrow, press it and more text slides out below, press again and it goes away",
+    "list of titles that open up one section of text in place without taking you to another page",
+    "stacked headings on a phone screen that I can open to read the details and shut again to save space"
+  ],
+  "newcomer": {
+    "must": [
+      "Each question has its own answer that is hidden until that question is pressed.",
+      "The answer opens directly below the question that was pressed.",
+      "The rows after the opened one move down to make room, so the answer does not cover them.",
+      "Pressing the same question again hides its answer.",
+      "Everything happens on the same page, with no new page or window."
+    ],
+    "mustNot": [
+      "The rows are tabs or choices that swap what is shown in one shared area.",
+      "Pressing a question takes the person to another page or opens a popup.",
+      "The answer floats on top of the rows below, like a menu."
+    ]
+  },
+  "worker": {
+    "must": [
+      "Each question is a real button element inside a heading element.",
+      "Clicking a question, or pressing Enter or Space on it, shows its hidden answer directly below it, moving later questions down, and doing it again hides the answer.",
+      "Each question button has aria-expanded set to true when its answer is visible and false when it is hidden, and it updates on every toggle.",
+      "A link or control inside a closed answer cannot be reached with the Tab key.",
+      "Answers open and close with a slide of about 200 ms, and with reduced motion turned on they appear and disappear without sliding."
+    ],
+    "mustNot": [
+      "An open answer covers or overlaps the later questions.",
+      "Pressing a question loads another page, opens a dialog or popup, or shows the answer in a shared panel away from that question."
+    ]
+  }
+}

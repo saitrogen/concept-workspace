@@ -1,0 +1,68 @@
+{
+  "id": "command-palette",
+  "name": "Command palette",
+  "aliases": [
+    "command menu"
+  ],
+  "glance": "Press keys, type what you want, and run it.",
+  "meaning": "A search box called up over the app by a keyboard shortcut, where you type to find any command and run it.",
+  "words": {
+    "text": "Add a command palette (a command menu) to {app}: Ctrl+K, and Cmd+K on a Mac, opens a labelled dialog with focus in its search field, fading in over 150 ms, typing filters the commands at once, arrow keys move, Enter runs the highlighted one, and Escape closes it and returns focus. Screen readers must hear the highlighted option and an empty result message, a visible control also opens it, and every command stays reachable without it. If reduced motion is on, show and hide it without fading.",
+    "choices": {
+      "app": [
+        "a web app",
+        "a code editor",
+        "an admin dashboard",
+        "[my app]"
+      ]
+    }
+  },
+  "everyday": [
+    "press a shortcut and a search box pops up for any action",
+    "type what I want to do instead of hunting through menus",
+    "hit ctrl k and search for commands",
+    "a keyboard launcher where I type dark mode and press enter"
+  ],
+  "uses": [
+    {
+      "area": "ui-ux",
+      "category": "actions",
+      "place": 5,
+      "detail": "Use it in an app with many commands, so people who know what they want can type it instead of looking through menus.",
+      "note": "People have to know the shortcut, so give a visible way in too. The shortcut differs between products: VS Code uses Ctrl+Shift+P and PowerToys uses Win+Alt+Space.",
+      "attributes": {
+        "opened by": "A keyboard shortcut"
+      }
+    }
+  ],
+  "links": [
+    {
+      "type": "confused-with",
+      "to": "combobox",
+      "why": "A command palette is called up over the app by a shortcut and runs commands. A combobox is a field in the page that takes a value from a list."
+    }
+  ],
+  "sources": [
+    {
+      "source": "vscode-ui",
+      "cited": "User interface: Command Palette",
+      "accessed": "2026-12-26"
+    },
+    {
+      "source": "cmdk",
+      "cited": "cmdk README",
+      "accessed": "2026-12-26"
+    },
+    {
+      "source": "apg-combobox",
+      "cited": "ARIA Authoring Practices: Combobox pattern",
+      "accessed": "2026-12-26"
+    },
+    {
+      "source": "powertoys-command-palette",
+      "cited": "PowerToys Command Palette utility",
+      "accessed": "2026-12-26"
+    }
+  ],
+  "stage": "candidate"
+}

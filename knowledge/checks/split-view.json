@@ -1,0 +1,33 @@
+{
+  "id": "split-view",
+  "finds": [
+    "a list on the left and what you picked opens on the right, both on screen together",
+    "like a mail app where you click a sender and the letter shows beside the list",
+    "screen cut into two side by side parts, choosing something in one changes the other",
+    "the names stay on the side with the chosen one marked while its details show next to them"
+  ],
+  "newcomer": {
+    "must": [
+      "The list and the chosen item are visible side by side at the same time",
+      "Choosing another row changes what the right side shows",
+      "The chosen row stays highlighted so you know which one is open",
+      "The list stays where it is and nothing covers it"
+    ],
+    "mustNot": [
+      "A panel slides in over the screen and covers the list",
+      "It switches between whole pages or views so only one is seen at a time"
+    ]
+  },
+  "worker": {
+    "must": [
+      "On a wide screen the note list and the open note show side by side",
+      "Choosing a note changes only the note pane",
+      "The chosen row stays highlighted and is marked as chosen for screen readers",
+      "The rows can be used by keyboard",
+      "On a 375 px phone one pane shows at a time with a clear way back to the list"
+    ],
+    "mustNot": [
+      "Cover the list with a slide over panel or popup to show the note on a wide screen"
+    ]
+  }
+}

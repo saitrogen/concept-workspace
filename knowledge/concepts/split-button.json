@@ -1,0 +1,73 @@
+{
+  "id": "split-button",
+  "name": "Split button",
+  "aliases": [
+    "combo button"
+  ],
+  "glance": "Do the usual thing, or pick another way.",
+  "meaning": "One button in two joined parts: the main part does the usual action at once, and a small arrow part opens a menu of related choices.",
+  "words": {
+    "text": "Use a split button (a combo button) for {action}: one button in two parts, where the main part does the usual action at once and a small part with a down arrow opens a menu of related choices. On press, turn the arrow 180 degrees and open the menu downward in 200 ms, or do both at once without motion if reduced motion is on. Make both parts real, separately focusable buttons, give the arrow one an accessible name, aria-haspopup and aria-expanded, open the menu on Enter with focus on the first item, move with arrow keys, and close on Escape with focus back on the arrow.",
+    "choices": {
+      "action": [
+        "saving a draft",
+        "sending a message",
+        "merging a change",
+        "[the usual action]"
+      ]
+    }
+  },
+  "everyday": [
+    "a button with a little arrow on the side for other options",
+    "send button with a small arrow next to it for send later",
+    "one button cut in two where the side bit shows more ways to save",
+    "the main button does it and the arrow beside it offers alternatives"
+  ],
+  "uses": [
+    {
+      "area": "ui-ux",
+      "category": "actions",
+      "place": 2,
+      "detail": "Use it when one action is clearly the most common and a few related ways of doing the same job should stay close. The two parts are pressed and focused separately.",
+      "note": "The other choices are hidden until the arrow is pressed. Carbon calls this a combo button, which is not a combobox. In some versions, as in a Primer example, picking from the menu changes what the main part will do.",
+      "attributes": {
+        "press areas": "Two"
+      }
+    }
+  ],
+  "links": [
+    {
+      "type": "confused-with",
+      "to": "overflow-menu",
+      "why": "A split button holds other ways of doing the one job named on it. An overflow menu, usually three dots, holds extra actions that had no room as buttons."
+    },
+    {
+      "type": "confused-with",
+      "to": "combobox",
+      "why": "A split button runs actions. A combobox is a field that takes a value from a list."
+    }
+  ],
+  "sources": [
+    {
+      "source": "material-split-button",
+      "cited": "Split button",
+      "accessed": "2026-12-26"
+    },
+    {
+      "source": "carbon-menu-buttons",
+      "cited": "Menu buttons: usage",
+      "accessed": "2026-12-26"
+    },
+    {
+      "source": "apg-menu-button",
+      "cited": "ARIA Authoring Practices: Menu Button pattern",
+      "accessed": "2026-12-26"
+    },
+    {
+      "source": "primer-button-group",
+      "cited": "ButtonGroup: Split button with a dropdown",
+      "accessed": "2026-12-26"
+    }
+  ],
+  "stage": "candidate"
+}

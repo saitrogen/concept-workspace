@@ -1,0 +1,34 @@
+{
+  "id": "masonry-layout",
+  "finds": [
+    "a photo wall in columns where tall and short pictures pack tightly and the bottom edge is jagged",
+    "pictures of different heights stacked like bricks so they do not line up in straight rows",
+    "when more photos load each one drops into whichever column has the most room",
+    "same width images with different heights and no empty gaps between them going down, like a pinboard"
+  ],
+  "newcomer": {
+    "must": [
+      "The pictures are in columns of the same width but have clearly different heights",
+      "The pictures do not line up in straight rows, and the bottom edge is uneven",
+      "Each new picture goes into the column that is shortest at that moment",
+      "The pictures pack upward without big empty spaces",
+      "The pictures already on the wall do not move and are not cropped or stretched"
+    ],
+    "mustNot": [
+      "The pictures are planned to fill a perfect rectangle where bigger means more important",
+      "The pictures slide sideways through one window"
+    ]
+  },
+  "worker": {
+    "must": [
+      "All twelve images sit in columns of equal width at their natural heights, with no large gaps",
+      "The number of columns drops on narrow screens",
+      "The source order still makes sense for keyboard and screen reader users",
+      "The layout works in current browsers without depending only on experimental CSS masonry or grid-lanes support",
+      "Every image has alternative text"
+    ],
+    "mustNot": [
+      "Crop or stretch the images to make rows or the bottom edge even"
+    ]
+  }
+}

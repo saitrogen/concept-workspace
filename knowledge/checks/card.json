@@ -1,0 +1,33 @@
+{
+  "id": "card",
+  "finds": [
+    "a box with a photo, a name and a short line about one thing, and you can click anywhere on it to see more",
+    "when I point at a picture the whole box around it lifts up a little with a shadow and opens more about it",
+    "separate bordered blocks side by side, one for each pet or product, each with its own picture and text",
+    "the picture, title, text and button that stick together as one clickable piece"
+  ],
+  "newcomer": {
+    "must": [
+      "Everything inside one border (picture, name and text) belongs to one single thing",
+      "Pressing the picture acts on the whole box, which lifts as one piece and not only the picture",
+      "Pressing it opens a fuller page with more about that same thing",
+      "Each box is separate, so the other box does not move or change"
+    ],
+    "mustNot": [
+      "The boxes are one tidy arrangement where size shows which item is more important",
+      "Only the picture is a button or only the picture zooms, apart from the text"
+    ]
+  },
+  "worker": {
+    "must": [
+      "Each of the three events is its own single bordered or shaded container holding its image, title, date, line and Save button",
+      "Clicking the event container with a mouse opens that event, and the title is a real link that opens it by keyboard",
+      "The Save button works on its own without opening the event",
+      "Keyboard focus is visibly shown on the link and the Save button",
+      "With reduced motion turned on the container does not lift"
+    ],
+    "mustNot": [
+      "Nest a button or other control inside a link"
+    ]
+  }
+}
