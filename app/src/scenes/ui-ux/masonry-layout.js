@@ -2,10 +2,10 @@ import {PU,INK,rect,prog,out,bold,mid,stage,hand,pressed,dot,n} from './_shared.
 // Press Load more: three pictures arrive one by one, each into the column that is shortest at that moment.
 const PRESS=700, FIRST=1100, EACH=900, D=300, W=84, X=[27,117,207]
 const skies=[['#8fc3f0','#3f7d5c'],['#f9c98a','#a8553f'],['#c9b8f5','#4f3a99'],['#a9dcc0','#2f6f73']]
-// [column, top, height, colour]. Column bottoms start at 195, 91 and 161.
-const OLD=[[0,25,90,0],[1,25,32,1],[2,25,72,2],[0,121,74,1],[1,63,28,3],[2,103,58,0]]
-// The middle column takes two pictures (bottom 131, then 199), so the third goes to the right column.
-const NEW=[[1,97,34,2],[1,137,62,1],[2,167,56,3]]
+// [column, top, height, colour]. Column bottoms start at 201, 91 and 151, and end at 201, 175 and 225.
+const OLD=[[0,25,90,0],[1,25,32,1],[2,25,72,2],[0,121,80,1],[1,63,28,3],[2,103,48,0]]
+// The middle column takes two pictures (bottom 131, then 175), so the third goes to the right column.
+const NEW=[[1,97,34,2],[1,137,38,1],[2,157,68,3]]
 function photo(col,y,h,c,extra=''){
   const x=X[col], [sky,hill]=skies[c]
   return rect(x,y,W,h,8,sky)+dot(x+W-18,y+12,6,'#fff')

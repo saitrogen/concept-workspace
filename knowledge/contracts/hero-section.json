@@ -4,7 +4,7 @@
   "area": "ui-ux",
   "category": "layout",
   "place": 4,
-  "meaning": "The large opening band at the top of a page that states what the page is for, often with a big headline and a picture, and sometimes one main button. It is part of the page, so it scrolls away with it.",
+  "meaning": "The large opening band at the top of a page that states what the page is for, often with a big headline and a picture, and sometimes one main button. It is part of the page, so it normally scrolls away with it.",
   "shows": "A bakery page opens: a big band fills most of the screen with a bread picture, a very large headline, one supporting line and one button, and only the tops of smaller content peek below. The person scrolls down; the whole band leaves the screen and ordinary small content takes its place. The newcomer must see that this is the big first impression at the top and not a bar that stays. Nothing else on the page may look like a button.",
   "moves": "The headline and button fade in once in 300 ms, then the page scrolls up and the band leaves the top edge over about 2 seconds while three small content blocks come into view.",
   "fixed": "The band holds its size and layout while it moves as part of the page. There is one band and one main button.",

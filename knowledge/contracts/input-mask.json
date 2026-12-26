@@ -5,7 +5,7 @@
   "category": "entry",
   "place": 6,
   "meaning": "A field rule that shapes what you type into a set pattern as you go, adding the spaces or symbols for you and refusing characters that do not fit.",
-  "shows": "A field labelled Card number is empty. Digits are typed one after another without pause and after every fourth digit a space appears by itself, giving 4111 1111 1111 1111. A letter key is pressed once and nothing shows up in the field. The newcomer must see that the field arranges the typing on its own. Nothing in the added gaps may look like a character, such as an underscore.",
+  "shows": "A field labelled Card number is empty. Digits are typed one after another one by one and after every fourth digit a space appears by itself, giving 4111 1111 1111 1111. Halfway, with room left in the field, a letter key is pressed once and nothing shows up. The newcomer must see that the field arranges the typing on its own. Nothing in the added gaps may look like a character, such as an underscore.",
   "moves": "Sixteen digits appear over 3 seconds; the text jumps one space ahead after digits 4, 8 and 12. One letter key cap flashes with no effect.",
   "fixed": "The field, label and the digits already typed. The person never presses the space bar.",
   "facts": [

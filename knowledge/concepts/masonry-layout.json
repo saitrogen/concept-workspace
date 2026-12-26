@@ -7,7 +7,7 @@
   "glance": "Each new item goes into the shortest column.",
   "meaning": "Columns of equal width filled with items of different heights, each placed in the column that is currently shortest, so that no row gaps are left.",
   "words": {
-    "text": "Show {items} as a masonry layout: columns of the same width, each item at its natural height without cropping or stretching, placed in the shortest column, with fewer columns on narrow screens and alternative text on every image. Keep the source order sensible for keyboard and screen reader users, and do not depend only on experimental CSS masonry or grid-lanes support. When Load more adds items, drop each into place in 300 ms without moving those already there, and with reduced motion on, show them at once.",
+    "text": "Show {items} as a masonry layout: columns of the same width, each item at its natural height without cropping or stretching, placed in the shortest column, with fewer columns on narrow screens and alternative text on every image. Keep the source order sensible for keyboard and screen reader users, and do not depend only on experimental CSS masonry or grid-lanes support. If my list can load more items, add them with a real Load more button, drop each into place in 300 ms without moving those already there, and with reduced motion on, show them at once.",
     "choices": {
       "items": [
         "my photos of mixed heights",

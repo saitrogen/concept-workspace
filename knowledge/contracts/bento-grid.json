@@ -5,7 +5,7 @@
   "category": "layout",
   "place": 8,
   "meaning": "A grid of boxed tiles in a few different sizes that fit together into one tidy rectangle, where a bigger tile marks the more important item.",
-  "shows": "A phone feature page assembles: one large square tile with a camera appears first, then smaller tiles for battery, weight and storage and one wide tile slot in around it until they form a perfect rectangle with even gaps. The newcomer must see that the sizes are planned, that the big one matters most and that nothing sticks out.",
+  "shows": "A phone feature page assembles: one large square tile with a camera appears first, then smaller tiles for battery and weight and wider ones for storage, screen and charging slot in around it until they form a perfect rectangle with even gaps. No other tile is more than half as large as the camera. The newcomer must see that the sizes are planned, that the big one matters most and that nothing sticks out.",
   "moves": "Tiles fade and scale in from 95 percent over 300 ms each, the large one first, then the others 150 ms apart, filling the outline of the rectangle. It then rests complete.",
   "fixed": "The outer rectangle, the even gap and the final size of each tile. Tiles never change columns after they land.",
   "facts": [
