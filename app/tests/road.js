@@ -6,7 +6,8 @@ import {execFile, execFileSync} from 'node:child_process'
 import {createHash} from 'node:crypto'
 import {cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, realpathSync, rmSync, statSync, writeFileSync} from 'node:fs'
 import {tmpdir} from 'node:os'
-import {basename, dirname, isAbsolute, join, relative} from 'node:path'
+import {basename, dirname, join, relative} from 'node:path'
+import {pathToFileURL} from 'node:url'
 import {copyProject} from './copy.js'
 import {fixtures, recordFor} from './road-fixtures.js'
 
@@ -49,6 +50,8 @@ function clone(from) {
   else cpSync(from, to, {recursive:true, verbatimSymlinks:true})
   return to
 }
+const osTemp = join(work, 'os-temp')
+mkdirSync(osTemp)
 const once = make => { let made; return () => made ??= make() }
 
 // Commands. A few run at a time. None gets an input, so one that asks a question fails.
@@ -61,7 +64,7 @@ async function slot(run) {
   finally { waiting.length ? waiting.shift()() : free++ }
 }
 const road = (copy, ...args) => slot(() => new Promise((done, fail) => {
-  const child = execFile('npm', ['run', '--silent', 'road', '--', ...args], {cwd:join(copy, 'app'), timeout:300000, maxBuffer:64 << 20, env:{...process.env, FORCE_COLOR:'0', NO_COLOR:'1'}},
+  const child = execFile('npm', ['run', '--silent', 'road', '--', ...args], {cwd:join(copy, 'app'), timeout:300000, maxBuffer:64 << 20, env:{...process.env, TMPDIR:osTemp + '/', FORCE_COLOR:'0', NO_COLOR:'1'}},
     (error, out, err) => {
       if (error?.killed) return fail(new Error(`road ${args.join(' ')} did not end within 300 s`))
       done({code:error ? error.code : 0, out, err, all:out + err, args:args.join(' ')})
@@ -416,6 +419,17 @@ test('publish puts an entry of a planned category into the library', async () =>
   await judge(copy, ACC)
   await ok(copy, 'publish', ACC)
   assert.deepEqual(published(copy, ACC), {id:ACC, area, category:'layout'})
+  // The one change that publish may make in areas.json is to move this category.
+  const expected = json(base(), 'knowledge/areas.json'), ui = expected.find(a => a.id === area)
+  const now = json(copy, 'knowledge/areas.json')
+  if (now.find(a => a.id === area).categories.some(c => c.id === 'layout')) {
+    ui.planned = ui.planned.filter(c => c.title !== 'Layout')
+    const moved = now.find(a => a.id === area).categories
+    const at = moved.findIndex(c => c.id === 'layout')
+    assert.equal(moved[at].title, 'Layout')
+    ui.categories.splice(at, 0, moved[at])
+  }
+  assert.deepEqual(now, expected)
   await ok(copy, 'check', ACC)
   const r = await ok(copy, 'next')
   assert.match(r.out, /Nothing to do/, shown(r))
@@ -446,6 +460,106 @@ for (const [kind, change] of [
   await refusesToPublish(copy, PB)
   await isAt(copy, PB, 'newcomer')
 })
+for (const [name, change] of [
+  ['the stage of the record', r => r.stage = 'reviewed'],
+  ['a link to a concept outside its confusedWith', r => r.links.push({type:'helps', to:'toast', why:'A toast can say that the task is done.'})]
+]) test('verdicts stay when only ' + name + ' changes', async () => {
+  const copy = clone(await ready())
+  edit(copy, file.record(PB), change)
+  await isAt(copy, PB, 'publish')
+  await ok(copy, 'publish', PB)
+  assert.equal(json(copy, file.record(PB)).stage, 'published')
+})
+test('verdicts stay when a later link reaches a published entry', async () => {
+  const copy = clone(await ready())
+  await ok(copy, 'publish', PB)
+  edit(copy, file.record(PB), r => r.links.push({type:'helps', to:'toast', why:'A toast can say that the task is done.'}))
+  const r = await ok(copy, 'next')
+  assert.match(r.out, /Nothing to do/, shown(r))
+  await ok(copy, 'publish', PB)
+})
+test('publish refuses when a link to a concept in confusedWith changed after the verdict', async () => {
+  const copy = clone(await ready())
+  edit(copy, file.record(PB), r => r.links[0].why += ' The shape is not the amount.')
+  await refusesToPublish(copy, PB)
+  await isAt(copy, PB, 'newcomer')
+})
+
+// Two new entries that name each other.
+const pairWhy = 'An accordion opens a section. A progress bar fills as work is done.'
+const twins = {[PB]:ACC, [ACC]:PB}
+const nameEachOther = copy => {
+  for (const [id, other] of Object.entries(twins)) if (has(copy, file.contract(id))) edit(copy, file.contract(id), c => c.confusedWith.push(other))
+}
+// The whole entry, with its link to the other one.
+function addTwin(copy, id) {
+  addEntry(copy, id)
+  edit(copy, file.contract(id), c => c.confusedWith.push(twins[id]))
+  edit(copy, file.record(id), r => r.links.push({type:'confused-with', to:twins[id], why:pairWhy}))
+}
+const linksOf = (copy, id) => json(copy, LIBRARY).flatMap(a => a.groups).flatMap(g => g.concepts).find(x => x.id === id)?.links?.map(link => link.to) ?? []
+
+for (const [first, second] of [[PB, ACC], [ACC, PB]]) test(`two entries that name each other: ${first} starts, passes and is published first`, async () => {
+  const copy = clone(base())
+  withContract(copy, PB)
+  withContract(copy, ACC)
+  nameEachOther(copy)
+  await ok(copy, 'start', first)
+  await ok(copy, 'start', second)
+  // The second one is only started, so it has no link back yet.
+  const later = text(copy, file.record(second))
+  addTwin(copy, first)
+  await ok(copy, 'check', first)
+  await judge(copy, first)
+  await ok(copy, 'publish', first)
+  assert.equal(text(copy, file.record(second)), later)
+  assert(published(copy, first))
+  assert(!published(copy, second))
+  assert(!linksOf(copy, first).includes(second), 'the library links to an entry that is not published')
+  assert.deepEqual(Object.keys((await steps(copy)).found), [second])
+
+  addTwin(copy, second)
+  await ok(copy, 'check', second)
+  await judge(copy, second)
+  await ok(copy, 'publish', second)
+  assert(linksOf(copy, first).includes(second) && linksOf(copy, second).includes(first), 'the link is missing when both are published')
+  const r = await ok(copy, 'next')
+  assert.match(r.out, /Nothing to do/, shown(r))
+  await ok(copy, 'publish', first)
+})
+test('two entries that name each other can both be built before either is published', async () => {
+  const copy = clone(base())
+  addTwin(copy, PB)
+  addTwin(copy, ACC)
+  await ok(copy, 'check', PB)
+  await ok(copy, 'check', ACC)
+  await judge(copy, ACC)
+  await judge(copy, PB)
+  await ok(copy, 'publish', ACC)
+  await ok(copy, 'publish', PB)
+  assert(linksOf(copy, PB).includes(ACC) && linksOf(copy, ACC).includes(PB))
+})
+failing('a contract that is named but does not name it back', copy => {
+  withContract(copy, ACC)
+  edit(copy, file.contract(PB), c => c.confusedWith.push(ACC))
+  edit(copy, file.record(PB), r => r.links.push({type:'confused-with', to:ACC, why:pairWhy}))
+}, C, `contracts/${ACC}.json`)
+// Once the named entry is published, its contract stays as it is. The link back in its record is enough.
+test('a published contract that is named need not name the new one back', async () => {
+  const copy = clone(planned())
+  await judge(copy, ACC)
+  await ok(copy, 'publish', ACC)
+  addEntry(copy, PB)
+  edit(copy, file.contract(PB), c => c.confusedWith.push(ACC))
+  edit(copy, file.record(PB), r => r.links.push({type:'confused-with', to:ACC, why:pairWhy}))
+  await refused(copy, ['check', PB], `concepts/${ACC}.json`)
+  edit(copy, file.record(ACC), r => r.links.push({type:'confused-with', to:PB, why:pairWhy}))
+  await ok(copy, 'check', PB)
+  const r = await ok(copy, 'next')
+  assert(!new RegExp(`^${ACC}\\s`, 'm').test(r.out), 'the published entry is unfinished again\n' + shown(r))
+})
+failing('a confusedWith that is neither a concept nor a contract', inContract(c => c.confusedWith.push('no-such-thing')), C, R)
+
 test('publish refuses a failed review', async () => {
   const copy = clone(await ready())
   await record(copy, PB, 'review', 'FAIL\nThe worker let the fill move backward.')
@@ -461,6 +575,26 @@ for (const missing of ['newcomer', 'worker', 'review']) test(`publish refuses wh
   }
   await isAt(copy, PB, missing)
   await refusesToPublish(copy, PB)
+})
+
+// The exact name of an entry wins over an everyday phrase of another entry that holds the name.
+test('a search for an exact name puts that entry first', async () => {
+  const copy = clone(base())
+  const names = {toast:'Toast', 'modal-dialog':'Modal dialog'}
+  edit(copy, file.record('skeleton-screen'), r => r.everyday[0] = 'a toast shaped placeholder')
+  edit(copy, file.record('tooltip'), r => r.everyday[0] = 'like a modal dialog but tiny')
+  const load = path => import(pathToFileURL(join(copy, path)))
+  await slot(() => new Promise((done, fail) => execFile(process.execPath, [join(copy, 'app/scripts/knowledge.js')], {timeout:300000},
+    error => error ? fail(error) : done())))
+  const [{search}, {matcher}, {embedder}] = await Promise.all(['app/src/shared/search.js', 'app/src/shared/meaning.js', 'app/scripts/model.js'].map(load))
+  const match = matcher(json(copy, VECTORS), await embedder())
+  const faults = []
+  for (const [id, name] of Object.entries(names)) for (const query of [name, name.toLowerCase(), name.toUpperCase()]) {
+    const words = search(query).concepts[0]?.id, both = (await match(query, search(query))).concepts[0]?.id
+    if (words !== id) faults.push(`word search "${query}" gives ${words} first`)
+    if (both !== id) faults.push(`combined search "${query}" gives ${both} first`)
+  }
+  assert.deepEqual(faults, [])
 })
 
 // source.
@@ -552,14 +686,12 @@ function pairs(key) {
 }
 async function packet(copy, role) {
   const r = await ok(copy, 'brief', role, PB, ACC)
-  const found = r.out.match(/[^\s`'"()<>]*tmp\/packets\/[A-Za-z0-9_-]+(\.[A-Za-z0-9_-]+)*/)?.[0]
-  assert(found, 'the printed brief does not give the folder\n' + r.out)
-  const name = found.split('tmp/packets/')[1], prefix = found.slice(0, found.indexOf('tmp/packets/'))
-  const packets = (isAbsolute(prefix) ? [prefix] : [join(copy, prefix), join(copy, 'app', prefix)]).map(dir => join(dir, 'tmp/packets'))
-    .find(dir => existsSync(join(dir, name)))
-  assert(packets, 'the folder of the brief does not exist: ' + found)
-  const folder = join(packets, name), keyFile = join(packets, name + '.key.json')
-  assert(existsSync(keyFile), 'no key file beside the folder: ' + keyFile)
+  const home = join(osTemp, 'road-packets')
+  const found = r.out.match(new RegExp(home.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '/[A-Za-z0-9_-]+(\\.[A-Za-z0-9_-]+)*'))?.[0]
+  assert(found, `the printed brief does not give the absolute path of a folder in ${home}\n${r.out}`)
+  const name = found.slice(home.length + 1), folder = found, keyFile = join(copy, 'tmp/packets', name + '.key.json')
+  assert(existsSync(folder), 'the folder of the brief does not exist: ' + folder)
+  assert(existsSync(keyFile), 'no key file in the tmp/packets of the repository: ' + keyFile)
   assert(r.err.includes(name + '.key.json'), 'the place of the key is not on stderr\n' + r.err)
   assert(!r.out.includes('.key.json'), 'the brief on stdout gives the place of the key')
   const key = pairs(JSON.parse(readFileSync(keyFile, 'utf8')))
@@ -570,7 +702,11 @@ async function packet(copy, role) {
   // Only the words to copy may name the term, and only for the worker.
   const allowed = role === 'worker' ? [copied(PB), copied(ACC)] : []
   assertBlind(name, 'the folder name')
-  assertBlind(without(r.out.split(found).join(' ').split(folder).join(' ').split(copy).join(' '), allowed), 'stdout')
+  assertBlind(without(r.out.split(folder).join(' '), allowed), 'stdout')
+  // Neither the brief nor the packet leads back to the repository.
+  const repository = [copy, basename(copy), 'concept-workspace', 'concept workspace']
+  for (const [where, content] of [['stdout', without(r.out, allowed)], ...files.map(path => [relative(folder, path), without(readFileSync(path, 'utf8'), allowed)])])
+    for (const words of repository) assert(!content.toLowerCase().includes(words.toLowerCase()), `${where} names the repository: ${words}`)
   for (const path of files) {
     assertBlind(relative(folder, path), 'a file name')
     const content = without(readFileSync(path, 'utf8'), allowed)
@@ -593,7 +729,6 @@ async function packet(copy, role) {
       assert(readFileSync(path, 'utf8').includes(own), `${basename(path)} does not hold the text that the key names`)
   }
   if (role === 'newcomer') assert(files.filter(path => /\.(png|jpe?g|svg|webp)$/.test(path)).length >= 2, 'no picture for each entry')
-  else assert(!/concept[- ]workspace/i.test(files.map(path => without(readFileSync(path, 'utf8'), [copy])).join()), 'the worker packet names the project')
   return {folder, keyFile}
 }
 for (const role of ['newcomer', 'worker']) browserTest(`brief ${role} makes a blind packet, twice`, async () => {
@@ -725,23 +860,52 @@ test('scope of the contract author', async () => {
   await refused(copy, ['scope', role, base], 'knowledge/concepts/toast.json')
 })
 
+// next with many entries. It is timed, so it runs after all other tests.
+// Each entry has all its files and a word of its own, so that next has the whole work of each step to do.
+const made = 'quazin blemar torvik ulpane fendrel grimsow haldock ivrenne jorvass kelmund lorvique mundrel nispero oxwin pradel quennet rustav sorvane tilbrook umbrel vantor wexley yarrow zelkova'.split(' ')
+const last = {name:'next handles 24 unfinished entries in under a minute', fn:async () => {
+  const copy = clone(base())
+  const {contract, record:data, scene, checks} = fixtures[PB]
+  made.forEach((word, i) => {
+    const id = word + '-bar', name = word[0].toUpperCase() + word.slice(1) + ' bar', url = 'https://example.com/road-fixture/' + id
+    put(copy, file.contract(id), {...contract, id, name, place:4 + i, confusedWith:[], meaning:`A ${word} strip that fills to show how much of a ${word} job is done.`, sources:[url]})
+    edit(copy, 'knowledge/sources.json', list => list.push({id:'road-' + word, publisher:'Road Fixture Press', url}))
+    put(copy, file.record(id), {...recordFor(PB, 'road-' + word), id, name, aliases:[], glance:`A ${word} strip fills as work is done.`,
+      meaning:`A ${word} strip that fills to show how much of a ${word} job is done.`,
+      everyday:[`the ${word} strip that fills`, `a ${word} gauge for loading`],
+      words:{text:`Show a ${word} strip that updates every 500 ms while a file uploads. ${data.glance}`}, links:[],
+      uses:[{area, category:'feedback', place:4 + i, detail:data.use.detail, note:data.use.note}]})
+    put(copy, file.scene(id), scene)
+    put(copy, file.checks(id), {...checks, id, finds:[`${word} filling strip`, `${word} loading gauge`, `${word} upload meter`]})
+  })
+  const begun = Date.now()
+  const {found, ...r} = await steps(copy)
+  const took = (Date.now() - begun) / 1000
+  assert.deepEqual(Object.keys(found).sort(), made.map(word => word + '-bar').sort(), shown(r))
+  for (const [id, {step}] of Object.entries(found)) assert.equal(step, 'newcomer', `${id}\n${shown(r)}`)
+  assert(took < 60, `next took ${Math.round(took)} s for 24 entries`)
+}}
+
 const only = process.argv[2]
 const started = Date.now()
 const failures = []
+const wanted = ({name}) => !only || name.includes(only)
+const attempt = async ({name, fn}) => {
+  try { await fn() }
+  catch (error) {
+    failures.push(`${name}\n  ${String(error.message).split('\n').slice(0, 8).join('\n  ')}`)
+    console.log('FAIL', name)
+  }
+}
 try {
-  await Promise.all(tests.filter(({name}) => !only || name.includes(only)).map(async ({name, fn}) => {
-    try { await fn() }
-    catch (error) {
-      failures.push(`${name}\n  ${String(error.message).split('\n').slice(0, 8).join('\n  ')}`)
-      console.log('FAIL', name)
-    }
-  }))
+  await Promise.all(tests.filter(wanted).map(attempt))
+  if (wanted(last)) await attempt(last)
 } finally {
   rmSync(work, {recursive:true, force:true})
   rmSync(pristine, {recursive:true, force:true})
 }
 const seconds = Math.round((Date.now() - started) / 1000)
-const ran = tests.filter(({name}) => !only || name.includes(only)).length
+const ran = [...tests, last].filter(wanted).length
 if (failures.length) {
   console.log(`\n${failures.length} of ${ran} road tests failed in ${seconds} s\n\n` + failures.join('\n\n'))
   process.exitCode = 1
