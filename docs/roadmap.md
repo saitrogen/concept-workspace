@@ -56,4 +56,4 @@ Public repository approval does not include website deployment. Production miles
 
 Earlier local scope covered interview framing, visual attention and a two-concept UI/UX pilot. See [independent gate records](validation.md) for revision status. The original 16-candidate deferral in 007 is superseded for these four image additions only. The other twelve remain queued. Approval to distribute is outstanding.
 
-[015](../specs/015-road.md) comes next: the road that lets agents add entries without a person at each step. Then the areas follow in this order: UI/UX (Layout, Actions, Entry), Software engineering, Reasoning, Business, Game development.
+[015](../specs/015-road.md) is the road that lets agents add entries without a person at each step. With it, UI/UX grew by 24 entries in Layout, Actions and Entry, and the library holds 101 concepts. See the [validation register](validation.md#015-the-road-and-24-uiux-entries-26-december-2026) for the state of its review. On 26 December 2026 the owner paused new content. Software engineering, Reasoning, Business and Game development come next in that order, when the owner opens them again.

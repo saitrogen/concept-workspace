@@ -123,3 +123,32 @@ Sonnet agents built, tested and reviewed in separate contexts. Each reviewer was
 - A request that the library cannot answer can show an unrelated concept. "Make my website load faster" shows Ease-in.
 - Reviewers had seen the entry names before they guessed from pictures, so their guesses are not a true blind test.
 - Not checked: Safari, Firefox, real phones, screen readers, real beginners and any video generator. Owner review and any release remain open.
+
+## 015 the road and 24 UI/UX entries, 26 December 2026
+
+Sonnet agents built, tested and reviewed in separate contexts. The road reviewers were new each time, used a frozen commit and did not read the road tests.
+
+| Commit | Road review | Main result |
+| --- | --- | --- |
+| 18c4b3d | FAIL | Seven defects in the first version. |
+| 6bfc28f | FAIL | Publishing one entry could carry an unreviewed change in another. A failed draft with a stage set by hand got in too. One uncited source made every published entry look unfinished. |
+| 473ec6f | FAIL | The three defects are repaired. Two new ones, both in unusual cases, are open below. |
+
+**Open defects of the road.** The owner paused the work before these were repaired. Repair both, and pass a new review, before new entries are added.
+
+1. Two published entries change at the same time, and one takes the name of the other as an alias. Each check leaves the other entry out, so both pass their first judges. The messages then blame the correct entry and tell the agent to rename it.
+2. A new contract that uses the ID of an entry from before the road is accepted. If an agent follows the messages to the end, the new entry replaces the old one. The catalog check then fails, so CI shows it, but `publish` does not refuse.
+
+Smaller gaps: an ID that differs from its name can reach the newcomer in the glance line. Edits to the entries from before the road are published without a review. The second is outside the present contract.
+
+**Checks on 473ec6f:** 184 road tests in 157 s, catalog, build, and the browser suites on development and the static build all exit 0. The library holds 101 concepts.
+
+**Entries:** 24 new entries in Layout, Actions and Entry. Each has a passed review of its present files, an answer from an AI newcomer who saw only the picture and its short line, and an answer from an AI worker who got only the copied words. An AI newcomer is not a real beginner. Many entries needed several rounds. The judge rules became less strict on the way, see D-040.
+
+**Token use, not complete:** the comparison made Accordion again from the output of the road alone. Builder 80,309, checks 33,599, newcomer 28,365 and worker 28,867 give 171,140 tokens. The review of that copy was not done, so acceptance 7 stays open. The earlier way took 112,855 tokens without an independent check. The road costs more for a single entry. One judge can take several entries, which lowers the cost of each.
+
+**Known limits**
+
+- Seen but not changed: in Context menu the pointer touches the word "Copy", and the background of Ghost button is busy.
+- The road tests take about two and a half minutes, more than the one minute that we wanted.
+- Not checked: Safari, Firefox, real phones, screen readers and real beginners. Owner review and any release remain open.

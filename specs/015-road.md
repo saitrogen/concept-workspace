@@ -1,6 +1,6 @@
 # The road: one predictable way to add an entry
 
-**Status:** In progress. The owner approved it on 26 December 2026. The first independent review of 18c4b3d failed with seven defects. The second, of 6bfc28f, failed with three. The contract changed because of both. Follows [010](010-knowledge-growth.md) and [014](014-moving-entries.md).
+**Status:** In use, not accepted, paused. The owner approved it on 26 December 2026 and paused new content the same day. Three independent reviews failed. The first two led to repairs. The third, of 473ec6f, left [two open defects](../docs/validation.md#015-the-road-and-24-uiux-entries-26-december-2026). Acceptance 7 is not complete. Follows [010](010-knowledge-growth.md) and [014](014-moving-entries.md).
 
 ## Objective
 
