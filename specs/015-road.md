@@ -21,7 +21,7 @@ Each agent writes its own files, so entries can be made at the same time.
 | `knowledge/checks/<id>.json` | Tester | How to prove it |
 | `knowledge/verdicts/<id>.json` | The script | What fresh judges said, tied to a fingerprint |
 
-The 77 entries from before this specification are listed with their area in `app/tests/legacy-entries.json`. They need no contract. Every other published entry needs all four files. An entry in that list must stay in its area.
+The 77 entries from before this specification are listed in `app/tests/legacy-entries.json`, one object with `"<id>": "<area>"` pairs. They need no contract. Every other published entry needs all four files. An entry in that list must stay in its area.
 
 ### Contract
 
@@ -38,7 +38,7 @@ The 77 entries from before this specification are listed with their area in `app
 }
 ```
 
-All fields are required and no other field is allowed. Text is plain, as in the records. `facts` and `confusedWith` may be empty lists. `sources` needs at least one https address. `id` matches the file name. The area and category must exist in `areas.json`, or the category must be in that area's `planned` list by its slugged title. Each `confusedWith` names another concept or another contract. If it names a contract, that contract names this one too. Two new entries that name each other can start, pass and be published in any order. Until both are published, the library leaves out the link between them.
+All fields are required and no other field is allowed. Text is plain, as in the records. `facts` and `confusedWith` may be empty lists. `sources` needs at least one https address. `id` matches the file name. The area and category must exist in `areas.json`, or the category must be in that area's `planned` list by its slugged title. Each `confusedWith` names another concept or another contract. If it names a contract whose entry is not published yet, that contract names this one too. Two new entries that name each other can start, pass and be published in any order. Until both are published, the library leaves out the link between them.
 
 ### Checks
 
@@ -63,7 +63,7 @@ Run in `app/`: `npm run road -- <command>`. Each one can run again without harm.
 
 | Command | Result |
 | --- | --- |
-| `next` | One line for each unfinished contract: `<id>  <step>  <command to run>`. Prints `Nothing to do` when all are done |
+| `next` | One line for each unfinished contract: `<id>  <step>  <command to run>`. It may end with `# <reason>` after a failure. Prints `Nothing to do` when all are done |
 | `start <id>` | Creates the record with stage `candidate` from the contract, and a scene to fill in. Never overwrites a file |
 | `source <source-id> <publisher> <url>` | Adds one source to `sources.json` in a safe way when several agents write. If the address exists, prints the ID to use |
 | `brief <role> <id...>` | Prints everything that the role needs, and only that. Roles: `builder`, `tester`, `newcomer`, `worker`, `reviewer` |
@@ -101,13 +101,14 @@ Run in `app/`: `npm run road -- <command>`. Each one can run again without harm.
 2. No test holds a typed total of entries, scenes or areas. A test gets expected entries from `legacy-entries.json` and `knowledge/contracts/`, never from the generated library alone. Adding a valid entry changes no test file.
 3. `npm run shots` draws every card before the picture, and saves in the `tmp/` folder of the repository.
 4. [AGENTS.md](../AGENTS.md) gets short and points to the commands.
+5. A search for the exact name of an entry puts that entry first, also when an everyday phrase of another entry holds that name.
 
 ## Acceptance
 
 1. A newly added entry needs no edit in `app/tests`, `app/scripts` or another shared file, apart from `sources.json`, the reverse links, a planned category that `publish` moves in `areas.json`, and generated files.
 2. Each command does what the table says, twice in a row, and also when it fails.
 3. `publish` refuses when a file is missing, a verdict is a fail, or a file changed after the verdict.
-4. The blind packets hold no name, ID, alias or meaning in file names or text. The glance line and the copied words are the only text from the record.
+4. The newcomer packet holds no name, ID, alias or meaning in file names or text. The glance line is its only text from the record. The worker packet holds only the copied words, which contain the professional name on purpose.
 5. Two `source` commands at the same time both survive.
 6. The app looks and works as before. All earlier checks still guard the same behavior.
 7. The finish condition holds, with the token numbers written in the [validation register](../docs/validation.md).
