@@ -9,9 +9,18 @@ import {search} from '../src/shared/search.js'
 import {matcher} from '../src/shared/meaning.js'
 import {embedder} from '../scripts/model.js'
 import {checkMoving} from './moving.js'
+import {areaRecords,idsIn,addedTo,originalAreas} from './expected.js'
 
-const areas=['motion','film','behavior','image-composition','ui-ux','game-development','software-engineering','business','reasoning']
+// What the pages must show comes from legacy-entries.json, the contracts and areas.json, not from the generated library.
 const image='image-composition'
+const areas=areaRecords.map(area=>area.id)
+const full=areas.filter(id=>idsIn(id).length), later=areas.filter(id=>!idsIn(id).length)
+const total=id=>idsIn(id).length
+// Entries of each image category that came before contracts, and how many of them a comparison shows.
+const legacyImage={'shot-size':4,'camera-angle':3,arrangement:5,depth:1,lighting:4,'rendering-style':4}
+const comparedImage={'shot-size':4,'camera-angle':3,lighting:3,'rendering-style':4}
+const imageTotal=category=>(legacyImage[category]||0)+addedTo(category).length
+const sorted=list=>[...list].sort()
 // Defects found by soft checks are collected, so that one does not hide the checks after it.
 const defects=[]
 async function soft(label,fn){
@@ -106,17 +115,18 @@ async function checkExplore(browser,url){
 
    // Start page: all areas, planned ones marked.
    await go('#explore','Find the word for what you mean')
+   assert.deepEqual(originalAreas.filter(id=>!areas.includes(id)),[])
    for(const id of areas)assert(await page.locator('#gallery a[href="#explore/'+id+'"]').first().isVisible(),id)
-   assert.equal(await page.locator('#gallery .area').count(),5)
-   assert.equal(await page.locator('#gallery .later li').count(),4)
-   assert.match(await page.innerText('#gallery .later'),/Planned areas[\s\S]*no concepts yet/)
-   assert.equal(await page.locator('#areas > ul > li').count(),5)
-   assert.deepEqual(await page.locator('#areas > ul > li > a .count').allTextContents(),['16','12','14','21','14'])
-   assert.equal(await page.locator('#areas .planned li').count(),4)
-   assert.equal(await page.locator('#areas .planned').isVisible(),width>820)
+   assert.equal(await page.locator('#gallery .area').count(),full.length)
+   assert.equal(await page.locator('#gallery .later li').count(),later.length)
+   if(later.length)assert.match(await page.innerText('#gallery .later'),/Planned areas[\s\S]*no concepts yet/)
+   assert.equal(await page.locator('#areas > ul > li').count(),full.length)
+   assert.deepEqual(await page.locator('#areas > ul > li > a .count').allTextContents(),full.map(id=>String(total(id))))
+   assert.equal(await page.locator('#areas .planned li').count(),later.length)
+   if(later.length)assert.equal(await page.locator('#areas .planned').isVisible(),width>820)
    assert.equal(await page.locator('a[href="#compose"]:visible, a[href="#studio"]:visible').count(),0)
 
-   for(const id of areas.slice(5)){
+   for(const id of later){
     const name=await page.locator('#gallery .later a[href="#explore/'+id+'"]').innerText()
     await go('#explore/'+id,name)
     assert.equal(await articles(),0)
@@ -131,10 +141,10 @@ async function checkExplore(browser,url){
    // Area and category addresses, Back and reload.
    await click('#areas a[href="#explore/ui-ux"]')
    await at('#explore/ui-ux','UI/UX')
-   assert.equal(await articles(),14)
+   assert.equal(await articles(),total('ui-ux'))
    assert.equal(await page.locator('#intro .tabs, #gallery a[href="#compose"], #gallery a[href^="#studio"]').count(),0)
    const uiIds=await page.locator('article [data-open]').evaluateAll(els=>els.map(el=>el.dataset.open))
-   assert.equal(new Set(uiIds).size,14)
+   assert.deepEqual(sorted(uiIds),sorted(idsIn('ui-ux')))
    for(const id of uiIds){
     await page.click(`article [data-open="${id}"]`)
     await page.locator('dialog .frames li').nth(3).waitFor()
@@ -145,7 +155,7 @@ async function checkExplore(browser,url){
    }
    await click('#gallery h2 a[href="#explore/ui-ux/accessible-color"]')
    await at('#explore/ui-ux/accessible-color','Accessible color')
-   assert.equal(await articles(),2)
+   assert.equal(await articles(),2+addedTo('accessible-color').length)
    await reload(page)
    await at('#explore/ui-ux/accessible-color','Accessible color')
    await page.goBack()
@@ -211,7 +221,7 @@ async function checkExplore(browser,url){
    await click('#areas a[href="#explore/'+image+'"]')
    await at('#explore/'+image,'Image composition')
    assert.equal(await query(),'')
-   assert.equal(await articles(),21)
+   assert.equal(await articles(),total(image))
    assert.deepEqual(await page.locator('#intro .tabs a').allInnerTexts(),['Concepts','Composer','3D studio'])
 
    // Keyboard: slash, links, cards, dialog focus and bookmarks.
@@ -314,17 +324,18 @@ async function checkExplore(browser,url){
 
    // Every category page holds its concepts once. Comparisons use only matching artwork.
    const seen=[]
-   for(const [category,name,total,compared] of [['shot-size','Shot size',4,4],['camera-angle','Camera angle',3,3],
-     ['arrangement','Arrangement',5,0],['depth','Depth',1,0],['lighting','Lighting',4,3],['rendering-style','Rendering style',4,4]]){
+   for(const {id:category,title:name} of areaRecords.find(area=>area.id===image).categories){
+    const count=imageTotal(category), compared=comparedImage[category]||0
     await go('#explore/'+image+'/'+category,name)
-    assert.equal(await articles(),total,category)
+    assert.equal(await articles(),count,category)
     seen.push(...await page.locator('article [data-open]').evaluateAll(els=>els.map(el=>el.dataset.open)))
     assert.equal(await page.locator('#gallery [data-compare]').count(),compared?1:0,category)
     assert.equal(await page.locator('#gallery .photo-link').count(),category==='shot-size'?1:0)
     if(compared){
      await click('#gallery [data-compare]')
      assert.equal(await page.locator('.pairs button').count(),compared,category)
-     assert.equal(await page.locator('dialog .links button').count(),category==='lighting'?1:0,category)
+     // A member without sheet artwork is offered as a link.
+     assert.equal(await page.locator('dialog .links button').count(),count-compared,category)
      if(category==='lighting'){
       assert.deepEqual(await page.locator('.pairs button').allInnerTexts(),['Soft daylight','Golden hour','Backlighting'])
       assert(await page.locator('.pairs .pic').evaluateAll(pics=>pics.length===3&&pics.every(pic=>pic.style.backgroundImage.includes('/light.png'))))
@@ -335,8 +346,7 @@ async function checkExplore(browser,url){
      await escape()
     }
    }
-   assert.equal(new Set(seen).size,21)
-   assert.equal(seen.length,21)
+   assert.deepEqual(sorted(seen),sorted(idsIn(image)))
    await go('#explore/'+image+'/lighting','Lighting')
    await click('[data-open="side-lighting"]')
    assert.equal(await page.locator('dialog [data-compare]').count(),0)
@@ -365,7 +375,7 @@ async function checkExplore(browser,url){
    }
    await click('#areas a[href="#explore/image-composition/camera-angle"]')
    await at('#explore/image-composition/camera-angle','Camera angle')
-   assert.equal(await articles(),3)
+   assert.equal(await articles(),imageTotal('camera-angle'))
    await click('[data-open="low-angle"]')
    await click('dialog summary')
    await click('dialog [data-open="eye-level"]')
@@ -621,7 +631,7 @@ async function checkExplore(browser,url){
    await page.click('#studio .tabs a[href="#explore/image-composition"]')
    await page.click('#areas a[href="#explore/image-composition/camera-angle"]')
    await page.waitForSelector('#intro h1:text-is("Camera angle")')
-   assert.equal(await page.locator('article').count(),3)
+   assert.equal(await page.locator('article').count(),imageTotal('camera-angle'))
    assert.match(await page.innerText('#status'),/WebGL 2/)
    assert(await page.isDisabled('#angle'))
    await page.close()
@@ -764,7 +774,7 @@ async function checkSearch(browser,url){
     release()
     await page.waitForTimeout(3000)
     assert.equal(await page.innerText('#intro h1'),'UI/UX')
-    assert.equal(await page.locator('article').count(),14)
+    assert.equal(await page.locator('article').count(),total('ui-ux'))
     await close()
   }
 
@@ -1005,7 +1015,9 @@ async function checkParts(browser,url){
       await reload(page)
       await page.waitForSelector('article [data-open="'+ids[0]+'"]')
       assert.equal(await page.innerText('#intro .lead'),question)
-      assert.deepEqual(await page.locator('article [data-open]').evaluateAll(els=>els.map(el=>el.dataset.open)),ids)
+      const shownIds=await page.locator('article [data-open]').evaluateAll(els=>els.map(el=>el.dataset.open))
+      assert.deepEqual(shownIds.filter(id=>ids.includes(id)),ids)
+      assert.deepEqual(sorted(shownIds),sorted([...ids,...addedTo(category)]))
       await fits(category)
       for(const id of ids){
         const card='article [data-open="'+id+'"]'

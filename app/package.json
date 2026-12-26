@@ -12,7 +12,8 @@
     "model": "node scripts/model.js",
     "knowledge": "node scripts/knowledge.js",
     "shots": "node scripts/shots.js",
-    "check:catalog": "node tests/catalog.js"
+    "check:catalog": "node tests/catalog.js",
+    "test:road": "node tests/road.js"
   },
   "dependencies": {
     "@huggingface/tokenizers": "0.2.0",

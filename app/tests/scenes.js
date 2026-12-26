@@ -4,15 +4,17 @@ import assert from 'node:assert/strict'
 import {scenes} from '../src/scenes/registry.js'
 import {panels} from '../src/shared/presentation.js'
 import {copyText} from '../src/features/explorer/words.js'
+import {expected, unfinished} from './expected.js'
 
 export async function checkMovingContract(domains) {
   const problems = []
   const concepts = new Map(domains.flatMap(area => area.groups.flatMap(group => group.concepts.map(x => [x.id, {area:area.id, ...x}]))))
   const expect = (ok, message) => { if (!ok) problems.push(message) }
-  for (const id of scenes.keys()) expect(concepts.has(id), id + ': a scene without a published concept')
+  // An entry on its way has a contract and a scene before it is published.
+  for (const id of scenes.keys()) expect(concepts.has(id) || unfinished.has(id), id + ': a scene without a published concept')
   // Every entry moves, apart from the fourteen that are shown by a photo.
   for (const x of concepts.values()) expect(scenes.has(x.id) !== panels.has(x.id), x.id + (panels.has(x.id) ? ': a photo entry with a scene' : ': no scene'))
-  expect(scenes.size === 63, 'expected 63 scenes, found ' + scenes.size)
+  for (const id of expected.keys()) expect(scenes.has(id) || panels.has(id), id + ': no picture')
   for (const [id, load] of scenes) {
     const {end, draw, frames, label} = (await load()).default
     expect(end > 0 && end <= 6000, `${id}: end is ${end}`)
