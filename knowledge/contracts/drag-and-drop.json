@@ -5,7 +5,7 @@
   "category": "actions",
   "place": 8,
   "meaning": "Moving or copying something by pressing on it, carrying it to another place and letting go there.",
-  "shows": "A board has two columns, To do and Done. The pointer grabs a task note in To do, the note tilts and lifts with a shadow and follows the pointer across; a dashed gap opens in Done; the button is released and the note settles into the gap. The newcomer must see the grab, the carry and the drop.",
+  "shows": "A board has two columns, To do and Done. The pointer grabs a task note in To do, the note tilts and lifts with a shadow and follows the pointer across; a dashed gap opens in Done; the button is released and the note settles into the gap. The newcomer must see the grab, the carry and the drop. The release looks different from the hold.",
   "moves": "A pointer presses a note, carries it from the left column to the right column in 1.5 seconds and releases. The note snaps into the dashed slot in 200 ms.",
   "fixed": "The two columns, their titles and the other notes, apart from closing or opening room for the carried one.",
   "facts": [
@@ -16,7 +16,7 @@
     "swipe-actions",
     "file-dropzone"
   ],
-  "worker": "Make a three column task board where cards can be dragged between columns. Pass: a handle or cursor shows that cards can be grabbed; the valid target is highlighted during the drag; dropping outside returns the card; the same move can be done without dragging, by single clicks and by keyboard, for example a Move to menu; the result is announced; the move can be undone.",
+  "worker": "Make a three column task board where cards can be dragged between columns. Pass: a handle or cursor shows that cards can be grabbed; the valid target is highlighted during the drag; dropping outside returns the card; the same move can be done without dragging, by single clicks and by keyboard, for example a Move to menu; the result is announced; the move can be undone. A drop moves the card. If a drop would copy, that is made clear before the release.",
   "sources": [
     "https://www.nngroup.com/articles/drag-drop/",
     "https://developer.apple.com/design/human-interface-guidelines/drag-and-drop",

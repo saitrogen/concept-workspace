@@ -5,7 +5,7 @@
   "category": "entry",
   "place": 7,
   "meaning": "A marked area where you can drop files from your computer to upload them, and also press to browse for them.",
-  "shows": "A large dashed box says Drop files here or choose a file. A document icon is dragged in from outside the page; the box lights up as the file passes over it; the file is let go and appears below the box as a named item with a bar that fills. The newcomer must see that the box receives files.",
+  "shows": "A large dashed box says Drop files here or choose a file. A document icon is dragged in from outside the page; the box lights up as the file passes over it; the file is let go and appears below the box as a named item with a bar that fills. The newcomer must see that the box receives files. The same file name is seen from start to end, also at rest.",
   "moves": "The file icon travels into the box in 1.5 seconds, the border turns solid and tinted, the file is released and a row with a progress bar fills in 1 second.",
   "fixed": "The box size and place and its wording.",
   "facts": [

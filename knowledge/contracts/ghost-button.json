@@ -5,7 +5,7 @@
   "category": "actions",
   "place": 6,
   "meaning": "A button with no filled background, often only a thin outline and text, used for a less important action next to a solid one.",
-  "shows": "Two buttons sit on a colorful landscape: a solid Book button and an outline Learn more button. The landscape drifts behind them: the solid button hides it, while the scene stays visible inside the outline button. Then the pointer moves onto the outline button and it fills faintly, showing that it can be pressed. The newcomer must see that the see-through one is still a button, but the quieter one.",
+  "shows": "Two buttons sit on a colorful landscape: a solid Book button and an outline Learn more button. The landscape drifts behind them: the solid button hides it, while the scene stays visible inside the outline button. Then the pointer moves onto the outline button and it fills faintly, showing that it can be pressed. The newcomer must see that the see-through one is still a button, but the quieter one. At rest nobody points at the outline button and it has no fill.",
   "moves": "The background drifts sideways 60 px for 3 seconds. Then the pointer moves onto the outline button and a faint fill fades in over 150 ms.",
   "fixed": "Both buttons keep their place, size and labels. The solid one stays solid.",
   "facts": [
@@ -14,7 +14,7 @@
     "less important action"
   ],
   "confusedWith": [],
-  "worker": "Style a pair of buttons, Subscribe and Maybe later, on a photo header. Pass: only the less important one is a ghost button; its text has at least 4.5 to 1 contrast against what is behind it and its outline stays clearly visible over the whole photo; hover, keyboard focus and pressed states are clearly different; both are real buttons; the main action is never the ghost one.",
+  "worker": "Style a pair of buttons, Subscribe and Maybe later, on a photo header. Pass: only the less important one is a ghost button; its text has at least 4.5 to 1 contrast against what is behind it and its outline stays clearly visible over the whole photo; hover, keyboard focus and pressed states are clearly different; both are real buttons; the main action is never the ghost one. It holds over every part of the photo, with a shade behind the buttons if needed. With reduced motion on, the fill changes at once.",
   "sources": [
     "https://carbondesignsystem.com/components/button/usage/",
     "https://www.nngroup.com/articles/flat-design-best-practices/"

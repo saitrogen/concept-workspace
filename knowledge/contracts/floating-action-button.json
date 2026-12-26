@@ -4,8 +4,8 @@
   "area": "ui-ux",
   "category": "actions",
   "place": 1,
-  "meaning": "A raised button, often round, that floats above the content near the bottom corner and starts the main action of that screen.",
-  "shows": "A notes list scrolls while a round plus button stays in the bottom right corner on top of it. The person presses it and a new empty note opens. The newcomer must see that this one button hovers over the content and makes the main new thing.",
+  "meaning": "A raised button, usually round or a rounded square, that floats above the content near the bottom corner and starts the main action of that screen.",
+  "shows": "A notes list scrolls while a round plus button stays in the bottom right corner on top of it. The person presses it and a new empty note opens. The newcomer must see that this one button hovers over the content and makes the main new thing. No other control competes with it, and no extra object stands beside it at rest.",
   "moves": "The list scrolls up for 2 seconds under the button. The button is then pressed and an empty note sheet grows from the button to fill the screen in 300 ms.",
   "fixed": "The button keeps its place, size and plus icon while the list moves. There is only one such button.",
   "facts": [
@@ -13,7 +13,7 @@
     "main action"
   ],
   "confusedWith": [],
-  "worker": "Add a floating action button for composing a new message to a phone inbox page. Pass: one button near the bottom right, a real button with an accessible name and not only an icon; it opens the composer; it never permanently covers the last list row or a focused item; a target of at least 24 by 24 CSS pixels; no growing animation with reduced motion.",
+  "worker": "Add a floating action button for composing a new message to a phone inbox page. Pass: one button near the bottom right, a real button with an accessible name and not only an icon; it opens the composer; it never permanently covers the last list row or a focused item; a target of at least 24 by 24 CSS pixels; no growing animation with reduced motion. The icon fits the action, and the shape follows the design system of the platform.",
   "sources": [
     "https://github.com/material-components/material-components-android/blob/master/docs/components/FloatingActionButton.md",
     "https://developer.android.com/develop/ui/compose/components/fab"

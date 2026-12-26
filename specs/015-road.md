@@ -101,6 +101,8 @@ The builder and tester briefs take one ID. The other three take several. `brief 
 
 - `brief reviewer <id...>` makes a packet key in the same way. It numbers the entries too, because one reviewer may take up to four.
 - Each judge has a folder in `road-packets/`, also a reviewer. A judge replies with one section for each number, headed `Item N`. In a review, the first line of each section after the heading is `PASS` or `FAIL`. With one entry the heading may be missing.
+- Meaning, aliases, detail, note, evidence and links state facts, and each needs a source. The words are a request to an AI. A size, a time or a behavior in them may be a design choice without a source, but never false, harmful, called a standard or against a source.
+- The builder brief shows the last failed review until a new judge answers, also when the contract was corrected because of it.
 - `record <packet> [file]` splits the reply and stores each section for its entry. It stores nothing at all if a section is missing, empty or not expected, or if a review has no `PASS` or `FAIL`, or if a `FAIL` has no reason.
 - An entry that changed since the packet was made is refused and named. The others are stored.
 - An answer for an entry that is past that step is refused, so a published entry keeps its review. An answer can be replaced only after the entry changed.

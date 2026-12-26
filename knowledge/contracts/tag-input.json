@@ -5,7 +5,7 @@
   "category": "entry",
   "place": 8,
   "meaning": "A text field that turns each finished entry into a small removable chip inside the field, so it holds a list of values.",
-  "shows": "A field labelled Ingredients already holds a chip reading egg with a small cross. The person types milk and presses Enter; the typed word becomes a second chip and the cursor waits after it. Then the cross on egg is pressed and that chip disappears. The newcomer must see that each word becomes its own removable piece.",
+  "shows": "A field labelled Ingredients already holds a chip reading egg with a small cross. The person types milk and presses Enter; the typed word becomes a second chip and the cursor waits after it. Then the cross on egg is pressed and that chip disappears. The newcomer must see that each finished entry becomes its own removable piece.",
   "moves": "Four letters are typed, an Enter key cap presses, the word gets a rounded background and cross in 150 ms. Then one chip is removed and the other slides left.",
   "fixed": "The field, its label and every chip that was not removed.",
   "facts": [

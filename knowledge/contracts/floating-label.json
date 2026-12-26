@@ -13,7 +13,7 @@
     "stays visible"
   ],
   "confusedWith": [],
-  "worker": "Make a sign-up form with name and email using floating labels. Pass: each has a real label element, not only a placeholder; the label floats on focus and stays floated when the field has a value, including browser autofill; it never overlaps the typed text; the small label keeps at least 4.5 to 1 contrast; with reduced motion on, it changes position without animation.",
+  "worker": "Make a sign-up form with name and email using floating labels. Pass: each has a real label element, not only a placeholder; the label floats on focus and stays floated when the field has a value, including browser autofill; it never overlaps the typed text; the small label keeps at least 4.5 to 1 contrast; with reduced motion on, it changes position without animation. The label stays at the top after focus leaves, for as long as the field has a value.",
   "sources": [
     "https://github.com/material-components/material-components-android/blob/master/docs/components/TextField.md",
     "https://www.nngroup.com/articles/form-design-placeholders/"

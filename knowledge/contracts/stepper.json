@@ -15,7 +15,7 @@
   "confusedWith": [
     "slider"
   ],
-  "worker": "Build a guest count control from 1 to 8. Pass: a labelled field showing the number with minus and plus buttons that have accessible names; each press changes by 1; minus is disabled at 1 and plus at 8; the value can also be typed and arrow keys change it; a typed value out of range gets a clear message; screen readers hear the new value.",
+  "worker": "Build a guest count control from 1 to 8. Pass: a labelled field showing the number with minus and plus buttons that have accessible names; each press changes by 1; minus is disabled at 1 and plus at 8; the value can also be typed and arrow keys change it; a typed value out of range gets a clear message; screen readers hear the new value. The words give the lowest and highest number for the chosen count.",
   "sources": [
     "https://component.gallery/components/stepper/",
     "https://developer.apple.com/design/human-interface-guidelines/steppers",

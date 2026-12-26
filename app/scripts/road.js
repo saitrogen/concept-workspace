@@ -720,14 +720,15 @@ function example(contract) {
 async function builderBrief(contract) {
   const {id, area} = contract, paths = files(id, area), sample = example(contract)
   const helper = `app/src/scenes/${area}/_shared.js`
-  const verdict = existsSync(at(paths.record)) ? await verdictOf(id, area) : undefined
+  // The last review also counts after the contract was corrected because of it.
+  const review = existsSync(at(paths.record)) && existsSync(at(paths.verdict)) ? json(paths.verdict).review : undefined
   const sources = json('knowledge/sources.json').filter(source => contract.sources.includes(source.url))
   // Only a published concept needs its link back from this builder. An unfinished entry has its own builder.
   const published = contract.confusedWith.filter(other => records().some(record => record.id === other && record.stage === 'published'))
   const unfinished = contract.confusedWith.filter(other => !published.includes(other))
   return `You build one dictionary entry: ${contract.name}. You are done when \`npm run road -- check ${id}\` passes and you have looked at the picture.
 ${mission}
-${verdict?.review?.verdict === 'fail' ? `\nA REVIEW FAILED. Fix this first:\n${verdict.review.why}\n` : ''}
+${review?.verdict === 'fail' ? `\nA REVIEW FAILED. The files exist: repair them, do not start over. Fix each point, also the minor ones, or say why not. If the contract says otherwise, the contract wins:\n${review.why}\n` : ''}
 Repository root: ${top}
 Run commands in app/. Paths below are from the root.
 
@@ -751,6 +752,8 @@ Record fields. Plain text: no < > or straight double quotes, no spaces at the en
 - aliases: other names a source uses, or [].
 - glance: one line, at most ${limits.glance} characters, without the name. It sits under the picture.
 - words: {"text", "choices"}. One to three natural sentences an AI can act on with no other context. Name the term, and one other name if a source has it. Use the same numbers as the picture. A {slot} has 2 to 5 choices, the last in [brackets]; with no slot, leave choices out. Every contract fact appears in text exactly.
+  - They are a request, so a size, a time or a behavior may be our own design choice without a source. Never call it a standard, and never go against a source.
+  - The agent must not have to guess: say the limits, units, unknown background, alternatives and dangerous actions that the job needs, in the text or as a slot. The first choice of each slot fits the job in the contract's worker. Each choice must work with the whole text.
   - Moving interface part: say what happens under reduced motion, for every part that moves (a turning arrow too).
   - Behavior: ask about the person's own work and end with an honest limit.
   - A trick that pushes people unfairly: ask to find and remove it.
@@ -761,9 +764,9 @@ Record fields. Plain text: no < > or straight double quotes, no spaces at the en
 
 Scene:
 - One file, imports only ../kit.js and _ helpers in its folder. viewBox 0 0 400 250, under 60 KB for each drawing, no id attributes.
-- draw(t) is pure. draw(null) is the resting picture and must explain the idea alone, for people with motion off.
+- draw(t) is pure. draw(null) is the resting picture and must explain the idea alone, for people with motion off. It is one moment of the same story, with the same names and values as the frames. A cue for movement must not look like a button, a link or something being dragged.
 - end: at most 6000 ms. frames: four [ms, caption], each caption at most four words. label: one sentence that says what happens.
-- When a person presses, drags or types, show it in the scene and in a frame, for example with a ring or a pressed state. A pointer that only rests there reads as hover.
+- When a person presses, drags or types, show it in the scene and in a frame, for example with a ring or a pressed state. A pointer that only rests there reads as hover. Keep the pointer whole inside the drawing or take it away, and never over what matters.
 - Show the thing moving: what changes is obvious, what stays fixed is visibly fixed. Large shapes and type, little text, readable on a small card. Never write the name in the picture.
 
 Commands:
@@ -850,7 +853,7 @@ ${verdict?.worker}`)
 ${mission}
 
 Change nothing in the repository. For each item:
-1. Open every source and the addresses in the contract. Check each claim of meaning, words, detail, note and evidence, and each number. A claim that no source supports fails.
+1. Open every source and the addresses in the contract. Check each claim of meaning, aliases, detail, note, evidence and links, and each number in them. One that no source supports fails. The words are a request: a size, a time or a behavior in them may be a design choice without a source. It fails if it is false, harmful, called a standard or against a source.
 2. Open its pictures with your file viewer: the resting picture, four frames and the open entry at 1440 and 375 px. Fail it if the idea is unclear to a newcomer, text is clipped or too small, or something changes that should stay fixed.
 3. Judge the newcomer answer against checks.newcomer and the worker answer against checks.worker: every must is met, no mustNot happens. A newcomer or worker who had to guess counts against the entry.
 4. Attack it: a counterexample to the meaning; a confusedWith idea that the picture or words fit just as well; words that would lead an AI to the wrong thing; a moving part whose words say nothing of reduced motion; a behavior claim stated more strongly than the evidence; a trick whose words do not ask to remove it.
