@@ -1,0 +1,24 @@
+{
+  "id": "sticky-header",
+  "name": "Sticky header",
+  "area": "ui-ux",
+  "category": "layout",
+  "place": 5,
+  "meaning": "A top bar that scrolls normally until it reaches the top edge and then stays there while the rest of the page slides under it.",
+  "shows": "A news page has a small title line, then a bar with a logo and menu, then text. The person scrolls down: the title line leaves, the bar reaches the top edge and stops, and the text keeps moving and disappears behind it. The newcomer must see that one bar stays put while everything else moves.",
+  "moves": "The page scrolls 150 px over 3 seconds. The bar moves up with it for the first 40 px, then holds at the top edge while the text passes under it.",
+  "fixed": "After it reaches the top the bar keeps the same position, height and contents. It does not hide and return and it does not shrink.",
+  "facts": [
+    "position: sticky",
+    "scroll-padding"
+  ],
+  "confusedWith": [
+    "hero-section"
+  ],
+  "worker": "Add a sticky header to a long article page with links inside the text. Pass: the header uses position: sticky at the top, stays small, has an opaque background; keyboard focus moved by Tab or Shift and Tab is never completely hidden behind it, for example through scroll-padding; jumping to a section heading leaves the heading visible below the bar.",
+  "sources": [
+    "https://developer.mozilla.org/en-US/docs/Web/CSS/position",
+    "https://www.nngroup.com/articles/sticky-headers/",
+    "https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-minimum.html"
+  ]
+}

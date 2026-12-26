@@ -1,0 +1,24 @@
+{
+  "id": "masonry-layout",
+  "name": "Masonry layout",
+  "area": "ui-ux",
+  "category": "layout",
+  "place": 7,
+  "meaning": "Columns of equal width filled with items of different heights, each placed in the column that is currently shortest, so that no row gaps are left.",
+  "shows": "A photo wall has three columns of pictures with clearly different heights and an uneven bottom edge. A Load more button is pressed; three new pictures arrive one by one and each drops into whichever column is shortest at that moment. The newcomer must see that pictures pack upward like stacked bricks and do not line up in rows.",
+  "moves": "The button is pressed. Three pictures of different heights fall into place one after another, 300 ms each, each into the shortest column.",
+  "fixed": "Column count and width, the spacing between items, every picture already on the wall and each picture shape, with no cropping or stretching.",
+  "facts": [
+    "shortest column",
+    "same width"
+  ],
+  "confusedWith": [
+    "bento-grid"
+  ],
+  "worker": "Show twelve images of mixed heights as a masonry gallery that works in current browsers. Pass: equal column widths, natural image heights, no large gaps, column count drops on narrow screens; the order in the source still makes sense for keyboard and screen reader users; it does not depend only on experimental CSS masonry or grid-lanes support; every image has alternative text.",
+  "sources": [
+    "https://mui.com/material-ui/react-masonry/",
+    "https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_grid_layout/Masonry_layout",
+    "https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_grid_layout/Grid_layout_and_accessibility"
+  ]
+}

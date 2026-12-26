@@ -1,0 +1,21 @@
+{
+  "id": "floating-label",
+  "name": "Floating label",
+  "area": "ui-ux",
+  "category": "entry",
+  "place": 5,
+  "meaning": "A field name that starts inside an empty field like a hint and moves to a small spot at the top when you focus or fill it, so it stays visible.",
+  "shows": "An empty box has the word Email in gray in its middle. The person clicks the box; the word shrinks and rises to the top edge of the box; an address is typed underneath and Email is still readable above it. The newcomer must see that the name moved out of the way instead of vanishing.",
+  "moves": "On click the label moves up about 18 px and scales to 75 percent in 200 ms. Then the typed characters appear.",
+  "fixed": "The box size and position and the label wording.",
+  "facts": [
+    "200 ms",
+    "stays visible"
+  ],
+  "confusedWith": [],
+  "worker": "Make a sign-up form with name and email using floating labels. Pass: each has a real label element, not only a placeholder; the label floats on focus and stays floated when the field has a value, including browser autofill; it never overlaps the typed text; the small label keeps at least 4.5 to 1 contrast; with reduced motion on, it changes position without animation.",
+  "sources": [
+    "https://github.com/material-components/material-components-android/blob/master/docs/components/TextField.md",
+    "https://www.nngroup.com/articles/form-design-placeholders/"
+  ]
+}

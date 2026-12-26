@@ -1,0 +1,24 @@
+{
+  "id": "slider",
+  "name": "Slider",
+  "area": "ui-ux",
+  "category": "entry",
+  "place": 1,
+  "meaning": "A handle dragged along a track to set a value within a range, best when the rough amount matters more than the exact number.",
+  "shows": "A dim lamp stands above a horizontal track with a round knob near the left. The pointer drags the knob to the right and the lamp grows brighter all the way, the filled part of the track growing with it. The newcomer must see that position on the line is the amount.",
+  "moves": "The knob moves from 20 percent to 80 percent of the track in 2 seconds. Lamp glow and filled track follow it continuously.",
+  "fixed": "The track, its two ends and the lamp shape. There are no plus or minus buttons and no typed number.",
+  "facts": [
+    "arrow keys",
+    "Home and End"
+  ],
+  "confusedWith": [
+    "stepper"
+  ],
+  "worker": "Build a volume control from 0 to 100. Pass: a labelled slider, preferably a native range input, showing the current value; dragging or clicking the track sets it, so dragging is not required; arrow keys change it one step and Home and End jump to the ends; screen readers hear the value; where an exact number matters, a number field is offered too.",
+  "sources": [
+    "https://www.w3.org/WAI/ARIA/apg/patterns/slider/",
+    "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/range",
+    "https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements.html"
+  ]
+}

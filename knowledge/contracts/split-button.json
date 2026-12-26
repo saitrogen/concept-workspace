@@ -1,0 +1,26 @@
+{
+  "id": "split-button",
+  "name": "Split button",
+  "area": "ui-ux",
+  "category": "actions",
+  "place": 2,
+  "meaning": "One button in two joined parts: the main part does the usual action at once, and a small arrow part opens a menu of related choices.",
+  "shows": "A wide Send button has a thin line and then a small down arrow at its right end. The person presses only the arrow end; just that part darkens and a short list with Send later and Send quietly drops down. The newcomer must see that one button has two separate press areas and that the arrow holds other ways of doing the same job.",
+  "moves": "A pointer moves to the arrow part and presses it. That part alone shows the pressed state, the arrow turns 180 degrees and the menu opens downward in 200 ms.",
+  "fixed": "The main Send part, its label, the divider and the outer shape of the button. Nothing is sent.",
+  "facts": [
+    "two parts",
+    "down arrow"
+  ],
+  "confusedWith": [
+    "overflow-menu",
+    "combobox"
+  ],
+  "worker": "Build a Save split button with Save as draft and Save and close as other choices. Pass: two real buttons side by side, each focusable; the main one saves at once; the arrow one has an accessible name, aria-haspopup and aria-expanded; Enter opens the menu with focus on the first item, arrow keys move, Escape closes and returns focus to the arrow.",
+  "sources": [
+    "https://github.com/material-components/material-components-android/blob/master/docs/components/SplitButton.md",
+    "https://carbondesignsystem.com/components/menu-buttons/usage/",
+    "https://www.w3.org/WAI/ARIA/apg/patterns/menu-button/",
+    "https://primer.style/product/components/button-group/"
+  ]
+}

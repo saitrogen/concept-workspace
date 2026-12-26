@@ -1,0 +1,25 @@
+{
+  "id": "hero-section",
+  "name": "Hero section",
+  "area": "ui-ux",
+  "category": "layout",
+  "place": 4,
+  "meaning": "The large opening band at the top of a page that states what the page is for, usually with a big headline, a picture and one main button, and scrolls away with the page.",
+  "shows": "A bakery page opens: a big band fills most of the screen with a bread picture, a very large headline and one button, and only the tops of smaller content peek below. The person scrolls down; the whole band leaves the screen and ordinary small content takes its place. The newcomer must see that this is the big first impression at the top and not a bar that stays.",
+  "moves": "The headline and button fade in once in 300 ms, then the page scrolls up and the band leaves the top edge over about 2 seconds while three small content blocks come into view.",
+  "fixed": "The band holds its size and layout while it moves as part of the page. There is one band and one main button.",
+  "facts": [
+    "top of the page",
+    "one main button"
+  ],
+  "confusedWith": [
+    "sticky-header",
+    "carousel"
+  ],
+  "worker": "Design the opening of a landing page for a local bike repair shop. Pass: one band at the top with one level one heading, one supporting line and one primary button; a sign of the content below is visible on a 375 by 667 screen; text over the picture stays readable at a contrast of at least 4.5 to 1 for small text; the band scrolls away normally; no auto rotating slides.",
+  "sources": [
+    "https://designsystem.digital.gov/templates/landing-page/",
+    "https://service-manual.ons.gov.uk/design-system/components/hero",
+    "https://component.gallery/components/hero/"
+  ]
+}
