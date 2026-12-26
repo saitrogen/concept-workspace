@@ -1,0 +1,32 @@
+{
+  "id": "split-button",
+  "finds": [
+    "send button with a little arrow on the end that shows other ways to send",
+    "one button cut in two parts by a thin line",
+    "press the main side to do it now, or the small triangle beside it for more choices",
+    "save button that has a tiny drop arrow attached for save variations"
+  ],
+  "newcomer": {
+    "must": [
+      "One button has two separate press areas, the main part and the arrow part",
+      "Pressing the arrow part opens a list and does not send",
+      "The list holds other ways of doing the same job as the main part"
+    ],
+    "mustNot": [
+      "Pressing anywhere on the button opens the list",
+      "The arrow is a separate unrelated button, or the whole thing is a field for picking a value"
+    ]
+  },
+  "worker": {
+    "must": [
+      "Two real buttons sit side by side as one joined control, and each can be focused by keyboard",
+      "The main button saves at once without opening a menu",
+      "The arrow button has an accessible name, aria-haspopup, and aria-expanded that matches whether the menu is open",
+      "Pressing Enter on the arrow opens a menu holding Save as draft and Save and close, with focus on the first item",
+      "Arrow keys move between items, and Escape closes the menu and returns focus to the arrow"
+    ],
+    "mustNot": [
+      "Uses one button or a select box where a press on the main part opens the choices"
+    ]
+  }
+}

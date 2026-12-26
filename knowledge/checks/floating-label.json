@@ -1,0 +1,30 @@
+{
+  "id": "floating-label",
+  "finds": [
+    "the gray word inside a form box slides up to the top when you click in it",
+    "field name shrinks and moves to the edge so it is still there while typing",
+    "hint text that does not disappear when I start writing, it gets small and goes up",
+    "Email written in the middle of an empty box that rises out of the way"
+  ],
+  "newcomer": {
+    "must": [
+      "The word starts inside the empty box",
+      "Clicking the box makes the word shrink and move up",
+      "The word stays readable while and after the text is typed"
+    ],
+    "mustNot": [
+      "The word vanishes when typing starts",
+      "The word is part of the typed address or is an error message"
+    ]
+  },
+  "worker": {
+    "must": [
+      "Name and email each have a real label element, not only a placeholder",
+      "The label floats on focus and stays floated whenever the field has a value, including browser autofill",
+      "The label never overlaps the typed text",
+      "The small label keeps at least 4.5 to 1 contrast",
+      "With reduced motion on, the label changes position without animation"
+    ],
+    "mustNot": []
+  }
+}

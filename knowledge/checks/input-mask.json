@@ -1,0 +1,30 @@
+{
+  "id": "input-mask",
+  "finds": [
+    "spaces add themselves every four digits while typing my card number",
+    "box that arranges what you type into a pattern on its own",
+    "field that will not let me type letters and puts the gaps in for me",
+    "card number that groups itself as I enter it"
+  ],
+  "newcomer": {
+    "must": [
+      "The spaces appear by themselves as the digits are typed",
+      "The digits are grouped in fours",
+      "A letter that does not fit is refused and nothing appears"
+    ],
+    "mustNot": [
+      "The person presses the space bar to make the groups",
+      "The whole number is filled in at once from a message or suggestion"
+    ]
+  },
+  "worker": {
+    "must": [
+      "Digits are shown in groups of 4 while the stored value is digits only",
+      "Pasting a number with spaces or dashes works, and autofill works",
+      "Editing or deleting in the middle keeps the cursor where expected",
+      "A numeric keyboard appears, and a format hint is visible as text",
+      "Card numbers longer or shorter than 16 digits are not wrongly refused"
+    ],
+    "mustNot": []
+  }
+}

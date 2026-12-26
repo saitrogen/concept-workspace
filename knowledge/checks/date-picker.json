@@ -1,0 +1,31 @@
+{
+  "id": "date-picker",
+  "finds": [
+    "little calendar that drops down from a form box so you click a day",
+    "press the calendar icon next to a field and choose a square",
+    "choosing your travel day from a month grid instead of typing it",
+    "pop up month where tapping a number fills in the day"
+  ],
+  "newcomer": {
+    "must": [
+      "A calendar opens from the field",
+      "Pressing a day in the calendar writes that date into the field",
+      "The calendar closes after the day is chosen"
+    ],
+    "mustNot": [
+      "It is a full calendar page for viewing events",
+      "The date is typed by hand in this picture"
+    ]
+  },
+  "worker": {
+    "must": [
+      "The booking date can be typed as well as picked from a calendar, and the calendar button has an accessible name",
+      "In the calendar, arrow keys move by day and week, and Page Up and Page Down change month",
+      "Enter chooses the day, and Escape closes the calendar and returns focus",
+      "Days that cannot be booked, including those beyond the next three months, are marked in more than color"
+    ],
+    "mustNot": [
+      "Forces browsing the calendar with no way to type the date"
+    ]
+  }
+}

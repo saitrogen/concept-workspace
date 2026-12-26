@@ -1,0 +1,30 @@
+{
+  "id": "stepper",
+  "finds": [
+    "tiny take away and add signs on both sides of a count to say how many",
+    "press plus once to add exactly one more pizza",
+    "count picker where each tap goes up or down by one",
+    "choosing number of guests with a plus and a minus"
+  ],
+  "newcomer": {
+    "must": [
+      "Each press of plus adds exactly one",
+      "The number between the buttons is the current quantity",
+      "The minus is faded when the number cannot go lower and becomes usable after adding"
+    ],
+    "mustNot": [
+      "It shows numbered stages of a process",
+      "The value is set by dragging along a track"
+    ]
+  },
+  "worker": {
+    "must": [
+      "A labelled field shows the guest number between minus and plus buttons that have accessible names",
+      "Each press changes the number by exactly 1",
+      "Minus is disabled at 1 and plus is disabled at 8",
+      "The number can also be typed and changed with arrow keys, and a typed value outside 1 to 8 gets a clear message",
+      "Screen readers hear the new value"
+    ],
+    "mustNot": []
+  }
+}

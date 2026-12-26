@@ -1,0 +1,33 @@
+{
+  "id": "context-menu",
+  "finds": [
+    "list that pops up where the mouse is when you press the right button",
+    "hold your finger on a photo and choices for it appear",
+    "hidden options for one file that show up exactly at the pointer",
+    "no buttons on screen but clicking the other mouse button on a thing gives copy rename delete"
+  ],
+  "newcomer": {
+    "must": [
+      "The menu is called up by the right mouse button on the thing itself",
+      "The menu appears right where the pointer is",
+      "The actions belong to that one photo only",
+      "No menu button was visible on the screen"
+    ],
+    "mustNot": [
+      "The menu was opened by pressing a visible button such as three dots",
+      "It is just an information bubble and not a list of actions"
+    ]
+  },
+  "worker": {
+    "must": [
+      "It opens at the pointer on right-click of a file, and by long press on touch",
+      "The menu key or Shift+F10 opens it for the focused file, arrow keys move, and Escape closes it and returns focus",
+      "Every action in the menu is also reachable somewhere visible",
+      "The browser's own context menu still works outside the files",
+      "The menu stays inside the screen edges"
+    ],
+    "mustNot": [
+      "Offers the actions only through the right-click or long press menu"
+    ]
+  }
+}

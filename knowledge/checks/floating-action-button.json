@@ -1,0 +1,32 @@
+{
+  "id": "floating-action-button",
+  "finds": [
+    "round plus button stuck in the bottom corner of the phone screen",
+    "circle that hovers over the list and stays there while I scroll",
+    "big plus in the lower right that starts a new note",
+    "one raised button sitting on top of the content for making something new"
+  ],
+  "newcomer": {
+    "must": [
+      "The button hovers on top of the content, in the bottom right corner",
+      "The button stays in place while the list scrolls under it",
+      "Pressing this one button makes a new item, here an empty note, which is the main thing to do on this screen"
+    ],
+    "mustNot": [
+      "The plus button is part of the list or scrolls away with it",
+      "The button opens a menu of several choices"
+    ]
+  },
+  "worker": {
+    "must": [
+      "There is exactly one button floating near the bottom right of the inbox, and using it opens the message composer",
+      "It is a real button element or control with an accessible name for composing, not only an icon",
+      "The last list row and a focused item can always be scrolled or shown clear of the button, so it never permanently covers them",
+      "The target is at least 24 by 24 CSS pixels",
+      "With reduced motion turned on, there is no growing animation"
+    ],
+    "mustNot": [
+      "Puts the compose action only in a top bar or in the list flow instead of floating it"
+    ]
+  }
+}

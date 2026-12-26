@@ -1,0 +1,32 @@
+{
+  "id": "ghost-button",
+  "finds": [
+    "see through button with only a thin border around the words",
+    "empty looking button where the background shows inside it",
+    "the quieter second button next to the solid one, just an outline",
+    "button with no fill that lightly colors in when you point at it"
+  ],
+  "newcomer": {
+    "must": [
+      "The outline shape with no fill is still a button that can be pressed",
+      "The see-through button is less important than the solid one next to it",
+      "The background shows through the outline button but not through the solid one"
+    ],
+    "mustNot": [
+      "The outline button is disabled or cannot be pressed",
+      "It is just a text box or a frame around words"
+    ]
+  },
+  "worker": {
+    "must": [
+      "Only Maybe later is a ghost button, and Subscribe is the stronger filled one",
+      "The ghost button text has at least 4.5 to 1 contrast against what is behind it, everywhere on the photo",
+      "Its outline stays clearly visible over the whole photo",
+      "Hover, keyboard focus and pressed states are each clearly different",
+      "Both controls are real buttons"
+    ],
+    "mustNot": [
+      "Makes the main action the ghost one"
+    ]
+  }
+}

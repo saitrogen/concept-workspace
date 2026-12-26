@@ -1,0 +1,29 @@
+{
+  "id": "slider",
+  "finds": [
+    "drag a round knob along a line to make it brighter or louder",
+    "bar with a dot you pull left and right to set how much",
+    "control for volume where the position on the track is the amount",
+    "pick a rough value between two ends by sliding a handle"
+  ],
+  "newcomer": {
+    "must": [
+      "Dragging the knob along the line changes the amount",
+      "The further right the knob is, the more there is, here a brighter lamp",
+      "The amount changes smoothly and continuously as the knob moves"
+    ],
+    "mustNot": [
+      "It is a progress bar that fills by itself",
+      "The value changes in separate presses of plus and minus"
+    ]
+  },
+  "worker": {
+    "must": [
+      "A labelled slider for volume from 0 to 100 shows its current value",
+      "Both dragging and clicking the track set the value, so dragging is not required",
+      "Arrow keys change it by one step, and Home and End jump to 0 and 100",
+      "Screen readers hear the current value"
+    ],
+    "mustNot": []
+  }
+}

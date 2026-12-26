@@ -1,0 +1,30 @@
+{
+  "id": "swipe-actions",
+  "finds": [
+    "drag a mail row sideways with your finger and delete shows up behind it",
+    "slide a list item left to uncover hidden buttons",
+    "buttons hiding under a message that appear when I push it to the side",
+    "flick a row on the phone to get archive"
+  ],
+  "newcomer": {
+    "must": [
+      "Dragging one row sideways with a finger uncovers buttons",
+      "The buttons were hidden behind the row",
+      "Only the dragged row moves, and the other rows stay put"
+    ],
+    "mustNot": [
+      "The row is being moved to a new place in the list",
+      "Swiping alone already deleted the message"
+    ]
+  },
+  "worker": {
+    "must": [
+      "Dragging a row left shows Delete and Done",
+      "Vertical scrolling of the list still works",
+      "Delete and Done are also available without swiping, by a visible button or menu that works by keyboard and screen reader",
+      "Only one row can be open at a time",
+      "A delete can be undone or must be confirmed"
+    ],
+    "mustNot": []
+  }
+}

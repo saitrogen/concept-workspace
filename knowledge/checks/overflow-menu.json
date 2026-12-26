@@ -1,0 +1,32 @@
+{
+  "id": "overflow-menu",
+  "finds": [
+    "three dots at the end of a row that show more things you can do",
+    "tiny dots button hiding the extra actions that did not fit",
+    "press the dots to find rename move and delete",
+    "where the leftover toolbar buttons go on a narrow screen"
+  ],
+  "newcomer": {
+    "must": [
+      "The three dots mean there are more actions",
+      "Pressing the dots opens a small list next to them with the extra actions",
+      "Some actions are already visible as buttons and the list holds the rest"
+    ],
+    "mustNot": [
+      "The list was opened by right clicking the file itself",
+      "The dots are a loading sign or page dots"
+    ]
+  },
+  "worker": {
+    "must": [
+      "At 375 px wide, the two or three most used actions stay visible and the rest are in one menu",
+      "The menu is opened by a three dots button with an accessible name such as More actions",
+      "Keyboard opens the menu and arrow keys move through it, and Escape closes it and returns focus to the button",
+      "A destructive item is placed at the end and separated from the others",
+      "All six actions are still available, either visible or in the menu"
+    ],
+    "mustNot": [
+      "Makes the toolbar scroll sideways or wrap instead of using a menu"
+    ]
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "id": "drag-and-drop",
+  "finds": [
+    "grab a card with the mouse, carry it to another column and let go",
+    "pick something up on screen and put it down somewhere else",
+    "hold the button down and pull a task from to do over to done",
+    "move things around by pulling them with the pointer until they snap into the gap"
+  ],
+  "newcomer": {
+    "must": [
+      "The note is grabbed by pressing on it",
+      "The note is carried with the pointer to the other column",
+      "Letting go drops the note into its new place",
+      "The gap shows where the note will land"
+    ],
+    "mustNot": [
+      "The note moves by itself or by clicking a button",
+      "Files from outside the page are being uploaded"
+    ]
+  },
+  "worker": {
+    "must": [
+      "Cards on a three column board can be dragged between columns, with a handle or cursor showing they can be grabbed",
+      "The valid target is highlighted during the drag, and dropping outside returns the card",
+      "The same move can be done without dragging, by single clicks and by keyboard, for example a Move to menu",
+      "The result of a move is announced to screen readers",
+      "A move can be undone"
+    ],
+    "mustNot": []
+  }
+}

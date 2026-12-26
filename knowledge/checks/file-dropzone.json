@@ -1,0 +1,30 @@
+{
+  "id": "file-dropzone",
+  "finds": [
+    "dashed box where you pull a file from your computer to upload it",
+    "area that lights up when I hold a document over it and takes it in",
+    "spot on a web page to let go of photos, or click to browse for them",
+    "big outlined rectangle that receives files and then shows a progress bar"
+  ],
+  "newcomer": {
+    "must": [
+      "The marked box is a place that receives files",
+      "A file is brought in from outside the page and let go on the box, which lights up as it passes over",
+      "The dropped file is then listed and uploaded"
+    ],
+    "mustNot": [
+      "It is moving cards or items around inside the page",
+      "The file is being downloaded from the page to the computer"
+    ]
+  },
+  "worker": {
+    "must": [
+      "Dropping photos on the area adds them, and the browser does not open the dropped file",
+      "The area or a button opens the file chooser from a real file input, also by keyboard",
+      "The box is highlighted while files are dragged over it",
+      "Accepted types and size limit are written on the page and checked",
+      "Each file is listed with progress and a remove control, and errors are shown in text"
+    ],
+    "mustNot": []
+  }
+}

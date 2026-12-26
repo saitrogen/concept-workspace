@@ -1,0 +1,32 @@
+{
+  "id": "one-time-code-field",
+  "finds": [
+    "boxes for the six digit number that was texted to me, filled in all at once",
+    "phone offers the number from the message above the keyboard so I do not retype it",
+    "where you enter the verification digits sent by SMS to log in",
+    "six little empty slots waiting for the number from a text"
+  ],
+  "newcomer": {
+    "must": [
+      "The code comes from a text message that just arrived",
+      "Tapping the suggestion fills in the whole code at once",
+      "The person does not retype the digits one by one"
+    ],
+    "mustNot": [
+      "The digits are typed one at a time",
+      "It is a permanent password or a keypad lock"
+    ]
+  },
+  "worker": {
+    "must": [
+      "There is one single labelled input of type text for the whole 6 digit code, even if drawn as six slots",
+      "The input has autocomplete=one-time-code and inputmode=numeric",
+      "Pasting and autofilling the whole code work, leading zeros are kept, and Backspace behaves normally",
+      "There is a way to get a new code",
+      "Errors are written in text"
+    ],
+    "mustNot": [
+      "Uses six separate inputs, or an input of type number"
+    ]
+  }
+}

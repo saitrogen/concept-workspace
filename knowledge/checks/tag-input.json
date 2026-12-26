@@ -1,0 +1,30 @@
+{
+  "id": "tag-input",
+  "finds": [
+    "type a word, press enter and it turns into a little bubble with a cross",
+    "box that collects several words as small removable pills",
+    "like adding many email addresses where each one becomes its own piece inside the line",
+    "typing ingredients one after another and each gets wrapped with an x to delete it"
+  ],
+  "newcomer": {
+    "must": [
+      "Each finished word becomes its own separate piece inside the field",
+      "Each piece can be removed on its own with its cross",
+      "More words can be typed after it, so the field holds a list"
+    ],
+    "mustNot": [
+      "Choosing one value from a list of suggestions",
+      "The pieces are fixed buttons or filters that the person did not type"
+    ]
+  },
+  "worker": {
+    "must": [
+      "Enter or a comma turns valid recipient text into a chip, and pasting several addresses makes several chips",
+      "Each chip has a remove button whose name includes its value",
+      "Backspace in an empty field removes the last chip",
+      "Additions and removals are announced to screen readers",
+      "The field has a visible label, and invalid entries stay editable with a written error"
+    ],
+    "mustNot": []
+  }
+}
