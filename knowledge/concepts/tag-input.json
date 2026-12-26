@@ -36,7 +36,7 @@
     {
       "type": "confused-with",
       "to": "combobox",
-      "why": "A tag input keeps several finished entries as removable chips inside the field. A combobox is a field joined to a list of choices that narrows as you type."
+      "why": "A tag input keeps several finished entries as removable chips inside the field. A combobox is a field joined to a pop-up list of choices, where people can usually type to narrow the list."
     }
   ],
   "sources": [

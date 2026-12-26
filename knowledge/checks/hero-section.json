@@ -9,10 +9,8 @@
   "newcomer": {
     "must": [
       "The big area at the top is the first thing seen and fills most of the screen",
-      "It tells what the page is for with a very large headline and a picture",
-      "It has one main button",
-      "It scrolls away with the page and does not stay on screen",
-      "More content waits below it"
+      "It tells what the page is for, with a very large headline",
+      "It is part of the page and scrolls away instead of staying on screen"
     ],
     "mustNot": [
       "It is a bar that stays at the top while you scroll",

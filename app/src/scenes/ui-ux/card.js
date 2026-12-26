@@ -1,7 +1,7 @@
 import {PU,INK,SOFT,EDGE,rect,prog,out,stage,bold,mid,line,hand,text,dot,n,bar,raised} from './_shared.js'
-// Press the picture of the left box: the whole box lifts, then a fuller page about that pet opens.
+// Point at the picture of the left box: the whole box lifts. Press its text: a page about that pet opens.
 // The lift is drawn larger than the 4 px of the words, so that it can be seen on a small card.
-const OVER=900, PRESS=1600, OPEN=1800
+const OVER=900, PRESS=2000, OPEN=2200
 const cat=`<path d="M-30-6L-27-36-8-23Q0-25 8-23L27-36 30-6Q34 28 0 28T-30-6Z" fill="${INK}"/>`
   +dot(-12,-1,5,'#f4c96b')+dot(12,-1,5,'#f4c96b')+line('M-5 11L0 15 5 11','#fff',2.5)
 const dog=rect(-27,-28,54,56,25,'#8a5a3b')+rect(-40,-30,19,42,9,INK)+rect(21,-30,19,42,9,INK)
@@ -32,13 +32,13 @@ function view(t){
   s+=up>0?rect(34,70,164,176,18,INK,`opacity="${n(.22*up)}"`):''
   s+=box(26,n(60-12*up),cat,'#f9e3c4','Milo','Loves naps',up>0?1:0,held)
   // short click strokes: a press, not something to drag
-  if(rest||held)s+=line('M156 107v-13M165 111l9-9M169 121h13',PU,4)
+  if(held)s+=line('M150 200v-13M159 204l9-9M163 214h13',PU,4)
   if(o>0)s+=page(o)
   return s
 }
 export default {
-  end: 3600,
-  draw: t => view(t)+(t===null?hand(0,[[0,156,121]]):hand(t,[[0,196,212],[500,196,212],[OVER+100,156,121],[2200,156,121],[2900,368,190]],[PRESS])),
-  frames: [[500,'Two separate boxes'],[1300,'Whole box rises'],[1700,'Press the picture'],[3600,'A new page']],
-  label: 'Pressing the picture in the left pet box lifts the whole box, while the right box stays where it is, and then the screen changes to a page about that pet with a back arrow.'
+  end: 4000,
+  draw: t => view(t)+(t===null?hand(0,[[0,150,214]]):hand(t,[[0,196,212],[500,196,212],[OVER+100,156,121],[1400,156,121],[1800,150,214],[2500,150,214],[3200,368,190]],[PRESS])),
+  frames: [[500,'Two separate boxes'],[1300,'Only this box rises'],[2100,'Press anywhere on it'],[4000,'A new page']],
+  label: 'A pointer over the left pet box lifts that whole box, while the right box stays where it is. A press on its text changes the screen to a page about that pet with a back arrow.'
 }

@@ -8,7 +8,7 @@
   "glance": "Drop a file from your computer into the box.",
   "meaning": "A marked area where you can drop files from your computer to upload them, and also press to browse for them.",
   "words": {
-    "text": "Build a file dropzone (a drop zone for uploads) for {files}: a large dashed box reading Drop files here or choose a file, backed by a real file input so that pressing it, also by keyboard, opens the file chooser; during drag and drop the border turns solid and tinted, and the browser must not open a dropped file. Write and check the accepted types and size limit, list each file with its name, a progress bar, errors in text and a remove control, and if reduced motion is on, change the highlight and progress without animation. Ask for an upload only when the task truly needs it.",
+    "text": "Build a file dropzone (a drop zone for uploads) for {files}: a large dashed box reading Drop files here or choose a file, backed by a real file input so that pressing it, also by keyboard, opens the file chooser; during drag and drop the border turns solid and tinted, and the browser must not open a dropped file. Write and check the accepted types and size limit, list each file with its name, a progress bar, errors in text and a remove control, and if reduced motion is on, change the highlight and progress without animation.",
     "choices": {
       "files": [
         "photos",

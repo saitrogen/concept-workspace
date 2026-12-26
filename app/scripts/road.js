@@ -800,7 +800,7 @@ Format:
 All texts are plain: no < > or straight double quotes.
 
 - finds: what a visitor types who has seen the thing but does not know its name. Their own everyday words, different angles, never the name or another name for it, no jargon. Search must put this entry first for two of three, so describe this idea and not a neighbor (see confusedWith).
-- newcomer.must: one to five ideas that a person who only sees the moving picture and one line has to state. Draw them from shows, moves and fixed. Each one is a single testable idea in plain words.
+- newcomer.must: one to three ideas, without which the person has not understood the concept. Each one is a single testable idea in plain words. Details of the drawing, such as what stays still, do not belong here.
 - newcomer.mustNot: wrong readings that would mean the picture misleads, such as reading it as a neighbor. May be empty.
 - worker.must: one to five things that the result of an AI has to do when it gets only the copied words. Draw them from worker and facts. Each one can be judged yes or no.
 - worker.mustNot: what that result may not do. May be empty.
@@ -855,7 +855,7 @@ ${mission}
 Change nothing in the repository. For each item:
 1. Open every source and the addresses in the contract. Check each claim of meaning, aliases, detail, note, evidence and links, and each number in them. One that no source supports fails. The words are a request: a size, a time or a behavior in them may be a design choice without a source. It fails if it is false, harmful, called a standard or against a source.
 2. Open its pictures with your file viewer: the resting picture, four frames and the open entry at 1440 and 375 px. Fail it if the idea is unclear to a newcomer, text is clipped or too small, or something changes that should stay fixed.
-3. Judge the newcomer answer against checks.newcomer and the worker answer against checks.worker: every must is met, no mustNot happens. A newcomer or worker who had to guess counts against the entry.
+3. Judge the newcomer answer against checks.newcomer and the worker answer against checks.worker: every must is met, no mustNot happens. The newcomer answers open questions: a must counts as met if the answer shows it in any words, or if nothing in the answer goes against it and the picture shows it plainly. A wrong idea, or a guess about the main idea, fails. A doubt about a side matter is a weak point, not a fail. A worker who had to guess counts against the entry.
 4. Attack it: a counterexample to the meaning; a confusedWith idea that the picture or words fit just as well; words that would lead an AI to the wrong thing; a moving part whose words say nothing of reduced motion; a behavior claim stated more strongly than the evidence; a trick whose words do not ask to remove it.
 
 Reply with one section for each item, each under a line that holds only "Item N". The first line under it is exactly PASS or FAIL. Then for a FAIL, each defect: the file, what is wrong, and the fix. For a PASS, the weakest point you found. Under 300 words for each item. The builder reads your reply, so never quote the checks.

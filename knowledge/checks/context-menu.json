@@ -8,10 +8,9 @@
   ],
   "newcomer": {
     "must": [
-      "The menu is called up by the right mouse button on the thing itself",
+      "The menu is called up by the right mouse button on the thing itself, with no menu button on screen",
       "The menu appears right where the pointer is",
-      "The actions are for the photo that was right-clicked",
-      "No menu button was visible on the screen"
+      "The actions are for the photo that was right-clicked"
     ],
     "mustNot": [
       "The menu was opened by pressing a visible button such as three dots",

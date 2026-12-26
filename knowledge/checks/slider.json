@@ -9,7 +9,7 @@
   "newcomer": {
     "must": [
       "Dragging the knob along the line changes the amount",
-      "The further right the knob is, the more there is, here a brighter lamp",
+      "The place of the knob on the line is the amount: further right means more",
       "The amount changes smoothly and continuously as the knob moves"
     ],
     "mustNot": [

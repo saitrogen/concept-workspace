@@ -7,12 +7,12 @@
   "glance": "Press keys, type what you want, and run it.",
   "meaning": "A search box called up over the app by a keyboard shortcut, where you type to find any command and run it.",
   "words": {
-    "text": "Add a command palette (a command menu) to {app}, list the own commands of the app in it and wire each to its real action: Ctrl+K, and Cmd+K on a Mac, opens a labelled dialog with focus in its search field, fading in over 150 ms, typing filters the commands at once, arrow keys move, Enter runs the highlighted one, and Escape closes it and returns focus. Screen readers must hear the highlighted option and an empty result message, a visible control also opens it, and every command stays reachable without the palette. If reduced motion is on, show and hide it without fading.",
+    "text": "Add a command palette (a command menu) to {app}, list the own commands of the app in it and wire each to its real action: Ctrl+K, and Cmd+K on a Mac, or another free shortcut if the app already uses these, opens a labelled dialog with focus in its search field, fading in over 150 ms, typing filters the commands at once, arrow keys move, Enter runs the highlighted one, and Escape closes it and returns focus. When nothing matches, show a message that says so in a live region, and let screen readers hear the highlighted option; a visible control also opens it, and every command stays reachable without the palette. If reduced motion is on, show and hide it without fading.",
     "choices": {
       "app": [
         "a web app",
-        "a code editor",
         "an admin dashboard",
+        "a project board",
         "[my app]"
       ]
     }

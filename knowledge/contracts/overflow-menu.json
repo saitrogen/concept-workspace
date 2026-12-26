@@ -16,7 +16,7 @@
     "context-menu",
     "split-button"
   ],
-  "worker": "A toolbar with six actions must fit a 375 px screen. Pass: the two or three most used actions stay visible; the rest go in one menu opened by a three dots button with an accessible name such as More actions; keyboard opens it, arrow keys move, Escape closes and returns focus; a destructive item is separated at the end; no action is lost. The destructive item is also marked as destructive, and it can be undone or asks first.",
+  "worker": "A toolbar with six actions must fit a 375 px screen. Pass: the two or three most used actions stay visible; the rest go in one menu opened by a three dots button with an accessible name such as More actions; keyboard opens it, arrow keys move, Escape closes and returns focus; a destructive item is separated at the end; no action is lost. The destructive item is also marked as destructive, and it can be undone or asks first. The agent uses the real actions of the screen or asks for them, and invents none.",
   "sources": [
     "https://carbondesignsystem.com/components/menu-buttons/usage/",
     "https://learn.microsoft.com/en-us/windows/apps/design/controls/command-bar",

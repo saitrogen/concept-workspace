@@ -1,34 +1,33 @@
-import {PU,INK,rect,prog,out,bold,mid,stage,hand,pressed,dot,n} from './_shared.js'
-// Press Load more: three pictures arrive one by one, each into the column that is shortest at that moment.
-const PRESS=700, FIRST=1100, EACH=900, D=300, W=84, X=[27,117,207]
+import {PU,rect,prog,inout,out,stage,dot,n} from './_shared.js'
+// First the same pictures stand in rows and leave holes. Then the holes close, column by column, and one more picture takes the shortest column.
+const CLOSE=1300, D=900, SLOT=2700, LAND=3500, W=112, X=[26,144,262], GAP=6, TOP=24
 const skies=[['#8fc3f0','#3f7d5c'],['#f9c98a','#a8553f'],['#c9b8f5','#4f3a99'],['#a9dcc0','#2f6f73']]
-// [column, top, height, colour]. Column bottoms start at 201, 91 and 151, and end at 201, 175 and 225.
-const OLD=[[0,25,90,0],[1,25,32,1],[2,25,72,2],[0,121,80,1],[1,63,28,3],[2,103,48,0]]
-// The middle column takes two pictures (bottom 131, then 175), so the third goes to the right column.
-const NEW=[[1,97,34,2],[1,137,38,1],[2,157,68,3]]
-function photo(col,y,h,c,extra=''){
-  const x=X[col], [sky,hill]=skies[c]
-  return rect(x,y,W,h,8,sky)+dot(x+W-18,y+12,6,'#fff')
-    +`<path d="M${x} ${y+h-6}L${x+28} ${n(y+h*.45)} ${x+48} ${n(y+h*.72)} ${x+62} ${n(y+h*.58)} ${x+W} ${y+h-8}V${y+h-6}Q${x+W} ${y+h} ${x+W-8} ${y+h}H${x+8}Q${x} ${y+h} ${x} ${y+h-6}Z" fill="${hill}"/>`+extra
+// [column, height, colour], two rows of three. Column bottoms when packed: 192, 126 and 164.
+const ROW1=[[0,92,0],[1,44,1],[2,66,2]], ROW2=[[0,70,3],[1,52,0],[2,68,1]]
+const NEXT=[1,86,2], TALLEST=92
+// The hill keeps its shape in every picture. A taller picture only has more sky.
+function photo(col,y,h,c){
+  const [sky,hill]=skies[c]
+  return `<svg data-photo x="${X[col]}" y="${n(y)}" width="${W}" height="${h}" viewBox="0 0 ${W} ${h}">`+rect(0,0,W,h,9,sky)
+    +dot(W-22,15,7,'#fff')+`<path d="M0 ${h}V${h-12}L34 ${h-34} 58 ${h-15} 76 ${h-26} ${W} ${h-8}V${h}Z" fill="${hill}"/></svg>`
 }
-// The purple frame and number mark a new picture and its order of arrival.
-const mark=(col,y,h,i)=>rect(X[col],y,W,h,8,'none',`stroke="${PU}" stroke-width="5"`)+dot(X[col]+16,y+16,11,PU)+bold(X[col]+16,y+21.5,i+1,15,'#fff',mid)
+const hole=(col,y,h)=>rect(X[col]+2,y+2,W-4,h-4,7,'#fff0f0','stroke="#d6453d" stroke-width="3" stroke-dasharray="7 6"')
+const slot=(col,y,h)=>rect(X[col]+2,y+2,W-4,h-4,8,'#ede9fd',`stroke="${PU}" stroke-width="4" stroke-dasharray="8 6"`)
 function view(t){
-  const rest=t===null
-  let s=stage('#d8ead3')+OLD.map(a=>photo(...a)).join('')
-  NEW.forEach(([col,y,h,c],i)=>{
-    const at=FIRST+i*EACH, p=rest?1:out(prog(t,at+300,D))
-    // Before it falls, a dashed outline points out the shortest column.
-    if(!rest&&t>=at&&p<1)s+=rect(X[col]+2,y+2,W-4,h-4,7,'#ede9fd',`stroke="${PU}" stroke-width="4" stroke-dasharray="8 6"`)
-    if(p>0)s+=`<g data-new opacity="${n(Math.min(1,p*2))}" transform="translate(0 ${n((p-1)*44)})">`+photo(col,y,h,c,mark(col,y,h,i))+'</g>'
-  })
-  const down=!rest&&pressed(t,PRESS)
-  s+=rect(301,171,72,54,12,down?'#3b1d9e':PU,`stroke="${INK}" stroke-width="${down?4:0}"`)+bold(337,195,'Load',18,'#fff',mid)+bold(337,215,'more',18,'#fff',mid)
+  const rest=t===null, p=rest?1:inout(prog(t,CLOSE,D))
+  let s=stage('#d8ead3')
+  // Holes under the short pictures of the first row, for as long as the rows stand.
+  if(p===0)for(const [col,h] of ROW1)if(TALLEST-h>10)s+=hole(col,TOP+h+GAP,TALLEST-h-GAP)
+  for(const [col,h,c] of ROW1)s+=photo(col,TOP,h,c)
+  for(const [col,h,c] of ROW2)s+=photo(col,TOP+GAP+TALLEST+(ROW1[col][1]-TALLEST)*p,h,c)
+  const [col,h,c]=NEXT, y=TOP+ROW1[col][1]+ROW2[col][1]+2*GAP, q=rest?0:out(prog(t,LAND,350))
+  if(rest||(t>=SLOT&&q<1))s+=slot(col,y,h)
+  if(q>0)s+=`<g data-new opacity="${n(Math.min(1,q*2))}" transform="translate(0 ${n((q-1)*30)})">${photo(col,y,h,c)}</g>`
   return s
 }
 export default {
-  end: FIRST+3*EACH+400,
-  draw: t => view(t)+(t===null?'':hand(t,[[0,330,90],[PRESS-100,358,212],[850,358,212],[1250,344,120]],[PRESS])),
-  frames: [[750,'Press Load more'],[FIRST+200,'Find shortest column'],[FIRST+2*EACH+200,'Shortest has changed'],[FIRST+3*EACH+400,'Packed, no rows']],
-  label: 'After Load more is pressed, three pictures of different heights drop one by one into whichever of the three columns is shortest at that moment.'
+  end: 4700,
+  draw: view,
+  frames: [[900,'Rows leave holes'],[2350,'Columns close them'],[3200,'Next: shortest column'],[4700,'Packed, uneven bottom']],
+  label: 'Six pictures of different heights stand in two rows with holes between them. The holes close as each column packs together, and one more picture takes the column that is shortest.'
 }

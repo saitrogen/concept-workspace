@@ -8,9 +8,8 @@
   ],
   "newcomer": {
     "must": [
-      "The spaces appear by themselves as the digits are typed",
-      "The digits are grouped in fours",
-      "A letter that does not fit is refused and nothing appears"
+      "The field adds the spaces by itself while you type, shaping the digits into a set pattern",
+      "A character that does not fit, such as a letter, is refused and nothing appears"
     ],
     "mustNot": [
       "The person presses the space bar to make the groups",

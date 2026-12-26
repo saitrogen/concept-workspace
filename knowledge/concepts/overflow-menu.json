@@ -7,7 +7,7 @@
   "glance": "Three dots hold extra or less important actions.",
   "meaning": "A button, usually three dots, that opens a menu of extra or less important actions, often because there is no room to show them all as buttons.",
   "words": {
-    "text": "Use an overflow menu (a More button) for {place}: keep the two or three most used actions visible and put the extra or less important ones in a menu that opens in 200 ms from a three dots button with an accessible name such as More actions, or with no motion if reduced motion is on. The keyboard opens it, arrow keys move, Escape closes it and returns focus to the dots, and no action is lost. Put any destructive item apart at the end, mark it as destructive, and confirm it or offer undo.",
+    "text": "Use an overflow menu (a More button) for {place}: keep the two or three most used actions visible and put the extra or less important ones in a menu that opens in 200 ms from a three dots button with an accessible name such as More actions, or with no motion if reduced motion is on. The keyboard opens it, arrow keys move, Escape closes it and returns focus to the dots, and no action is lost: use only the actions that already exist there, count them before and after, and ask me if you do not know them. Put any destructive item apart at the end, mark it as destructive, and confirm it or offer undo.",
     "choices": {
       "place": [
         "a toolbar on a narrow phone screen",

@@ -5,7 +5,7 @@
   "category": "actions",
   "place": 4,
   "meaning": "A hidden menu that opens right at the thing you right-click or long press, listing actions for that thing, or for the whole selection that it is part of.",
-  "shows": "A desktop shows three photos and no buttons at all. The pointer rests on the middle photo and a small mouse drawing lights its right button; a menu pops up exactly at the pointer with Copy, Rename and Delete, and that photo is outlined. The newcomer must see that the menu was called out of the thing itself.",
+  "shows": "A desktop shows three photos and no buttons at all. The pointer rests on the middle photo, clearly away from its center, and a small mouse drawing lights its right button; a menu pops up exactly at the pointer with Copy, Rename and Delete, and that photo is outlined. The newcomer must see that the menu was called out of the thing itself. A mark stays at the click point, and the corner of the menu touches it.",
   "moves": "The pointer glides to the middle photo, the right mouse button flashes and the menu appears at the pointer tip in 100 ms.",
   "fixed": "The photos and the screen. No visible menu button exists before or after.",
   "facts": [

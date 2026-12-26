@@ -9,8 +9,8 @@
   "newcomer": {
     "must": [
       "The marked box is a place that receives files",
-      "A file is brought in from outside the page and let go on the box, which lights up as it passes over",
-      "The dropped file is then listed and uploaded"
+      "A file is dragged in from outside the page and let go on the box",
+      "The dropped file is then taken in, listed and uploaded"
     ],
     "mustNot": [
       "It is moving cards or items around inside the page",

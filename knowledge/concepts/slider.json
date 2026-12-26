@@ -4,7 +4,7 @@
   "aliases": [
     "range input"
   ],
-  "glance": "Drag the knob along the line to set how much.",
+  "glance": "Drag the knob along the line to change it smoothly.",
   "meaning": "A handle dragged along a track to set a value within a range, best when the rough amount matters more than the exact number.",
   "words": {
     "text": "Use a slider (the native range input) for {setting}: a labelled track with a round handle and a filled part, showing the current value with its unit and changing the result smoothly while the handle moves. Dragging it or clicking anywhere on the track sets it, arrow keys change it one step, Home and End jump to the ends, screen readers hear the value, and if reduced motion is on, the handle and fill jump with no easing. If the exact number matters, also offer a number field. The ARIA slider pattern warns that some touch screen reader users may have trouble with sliders built on that pattern, so if you build a custom one instead, test it on touch devices.",

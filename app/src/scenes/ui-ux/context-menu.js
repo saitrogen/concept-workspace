@@ -1,6 +1,6 @@
 import {PU,INK,SOFT,EDGE,rect,prog,out,stage,bold,line,hand,dot,n} from './_shared.js'
-// No buttons on screen. Right-click the middle photo: a menu for that photo opens at the pointer.
-const PRESS=1100, D=100, X=196, Y=80
+// No buttons on screen. Right-click low in a corner of the middle photo: its menu opens at that very point, and a mark stays there.
+const PRESS=1100, D=100, X=226, Y=92
 const photo=(x,sky,hill,sun)=>rect(x,34,94,78,8,sky)+dot(x+sun,54,10,'#ffc83d')+`<path d="M${x} 104l30-30 24 20 14-11 26 23v-2q0 8-8 8H${x+8}q-8 0-8-8Z" fill="${hill}"/>`
 function mouse(lit){
   return line('M76 140q0-14 14-18',INK,3)
@@ -21,12 +21,13 @@ function view(t){
       +rect(X,Y,150,128,12,'#fff',`stroke="${INK}" stroke-width="3"`)
       +rect(X+7,Y+8,136,36,8,SOFT)
       +bold(X+22,Y+34,'Copy',22)+bold(X+22,Y+73,'Rename',22)+bold(X+22,Y+112,'Delete',22,'#b3261e')+'</g>'
+    s+=dot(X,Y,8,PU,'data-click stroke="#fff" stroke-width="3"')
   }
   return s
 }
 export default {
   end: 3200,
-  draw: t => view(t)+(t===null?hand(0,[[0,X,Y]]):hand(t,[[0,300,200],[850,X,Y]],[PRESS])),
-  frames: [[450,'No buttons anywhere'],[1150,'Right-click a photo'],[1900,'Menu at pointer'],[3200,'For that photo']],
-  label: 'On a screen with three photos and no buttons, a right-click on the middle photo outlines it and opens Copy, Rename and Delete exactly at the pointer.'
+  draw: t => view(t)+(t===null?hand(0,[[0,X,Y]]):hand(t,[[0,300,200],[850,X,Y],[2100,X,Y],[2700,330,150]],[PRESS])),
+  frames: [[450,'No buttons anywhere'],[1150,'Right-click a photo'],[1900,'Menu at pointer'],[3200,'It opened right there']],
+  label: 'On a screen with three photos and no buttons, a right-click on the middle photo outlines it and opens Copy, Rename and Delete exactly where the pointer is. A mark stays at that point.'
 }

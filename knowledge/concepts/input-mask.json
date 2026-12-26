@@ -11,7 +11,6 @@
     "choices": {
       "field": [
         "the payment card number field",
-        "the gift card number field",
         "[the card number field]"
       ]
     }

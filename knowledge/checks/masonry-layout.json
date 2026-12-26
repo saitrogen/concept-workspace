@@ -8,15 +8,14 @@
   ],
   "newcomer": {
     "must": [
-      "The pictures are in columns of the same width but have clearly different heights",
-      "The pictures do not line up in straight rows, and the bottom edge is uneven",
-      "Each new picture goes into the column that is shortest at that moment",
-      "The pictures pack upward without big empty spaces",
-      "The pictures already on the wall do not move and are not cropped or stretched"
+      "The pictures pack upward into the holes, so no big empty spaces are left between them",
+      "The pictures sit in columns of the same width with different heights, so there are no straight rows and the bottom edge is uneven",
+      "A new picture goes into the column that is shortest at that moment"
     ],
     "mustNot": [
       "The pictures are planned to fill a perfect rectangle where bigger means more important",
-      "The pictures slide sideways through one window"
+      "The pictures slide sideways through one window",
+      "The straight rows with holes under the short pictures are how this layout ends up"
     ]
   },
   "worker": {

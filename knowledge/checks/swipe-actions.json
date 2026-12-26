@@ -8,9 +8,9 @@
   ],
   "newcomer": {
     "must": [
-      "Dragging one row sideways with a finger uncovers buttons",
+      "Dragging a row sideways with a finger uncovers buttons",
       "The buttons were hidden behind the row",
-      "Only the dragged row moves, and the other rows stay put"
+      "The buttons are actions for that one row only"
     ],
     "mustNot": [
       "The row is being moved to a new place in the list",

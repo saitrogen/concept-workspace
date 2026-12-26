@@ -9,9 +9,8 @@
   "newcomer": {
     "must": [
       "Everything inside one border (picture, name and text) belongs to one single thing",
-      "Pressing the picture acts on the whole box, which lifts as one piece and not only the picture",
-      "Pressing it opens a fuller page with more about that same thing",
-      "Each box is separate, so the other box does not move or change"
+      "The whole box acts together: pointing at or pressing any part of it works on all of it",
+      "Pressing it opens a new, fuller page about that same thing"
     ],
     "mustNot": [
       "The boxes are one tidy arrangement where size shows which item is more important",
