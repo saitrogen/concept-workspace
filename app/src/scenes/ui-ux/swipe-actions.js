@@ -19,7 +19,7 @@ function view(t){
 export default {
   end: 4000,
   draw(t){
-    if(t===null)return view(t)+arrow(164,172,88,172,PU,5)+finger(172,152,false)
+    if(t===null)return view(t)+arrow(126,170,78,170,PU,5)+finger(134,136,false)
     let s=view(t)
     const [x,y]=path(t,[[0,340,240],[DOWN,296,149],[DRAG,296,149],[DRAG+D,296-FAR,149],[1800,296-FAR,149],[2250,440,300],[2650,440,300],[BACK-100,296-FAR,149],[BACK,296-FAR,149],[BACK+D,296,149],[3650,296,149],[3950,370,240]])
     const pull=t>=DOWN&&t<DRAG+D+100, push=t>=BACK-100&&t<BACK+D+100, down=pull||push

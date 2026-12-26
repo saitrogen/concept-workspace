@@ -29,7 +29,7 @@
       "area": "ui-ux",
       "category": "actions",
       "place": 7,
-      "detail": "Use it on list rows as a shortcut to act on that one row. The advice differs: Nielsen Norman Group limits it to destructive actions such as Delete and Remove, while Apple also shows a mark as unread action beside delete.",
+      "detail": "Use it on list rows as a shortcut to act on that one row. The advice differs: Nielsen Norman Group limits it to destructive actions such as Delete and Remove, while an Apple SwiftUI example also puts Flag beside Delete.",
       "note": "Nothing on screen shows that a row can be swiped, so it cannot be the only way. In SwiftUI a full swipe performs the first action by default, so turn that off where a slip would cost something.",
       "attributes": {
         "signal on screen": "Usually none",

@@ -163,22 +163,24 @@
         "id": "accessible-color",
         "title": "Accessible color",
         "question": "Can everyone read it and understand the colors?"
-      }
-    ],
-    "planned": [
+      },
       {
+        "id": "layout",
         "title": "Layout",
         "question": "Where does each thing go on the screen?"
       },
       {
+        "id": "actions",
         "title": "Actions",
         "question": "What do people press to make something happen?"
       },
       {
+        "id": "entry",
         "title": "Entry",
         "question": "Where do people type or set a value?"
       }
-    ]
+    ],
+    "planned": []
   },
   {
     "id": "game-development",

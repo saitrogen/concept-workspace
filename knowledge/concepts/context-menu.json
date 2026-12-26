@@ -7,7 +7,7 @@
   "glance": "Right-click a thing and its actions open right there.",
   "meaning": "A hidden menu that opens right at the thing you right-click or long press, listing actions for that thing, or for the whole selection that it is part of.",
   "words": {
-    "text": "Add a context menu (a contextual menu) to {thing}: a right-click, a long press on touch, or the menu key or Shift+F10 on the focused item opens a menu at that spot in 100 ms with actions for what you clicked (the item, or the whole selection when the item is part of it), shown and hidden with no animation if reduced motion is on. Arrow keys move, Escape closes it and returns focus, the menu stays inside the screen edges, and the browser menu is left alone elsewhere. Put destructive actions last, marked as destructive, with confirm or undo, make every action also reachable somewhere visible, and add a visible control for them if none exists.",
+    "text": "Add a context menu (a contextual menu) to {thing}: a right-click, a long press on touch, or the menu key or Shift+F10 on the focused item opens a menu at that spot in 100 ms with actions for what you clicked (the item, or the whole selection when the item is part of it), shown and hidden with no animation if reduced motion is on. Arrow keys move, Escape closes it and returns focus, the menu stays inside the screen edges, and the browser menu is left alone elsewhere. Put destructive actions last, marked as destructive, with a confirm step or undo that you build if there is none, make every action also reachable somewhere visible, and add a visible control for them if none exists.",
     "choices": {
       "thing": [
         "files in a file list",

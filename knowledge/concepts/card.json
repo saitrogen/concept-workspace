@@ -5,9 +5,9 @@
     "tile"
   ],
   "glance": "One box for one thing, often opened as a whole.",
-  "meaning": "A boxed block that holds the picture, title, short text and action for one single thing, so that it reads as one unit and often leads to more detail.",
+  "meaning": "A bordered or shaded box that groups a few short, related pieces about one single thing, often a picture, title, short text and action, so that it reads as one unit and often leads to more detail.",
   "words": {
-    "text": "Show each {item} in the list as a card (also called a tile): one bordered or shaded box for one single thing, holding its picture, title, short text and action, with any key fact such as a date on its own line. Make the whole card open its detail page by click or tap, make the title a real link for keyboard users with visible focus, and let any other button, such as Save, work by itself, with no control nested inside a link. On hover, lift the card 4 px with a soft shadow in 150 ms, and after a click or tap fade to the detail page, with its own header and a back arrow, in 300 ms; with reduced motion on, do not lift or fade.",
+    "text": "Show each {item} in the list as a card (also called a tile): one bordered or shaded box for one single thing, holding whichever of picture, title, short text and action it has, with any key fact such as a date on its own line. Make the whole card open its detail page by click or tap, make the title a real link for keyboard users with visible focus, and let any other button, such as Save, work by itself, with no control nested inside a link. On hover, lift the card 4 px with a soft shadow in 150 ms, and after a click or tap fade to the detail page, with its own header and a back arrow, in 300 ms; with reduced motion on, do not lift or fade.",
     "choices": {
       "item": [
         "event",

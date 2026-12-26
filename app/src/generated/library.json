@@ -3706,20 +3706,7 @@
   "title": "UI/UX",
   "lead": "Describe a screen: what people see, what they can do and how it answers them.",
   "media": "The moving pictures are original drawings. They show parts of a screen and two WCAG criteria.",
-  "planned": [
-   {
-    "title": "Layout",
-    "question": "Where does each thing go on the screen?"
-   },
-   {
-    "title": "Actions",
-    "question": "What do people press to make something happen?"
-   },
-   {
-    "title": "Entry",
-    "question": "Where do people type or set a value?"
-   }
-  ],
+  "planned": [],
   "groups": [
    {
     "id": "overlays",
@@ -3826,6 +3813,11 @@
         "type": "confused-with",
         "to": "modal-dialog",
         "why": "A drawer is a panel attached to one edge. A modal dialog is any dialog that blocks the page, often a box in the middle. A drawer that blocks the page behaves as a modal dialog too."
+       },
+       {
+        "type": "confused-with",
+        "to": "split-view",
+        "why": "A drawer slides in from an edge when opened. The panes of a split view sit side by side and stay visible."
        }
       ],
       "attributes": {
@@ -4020,6 +4012,21 @@
         "type": "confused-with",
         "to": "pagination",
         "why": "Tabs split content into different named groups. Pagination splits one long set of content into pages, often numbered."
+       },
+       {
+        "type": "confused-with",
+        "to": "accordion",
+        "why": "Tabs sit in a row and swap one panel in the same place. An accordion stacks headings, opens content under each one and pushes later headings down."
+       },
+       {
+        "type": "confused-with",
+        "to": "carousel",
+        "why": "Tabs show every label, so people pick a panel by name. A carousel steps through slides with previous and next controls."
+       },
+       {
+        "type": "confused-with",
+        "to": "split-view",
+        "why": "Tabs swap panels in one place from a row of labels. A split view shows the list and the chosen content side by side."
        }
       ],
       "attributes": {
@@ -4261,6 +4268,28 @@
       "detail": "Use it when a list is long enough that typing is faster than scrolling. Some versions accept your own text and others accept only listed choices.",
       "note": "The W3C also uses this name for a version you cannot type in, which works much like a plain select. Some design systems say autocomplete, which names the suggesting behaviour and is not always the same thing.",
       "related": [],
+      "links": [
+       {
+        "type": "confused-with",
+        "to": "split-button",
+        "why": "A combobox is a field that takes a value from a list. A split button does its usual action at once and its arrow part lists related actions."
+       },
+       {
+        "type": "confused-with",
+        "to": "command-palette",
+        "why": "A combobox is a field in the page that takes a value from a list. A command palette is called up over the app by a shortcut and runs commands."
+       },
+       {
+        "type": "confused-with",
+        "to": "date-picker",
+        "why": "A combobox takes a value from a list of choices that typing can narrow. A date picker chooses a day from a calendar grid."
+       },
+       {
+        "type": "confused-with",
+        "to": "tag-input",
+        "why": "A combobox is a field joined to a pop-up list of choices, where people can usually type to narrow the list. A tag input keeps several finished entries as removable chips inside the field."
+       }
+      ],
       "attributes": {
        "typing": "Usually allowed"
       },
@@ -4582,6 +4611,1225 @@
         "publisher": "WebAIM",
         "url": "https://webaim.org/articles/contrast/",
         "accessed": "2026-12-21"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "layout",
+    "title": "Layout",
+    "question": "Where does each thing go on the screen?",
+    "concepts": [
+     {
+      "id": "accordion",
+      "name": "Accordion",
+      "aliases": [
+       "collapsible sections",
+       "expander"
+      ],
+      "short": "A stack of headings where each one opens or closes its own content right below it, pushing the later headings down.",
+      "everyday": [
+       "click a question and the answer drops down under it",
+       "a list of titles where each one unfolds to show more",
+       "rows with little arrows that open up and push the rest down",
+       "hide each answer until someone taps its question"
+      ],
+      "glance": "Headings that open their own content right below.",
+      "words": {
+       "text": "Build an accordion (also called collapsible sections) for {content}: each heading contains a real button, and pressing it grows that section from 0 to the height of its content (about 70 px for a two-line answer) directly below in 200 ms, turns its chevron 180 degrees and pushes the later headings down, and pressing it again reverses this. It must work by click and with Enter or Space, keep aria-expanded matching what is visible, keep closed content out of reach of Tab, leave the other sections as they are, and never hide anything that everyone needs to read. If reduced motion is on, open and close instantly, with no sliding or chevron rotation.",
+       "choices": {
+        "content": [
+         "a list of common questions",
+         "product details such as size and care",
+         "the sections of a long help page",
+         "[the sections]"
+        ]
+       }
+      },
+      "detail": "Use it when people need an overview of several related sections and will open only the few that matter to them. Each heading holds a real button, works with Enter or Space, and reports open or closed with aria-expanded. This is a form of progressive disclosure.",
+      "note": "Closed content is easy to miss, and opening many sections one by one is tiring. When people need most of it, show it all on the page. Some versions keep only one section open at a time, which makes sections hard to compare.",
+      "related": [],
+      "links": [
+       {
+        "type": "confused-with",
+        "to": "tabs",
+        "why": "An accordion opens content under its own heading and pushes later headings down, and several sections can usually be open at once; some versions allow only one. Tabs sit in a row and swap one panel in the same place."
+       }
+      ],
+      "attributes": {
+       "shows": "Any number of sections, or one in some versions"
+      },
+      "sources": [
+       {
+        "title": "ARIA Authoring Practices: Accordion pattern",
+        "publisher": "W3C",
+        "url": "https://www.w3.org/WAI/ARIA/apg/patterns/accordion/",
+        "accessed": "2026-12-26"
+       },
+       {
+        "title": "Component Gallery: Accordion, other names",
+        "publisher": "Component Gallery",
+        "url": "https://component.gallery/components/accordion/",
+        "accessed": "2026-12-26"
+       },
+       {
+        "title": "Accordion component",
+        "publisher": "GOV.UK Design System",
+        "url": "https://design-system.service.gov.uk/components/accordion/",
+        "accessed": "2026-12-26"
+       },
+       {
+        "title": "Accordions on Desktop: When and How to Use",
+        "publisher": "Nielsen Norman Group",
+        "url": "https://www.nngroup.com/articles/accordions-on-desktop/",
+        "accessed": "2026-12-26"
+       }
+      ]
+     },
+     {
+      "id": "carousel",
+      "name": "Carousel",
+      "aliases": [
+       "content slider",
+       "slide show",
+       "image rotator"
+      ],
+      "short": "A row of slides shown in one window, usually one at a time, that the visitor moves through, usually with previous and next controls.",
+      "everyday": [
+       "pictures you flip through with arrows",
+       "a box of photos with dots underneath",
+       "the big image where you click the arrow to see the next one",
+       "swipe sideways through several pictures in one spot"
+      ],
+      "glance": "Press an arrow and the next picture slides into view.",
+      "words": {
+       "text": "Build a carousel (also called a content slider) of {items}, with 5 or fewer slides shown one at a time in one frame, previous and next buttons that have accessible names, work by keyboard and wrap around between the last and first slides, and dots that only show the current position and are not buttons; each press, or a sideways swipe on a touch screen, slides the next one in within about 300 ms. Announce the current position to screen readers, keep off-screen slides out of focus, never rotate it automatically, and if reduced motion is on, change slides without sliding.",
+       "choices": {
+        "items": [
+         "product photos with captions",
+         "customer stories",
+         "featured articles",
+         "[what the slides show]"
+        ]
+       }
+      },
+      "detail": "Use it when a few related pieces of content must share one space. Keep the controls inside it and show how many slides there are and which one is showing.",
+      "note": "People often scroll past it and miss every slide but the first, so put anything important somewhere else too. One static hero image can work better.",
+      "related": [],
+      "links": [
+       {
+        "type": "confused-with",
+        "to": "tabs",
+        "why": "Tabs show every label, so people pick a panel by name. A carousel steps through slides with previous and next controls, and most slides are out of sight."
+       },
+       {
+        "type": "confused-with",
+        "to": "hero-section",
+        "why": "A hero section is the opening band of a page. A carousel is one frame that holds several slides, and it can be used as or inside that band."
+       }
+      ],
+      "attributes": {
+       "shows": "Usually one slide at a time"
+      },
+      "sources": [
+       {
+        "title": "ARIA Authoring Practices: Carousel pattern",
+        "publisher": "W3C",
+        "url": "https://www.w3.org/WAI/ARIA/apg/patterns/carousel/",
+        "accessed": "2026-12-26"
+       },
+       {
+        "title": "Carousel Usability: Designing an Effective UI for Websites with Content Overload",
+        "publisher": "Nielsen Norman Group",
+        "url": "https://www.nngroup.com/articles/designing-effective-carousels/",
+        "accessed": "2026-12-26"
+       },
+       {
+        "title": "Component Gallery: Carousel, other names",
+        "publisher": "Component Gallery",
+        "url": "https://component.gallery/components/carousel/",
+        "accessed": "2026-12-26"
+       }
+      ]
+     },
+     {
+      "id": "hero-section",
+      "name": "Hero section",
+      "aliases": [
+       "hero banner",
+       "jumbotron"
+      ],
+      "short": "The large opening band at the top of a page that states what the page is for, often with a big headline and a picture, and sometimes one main button. It is part of the page, so it normally scrolls away with it.",
+      "everyday": [
+       "the huge picture and headline you see first on a website",
+       "the big welcome area with one button before you scroll",
+       "a giant title over a photo when the page opens",
+       "the large top part of a landing page"
+      ],
+      "glance": "The big first impression, which scrolls away.",
+      "words": {
+       "text": "Design a hero section (also called a hero banner) for {page}: one large band at the top of the page with a level one heading, one supporting line, a picture and one main button, with a sign of the content below still visible on a 375 by 667 screen and text over the picture at a contrast of at least 4.5 to 1, or 3 to 1 for large text. It scrolls away with the page like normal content and has no auto rotating slides; the heading and button may fade in once in 300 ms, but if reduced motion is on, show them at once.",
+       "choices": {
+        "page": [
+         "the landing page of a local bike repair shop",
+         "the home page of a bakery",
+         "the launch page of an app",
+         "[my page]"
+        ]
+       }
+      },
+      "detail": "Use it on a landing page or main topic page to state the purpose of the page at once, with one clear action.",
+      "note": "Leave it out where people need the content quickly, such as a dashboard or search results, or where the page has no single clear message.",
+      "related": [],
+      "links": [
+       {
+        "type": "confused-with",
+        "to": "sticky-header",
+        "why": "Both are at the top of a page. A hero section is a large band that scrolls out of sight. A sticky header is a slim bar that stays at the top edge."
+       },
+       {
+        "type": "confused-with",
+        "to": "carousel",
+        "why": "A hero section is the opening band of a page. A carousel is one frame that holds several slides, usually moved by previous and next controls, and it can be used as or inside that band."
+       }
+      ],
+      "attributes": {
+       "stays on scroll": "No"
+      },
+      "sources": [
+       {
+        "title": "Landing page template",
+        "publisher": "U.S. Web Design System",
+        "url": "https://designsystem.digital.gov/templates/landing-page/",
+        "accessed": "2026-12-26"
+       },
+       {
+        "title": "Hero",
+        "publisher": "Office for National Statistics",
+        "url": "https://service-manual.ons.gov.uk/design-system/components/hero",
+        "accessed": "2026-12-26"
+       },
+       {
+        "title": "Component Gallery: Hero, other names",
+        "publisher": "Component Gallery",
+        "url": "https://component.gallery/components/hero/",
+        "accessed": "2026-12-26"
+       },
+       {
+        "title": "Hero Banner, Structure: not sticky, scrolls away with the page content",
+        "publisher": "SAP UI5 Web Components",
+        "url": "https://ui5.github.io/webcomponents/components/fiori/HeroBanner/",
+        "accessed": "2026-12-26"
+       },
+       {
+        "title": "WCAG 2.2, 1.4.3 Contrast (Minimum)",
+        "publisher": "W3C",
+        "url": "https://www.w3.org/TR/WCAG22/#contrast-minimum",
+        "accessed": "2026-12-26"
+       }
+      ]
+     },
+     {
+      "id": "sticky-header",
+      "name": "Sticky header",
+      "aliases": [
+       "persistent header"
+      ],
+      "short": "A top bar that scrolls normally until it reaches the top edge and then stays there while the rest of the page slides under it.",
+      "everyday": [
+       "the menu stays at the top when I scroll",
+       "a bar that stops at the top and does not leave",
+       "keep the navigation visible while reading a long page",
+       "the page text slides underneath the top menu"
+      ],
+      "glance": "One bar stays at the top while the page moves under it.",
+      "words": {
+       "text": "Give {page} a sticky header (also called a persistent header): a small, opaque bar that scrolls normally until it reaches the top edge and then stays there using position: sticky with top set to 0, without hiding or shrinking, while the content passes under it. Set scroll-padding at the top to the height of the bar, so that a control focused with Tab or Shift and Tab is never completely hidden behind it and a heading reached by a link stays visible below it; do not animate the bar, and if reduced motion is on, jump to headings without smooth scrolling.",
+       "choices": {
+        "page": [
+         "a long article page",
+         "a news site",
+         "a product listing page",
+         "[my page]"
+        ]
+       }
+      },
+      "detail": "Use it when people need the navigation or search from anywhere on a long page. Keep it small, opaque and clearly different from the content.",
+      "note": "It takes screen space all the time. It sticks only inside its parent, and a parent with overflow hidden, scroll or auto can stop it from sticking to the page.",
+      "related": [],
+      "links": [
+       {
+        "type": "confused-with",
+        "to": "hero-section",
+        "why": "Both are at the top of a page. A sticky header is a slim bar that stays at the top edge. A hero section is a large band that scrolls out of sight."
+       }
+      ],
+      "attributes": {
+       "stays on scroll": "Yes, at the top edge"
+      },
+      "sources": [
+       {
+        "title": "position: sticky",
+        "publisher": "MDN",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/position",
+        "accessed": "2026-12-26"
+       },
+       {
+        "title": "Sticky Headers: 5 Ways to Make Them Better",
+        "publisher": "Nielsen Norman Group",
+        "url": "https://www.nngroup.com/articles/sticky-headers/",
+        "accessed": "2026-12-26"
+       },
+       {
+        "title": "Understanding SC 2.4.11 Focus Not Obscured (Minimum)",
+        "publisher": "W3C",
+        "url": "https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-minimum.html",
+        "accessed": "2026-12-26"
+       }
+      ]
+     },
+     {
+      "id": "split-view",
+      "name": "Split view",
+      "aliases": [],
+      "short": "A screen divided into panes, usually side by side, where choosing something in one pane typically shows its content in the next, while both stay visible.",
+      "everyday": [
+       "list on the left and the message on the right",
+       "click a name and it opens next to the list",
+       "see the menu of items and the details at the same time",
+       "mail screen with senders on one side and the letter on the other"
+      ],
+      "glance": "Pick on one side, read it on the other.",
+      "words": {
+       "text": "Lay out {app} as a split view on wide screens, with two panes side by side: the list on the left and the chosen item on the right, where choosing a row changes only the right pane with a 200 ms crossfade, and the chosen row stays highlighted, is marked as selected for screen readers and can be chosen by keyboard. On a 375 px phone show one pane at a time with a clear way back to the list, and if reduced motion is on, change the highlight and the content at once.",
+       "choices": {
+        "app": [
+         "a notes app",
+         "a mail app",
+         "a settings screen",
+         "[my app]"
+        ]
+       }
+      },
+      "detail": "Use it where there is enough width to show a list and the chosen item at once. Keep the current choice highlighted so people stay oriented.",
+      "note": "A narrow screen, such as a phone held upright, has little room for it. A divider that people can move to resize the panes is called a window splitter.",
+      "related": [],
+      "links": [
+       {
+        "type": "confused-with",
+        "to": "drawer",
+        "why": "A drawer is a panel that slides in from an edge when opened. The panes of a split view are part of the screen, usually side by side, and stay visible."
+       },
+       {
+        "type": "confused-with",
+        "to": "tabs",
+        "why": "Tabs swap panels in one place from a row of labels. A split view shows the list and the chosen content next to each other."
+       }
+      ],
+      "attributes": {
+       "shows": "List and chosen item together"
+      },
+      "sources": [
+       {
+        "title": "Split views",
+        "publisher": "Apple",
+        "url": "https://developer.apple.com/design/human-interface-guidelines/split-views",
+        "accessed": "2026-12-26"
+       },
+       {
+        "title": "ARIA Authoring Practices: Window Splitter pattern",
+        "publisher": "W3C",
+        "url": "https://www.w3.org/WAI/ARIA/apg/patterns/windowsplitter/",
+        "accessed": "2026-12-26"
+       }
+      ]
+     },
+     {
+      "id": "bento-grid",
+      "name": "Bento grid",
+      "aliases": [
+       "bento box layout"
+      ],
+      "short": "A grid of boxed tiles in a few different sizes that fit together into one tidy rectangle, where a bigger tile marks the more important item.",
+      "everyday": [
+       "one big box and smaller boxes fitted into a neat rectangle",
+       "feature tiles in different sizes like a lunch box",
+       "a feature page with one huge square and little squares around it"
+      ],
+      "glance": "Planned tile sizes fill one rectangle; the big one leads.",
+      "words": {
+       "text": "Lay out {content} as a bento grid (also called a bento box layout) with CSS grid: tiles in a few planned sizes fill one rectangle with no holes and an even gap, with one large 2 by 2 tile for the most important item. Use two columns on a tablet. On a phone, make it one column with every span removed, keep the source order as the reading order, and let no text overflow a tile. If you animate the entrance, fade each tile in over 300 ms while scaling from 95 percent, the large one first and then the others starting 150 ms apart, and with reduced motion on, show them at once.",
+       "choices": {
+        "content": [
+         "five product facts",
+         "the features of my app",
+         "my portfolio projects",
+         "[the content]"
+        ]
+       }
+      },
+      "detail": "Use it when a few items matter more than others, such as a feature overview. Rank the items first, give the most important one the single large tile, and write them in that order in the source.",
+      "note": "Skip it when every item deserves the same weight, or for long reading content. Unlike masonry, you choose both the width and the height of each tile.",
+      "related": [],
+      "sources": [
+       {
+        "title": "Bento Grid: Layout Examples, CSS and Figma Guide",
+        "publisher": "Better Design",
+        "url": "https://better-design.com/blog/bento-grid",
+        "accessed": "2026-12-26"
+       },
+       {
+        "title": "What Is a Bento Grid? A Layout Explained Simply",
+        "publisher": "freedesignmd",
+        "url": "https://freedesignmd.com/lexicon/bento-grid",
+        "accessed": "2026-12-26"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "actions",
+    "title": "Actions",
+    "question": "What do people press to make something happen?",
+    "concepts": [
+     {
+      "id": "floating-action-button",
+      "name": "Floating action button",
+      "aliases": [
+       "FAB"
+      ],
+      "short": "A raised button, usually round or a rounded square, that floats above the content near the bottom corner and starts the main action of that screen.",
+      "everyday": [
+       "the round plus button floating in the corner",
+       "the big circle button that stays while I scroll",
+       "the plus button at the bottom right that makes a new one",
+       "a round button hovering over my list"
+      ],
+      "glance": "One button floats on top for the screen's main action.",
+      "words": {
+       "text": "Add a floating action button (FAB) for {action}, the main action of this screen: one button that floats above the content near the bottom right and stays put while the content scrolls under it, with an icon that fits that action (a plus for creating something) and the shape that the design system of the platform gives it. If it opens a new surface, grow it from the button in 300 ms, or open it without the growing animation when reduced motion is on. Make it a real button with an accessible name and a target of at least 24 by 24 CSS pixels, and never let it permanently cover the last row or a focused item.",
+       "choices": {
+        "action": [
+         "composing a new message",
+         "writing a new note",
+         "adding a contact",
+         "[the main action]"
+        ]
+       }
+      },
+      "detail": "Use one for the single most common or most important thing people do on a screen, such as writing a note or adding a contact. Keep it in the same corner while the content scrolls.",
+      "note": "It sits on top of content, so leave room below the last row. It need not be round: Material describes it as typically boxy.",
+      "related": [],
+      "attributes": {
+       "how many": "One main one per screen",
+       "place": "Bottom right"
+      },
+      "sources": [
+       {
+        "title": "Floating action buttons (FABs)",
+        "publisher": "Google",
+        "url": "https://github.com/material-components/material-components-android/blob/master/docs/components/FloatingActionButton.md",
+        "accessed": "2026-12-26"
+       },
+       {
+        "title": "Floating action button",
+        "publisher": "Android Developers",
+        "url": "https://developer.android.com/develop/ui/compose/components/fab",
+        "accessed": "2026-12-26"
+       },
+       {
+        "title": "WCAG 2.2, 2.5.8 Target Size (Minimum)",
+        "publisher": "W3C",
+        "url": "https://www.w3.org/TR/WCAG22/#target-size-minimum",
+        "accessed": "2026-12-26"
+       },
+       {
+        "title": "WCAG 2.2, 2.4.11 Focus Not Obscured (Minimum)",
+        "publisher": "W3C",
+        "url": "https://www.w3.org/TR/WCAG22/#focus-not-obscured-minimum",
+        "accessed": "2026-12-26"
+       }
+      ]
+     },
+     {
+      "id": "split-button",
+      "name": "Split button",
+      "aliases": [
+       "combo button"
+      ],
+      "short": "One button in two joined parts: the main part does the usual action at once, and a small arrow part opens a menu of related choices.",
+      "everyday": [
+       "a button with a little arrow on the side for other options",
+       "send button with a small arrow next to it for send later",
+       "one button cut in two where the side bit shows more ways to save",
+       "the main button does it and the arrow beside it offers alternatives"
+      ],
+      "glance": "Do the usual thing, or pick another way.",
+      "words": {
+       "text": "Use a split button (a combo button) for {actions}. If you do not know which other choices belong in the menu, ask me instead of inventing any. It is one button in two parts: the main part does its action at once, and a small part with a down arrow opens the menu downward in 200 ms while the arrow turns 180 degrees, both without motion if reduced motion is on. Make both parts real, separately focusable buttons, give the arrow one an accessible name, aria-haspopup and aria-expanded, open the menu on Enter with focus on the first item, move with arrow keys, and close on Escape with focus back on the arrow.",
+       "choices": {
+        "actions": [
+         "Save, with Save as draft and Save and close in its menu",
+         "Send, with Send later and Send quietly in its menu",
+         "Merge, with Squash and merge and Rebase and merge in its menu",
+         "[the usual action, with the other choices in its menu]"
+        ]
+       }
+      },
+      "detail": "Use it when one action is clearly the most common and a few related ways of doing the same job should stay close. The two parts are pressed and focused separately.",
+      "note": "The other choices are hidden until the arrow is pressed. Carbon calls this a combo button, which is not a combobox. In some versions, as in a Primer example, picking from the menu changes what the main part will do.",
+      "related": [],
+      "links": [
+       {
+        "type": "confused-with",
+        "to": "overflow-menu",
+        "why": "A split button holds other ways of doing the one job named on it. An overflow menu, usually three dots, holds extra or less important actions."
+       },
+       {
+        "type": "confused-with",
+        "to": "combobox",
+        "why": "A split button runs actions. A combobox is a field that takes a value from a list."
+       }
+      ],
+      "attributes": {
+       "press areas": "Two"
+      },
+      "sources": [
+       {
+        "title": "Split button",
+        "publisher": "Google",
+        "url": "https://github.com/material-components/material-components-android/blob/master/docs/components/SplitButton.md",
+        "accessed": "2026-12-26"
+       },
+       {
+        "title": "Menu buttons: usage",
+        "publisher": "IBM Carbon Design System",
+        "url": "https://carbondesignsystem.com/components/menu-buttons/usage/",
+        "accessed": "2026-12-26"
+       },
+       {
+        "title": "ARIA Authoring Practices: Menu Button pattern",
+        "publisher": "W3C",
+        "url": "https://www.w3.org/WAI/ARIA/apg/patterns/menu-button/",
+        "accessed": "2026-12-26"
+       },
+       {
+        "title": "ButtonGroup: Split button with a dropdown",
+        "publisher": "GitHub Primer",
+        "url": "https://primer.style/product/components/button-group/",
+        "accessed": "2026-12-26"
+       }
+      ]
+     },
+     {
+      "id": "overflow-menu",
+      "name": "Overflow menu",
+      "aliases": [
+       "More button"
+      ],
+      "short": "A button, usually three dots, that opens a menu of extra or less important actions, often because there is no room to show them all as buttons.",
+      "everyday": [
+       "the three little dots that show more choices",
+       "there is no room for all the buttons so hide the extra ones behind dots",
+       "the dots at the end of a row with rename and delete inside",
+       "a button for all the leftover actions"
+      ],
+      "glance": "Three dots hold extra or less important actions.",
+      "words": {
+       "text": "Use an overflow menu (a More button) for {place}: keep the two or three most used actions visible and put the extra or less important ones in a menu that opens in 200 ms from a three dots button with an accessible name such as More actions, or with no motion if reduced motion is on. The keyboard opens it, arrow keys move, Escape closes it and returns focus to the dots, and no action is lost: use only the actions that already exist there, count them before and after, and ask me if you do not know them. Put any destructive item apart at the end, mark it as destructive, and confirm it or offer undo.",
+       "choices": {
+        "place": [
+         "a toolbar on a narrow phone screen",
+         "a file row",
+         "a card",
+         "[the crowded place]"
+        ]
+       }
+      },
+      "detail": "Use it for extra or less important actions, often where space is tight, such as table rows, cards and narrow toolbars. Keep the most used actions outside it as buttons.",
+      "note": "Hidden actions are harder to find. Apple says the dots do not necessarily help people guess what is inside.",
+      "related": [],
+      "links": [
+       {
+        "type": "confused-with",
+        "to": "split-button",
+        "why": "An overflow menu holds extra or less important actions. A split button holds other ways of doing the one job named on it."
+       }
+      ],
+      "attributes": {
+       "looks like": "Usually three dots"
+      },
+      "sources": [
+       {
+        "title": "Menu buttons: usage",
+        "publisher": "IBM Carbon Design System",
+        "url": "https://carbondesignsystem.com/components/menu-buttons/usage/",
+        "accessed": "2026-12-26"
+       },
+       {
+        "title": "Command bar",
+        "publisher": "Microsoft",
+        "url": "https://learn.microsoft.com/en-us/windows/apps/design/controls/command-bar",
+        "accessed": "2026-12-26"
+       },
+       {
+        "title": "Pull-down buttons",
+        "publisher": "Apple",
+        "url": "https://developer.apple.com/design/human-interface-guidelines/pull-down-buttons",
+        "accessed": "2026-12-26"
+       },
+       {
+        "title": "ARIA Authoring Practices: Menu Button pattern",
+        "publisher": "W3C",
+        "url": "https://www.w3.org/WAI/ARIA/apg/patterns/menu-button/",
+        "accessed": "2026-12-26"
+       },
+       {
+        "title": "ARIA Authoring Practices: Menu and Menubar pattern",
+        "publisher": "W3C",
+        "url": "https://www.w3.org/WAI/ARIA/apg/patterns/menubar/",
+        "accessed": "2026-12-26"
+       },
+       {
+        "title": "Context menus",
+        "publisher": "Apple",
+        "url": "https://developer.apple.com/design/human-interface-guidelines/context-menus",
+        "accessed": "2026-12-26"
+       }
+      ]
+     },
+     {
+      "id": "command-palette",
+      "name": "Command palette",
+      "aliases": [
+       "command menu"
+      ],
+      "short": "A search box called up over the app by a keyboard shortcut, where you type to find any command and run it.",
+      "everyday": [
+       "press a shortcut and a search box pops up for any action",
+       "type what I want to do instead of hunting through menus",
+       "hit ctrl k and search for commands",
+       "a keyboard launcher where I type dark mode and press enter"
+      ],
+      "glance": "Press keys, type what you want, and run it.",
+      "words": {
+       "text": "Add a command palette (a command menu) to {app}, list the own commands of the app in it and wire each to its real action: Ctrl+K, and Cmd+K on a Mac, or another free shortcut if the app already uses these, opens a labelled dialog with focus in its search field, fading in over 150 ms, typing filters the commands at once, arrow keys move, Enter runs the highlighted one, and Escape closes it and returns focus. When nothing matches, show a message that says so in a live region, and let screen readers hear the highlighted option; a visible control also opens it, and every command stays reachable without the palette. If reduced motion is on, show and hide it without fading.",
+       "choices": {
+        "app": [
+         "a web app",
+         "an admin dashboard",
+         "a project board",
+         "[my app]"
+        ]
+       }
+      },
+      "detail": "Use it in an app with many commands, so people who know what they want can type it instead of looking through menus.",
+      "note": "People have to know the shortcut, so give a visible way in too. The shortcut differs between products: VS Code uses Ctrl+Shift+P and PowerToys uses Win+Alt+Space.",
+      "related": [],
+      "links": [
+       {
+        "type": "confused-with",
+        "to": "combobox",
+        "why": "A command palette is called up over the app by a shortcut and runs commands. A combobox is a field in the page that takes a value from a list."
+       }
+      ],
+      "attributes": {
+       "opened by": "A keyboard shortcut"
+      },
+      "sources": [
+       {
+        "title": "User interface: Command Palette",
+        "publisher": "Microsoft",
+        "url": "https://code.visualstudio.com/docs/getstarted/userinterface",
+        "accessed": "2026-12-26"
+       },
+       {
+        "title": "cmdk README",
+        "publisher": "Paco Coursey",
+        "url": "https://github.com/pacocoursey/cmdk",
+        "accessed": "2026-12-26"
+       },
+       {
+        "title": "ARIA Authoring Practices: Combobox pattern",
+        "publisher": "W3C",
+        "url": "https://www.w3.org/WAI/ARIA/apg/patterns/combobox/",
+        "accessed": "2026-12-26"
+       },
+       {
+        "title": "PowerToys Command Palette utility",
+        "publisher": "Microsoft",
+        "url": "https://learn.microsoft.com/en-us/windows/powertoys/command-palette/overview",
+        "accessed": "2026-12-26"
+       }
+      ]
+     },
+     {
+      "id": "ghost-button",
+      "name": "Ghost button",
+      "aliases": [],
+      "short": "A button with no filled background, often only a thin outline and text, used for a less important action next to a solid one.",
+      "everyday": [
+       "a see-through button with just a thin border",
+       "the button with no fill next to the solid one",
+       "an empty looking button that shows the background",
+       "a quiet second button that is only an edge line"
+      ],
+      "glance": "See-through, quieter, and still a button.",
+      "words": {
+       "text": "Make {button} a ghost button: a transparent background with a thin outline and a text label, used for the less important action beside one solid button for the main action, with a faint fill fading in over 150 ms on hover, or changing at once with reduced motion. Look at what is behind it first, and if that is a photo, a gradient or unknown, keep its text at least 4.5 to 1 and its outline clearly visible at every point, adding a shade behind the buttons if needed. Give hover, keyboard focus and pressed their own clearly different looks, and use real buttons.",
+       "choices": {
+        "button": [
+         "the Maybe later button",
+         "the Cancel button",
+         "the Learn more button",
+         "[the less important button]"
+        ]
+       }
+      },
+      "detail": "Use it for a less important action next to a solid button, so the main choice stands out. On a photo or a busy background, check the text and the edge over every part of it.",
+      "note": "Nielsen Norman Group advises against ghost buttons because they can look unclickable. Design systems differ: in Carbon the ghost button has no outline at rest, and its outlined style is called tertiary.",
+      "related": [],
+      "attributes": {
+       "fill at rest": "None",
+       "emphasis": "Low"
+      },
+      "sources": [
+       {
+        "title": "Button usage: Ghost button",
+        "publisher": "IBM Carbon Design System",
+        "url": "https://carbondesignsystem.com/components/button/usage/",
+        "accessed": "2026-12-26"
+       },
+       {
+        "title": "Button style: Tertiary and Ghost button color",
+        "publisher": "IBM Carbon Design System",
+        "url": "https://carbondesignsystem.com/components/button/style/",
+        "accessed": "2026-12-26"
+       },
+       {
+        "title": "Flat-Design Best Practices",
+        "publisher": "Nielsen Norman Group",
+        "url": "https://www.nngroup.com/articles/flat-design-best-practices/",
+        "accessed": "2026-12-26"
+       },
+       {
+        "title": "WCAG 2.2, 1.4.3 Contrast (Minimum)",
+        "publisher": "W3C",
+        "url": "https://www.w3.org/TR/WCAG22/#contrast-minimum",
+        "accessed": "2026-12-26"
+       }
+      ]
+     },
+     {
+      "id": "drag-and-drop",
+      "name": "Drag and drop",
+      "aliases": [],
+      "short": "Moving or copying something by pressing on it, carrying it to another place and letting go there.",
+      "everyday": [
+       "pick something up and put it somewhere else",
+       "grab a card and move it to another column",
+       "hold the mouse button and carry a file into a folder",
+       "pull a task across and let go"
+      ],
+      "glance": "Grab it, carry it over, let go.",
+      "words": {
+       "text": "Add drag and drop to {items}: a pressed item lifts with a slight tilt and shadow and follows the pointer, the valid target is highlighted, with a dashed gap where order matters, it settles there in 200 ms on release, and dropping outside puts it back. A drop moves the item within one place; if a drop would copy it, make that clear before the release. Show by a handle or cursor that it can be grabbed, let the same move be done without dragging, by single clicks and by keyboard, for example a Move to menu, announce the result and offer undo, and if reduced motion is on, move things without tilting or sliding.",
+       "choices": {
+        "items": [
+         "the cards on my task board",
+         "the files and folders",
+         "the rows of my list",
+         "[the things to move]"
+        ]
+       }
+      },
+      "detail": "Use it to move, reorder or group things that people can see, when seeing the move helps. Make the grabbed state and the valid landing place obvious while dragging.",
+      "note": "It can be slow, imprecise and physically hard, so give another way to do the same move. A drop may move or copy: within one place people usually expect a move.",
+      "related": [],
+      "attributes": {
+       "ends with": "Letting go",
+       "the thing": "Ends up in the new place"
+      },
+      "sources": [
+       {
+        "title": "Drag-and-Drop: How to Design for Ease of Use",
+        "publisher": "Nielsen Norman Group",
+        "url": "https://www.nngroup.com/articles/drag-drop/",
+        "accessed": "2026-12-26"
+       },
+       {
+        "title": "Drag and drop",
+        "publisher": "Apple",
+        "url": "https://developer.apple.com/design/human-interface-guidelines/drag-and-drop",
+        "accessed": "2026-12-26"
+       },
+       {
+        "title": "Understanding SC 2.5.7 Dragging Movements",
+        "publisher": "W3C",
+        "url": "https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements.html",
+        "accessed": "2026-12-26"
+       },
+       {
+        "title": "WCAG 2.2, 4.1.3 Status Messages",
+        "publisher": "W3C",
+        "url": "https://www.w3.org/TR/WCAG22/#status-messages",
+        "accessed": "2026-12-26"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "entry",
+    "title": "Entry",
+    "question": "Where do people type or set a value?",
+    "concepts": [
+     {
+      "id": "slider",
+      "name": "Slider",
+      "aliases": [
+       "range input"
+      ],
+      "short": "A handle dragged along a track to set a value within a range, best when the rough amount matters more than the exact number.",
+      "everyday": [
+       "a knob I drag along a line to set how much",
+       "the volume bar where I slide the dot left or right",
+       "drag a dot to make it brighter or dimmer",
+       "a line with a round handle to choose an amount"
+      ],
+      "glance": "Drag the knob along the line to change it smoothly.",
+      "words": {
+       "text": "Use a slider (the native range input) for {setting}: a labelled track with a round handle and a filled part, showing the current value with its unit and changing the result smoothly while the handle moves. Dragging it or clicking anywhere on the track sets it, arrow keys change it one step, Home and End jump to the ends, screen readers hear the value, and if reduced motion is on, the handle and fill jump with no easing. If the exact number matters, also offer a number field. The ARIA slider pattern warns that some touch screen reader users may have trouble with sliders built on that pattern, so if you build a custom one instead, test it on touch devices.",
+       "choices": {
+        "setting": [
+         "volume, from 0 to 100 percent",
+         "brightness, from 0 to 100 percent",
+         "text size, from 12 to 24 pixels",
+         "[the setting, from lowest to highest, with its unit]"
+        ]
+       }
+      },
+      "detail": "Use it for an amount where near enough is fine, such as volume or brightness. Show the result changing while the handle moves.",
+      "note": "A slider is imprecise, so give a number field when the exact value matters. Clicking the track gives people who cannot drag another way. The ARIA slider pattern warns that some users of touch screen assistive technology may have trouble with widgets built on that pattern, so test those on touch devices.",
+      "related": [],
+      "links": [
+       {
+        "type": "confused-with",
+        "to": "stepper",
+        "why": "A slider sets a rough amount by where the handle sits on a line. A stepper changes a number by exactly one fixed step per press."
+       }
+      ],
+      "attributes": {
+       "precision": "Rough"
+      },
+      "sources": [
+       {
+        "title": "ARIA Authoring Practices: Slider pattern",
+        "publisher": "W3C",
+        "url": "https://www.w3.org/WAI/ARIA/apg/patterns/slider/",
+        "accessed": "2026-12-26"
+       },
+       {
+        "title": "input type range",
+        "publisher": "MDN",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/range",
+        "accessed": "2026-12-26"
+       },
+       {
+        "title": "Understanding SC 2.5.7 Dragging Movements",
+        "publisher": "W3C",
+        "url": "https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements.html",
+        "accessed": "2026-12-26"
+       }
+      ]
+     },
+     {
+      "id": "stepper",
+      "name": "Stepper",
+      "aliases": [
+       "spinbutton",
+       "nudger",
+       "quantity",
+       "counter"
+      ],
+      "short": "A small number control with minus and plus buttons that change a value by one fixed step per press.",
+      "everyday": [
+       "minus and plus buttons around a number",
+       "press plus to order one more",
+       "a little control to change how many by one",
+       "the how many box with a plus on the side"
+      ],
+      "glance": "Each press adds or takes away exactly one.",
+      "words": {
+       "text": "Use a number stepper (a spinbutton, not a row of process stages) for {count}: a labelled field showing the number between minus and plus buttons with accessible names, where each press changes it by exactly 1, minus is disabled at the lowest value and plus at the highest. Let people type the value too and change it with arrow keys, give a clear message for a typed value out of range, have screen readers hear the new value, and if reduced motion is on, change the number and anything tied to it without animation. It suits small changes, so for large jumps rely on typing.",
+       "choices": {
+        "count": [
+         "guests in a booking, from 1 to 8",
+         "pizzas in an order, from 1 to 10",
+         "items in a cart, from 1 to 99",
+         "[the count, from lowest to highest]"
+        ]
+       }
+      },
+      "detail": "Use it for small changes to a count, such as items in an order. Show the number it changes and let people type it when values can vary widely.",
+      "note": "Here the word means the number control, not a row of numbered stages in a process. Reaching a far value one press at a time is slow. Show any lowest or highest value. Graying out the button at a limit is one way; NN/g shows Expedia doing this with plus.",
+      "related": [],
+      "links": [
+       {
+        "type": "confused-with",
+        "to": "slider",
+        "why": "A stepper changes a number by exactly one fixed step per press. A slider sets a rough amount by where the handle sits on a line."
+       }
+      ],
+      "attributes": {
+       "step": "One fixed amount"
+      },
+      "sources": [
+       {
+        "title": "Component Gallery: Stepper, other names",
+        "publisher": "Component Gallery",
+        "url": "https://component.gallery/components/stepper/",
+        "accessed": "2026-12-26"
+       },
+       {
+        "title": "Steppers",
+        "publisher": "Apple",
+        "url": "https://developer.apple.com/design/human-interface-guidelines/steppers",
+        "accessed": "2026-12-26"
+       },
+       {
+        "title": "ARIA Authoring Practices: Spinbutton pattern",
+        "publisher": "W3C",
+        "url": "https://www.w3.org/WAI/ARIA/apg/patterns/spinbutton/",
+        "accessed": "2026-12-26"
+       },
+       {
+        "title": "Input Steppers, design guidelines",
+        "publisher": "Nielsen Norman Group",
+        "url": "https://www.nngroup.com/articles/input-steppers/",
+        "accessed": "2026-12-26"
+       }
+      ]
+     },
+     {
+      "id": "one-time-code-field",
+      "name": "One-time code field",
+      "aliases": [
+       "OTP input"
+      ],
+      "short": "A field for a short code sent to you for one use, set up so the phone can suggest it and the whole code can be pasted or filled in one go.",
+      "everyday": [
+       "the boxes where I type the code they texted me",
+       "the phone offers the code from the message above the keyboard",
+       "fill in the verification code without typing it",
+       "six little squares for the number sent by SMS"
+      ],
+      "glance": "The texted code goes in with one tap.",
+      "words": {
+       "text": "Build a one-time code field (an OTP input) for {step}, taking a {length} digit code sent by text message: one labelled input of type text, even if drawn as separate slots, with autocomplete=one-time-code and inputmode=numeric, so Safari on iOS, iPadOS and macOS can suggest the code and one tap fills it all at once. For browsers on Android that support it, such as Chrome, also use the WebOTP API over HTTPS, and end the text message with the line @your-domain #the-code, using the real domain and code. Make paste of the whole code work, keep leading zeros and normal Backspace, offer a way to get a new code and write errors in text.",
+       "choices": {
+        "step": [
+         "signing in",
+         "confirming a phone number",
+         "approving a payment",
+         "[the step]"
+        ],
+        "length": [
+         "6",
+         "5",
+         "4",
+         "[number of]"
+        ]
+       }
+      },
+      "detail": "Use it when a short code is sent to someone to sign in or confirm something. Keep it as one real input so the code can be suggested, pasted or filled in one go.",
+      "note": "The autocomplete suggestion works only in Safari. Some Android browsers can read the code through the WebOTP API when the message ends with the @domain #code line. Elsewhere there may be no suggestion, so pasting and typing must still work. Codes sent by text message are not the most secure way to check who someone is.",
+      "related": [],
+      "links": [
+       {
+        "type": "confused-with",
+        "to": "input-mask",
+        "why": "A one-time code field takes a code that was sent to you, often in one go from the message. An input mask shapes what you type yourself, adding spaces or symbols as you go."
+       }
+      ],
+      "sources": [
+       {
+        "title": "SMS OTP form best practices",
+        "publisher": "web.dev",
+        "url": "https://web.dev/articles/sms-otp-form",
+        "accessed": "2026-12-26"
+       },
+       {
+        "title": "Confirm a phone number",
+        "publisher": "GOV.UK Design System",
+        "url": "https://design-system.service.gov.uk/patterns/confirm-a-phone-number/",
+        "accessed": "2026-12-26"
+       },
+       {
+        "title": "HTML attribute: autocomplete, one-time-code",
+        "publisher": "MDN",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/autocomplete",
+        "accessed": "2026-12-26"
+       },
+       {
+        "title": "Understanding SC 3.3.8 Accessible Authentication (Minimum)",
+        "publisher": "W3C",
+        "url": "https://www.w3.org/WAI/WCAG22/Understanding/accessible-authentication-minimum.html",
+        "accessed": "2026-12-26"
+       }
+      ]
+     },
+     {
+      "id": "date-picker",
+      "name": "Date picker",
+      "aliases": [
+       "calendar picker"
+      ],
+      "short": "A small calendar opened from a date field so you can choose a day by pressing it.",
+      "everyday": [
+       "a little calendar that opens so I can click a day",
+       "choose a day from a month grid",
+       "press the calendar icon and tap the day",
+       "a pop up calendar for filling in when"
+      ],
+      "glance": "Press a day on a small calendar to fill in the date.",
+      "words": {
+       "text": "Add a date picker (a calendar picker) for {date} {range}: a labelled date field where people can type the date, plus a calendar button with an accessible name that opens one month with weekday headings and named previous and next month buttons. Pressing a day writes it in the field and closes the calendar. Days outside the allowed range cannot be chosen, and a typed date outside it gets a written error. In the calendar, arrow keys move by day and week, Page Up and Page Down change month, Enter chooses, Escape closes and returns focus to the button, unavailable days are marked by more than color, and if reduced motion is on, it opens, closes and changes month without animation. Do not force calendar browsing for a date people already know, such as a date of birth.",
+       "choices": {
+        "date": [
+         "booking a table",
+         "a delivery day",
+         "the start of a trip",
+         "[the date]"
+        ],
+        "range": [
+         "within the next three months",
+         "within the next two weeks",
+         "within the next year",
+         "[from the first to the last allowed day]"
+        ]
+       }
+      },
+      "detail": "Use it for days near the present, such as a booking. Show the weekdays across the top of the month, and always let people type the date as well.",
+      "note": "For a date far in the past or future, typing is often faster. GOV.UK offers plain day, month and year fields for dates people already know or can look up without a calendar. Color must not be the only thing that marks an unavailable day.",
+      "related": [],
+      "links": [
+       {
+        "type": "confused-with",
+        "to": "combobox",
+        "why": "A date picker chooses a day from a calendar grid. A combobox takes a value from a list of choices that typing can narrow."
+       },
+       {
+        "type": "confused-with",
+        "to": "input-mask",
+        "why": "A date picker opens a calendar to press a day. An input mask only shapes what you type into the field."
+       }
+      ],
+      "attributes": {
+       "typing": "Also allowed"
+      },
+      "sources": [
+       {
+        "title": "Date Picker Dialog Example",
+        "publisher": "W3C",
+        "url": "https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/examples/datepicker-dialog/",
+        "accessed": "2026-12-26"
+       },
+       {
+        "title": "Date-Input Form Fields: UX Design Guidelines",
+        "publisher": "Nielsen Norman Group",
+        "url": "https://www.nngroup.com/articles/date-input/",
+        "accessed": "2026-12-26"
+       },
+       {
+        "title": "Date input",
+        "publisher": "GOV.UK Design System",
+        "url": "https://design-system.service.gov.uk/components/date-input/",
+        "accessed": "2026-12-26"
+       },
+       {
+        "title": "Understanding SC 1.4.1 Use of Color",
+        "publisher": "W3C",
+        "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html",
+        "accessed": "2026-12-26"
+       }
+      ]
+     },
+     {
+      "id": "floating-label",
+      "name": "Floating label",
+      "aliases": [
+       "adaptive placeholder"
+      ],
+      "short": "A field name that starts inside an empty field like a hint and moves to a small spot at the top when you focus or fill it, so it stays visible.",
+      "everyday": [
+       "the label inside the text box moves up when I click to type",
+       "placeholder text that becomes a small label above what I type",
+       "form field name that shrinks to the top and stays when I start typing",
+       "the gray hint in the input slides up instead of disappearing"
+      ],
+      "glance": "The field name moves up and stays in sight.",
+      "words": {
+       "text": "Use a floating label (an adaptive placeholder) on {form}: each field has a real label element that starts inside the empty box, and on focus it moves up, shrinks to 75 percent in 200 ms. It stays visible: it stays at the top while the field has focus or a value, browser autofill included. It never overlaps the typed text and keeps at least 4.5 to 1 contrast, and with reduced motion on it changes position without animation.",
+       "choices": {
+        "form": [
+         "my sign-up form",
+         "my sign-in form",
+         "my checkout form",
+         "[the form]"
+        ]
+       }
+      },
+      "detail": "Use it when space is tight and each field still needs a name people can read after they start typing. The name moves to the top of the box on focus and stays there while the field is filled.",
+      "note": "Nielsen Norman Group advises that a label outside the field is still better when there is room. Because the name sits inside the empty box, the box can look already filled, so people may notice it less or skip it.",
+      "related": [],
+      "sources": [
+       {
+        "title": "Text fields: floating label",
+        "publisher": "Material Components for Android",
+        "url": "https://github.com/material-components/material-components-android/blob/master/docs/components/TextField.md",
+        "accessed": "2026-12-26"
+       },
+       {
+        "title": "Placeholders in Form Fields Are Harmful: Floating Labels",
+        "publisher": "Nielsen Norman Group",
+        "url": "https://www.nngroup.com/articles/form-design-placeholders/",
+        "accessed": "2026-12-26"
+       },
+       {
+        "title": "Understanding 1.4.3: Contrast (Minimum)",
+        "publisher": "W3C",
+        "url": "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html",
+        "accessed": "2026-12-26"
+       }
+      ]
+     },
+     {
+      "id": "input-mask",
+      "name": "Input mask",
+      "aliases": [
+       "input masking"
+      ],
+      "short": "A field rule that shapes what you type into a set pattern as you go, adding the spaces or symbols for you and refusing characters that do not fit.",
+      "everyday": [
+       "the card number gets spaces on its own while I type",
+       "the box adds the dashes for me",
+       "typing is arranged into a set pattern automatically",
+       "the field will not let me type letters in a number"
+      ],
+      "glance": "Spaces appear by themselves. Letters are refused.",
+      "words": {
+       "text": "Add an input mask (input masking) to {field}: while digits are typed, group them as they are printed on that card type (4-4-4-4 for most, 4-6-5 for American Express) by adding each space for the person, ignore letters, and store digits only. Make paste with spaces or dashes work, keep the cursor in place when editing in the middle, bring up the numeric keyboard, keep autofill, accept longer or shorter card numbers and show a format hint as visible text.",
+       "choices": {
+        "field": [
+         "the payment card number field",
+         "[the card number field]"
+        ]
+       }
+      },
+      "detail": "Use it for values with a known pattern, such as card numbers, so people do not type spaces or symbols themselves and can check what they typed more easily.",
+      "note": "A mask that does not fit a real value can stop people finishing the form. Use it only for formats you have checked, which matters for phone numbers from different countries. GOV.UK advises against masking phone numbers at all. The U.S. Web Design System reports that its own input mask failed WCAG 2.1 AA testing.",
+      "related": [],
+      "links": [
+       {
+        "type": "confused-with",
+        "to": "one-time-code-field",
+        "why": "An input mask shapes what you type yourself, adding spaces or symbols as you go. A one-time code field takes a code that was sent to you, often in one go from the message."
+       },
+       {
+        "type": "confused-with",
+        "to": "date-picker",
+        "why": "An input mask shapes a value you type into a set pattern. A date picker lets you choose a date from a calendar."
+       }
+      ],
+      "sources": [
+       {
+        "title": "Input mask",
+        "publisher": "U.S. Web Design System",
+        "url": "https://designsystem.digital.gov/components/input-mask/",
+        "accessed": "2026-12-26"
+       },
+       {
+        "title": "Consider Using Localized Input Masks",
+        "publisher": "Baymard Institute",
+        "url": "https://baymard.com/blog/input-masking-form-field",
+        "accessed": "2026-12-26"
+       },
+       {
+        "title": "EAS framework: Be Flexible with Formatting",
+        "publisher": "Nielsen Norman Group",
+        "url": "https://www.nngroup.com/articles/eas-framework-simplify-forms/",
+        "accessed": "2026-12-26"
+       },
+       {
+        "title": "Phone numbers: Allow different formats",
+        "publisher": "GOV.UK Design System",
+        "url": "https://design-system.service.gov.uk/patterns/phone-numbers/",
+        "accessed": "2026-12-26"
+       }
+      ]
+     },
+     {
+      "id": "tag-input",
+      "name": "Tag input",
+      "aliases": [
+       "token field"
+      ],
+      "short": "A text field that turns each finished entry into a small removable chip inside the field, so it holds a list of values.",
+      "everyday": [
+       "words turn into little bubbles with an x when I press enter",
+       "a box where I add several emails one after another",
+       "type a word and it becomes a removable pill",
+       "a field that holds a list of labels I can delete one by one"
+      ],
+      "glance": "Press Enter and the entry becomes a removable piece.",
+      "words": {
+       "text": "Build a tag input (a token field) for {list}: pressing Enter or typing a comma turns valid text into a chip inside the field, pasting several values makes several chips, and Backspace in an empty field removes the last chip. Give each chip a remove button named with its value, announce additions and removals, keep invalid entries editable with a written error, give the field a visible label, and with reduced motion on add, remove and move chips without animation.",
+       "choices": {
+        "list": [
+         "email recipients",
+         "the skills on a profile",
+         "the ingredients of a recipe",
+         "[the list of values]"
+        ]
+       }
+      },
+      "detail": "Use it when one field has to hold a list of values that people add and remove one at a time, such as email recipients.",
+      "note": "Apple turns text into a token at a comma by default and lets an app add Return. It does not support token fields on iOS or iPadOS. Primer has deprecated its own version of this component.",
+      "related": [],
+      "links": [
+       {
+        "type": "confused-with",
+        "to": "combobox",
+        "why": "A tag input keeps several finished entries as removable chips inside the field. A combobox is a field joined to a pop-up list of choices, where people can usually type to narrow the list."
+       }
+      ],
+      "sources": [
+       {
+        "title": "TextInputWithTokens",
+        "publisher": "GitHub Primer",
+        "url": "https://primer.style/product/components/text-input-with-tokens/",
+        "accessed": "2026-12-26"
+       },
+       {
+        "title": "Token fields",
+        "publisher": "Apple",
+        "url": "https://developer.apple.com/design/human-interface-guidelines/token-fields",
+        "accessed": "2026-12-26"
+       },
+       {
+        "title": "Chips: Input chip",
+        "publisher": "Material Components for Android",
+        "url": "https://github.com/material-components/material-components-android/blob/master/docs/components/Chip.md",
+        "accessed": "2026-12-26"
+       },
+       {
+        "title": "Tag input",
+        "publisher": "Blueprint",
+        "url": "https://blueprintjs.com/docs/#core/components/tag-input",
+        "accessed": "2026-12-26"
        }
       ]
      }
