@@ -74,7 +74,8 @@ export function save(file, content) {
 
 // Drafts stay out, so that one unfinished entry never stops the others.
 // publish names one entry to treat as published, which the check of a draft needs.
-export function build({publish} = {}) {
+// held names unreviewed entries. They are left out, so that their faults are not those of another entry.
+export function build({publish, held = new Set()} = {}) {
   const problems = [], warnings = []
   const expect = (ok, message) => { if (!ok) problems.push(message) }
   // Each group of checks relies on the one before it.
@@ -108,9 +109,9 @@ export function build({publish} = {}) {
     try { record = read(path) }
     catch (error) {
       // A draft may be half written. A published record must always be readable.
-      if (!onRoad.has(id) || id === publish || /"stage"\s*:\s*"published"/.test(readFileSync(new URL(path, root), 'utf8'))) throw error
+      if (!onRoad.has(id) || id === publish || (!held.has(id) && /"stage"\s*:\s*"published"/.test(readFileSync(new URL(path, root), 'utf8')))) throw error
     }
-    if (onRoad.has(id) && id !== publish && record?.stage !== 'published') {
+    if (onRoad.has(id) && id !== publish && (held.has(id) || record?.stage !== 'published')) {
       drafts.add(id)
       if (Array.isArray(record?.sources)) draftSources.push(...record.sources.map(citation => citation?.source))
       return []
@@ -201,8 +202,11 @@ export function build({publish} = {}) {
   for (const id of sources.keys()) if (!cited.has(id)) warnings.push(`Unused source ${id}`)
   const shownLinks = record => record.links.filter(link => !drafts.has(link.to))
 
-  const library = areas.map(({categories, ...area}) => ({...area, groups:categories.map(category => {
+  // A category whose only entries are held is left out too.
+  const waiting = new Set([...held].map(id => { try { return read(`knowledge/contracts/${id}.json`).category } catch {} }))
+  const library = areas.map(({categories, ...area}) => ({...area, groups:categories.flatMap(category => {
     const members = places.get(area.id + '/' + category.id).sort((a, b) => a.use.place - b.use.place)
+    if (!members.length && waiting.has(category.id)) return []
     expect(members.length, `${area.id}/${category.id}: no published concept. List it as planned`)
     expect(new Set(members.map(({use}) => use.place)).size === members.length, `${area.id}/${category.id}: repeated place`)
     if (members.length > largest) warnings.push(`${area.id}/${category.id} has ${members.length} concepts. Split it into narrower questions`)

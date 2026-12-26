@@ -96,7 +96,7 @@ function loadContract(id) {
         say(`place ${contract.place} is also in ${path}. Give one of the two a free place`)
     }
     for (const record of others) {
-      if (record.stage !== 'published') continue
+      if (record.stage !== 'published' || held.has(record.id)) continue
       if (flat(record.meaning) === flat(contract.meaning)) say(`meaning repeats knowledge/concepts/${record.id}.json. Say what makes this one different`)
       if ([record.name, ...record.aliases || []].some(name => flat(name) === flat(contract.name))) say(`name is already used by ${record.id}. Choose another`)
       for (const use of record.uses || []) if (use.area === contract.area && use.category === contract.category && use.place === contract.place)
@@ -153,7 +153,7 @@ function located(line, contract) {
 const lines = error => error.message.split('\n').filter(line => !/^(Knowledge|Scene) problems:$/.test(line))
 
 function libraryWith(contract) {
-  try { return build({publish:contract.id}) }
+  try { return build({publish:contract.id, held}) }
   catch (error) { fail(lines(error).map(line => located(line, contract)).join('\n')) }
 }
 const entryIn = (library, id) => library.flatMap(area => area.groups).flatMap(group => group.concepts).find(concept => concept.id === id)
@@ -182,7 +182,7 @@ async function entryProblems(contract, library, warnings, search) {
     const linked = (from, to) => from?.links?.some(link => link.type === 'confused-with' && link.to === to && link.why)
     inRecord(linked(record, other), `add a confused-with link to ${other} with a reason in why`)
     const theirs = records().find(item => item.id === other)
-    if (theirs?.stage === 'published') say(linked(theirs, id), `knowledge/concepts/${other}.json`, `add a confused-with link back to ${id} with a reason in why`)
+    if (theirs?.stage === 'published' && !held.has(other)) say(linked(theirs, id), `knowledge/concepts/${other}.json`, `add a confused-with link back to ${id} with a reason in why`)
   }
   inRecord(record.words, 'words is missing. Add the words to copy')
   inRecord(record.glance || contract.area === 'image-composition', `glance is missing. Add one line of at most ${limits.glance} characters`)
@@ -310,23 +310,31 @@ async function verdictOf(id, area) {
 }
 const passed = verdict => !!(verdict?.newcomer && verdict.worker && verdict.review?.verdict === 'pass')
 
-// Entries with a contract that are published without a passed review of their present files. The build would carry them.
-async function unreviewed() {
-  const found = []
+// Entries with a contract that are published without a passed review of their present files.
+// publish refuses while there is one. Every other check leaves them out, as if they were not published.
+let held = new Set()
+async function holdUnreviewed() {
+  const found = new Set()
   for (const id of contractIds()) {
-    const read = path => { try { return JSON.parse(text(path)) } catch {} }
     const {contract, record} = files(id)
-    if (read(record)?.stage === 'published' && !passed(await verdictOf(id, read(contract)?.area))) found.push(id)
+    if (!existsSync(at(record))) continue
+    let published, area
+    // A broken record still says its stage.
+    try { published = JSON.parse(text(record))?.stage === 'published' } catch { published = /"stage"\s*:\s*"published"/.test(text(record)) }
+    try { area = JSON.parse(text(contract)).area } catch {}
+    if (published && !passed(await verdictOf(id, area))) found.add(id)
   }
-  return found
+  held = found
 }
 
 // Why the generated files do not hold the present record of a published entry, or nothing.
 function unbuilt(id) {
+  // Links to held entries are not compared: the generated files may still hold them.
   const present = library => JSON.stringify(library.flatMap(area => area.groups.flatMap(group =>
-    group.concepts.filter(concept => concept.id === id).map(concept => [area.id, group.id, concept]))))
+    group.concepts.filter(concept => concept.id === id).map(({related, links = [], ...concept}) =>
+      [area.id, group.id, concept, related.filter(to => !held.has(to)), links.filter(link => !held.has(link.to))]))))
   try {
-    const {library} = build()
+    const {library} = build({held})
     const generated = JSON.parse(readFileSync(libraryFile, 'utf8')), vectors = JSON.parse(readFileSync(vectorsFile, 'utf8')).concepts
     const same = present(library) === present(generated) && vectors[id]?.fingerprint === fingerprint(searchTexts(library).get(id))
     return same ? '' : 'the generated files do not hold the present record'
@@ -568,10 +576,11 @@ const knowledgeBuild = () => spawnSync(process.execPath, [join(app, 'scripts/kno
 async function publish(id) {
   if (!id) fail('knowledge/contracts/: give one ID: npm run road -- publish <id>')
   await locked(async () => {
+    await holdUnreviewed()
     const state = await stepOf(id), {step, contract} = state, paths = files(id, contract.area)
     if (step !== 'publish' && step !== 'done') fail(`${paths.verdict}: ${id} cannot be published, because ${blocked(id, state)}`)
     const others = []
-    for (const other of await unreviewed()) if (other !== id)
+    for (const other of held) if (other !== id)
       others.push(`${files(other).record}: ${other} is published but unreviewed, so ${id} cannot be published. Run ${command((await stateOf(other)).step, other)}`)
     if (others.length) fail(others.join('\n'))
     const before = [paths.record, 'knowledge/areas.json'].map(path => [path, text(path)])
@@ -731,7 +740,7 @@ const mission = 'The mission: a person recognizes the idea from a moving picture
 
 // A published entry with a scene, from the same area if it has one.
 function example(contract) {
-  const usable = area => records().filter(record => record.id !== contract.id && record.stage === 'published' && record.words && record.glance &&
+  const usable = area => records().filter(record => record.id !== contract.id && !held.has(record.id) && record.stage === 'published' && record.words && record.glance &&
     record.uses.some(use => use.area === area && existsSync(at(files(record.id, area).scene))))
   const own = usable(contract.area)
   const found = own.find(record => record.uses.some(use => use.area === contract.area && use.category === contract.category))
@@ -944,8 +953,8 @@ export async function audit() {
     for (const {id} of json('knowledge/sources.json')) if (!citing(id).length)
       problems.push(`knowledge/sources.json: Unused source ${id}. Cite it in a record or run npm run road -- source --remove ${id}`)
   } catch (error) { problems.push(error.message) }
-  const open = new Set(await unreviewed())
-  for (const id of open) problems.push(`${files(id).record}: ${id} is published but unreviewed. No passing verdicts for its present files. Run npm run road -- next`)
+  await holdUnreviewed()
+  for (const id of held) problems.push(`${files(id).record}: ${id} is published but unreviewed. No passing verdicts for its present files. Run npm run road -- next`)
   for (const record of all) {
     const {id} = record
     if (record.stage !== 'published' || (!contracted.has(id) && (!legacy || legacy.has(id)))) continue
@@ -954,7 +963,7 @@ export async function audit() {
       const contract = loadContract(id), paths = files(id, contract.area)
       for (const file of [paths.scene, paths.checks, paths.verdict]) if (!existsSync(at(file))) problems.push(`${file}: the file is missing. Run npm run road -- next`)
       // An unreviewed entry is not to be published as it is, so no advice to do that.
-      const why = !open.has(id) && unbuilt(id)
+      const why = !held.has(id) && unbuilt(id)
       if (why) problems.push(`app/src/generated/library.json: ${why} of ${id}. Run npm run road -- publish ${id}`)
     } catch (error) { problems.push(error.message) }
   }
@@ -977,6 +986,7 @@ if (import.meta.main) {
   const [name, ...args] = process.argv.slice(2)
   try {
     if (!Object.hasOwn(commands, name)) fail(`app/scripts/road.js: unknown command. Use one of: ${Object.keys(commands).filter(key => !key.startsWith('_')).join(', ')}`)
+    await holdUnreviewed()
     await commands[name](args)
   } catch (error) {
     console.error(error instanceof Refusal ? error.message : error.stack)
