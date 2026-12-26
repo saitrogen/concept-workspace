@@ -2,34 +2,60 @@
   "id": "split-view",
   "name": "Split view",
   "aliases": [],
-  "glance": "",
+  "glance": "Pick on one side, read it on the other.",
   "meaning": "A screen divided into side by side panes where choosing something in one pane shows its content in the next, while both stay visible.",
   "words": {
-    "text": "",
-    "choices": {}
+    "text": "Lay out {app} as a split view on wide screens, with two panes side by side: the list on the left and the chosen item on the right, where choosing a row changes only the right pane with a 200 ms crossfade, and the chosen row stays highlighted, is marked as selected for screen readers and can be chosen by keyboard. On a 375 px phone show one pane at a time with a clear way back to the list, and if reduced motion is on, change the highlight and the content at once.",
+    "choices": {
+      "app": [
+        "a notes app",
+        "a mail app",
+        "a settings screen",
+        "[my app]"
+      ]
+    }
   },
-  "everyday": [],
+  "everyday": [
+    "list on the left and the message on the right",
+    "click a name and it opens next to the list",
+    "see the menu of items and the details at the same time",
+    "mail screen with senders on one side and the letter on the other"
+  ],
   "uses": [
     {
       "area": "ui-ux",
       "category": "layout",
       "place": 6,
-      "detail": "",
-      "note": ""
+      "detail": "Use it where there is enough width to show a list and the chosen item at once. Keep the current choice highlighted so people stay oriented.",
+      "note": "A narrow screen, such as a phone held upright, has little room for it. A divider that people can move to resize the panes is called a window splitter.",
+      "attributes": {
+        "shows": "List and chosen item together"
+      }
     }
   ],
   "links": [
     {
       "type": "confused-with",
       "to": "drawer",
-      "why": ""
+      "why": "A drawer is a panel that slides in from an edge when opened. The panes of a split view sit side by side and stay visible."
     },
     {
       "type": "confused-with",
       "to": "tabs",
-      "why": ""
+      "why": "Tabs swap panels in one place from a row of labels. A split view shows the list and the chosen content next to each other."
     }
   ],
-  "sources": [],
+  "sources": [
+    {
+      "source": "apple-split-views",
+      "cited": "Split views",
+      "accessed": "2026-12-26"
+    },
+    {
+      "source": "apg-windowsplitter",
+      "cited": "ARIA Authoring Practices: Window Splitter pattern",
+      "accessed": "2026-12-26"
+    }
+  ],
   "stage": "candidate"
 }

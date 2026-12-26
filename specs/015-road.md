@@ -1,6 +1,6 @@
 # The road: one predictable way to add an entry
 
-**Status:** In progress. The owner approved it on 26 December 2026. Follows [010](010-knowledge-growth.md) and [014](014-moving-entries.md).
+**Status:** In progress. The owner approved it on 26 December 2026. The first independent review of 18c4b3d failed with seven defects, and the contract changed because of them. Follows [010](010-knowledge-growth.md) and [014](014-moving-entries.md).
 
 ## Objective
 
@@ -55,7 +55,7 @@ All fields are required and no other field is allowed. Text is plain, as in the 
 
 ### Verdicts
 
-`{"id", "fingerprint", "newcomer", "worker", "review": {"verdict": "pass" | "fail", "why"}}`. `newcomer` and `worker` hold the answers as text. The fingerprint covers the contract, record, scene and checks of the entry. If one of those files changes, every verdict of that entry is void. Two changes to the record do not count: its `stage`, and a link to a concept that is not in its own contract's `confusedWith`. A later entry may need such a link back.
+`{"id", "fingerprint", "newcomer", "worker", "review": {"verdict": "pass" | "fail", "why"}}`. `newcomer` and `worker` hold the answers as text. The fingerprint covers the contract, the checks, the record and what the scene draws: the resting picture, 61 moments from start to end, the frames and the label, with numbers rounded to one decimal. So a changed helper voids the verdicts only of entries whose picture changes. If the fingerprint changes, every verdict of that entry is void. Two changes to the record do not count: its `stage`, and a `confused-with` link to a concept whose own contract names this entry and that this entry's contract does not name. Every other new link counts.
 
 ## Commands
 
@@ -66,21 +66,23 @@ Run in `app/`: `npm run road -- <command>`. Each one can run again without harm.
 | `next` | One line for each unfinished contract: `<id>  <step>  <command to run>`. It may end with `# <reason>` after a failure. Prints `Nothing to do` when all are done |
 | `start <id>` | Creates the record with stage `candidate` from the contract, and a scene to fill in. Never overwrites a file |
 | `source <source-id> <publisher> <url>` | Adds one source to `sources.json` in a safe way when several agents write. If the address exists, prints the ID to use |
+| `source --remove <source-id>` | Removes a source that no record cites. Refuses if one does |
 | `brief <role> <id...>` | Prints everything that the role needs, and only that. Roles: `builder`, `tester`, `newcomer`, `worker`, `reviewer` |
 | `check <id>` | Checks this entry in seconds: contract, record, scene, words, links and search. Treats the entry as published for this check |
 | `look <id>` | Makes `tmp/look/<id>.png`, one sheet with the resting picture and the four frames, and the open entry at 1440 and 375 px |
-| `record <id> <newcomer\|worker\|review> <file>` | Stores an answer or the review. The first line of a review file is `PASS` or `FAIL` |
+| `record <packet> <file>` | Stores the whole reply of one judge. The packet says the role, the entries and the fingerprint that each one had. See [judges](#judges) |
 | `publish <id>` | Refuses unless every step has passed. Then sets the stage and runs the knowledge build |
 | `scope <role> <base>` | Fails if the Git changes since `base`, including uncommitted and new files, touch a file that the role may not write |
 
-`next` inspects several entries at the same time, so that 24 unfinished entries take less than a minute. The steps, in order: `start`, `build`, `test`, `newcomer`, `worker`, `review`, `publish`. A step comes from the files alone. No list of states is kept by hand. A failed review goes back to `build` and shows the reason. `build` is finished when `check` passes without the checks file. `test` is finished when the checks file is valid and `check` passes with it. If `finds` fails, the next step is `build`, and the message names the record, because that is the file to fix.
+`next` inspects several entries at the same time, so that 24 unfinished entries take less than a minute. A contract that is not valid, or that shares its name or place with another contract, shows the step `contract` with the file and the reason. The steps, in order: `start`, `build`, `test`, `newcomer`, `worker`, `review`, `publish`. A published entry whose generated files do not hold its present record is at the step `publish`. A step comes from the files alone. No list of states is kept by hand. A failed review goes back to `build` and shows the reason. `build` is finished when `check` passes without the checks file. `test` is finished when the checks file is valid and `check` passes with it. If `finds` fails, the next step is `build`, and the message names the record, because that is the file to fix. The message says how many descriptions failed and which other entries came first. It never prints a description, because the builder must not see the checks. No other command shows the builder what the checks file holds.
 
 `check` also requires that:
 
 - every string in `facts` is in the words to copy,
 - every `confusedWith` has a `confused-with` link with a reason in this record, and also a link back from each of those concepts that is published,
 - the record's ID, name, area, category, place and meaning match the contract,
-- each of `finds` puts this entry first in the combined search, for at least two of three (rounded up).
+- each of `finds` puts this entry first in the combined search, for at least two of three (rounded up),
+- the name and aliases do not appear in the drawn text, also when it is split by tags, in a frame caption or in the glance line.
 
 ### Who may see and write what
 
@@ -93,7 +95,15 @@ Run in `app/`: `npm run road -- <command>`. Each one can run again without harm.
 | Worker | A folder with numbered copied words. No name of the project | Nothing in the project |
 | Reviewer | Contract, checks, answers, pictures, record and sources | Nothing in the project |
 
-The builder, tester and reviewer briefs take one ID. `brief newcomer` and `brief worker` take several IDs and make the folder in `road-packets/` in the temporary folder of the operating system. It must be outside the repository, because tools show an agent the guides of the repository that it reads in. The printed brief gives the absolute path of the folder and never the IDs or the repository. A separate file in the repository, `tmp/packets/<folder name>.key.json`, maps the numbers to IDs. The script prints the place of the key on stderr, so the brief on stdout stays blind.
+The builder and tester briefs take one ID. The other three take several. `brief newcomer` and `brief worker` make the folder in `road-packets/` in the temporary folder of the operating system. It must be outside the repository, because tools show an agent the guides of the repository that it reads in. The printed brief gives the absolute path of the folder and never the IDs or the repository. A separate file in the repository, `tmp/packets/<folder name>.key.json`, holds the role and, for each number, the ID and the fingerprint. The script prints the name of the packet and the command to store the reply on stderr, so the brief on stdout stays blind.
+
+### Judges
+
+- `brief reviewer <id...>` makes a packet key in the same way. It numbers the entries too, because one reviewer may take up to four.
+- A judge replies with one section for each number, headed `Item N`. In a review, the first line of each section after the heading is `PASS` or `FAIL`. With one entry the heading may be missing.
+- `record <packet> <file>` splits the reply and stores each section for its entry. It stores nothing at all if a section is missing, empty or not expected, or if a review has no `PASS` or `FAIL`, or if a `FAIL` has no reason.
+- An entry that changed since the packet was made is refused and named. The others are stored.
+- An answer for an entry that is past that step is refused, so a published entry keeps its review. An answer can be replaced only after the entry changed.
 
 ## Other repairs
 
@@ -107,7 +117,7 @@ The builder, tester and reviewer briefs take one ID. `brief newcomer` and `brief
 
 1. A newly added entry needs no edit in `app/tests`, `app/scripts` or another shared file, apart from `sources.json`, the reverse links, a planned category that `publish` moves in `areas.json`, and generated files.
 2. Each command does what the table says, twice in a row, and also when it fails.
-3. `publish` refuses when a file is missing, a verdict is a fail, or a file changed after the verdict.
+3. `publish` refuses when a file is missing, a verdict is a fail, or a file changed after the verdict. A `publish` that is killed at any moment leaves an entry that `next` still shows, and running it again repairs it.
 4. The newcomer packet holds no name, ID, alias or meaning in file names or text. The glance line is its only text from the record. The worker packet holds only the copied words, which contain the professional name on purpose.
 5. Two `source` commands at the same time both survive.
 6. The app looks and works as before. All earlier checks still guard the same behavior.

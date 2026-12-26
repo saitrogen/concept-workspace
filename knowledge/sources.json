@@ -548,5 +548,95 @@
     "id": "nng-accordion",
     "publisher": "Nielsen Norman Group",
     "url": "https://www.nngroup.com/articles/accordions-on-desktop/"
+  },
+  {
+    "id": "nng-cards",
+    "publisher": "Nielsen Norman Group",
+    "url": "https://www.nngroup.com/articles/cards-component/"
+  },
+  {
+    "id": "gallery-card",
+    "publisher": "Component Gallery",
+    "url": "https://component.gallery/components/card/"
+  },
+  {
+    "id": "better-design-bento",
+    "publisher": "Better Design",
+    "url": "https://better-design.com/blog/bento-grid"
+  },
+  {
+    "id": "freedesignmd-bento",
+    "publisher": "freedesignmd",
+    "url": "https://freedesignmd.com/lexicon/bento-grid"
+  },
+  {
+    "id": "mui-masonry",
+    "publisher": "MUI",
+    "url": "https://mui.com/material-ui/react-masonry/"
+  },
+  {
+    "id": "mdn-grid-lanes",
+    "publisher": "MDN",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_grid_layout/Masonry_layout"
+  },
+  {
+    "id": "mdn-grid-accessibility",
+    "publisher": "MDN",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_grid_layout/Grid_layout_and_accessibility"
+  },
+  {
+    "id": "apg-carousel",
+    "publisher": "W3C",
+    "url": "https://www.w3.org/WAI/ARIA/apg/patterns/carousel/"
+  },
+  {
+    "id": "nng-carousel",
+    "publisher": "Nielsen Norman Group",
+    "url": "https://www.nngroup.com/articles/designing-effective-carousels/"
+  },
+  {
+    "id": "gallery-carousel",
+    "publisher": "Component Gallery",
+    "url": "https://component.gallery/components/carousel/"
+  },
+  {
+    "id": "uswds-landing-page",
+    "publisher": "U.S. Web Design System",
+    "url": "https://designsystem.digital.gov/templates/landing-page/"
+  },
+  {
+    "id": "ons-hero",
+    "publisher": "Office for National Statistics",
+    "url": "https://service-manual.ons.gov.uk/design-system/components/hero"
+  },
+  {
+    "id": "gallery-hero",
+    "publisher": "Component Gallery",
+    "url": "https://component.gallery/components/hero/"
+  },
+  {
+    "id": "mdn-position",
+    "publisher": "MDN",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/position"
+  },
+  {
+    "id": "nng-sticky-headers",
+    "publisher": "Nielsen Norman Group",
+    "url": "https://www.nngroup.com/articles/sticky-headers/"
+  },
+  {
+    "id": "wcag-focus-obscured",
+    "publisher": "W3C",
+    "url": "https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-minimum.html"
+  },
+  {
+    "id": "apple-split-views",
+    "publisher": "Apple",
+    "url": "https://developer.apple.com/design/human-interface-guidelines/split-views"
+  },
+  {
+    "id": "apg-windowsplitter",
+    "publisher": "W3C",
+    "url": "https://www.w3.org/WAI/ARIA/apg/patterns/windowsplitter/"
   }
 ]

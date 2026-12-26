@@ -1,0 +1,34 @@
+{
+  "id": "carousel",
+  "finds": [
+    "one picture frame with arrows on the sides that flips to the next photo when you press them",
+    "pictures that slide sideways in the same spot, with little dots underneath showing which one you are on",
+    "a row of photos where you only see one at a time and click the arrow to see the next",
+    "swiping left and right through several pictures in one window on a web page"
+  ],
+  "newcomer": {
+    "must": [
+      "Only one picture shows at a time in the same frame and more are waiting to the side",
+      "Pressing the arrow brings the next picture in from the side into the same spot",
+      "The dots show which picture you are on out of how many",
+      "It moves only because the person pressed, not by itself"
+    ],
+    "mustNot": [
+      "It is separate labelled sections that you switch between by their names",
+      "The whole page scrolls or changes, not only the inside of the frame",
+      "The pictures change by themselves"
+    ]
+  },
+  "worker": {
+    "must": [
+      "Previous and next are real buttons with accessible names that work by keyboard",
+      "The current position among the four slides is visibly shown and announced to screen readers",
+      "Slides that are off screen cannot receive focus",
+      "It does not rotate by itself, or if rotation was asked for it has a stop button and stops on hover and on keyboard focus",
+      "With reduced motion on, slides change without sliding"
+    ],
+    "mustNot": [
+      "Make any caption or photo reachable only through automatic rotation"
+    ]
+  }
+}

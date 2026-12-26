@@ -1,0 +1,34 @@
+{
+  "id": "hero-section",
+  "finds": [
+    "the huge picture with giant words and one button that you see first when a website opens",
+    "the big opening area at the top of a home page that fills most of the screen and tells you what the site is about",
+    "a large banner with a headline that goes away once you scroll down to the rest of the page",
+    "the first impression part of a landing page before all the smaller text and boxes"
+  ],
+  "newcomer": {
+    "must": [
+      "The big area at the top is the first thing seen and fills most of the screen",
+      "It tells what the page is for with a very large headline and a picture",
+      "It has one main button",
+      "It scrolls away with the page and does not stay on screen",
+      "More content waits below it"
+    ],
+    "mustNot": [
+      "It is a bar that stays at the top while you scroll",
+      "It is a set of slides that change or rotate"
+    ]
+  },
+  "worker": {
+    "must": [
+      "There is one band at the top with one level one heading, one supporting line and one primary button",
+      "Some sign of the content below is visible on a 375 by 667 screen",
+      "Small text over the picture has a contrast of at least 4.5 to 1",
+      "The band scrolls away normally with the page"
+    ],
+    "mustNot": [
+      "Use auto rotating slides",
+      "Keep the band fixed or sticky at the top while scrolling"
+    ]
+  }
+}

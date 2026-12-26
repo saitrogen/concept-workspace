@@ -1,0 +1,33 @@
+{
+  "id": "sticky-header",
+  "finds": [
+    "the menu bar that stays at the top of the screen while you keep scrolling down",
+    "a bar that moves up with the page at first, then stops at the top edge and the text goes under it",
+    "the logo and menu row that does not leave when I scroll, everything else slides behind it",
+    "top strip with the site links that freezes in place once the title above it is gone"
+  ],
+  "newcomer": {
+    "must": [
+      "One bar stays at the top while the rest of the page keeps moving",
+      "The bar first moves up with the page and stops only when it reaches the top edge",
+      "The text passes behind the bar and disappears under it",
+      "The bar stays the same size with the same contents after it stops"
+    ],
+    "mustNot": [
+      "It is a large opening picture band that scrolls away",
+      "The bar hides and comes back, or shrinks, as the page scrolls",
+      "The bar was fixed at the very top before any scrolling"
+    ]
+  },
+  "worker": {
+    "must": [
+      "The header uses position: sticky at the top",
+      "The header stays small and has an opaque background",
+      "An element focused with Tab or Shift and Tab is never completely hidden behind the header",
+      "Jumping to a section heading leaves that heading visible below the bar"
+    ],
+    "mustNot": [
+      "Let page text show through the header"
+    ]
+  }
+}
