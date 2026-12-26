@@ -4,7 +4,7 @@
 // A state that costs commands is made once, and each case that needs it gets its own clone.
 // Usage: npm run test:road [-- <part of a test name>]
 import assert from 'node:assert/strict'
-import {execFile, execFileSync} from 'node:child_process'
+import {execFile, spawn, execFileSync} from 'node:child_process'
 import {createHash} from 'node:crypto'
 import {cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, realpathSync, rmSync, statSync, writeFileSync} from 'node:fs'
 import {tmpdir} from 'node:os'
@@ -18,7 +18,7 @@ if (!JSON.parse(readFileSync(new URL('../package.json', import.meta.url))).scrip
   process.exit(1)
 }
 
-const PB = 'progress-bar', ACC = 'accordion', STEPS = ['start','build','test','newcomer','worker','review','publish']
+const PB = 'progress-bar', ACC = 'accordion', STEPS = ['contract','start','build','test','newcomer','worker','review','publish']
 const area = 'ui-ux'
 const file = {
   contract:id => `knowledge/contracts/${id}.json`, record:id => `knowledge/concepts/${id}.json`,
@@ -115,11 +115,38 @@ async function isAt(copy, id, step) {
   return r
 }
 
-// The starting point: no contracts, checks or verdicts, whatever the project holds now.
+// The starting point, whatever the project holds now: only the entries from before the road, no links
+// to later ones, a category without such an entry only planned, and generated files that match.
+const legacy = JSON.parse(readFileSync(new URL('legacy-entries.json', import.meta.url)))
 const pristine = copyProject()
 const base = once(async () => {
   const copy = await clone(pristine)
   for (const folder of ['contracts','checks','verdicts']) remove(copy, 'knowledge/' + folder)
+  const used = new Set()
+  for (const path of walk(join(copy, 'knowledge/concepts')).map(path => relative(copy, path))) {
+    const id = basename(path, '.json')
+    if (!legacy[id]) { remove(copy, path); continue }
+    edit(copy, path, record => {
+      record.links = record.links.filter(link => legacy[link.to])
+      for (const use of record.uses) used.add(use.area + '/' + use.category)
+    })
+  }
+  // A source that only a later entry cited goes too.
+  const records = walk(join(copy, 'knowledge/concepts')).map(path => readFileSync(path, 'utf8')).join('')
+  edit(copy, 'knowledge/sources.json', sources => sources.splice(0, sources.length, ...sources.filter(source => records.includes(JSON.stringify(source.id)))))
+  for (const path of walk(join(copy, 'app/src/scenes'))) {
+    const name = basename(path, '.js')
+    if (dirname(path) !== join(copy, 'app/src/scenes') && !name.startsWith('_') && !legacy[name]) rmSync(path)
+  }
+  edit(copy, 'knowledge/areas.json', areas => {
+    for (const a of areas) {
+      const unused = a.categories.filter(c => !used.has(a.id + '/' + c.id))
+      if (!unused.length) continue
+      a.categories = a.categories.filter(c => !unused.includes(c))
+      a.planned = [...unused.map(({title, question}) => ({title, question})), ...a.planned || []]
+    }
+  })
+  await run(process.execPath, [join(copy, 'app/scripts/knowledge.js')], {timeout:300000})
   return copy
 })
 const withContract = (copy, id) => put(copy, file.contract(id), fixtures[id].contract)
@@ -137,24 +164,76 @@ const built = once(async () => { const copy = await clone(base()); addEntry(copy
 const planned = once(async () => { const copy = await clone(base()); addEntry(copy, ACC); return copy })
 const bothBuilt = once(async () => { const copy = await clone(built()); addEntry(copy, ACC); return copy })
 
-const answers = {
-  newcomer:'Picture 1: a strip fills up while something uploads. I kept this zanzibar answer.',
+// The judges. A brief makes a packet, and `record` stores the reply to it.
+const replies = {
+  newcomer:'Picture: a strip fills up while something uploads. I kept this zanzibar answer.',
   worker:'I added a strip that follows the real amount done. I kept this quokka answer.',
-  review:'PASS\nBoth answers hold every must. I kept this narwhal reason.'
+  reviewer:'PASS\nBoth answers hold every must. I kept this narwhal reason.'
 }
+const JUDGES = ['newcomer','worker','reviewer'], field = role => role === 'reviewer' ? 'review' : role
+const home = join(osTemp, 'road-packets')
+const keys = copy => walk(join(copy, 'tmp/packets')).filter(path => path.endsWith('.key.json'))
+async function makePacket(copy, role, ...ids) {
+  const before = new Set(keys(copy))
+  const r = await ok(copy, 'brief', role, ...ids)
+  const made = keys(copy).filter(path => !before.has(path))
+  assert.equal(made.length, 1, `no one new key file in tmp/packets\n${shown(r)}`)
+  const name = basename(made[0], '.key.json'), key = JSON.parse(readFileSync(made[0], 'utf8'))
+  assert.equal(key.role, role, 'the role in the key')
+  assert.deepEqual(key.items.map(item => item.id).sort(), [...ids].sort(), 'the IDs in the key')
+  assert(key.items.every(item => typeof item.fingerprint === 'string' && item.fingerprint), 'no fingerprint in the key')
+  return {name, key, role, r, folder:join(home, name), ids:key.items.map(item => item.id)}
+}
+const sections = texts => texts.map((body, i) => `Item ${i + 1}\n${body}`).join('\n\n')
+const replyTo = packet => packet.ids.length === 1 ? replies[packet.role] : sections(packet.ids.map(() => replies[packet.role]))
 let inputs = 0
-async function record(copy, id, role, content = answers[role]) {
-  const path = join(copy, 'tmp/in', `${role}-${++inputs}.txt`)
+// A packet made in one copy holds in a clone with the same entry, so its key goes there first.
+function answer(copy, packet, content = replyTo(packet)) {
+  const path = join(copy, 'tmp/in', `reply-${++inputs}.md`), key = `tmp/packets/${packet.name}.key.json`
+  if (!has(copy, key)) put(copy, key, packet.key)
   put(copy, relative(copy, path), content + '\n')
-  return ok(copy, 'record', id, role, path)
+  return road(copy, 'record', packet.name, path)
 }
-async function judge(copy, id) { for (const role of ['newcomer','worker','review']) await record(copy, id, role) }
+async function stored(copy, packet, content) {
+  const r = await answer(copy, packet, content)
+  assert.equal(r.code, 0, shown(r))
+  return r
+}
+async function judge(copy, ...ids) {
+  const made = {}
+  for (const role of JUDGES) {
+    made[role] = await makePacket(copy, role, ...ids)
+    await stored(copy, made[role])
+  }
+  return made
+}
+// The part of a packet for one entry, for a copy where that entry has the same files. Pictures are slow to make.
+const part = (packet, id) => ({name:packet.name, role:packet.role, ids:[id], key:{role:packet.role, items:packet.key.items.filter(item => item.id === id)}})
+async function judgeFrom(copy, packets, id) { for (const role of JUDGES) await stored(copy, part(packets[role], id)) }
+// Built, with the two answers, and with the packet of the reviewer still open.
+const answered = once(async () => {
+  const copy = await clone(built()), packets = {}
+  for (const role of JUDGES) {
+    packets[role] = await makePacket(copy, role, PB)
+    if (role !== 'reviewer') await stored(copy, packets[role])
+  }
+  return {copy, packets}
+})
+const fromAnswered = async () => { const {copy, packets} = await answered(); return {copy:await clone(copy), packets} }
 // Judged and not yet published.
-const ready = once(async () => { const copy = await clone(built()); await judge(copy, PB); return copy })
+const ready = once(async () => { const {copy, packets} = await fromAnswered(); await stored(copy, packets.reviewer); return copy })
+// Two entries in one packet: first before any answer, then with the packet of the reviewer open.
+const pair = once(async () => { const copy = await clone(bothBuilt()); return {copy, packet:await makePacket(copy, 'newcomer', PB, ACC)} })
+const pairAnswered = once(async () => {
+  const start = await pair(), copy = await clone(start.copy), worker = await (await stored(copy, start.packet), makePacket(copy, 'worker', PB, ACC))
+  await stored(copy, worker)
+  const packet = await makePacket(copy, 'reviewer', PB, ACC)
+  return {copy, packet, packets:{newcomer:start.packet, worker, reviewer:packet}}
+})
 // The entry of the planned category, published.
 const publishedPlanned = once(async () => {
   const copy = await clone(planned())
-  await judge(copy, ACC)
+  await judgeFrom(copy, (await pairAnswered()).packets, ACC)
   await ok(copy, 'publish', ACC)
   return copy
 })
@@ -213,43 +292,65 @@ test('the road from a contract to a built and tested entry', async () => {
 test('the judges come in order, and a failed review goes back to build', async () => {
   const copy = await clone(built())
   const id = PB
-  await record(copy, id, 'newcomer')
+  const newcomer = await makePacket(copy, 'newcomer', id)
+  await stored(copy, newcomer)
   const verdicts = json(copy, file.verdicts(id))
   assert.equal(verdicts.id, id)
   assert(typeof verdicts.newcomer === 'string' && verdicts.newcomer.includes('zanzibar'), 'the newcomer answer is not stored as text')
   assert(typeof verdicts.fingerprint === 'string' && verdicts.fingerprint, 'no fingerprint')
   await isAt(copy, id, 'worker')
-  await record(copy, id, 'newcomer')
-  await isAt(copy, id, 'worker')
-  await record(copy, id, 'worker')
+  let before = state(copy)
+  await answer(copy, newcomer)
+  assert.deepEqual(state(copy), before, 'the same reply a second time changed a file')
+  await stored(copy, await makePacket(copy, 'worker', id))
   await isAt(copy, id, 'review')
 
-  put(copy, 'tmp/in/no-verdict.txt', 'It looks good to me.\n')
-  const refusal = await npmRoad(copy, 'record', id, 'review', join(copy, 'tmp/in/no-verdict.txt'))
-  assert(refusal.code === 1 && refusal.all.includes('no-verdict.txt'), shown(refusal))
-  await isAt(copy, id, 'review')
-  await refused(copy, ['record', id, 'review', join(copy, 'tmp/in/absent.txt')], 'absent.txt')
+  const reviewer = await makePacket(copy, 'reviewer', id)
+  before = state(copy)
+  for (const content of ['It looks good to me.', 'FAIL', '']) {
+    const r = await answer(copy, reviewer, content)
+    assert.equal(r.code, 1, `a review "${content}" was taken\n${shown(r)}`)
+  }
+  const npm = await npmRoad(copy, 'record', reviewer.name, join(copy, 'tmp/in/absent.md'))
+  assert(npm.code === 1 && npm.all.includes('absent.md'), shown(npm))
+  // No reply.md in the folder yet.
+  await refused(copy, ['record', reviewer.name], 'reply.md')
+  assert.deepEqual(state(copy), before, 'a refused record changed a file')
 
-  await record(copy, id, 'review', 'FAIL\nThe strip reads as a slider that wombat people drag.')
+  await stored(copy, reviewer, 'FAIL\nThe strip reads as a slider that wombat people drag.')
   assert.equal(json(copy, file.verdicts(id)).review.verdict, 'fail')
-  const r = await isAt(copy, id, 'build')
+  let r = await isAt(copy, id, 'build')
   assert(r.out.includes('wombat'), 'next does not show the reason of the failed review\n' + r.out)
   await refused(copy, ['publish', id], id)
   assert.equal(json(copy, file.record(id)).stage, 'candidate')
+  before = state(copy)
+  await answer(copy, reviewer)
+  assert.deepEqual(state(copy), before, 'a failed review was replaced although the entry did not change')
+
+  // The builder repairs the scene. Every earlier verdict and packet is void.
+  put(copy, file.scene(id), fixtures[id].scene.replace("'Task starts'", "'Upload starts'"))
+  await isAt(copy, id, 'newcomer')
+  before = state(copy)
+  const stale = await answer(copy, newcomer)
+  assert(stale.code === 1 && stale.all.includes(id), 'a packet from before the repair was taken\n' + shown(stale))
+  assert.deepEqual(state(copy), before, 'a stale reply changed a file')
 })
 
 test('a repaired entry is judged again and published, and every command can run again', async () => {
-  const copy = await clone(ready())
+  const {copy, packets} = await fromAnswered()
   const id = PB, {scene} = fixtures[id]
-  await record(copy, id, 'review', 'FAIL\nThe strip reads as a slider.')
-  // The builder repairs the scene. Every earlier verdict is void, and none returns with the next answer.
+  await stored(copy, packets.reviewer, 'FAIL\nThe strip reads as a slider.')
   put(copy, file.scene(id), scene.replace("'Task starts'", "'Upload starts'"))
-  await isAt(copy, id, 'newcomer')
-  await record(copy, id, 'newcomer')
+  await stored(copy, await makePacket(copy, 'newcomer', id))
+  // No earlier verdict returns with the next answer.
   await isAt(copy, id, 'worker')
-  await record(copy, id, 'worker')
+  await stored(copy, await makePacket(copy, 'worker', id))
   await isAt(copy, id, 'review')
-  await record(copy, id, 'review')
+  // One entry, with the heading.
+  const reviewer = await makePacket(copy, 'reviewer', id)
+  holds(reviewer.r, ['reply.md', reviewer.folder])
+  put(reviewer.folder, 'reply.md', sections([replies.reviewer]) + '\n')
+  await ok(copy, 'record', reviewer.name)
   const verdicts = json(copy, file.verdicts(id))
   assert.equal(verdicts.review.verdict, 'pass')
   assert(verdicts.review.why.includes('narwhal'), 'the reason of the review is not stored')
@@ -272,9 +373,59 @@ test('a repaired entry is judged again and published, and every command can run 
   const before = state(copy)
   await ok(copy, 'publish', id)
   assert.deepEqual(state(copy), before, 'a second publish changed a file')
+  // A published entry keeps its review.
+  const late = await answer(copy, reviewer, 'FAIL\nToo late.')
+  assert.equal(late.code, 1, shown(late))
+  assert.deepEqual(state(copy), before, 'a published entry lost its review')
   await ok(copy, 'check', id)
   await ok(copy, 'start', id)
   assert.deepEqual(state(copy), before, 'start after publish changed a file')
+})
+
+// record with several entries.
+const verdictOf = (copy, id) => has(copy, file.verdicts(id)) ? json(copy, file.verdicts(id)) : {}
+test('record stores nothing from a reply with a section missing, empty or not expected', async () => {
+  const start = await pair(), copy = await clone(start.copy), one = replies.newcomer
+  const before = state(copy)
+  for (const [what, content] of [['no heading', one], ['one section', sections([one])], ['an empty section', sections([one, ''])],
+    ['an empty first section', sections(['', one])], ['a third section', sections([one, one, one])], ['nothing', '']]) {
+    const r = await answer(copy, start.packet, content)
+    assert.equal(r.code, 1, `a reply with ${what} was taken\n${shown(r)}`)
+    assert.deepEqual(state(copy), before, `a reply with ${what} changed a file`)
+  }
+  await stored(copy, start.packet, sections(start.packet.ids.map(id => 'The answer for ' + id)))
+  for (const id of [PB, ACC]) assert(verdictOf(copy, id).newcomer.includes('The answer for ' + id), 'the section went to another entry: ' + id)
+  await refused(copy, ['record', 'no-such-packet'], 'no-such-packet')
+})
+test('record stores nothing from a review without PASS or FAIL, or a FAIL without a reason', async () => {
+  const both = await pairAnswered(), copy = await clone(both.copy)
+  const before = state(copy)
+  for (const [what, second] of [['no verdict', 'It looks good.'], ['a FAIL without a reason', 'FAIL'], ['no section', null]]) {
+    const r = await answer(copy, both.packet, sections([replies.reviewer, second].filter(part => part !== null)))
+    assert.equal(r.code, 1, `a second review with ${what} was taken\n${shown(r)}`)
+    assert.deepEqual(state(copy), before, `a second review with ${what} changed a file`)
+  }
+  await stored(copy, both.packet, sections([replies.reviewer, 'FAIL\nThe wombat reason.']))
+  assert.equal(verdictOf(copy, both.packet.ids[0]).review.verdict, 'pass')
+  assert.equal(verdictOf(copy, both.packet.ids[1]).review.verdict, 'fail')
+})
+for (const changed of [PB, ACC]) test(`record refuses the changed entry ${changed}, names it and stores the other`, async () => {
+  const start = await pair(), copy = await clone(start.copy), other = changed === PB ? ACC : PB
+  put(copy, file.scene(changed), fixtures[changed].scene.replace("'Done'", "'All done'"))
+  const r = await answer(copy, start.packet)
+  assert.equal(r.code, 1, shown(r))
+  assert(r.all.includes(changed), 'the refused entry is not named\n' + shown(r))
+  assert(verdictOf(copy, other).newcomer?.includes('zanzibar'), 'the other answer was not stored')
+  assert(!verdictOf(copy, changed).newcomer, 'the answer for the changed entry was stored')
+})
+test('an answer cannot be replaced while the entry is the same', async () => {
+  const {copy, packets} = await fromAnswered()
+  const before = state(copy)
+  for (const role of ['newcomer', 'worker']) {
+    const r = await answer(copy, packets[role], 'Another walrus answer.')
+    assert.equal(r.code, 1, shown(r))
+    assert.deepEqual(state(copy), before, `the ${role} answer was replaced`)
+  }
 })
 
 test('next lists one line for each unfinished contract', async () => {
@@ -312,15 +463,33 @@ test('start with a missing or broken contract fails and creates nothing', async 
   await refused(copy, ['start', PB], 'contracts/' + PB + '.json')
   await refused(copy, ['start', PB], 'contracts/' + PB + '.json')
   assert.deepEqual(state(copy), broken)
-  const r = await road(copy, 'next')
-  assert(r.all.includes(PB + '.json') && !r.out.includes('Nothing to do'), 'next passes over a broken contract\n' + shown(r))
+  await contractStep(copy, [PB])
+})
+async function contractStep(copy, ids) {
+  const {found, ...r} = await steps(copy)
+  assert(!r.out.includes('Nothing to do'), shown(r))
+  for (const id of ids) {
+    assert.equal(found[id]?.step, 'contract', `next should say contract for ${id}\n${shown(r)}`)
+    assert(found[id].command.includes(id), 'the line does not name the file\n' + shown(r))
+  }
+}
+for (const [what, ids, change] of [
+  ['an invalid contract', [PB], copy => edit(copy, file.contract(PB), c => delete c.shows)],
+  ['two contracts with one name', [PB, ACC], copy => edit(copy, file.contract(ACC), c => c.name = fixtures[PB].contract.name)],
+  ['two contracts with one place', [PB, ACC], copy => edit(copy, file.contract(ACC), c => Object.assign(c, {category:'feedback', place:fixtures[PB].contract.place}))]
+]) test('next shows the step contract for ' + what, async () => {
+  const copy = await clone(base())
+  withContract(copy, PB)
+  withContract(copy, ACC)
+  change(copy)
+  await contractStep(copy, ids)
 })
 
 test('commands that do not exist, or lack an argument, fail', async () => {
   const copy = await clone(built())
   const before = state(copy)
   for (const args of [['advance'], ['start'], ['check'], ['check', 'no-such-entry'], ['publish', 'no-such-entry'], ['look', 'no-such-entry'],
-    ['record', PB, 'newcomer'], ['record', PB, 'judge', join(copy, file.contract(PB))], ['brief', 'judge', PB], ['brief', 'builder', 'no-such-entry']])
+    ['record'], ['record', 'no-such-packet'], ['source', '--remove'], ['brief', 'judge', PB], ['brief', 'builder', 'no-such-entry']])
     await refused(copy, args)
   assert.deepEqual(state(copy), before)
 })
@@ -345,9 +514,15 @@ const failing = (name, change, ...names) => test('check refuses ' + name, async 
   const copy = await clone(built())
   change(copy)
   const before = state(copy)
-  await refused(copy, ['check', PB], ...names)
+  const r = await refused(copy, ['check', PB], ...names)
   assert.deepEqual(state(copy), before, 'a failed check changed a file')
+  hidesFinds(copy, r)
 })
+function hidesFinds(copy, ...results) {
+  let finds = []
+  try { finds = json(copy, file.checks(PB)).finds.filter(find => typeof find === 'string') } catch {}
+  for (const r of results) for (const find of finds) assert(!r.all.toLowerCase().includes(find.toLowerCase()), `a description is printed: "${find}"\n${shown(r)}`)
+}
 const C = `contracts/${PB}.json`, R = `concepts/${PB}.json`, K = `checks/${PB}.json`, S = `${PB}.js`
 const inContract = change => copy => edit(copy, file.contract(PB), change)
 const inRecord = change => copy => edit(copy, file.record(PB), change)
@@ -396,6 +571,20 @@ failing('a scene that draws NaN', copy => put(copy, file.scene(PB), fixtures[PB]
 failing('a scene with three frames', copy => put(copy, file.scene(PB), fixtures[PB].scene.replace(",[END,'Done']", '')), S)
 failing('a scene that does not load', copy => put(copy, file.scene(PB), 'export default {'), S)
 
+// The name and aliases may not be in what a person sees.
+const inScene = (from, to) => copy => {
+  assert(fixtures[PB].scene.includes(from))
+  put(copy, file.scene(PB), fixtures[PB].scene.replace(from, to))
+}
+const drawing = words => inScene("+bar(56,168,200,10,GRAY)", `+'<text x="56" y="240">${words}</text>'+bar(56,168,200,10,GRAY)`)
+failing('the name drawn and split by tags', drawing('Prog<tspan>ress</tspan> <tspan>bar</tspan>'), S)
+failing('an alias drawn and split by tags', drawing('Progress <tspan>indi</tspan>cator'), S)
+failing('the name in a frame caption', inScene("'It moves'", "'The progress bar'"), S)
+failing('an alias in a frame caption', inScene("'It moves'", "'Progress indicator'"), S)
+failing('the name in the glance line', inRecord(r => r.glance = 'A progress bar fills.'), R)
+failing('an alias in the glance line', inRecord(r => r.glance = 'A progress indicator fills.'), R)
+passing('other drawn text split by tags', drawing('Up<tspan>load</tspan>ing'))
+
 // finds: each must put the entry first for at least two of three, rounded up.
 const own = [...fixtures[PB].checks.finds, 'a filling gauge for a long copy', 'percent complete strip while uploading', 'the download meter that creeps toward full']
 const elsewhere = ['a panel slides in from the side of the screen', 'gray placeholder shapes shown while the page is still loading',
@@ -406,6 +595,16 @@ for (const [right, wrong, passes] of [[2,1,true], [1,2,false], [3,1,true], [2,2,
   // The record is the file to fix. The step `build` for it is in the first test of the road.
   passes ? passing(name, change) : failing(name, change, R)
 }
+test('a failed finds prints no description from check, next, publish or the builder brief', async () => {
+  const copy = await clone(built())
+  inChecks(k => k.finds = [...own.slice(0, 2), ...elsewhere.slice(0, 2)])(copy)
+  const checked = await refused(copy, ['check', PB], R)
+  assert(/\b2\b/.test(checked.all) && checked.all.includes('drawer'), 'the message lacks how many failed or which entry came first\n' + shown(checked))
+  const next = await isAt(copy, PB, 'build')
+  const publish = await refused(copy, ['publish', PB])
+  const brief = await road(copy, 'brief', 'builder', PB)
+  hidesFinds(copy, checked, next, publish, brief)
+})
 for (const [name, change] of [
   ['two finds', k => k.finds.length = 2], ['seven finds', k => k.finds = [...own, 'loading line that grows until finished']],
   ['the name in a find', k => k.finds[0] = 'a progress bar while my files copy across'],
@@ -456,6 +655,38 @@ test('publish puts an entry of a planned category into the library', async () =>
   assert.match(r.out, /Nothing to do/, shown(r))
 })
 
+// A publish that was stopped after it changed the record.
+async function repairs(copy) {
+  await isAt(copy, PB, 'publish').catch(error => {
+    error.message = `the library ${published(copy, PB) ? 'holds' : 'lacks'} the entry now. ${error.message}`
+    throw error
+  })
+  await ok(copy, 'publish', PB)
+  assert(published(copy, PB) && json(copy, VECTORS).concepts[PB], 'publish did not repair the generated files')
+  const r = await ok(copy, 'next')
+  assert.match(r.out, /Nothing to do/, shown(r))
+}
+test('a publish that is killed after the record changed is repaired by the next one', async () => {
+  const copy = await clone(ready())
+  // Its own process group, so that the kill reaches the build that it starts.
+  const child = spawn(process.execPath, ['scripts/road.js', 'publish', PB], {cwd:join(copy, 'app'), detached:true, stdio:'ignore', env:{...process.env, TMPDIR:osTemp + '/'}})
+  const ended = new Promise(done => child.on('exit', (code, signal) => done(signal)))
+  const stage = () => { try { return json(copy, file.record(PB)).stage } catch {} }
+  while (child.exitCode === null && stage() !== 'published') await new Promise(done => setTimeout(done, 2))
+  try { process.kill(-child.pid, 'SIGKILL') } catch {}
+  assert.equal(await ended, 'SIGKILL', 'publish ended before it could be stopped')
+  assert.equal(stage(), 'published')
+  assert(!published(copy, PB), 'the library was ready before the kill, so this run proves nothing')
+  await repairs(copy)
+})
+test('a published entry with old search vectors is at the step publish', async () => {
+  const copy = await clone(ready())
+  const vectors = text(copy, VECTORS)
+  await ok(copy, 'publish', PB)
+  put(copy, VECTORS, vectors)
+  await repairs(copy)
+})
+
 async function refusesToPublish(copy, ...names) {
   const library = text(copy, LIBRARY)
   const stage = () => has(copy, file.record(PB)) ? json(copy, file.record(PB)).stage : 'candidate'
@@ -472,7 +703,7 @@ for (const [kind, names] of [['contract', [C]], ['record', [R, 'start']], ['scen
 for (const [kind, change] of [
   ['contract', copy => edit(copy, file.contract(PB), c => c.shows += ' It never goes back.')],
   ['record', copy => edit(copy, file.record(PB), r => r.uses[0].note += ' Keep it honest.')],
-  ['scene', copy => put(copy, file.scene(PB), fixtures[PB].scene + '// changed after the verdict\n')],
+  ['scene', inScene("'Done'", "'All done'")],
   ['checks', inChecks(k => k.worker.mustNot.push('A made-up amount'))]
 ]) test(`publish refuses when the ${kind} file changed after the verdict`, async () => {
   const copy = await clone(ready())
@@ -480,29 +711,61 @@ for (const [kind, change] of [
   await refusesToPublish(copy, PB)
   await isAt(copy, PB, 'newcomer')
 })
-test('verdicts stay when only the stage of the record changes', async () => {
+test('verdicts stay when only the stage of the record or the text of the scene file changes', async () => {
   const copy = await clone(ready())
   edit(copy, file.record(PB), r => r.stage = 'reviewed')
+  put(copy, file.scene(PB), fixtures[PB].scene + '// changed after the verdict\n')
   await isAt(copy, PB, 'publish')
   await ok(copy, 'publish', PB)
   assert.equal(json(copy, file.record(PB)).stage, 'published')
 })
-test('verdicts stay when a link outside confusedWith is added, before and after publish', async () => {
+for (const [what, link] of [
+  ['another type to a concept outside confusedWith', {type:'helps', to:'toast', why:'A toast can say that the task is done.'}],
+  ['confused-with to a concept without a contract', {type:'confused-with', to:'tooltip', why:'Both are small.'}]
+]) test('verdicts are void after a new link of ' + what, async () => {
   const copy = await clone(ready())
-  const why = 'A toast can say that the task is done.'
-  edit(copy, file.record(PB), r => r.links.push({type:'helps', to:'toast', why}))
-  await ok(copy, 'publish', PB)
-  assert.equal(json(copy, file.record(PB)).stage, 'published')
-  edit(copy, file.record(PB), r => r.links.push({type:'helps', to:'tooltip', why:'A tooltip can name the strip.'}))
-  const r = await ok(copy, 'next')
-  assert.match(r.out, /Nothing to do/, shown(r))
-  await ok(copy, 'publish', PB)
-})
-test('publish refuses when a link to a concept in confusedWith changed after the verdict', async () => {
-  const copy = await clone(ready())
-  edit(copy, file.record(PB), r => r.links[0].why += ' The shape is not the amount.')
-  await refusesToPublish(copy, PB)
+  edit(copy, file.record(PB), r => r.links.push(link))
   await isAt(copy, PB, 'newcomer')
+  await refused(copy, ['publish', PB], PB)
+})
+for (const [type, stays] of [['confused-with', true], ['helps', false]])
+  test(`a ${type} link back to a contract that names a published entry ${stays ? 'keeps' : 'voids'} its verdicts`, async () => {
+    const copy = await clone(ready())
+    await ok(copy, 'publish', PB)
+    withContract(copy, ACC)
+    edit(copy, file.contract(ACC), c => c.confusedWith.push(PB))
+    edit(copy, file.record(PB), r => r.links.push({type, to:ACC, why:pairWhy}))
+    if (!stays) return refused(copy, ['publish', PB], PB)
+    await ok(copy, 'publish', PB)
+    const r = await steps(copy)
+    assert.deepEqual(Object.keys(r.found), [ACC], shown(r))
+  })
+// A scene that draws with a helper of its folder. Only what it draws counts.
+const helper = ({x = '56', color = '#dbe8f7', middle = '', label = '', rest = ''} = {}) =>
+  `export const X=${x}\nexport const COLOR='${color}'\nexport const middle=t=>${middle ? `t>1000&&t<1400?'${middle}':''` : "''"}\nexport const LABEL='${label}'\n${rest}`
+const HELPER = `app/src/scenes/${area}/_road-helper.js`
+const helped = once(async () => {
+  const copy = await clone(base())
+  addEntry(copy, PB)
+  put(copy, HELPER, helper())
+  const scene = fixtures[PB].scene
+    .replace("from './_shared.js'", "from './_shared.js'\nimport {X,COLOR,middle,LABEL} from './_road-helper.js'")
+    .replace("stage('#dbe8f7')", `stage(COLOR)+'<rect x="'+X+'" y="240" width="8" height="8"/>'+middle(t)`)
+    .replace(/label: (".*")/, 'label: $1+LABEL')
+  put(copy, file.scene(PB), scene)
+  await judge(copy, PB)
+  return copy
+})
+for (const [what, change, step] of [
+  ['an unused part', {rest:'export const unused=1\n'}, 'publish'],
+  ['a number past the first decimal', {x:'56.001'}, 'publish'],
+  ['a color', {color:'#f9e3c4'}, 'newcomer'],
+  ['a moment between two frames', {middle:'<circle cx="9" cy="9" r="4"/>'}, 'newcomer'],
+  ['the label', {label:' Again.'}, 'newcomer']
+]) test(`a helper that changes ${what} leads to the step ${step}`, async () => {
+  const copy = await clone(helped())
+  put(copy, HELPER, helper(change))
+  await isAt(copy, PB, step)
 })
 
 // Two new entries that name each other.
@@ -518,6 +781,15 @@ function addTwin(copy, id) {
   edit(copy, file.record(id), r => r.links.push({type:'confused-with', to:twins[id], why:pairWhy}))
 }
 const linksOf = (copy, id) => json(copy, LIBRARY).flatMap(a => a.groups).flatMap(g => g.concepts).find(x => x.id === id)?.links?.map(link => link.to) ?? []
+
+// Both twins built, and the packets of one brief for the two.
+const twinsJudged = once(async () => {
+  const copy = await clone(base())
+  addTwin(copy, PB)
+  addTwin(copy, ACC)
+  const open = await clone(copy)
+  return {open, packets:await judge(copy, PB, ACC)}
+})
 
 for (const [first, second] of [[PB, ACC], [ACC, PB]]) test(`two entries that name each other: ${first} starts, passes and is published first`, async () => {
   const copy = await clone(base())
@@ -540,7 +812,7 @@ for (const [first, second] of [[PB, ACC], [ACC, PB]]) test(`two entries that nam
 
   addTwin(copy, second)
   await ok(copy, 'check', second)
-  await judge(copy, second)
+  await judgeFrom(copy, (await twinsJudged()).packets, second)
   await ok(copy, 'publish', second)
   assert(linksOf(copy, first).includes(second) && linksOf(copy, second).includes(first), 'the link is missing when both are published')
   const r = await ok(copy, 'next')
@@ -548,13 +820,10 @@ for (const [first, second] of [[PB, ACC], [ACC, PB]]) test(`two entries that nam
   await ok(copy, 'publish', first)
 })
 test('two entries that name each other can both be built before either is published', async () => {
-  const copy = await clone(base())
-  addTwin(copy, PB)
-  addTwin(copy, ACC)
+  const {open, packets} = await twinsJudged(), copy = await clone(open)
   await ok(copy, 'check', PB)
   await ok(copy, 'check', ACC)
-  await judge(copy, ACC)
-  await judge(copy, PB)
+  for (const role of JUDGES) await stored(copy, packets[role])
   await ok(copy, 'publish', ACC)
   await ok(copy, 'publish', PB)
   assert(linksOf(copy, PB).includes(ACC) && linksOf(copy, ACC).includes(PB))
@@ -574,26 +843,31 @@ test('a published contract that is named need not name the new one back', async 
   edit(copy, file.record(ACC), r => r.links.push({type:'confused-with', to:PB, why:pairWhy}))
   await ok(copy, 'check', PB)
   const r = await ok(copy, 'next')
-  assert(!new RegExp(`^${ACC}\\s`, 'm').test(r.out), 'the published entry is unfinished again\n' + shown(r))
+  assert(!new RegExp(`^${ACC}\\s+(?!publish|\\s)`, 'm').test(r.out), 'the published entry needs judges again\n' + shown(r))
 })
 failing('a confusedWith that is neither a concept nor a contract', inContract(c => c.confusedWith.push('no-such-thing')), C, R)
 
 test('publish refuses a failed review, twice', async () => {
-  const copy = await clone(ready())
-  await record(copy, PB, 'review', 'FAIL\nThe worker let the fill move backward.')
+  const {copy, packets} = await fromAnswered()
+  await stored(copy, packets.reviewer, 'FAIL\nThe worker let the fill move backward.')
   await refusesToPublish(copy, PB)
   await refusesToPublish(copy, PB)
 })
 test('publish refuses without any verdict', async () => refusesToPublish(await clone(built()), PB))
-for (const missing of ['newcomer', 'worker', 'review']) test(`publish refuses when the ${missing} step was skipped`, async () => {
-  const copy = await clone(built())
+for (const missing of JUDGES) test(`publish refuses when the ${field(missing)} step was skipped`, async () => {
+  const copy = await clone(built()), {packets} = await answered()
   // A command may refuse the later answer at once, or keep it. The skipped step stays open either way.
-  for (const role of ['newcomer','worker','review'].filter(role => role !== missing)) {
-    put(copy, `tmp/in/${role}.txt`, answers[role] + '\n')
-    await road(copy, 'record', PB, role, join(copy, `tmp/in/${role}.txt`))
-  }
-  await isAt(copy, PB, missing)
+  for (const role of JUDGES.filter(role => role !== missing)) await answer(copy, packets[role])
+  await isAt(copy, PB, field(missing))
   await refusesToPublish(copy, PB)
+})
+
+// An agent adds its source before its record cites it. Another entry must not wait for that.
+test('a source that is added and not yet cited does not block another entry', async () => {
+  const copy = await clone(built())
+  await ok(copy, 'source', 'road-early', 'Road Press', 'https://example.com/road/early')
+  await ok(copy, 'check', PB)
+  await isAt(copy, PB, 'newcomer')
 })
 
 // The exact name of an entry wins over an everyday phrase of another entry that holds the name.
@@ -640,6 +914,17 @@ test('source refuses a taken ID, a bad address and bad text', async () => {
     await refused(copy, ['source', ...args])
   assert.equal(text(copy, 'knowledge/sources.json'), before)
 })
+test('source --remove takes out a source that no record cites', async () => {
+  const copy = await clone(built())
+  const before = text(copy, 'knowledge/sources.json')
+  await ok(copy, 'source', 'road-gone', 'Road Press', 'https://example.com/road/gone')
+  await ok(copy, 'source', '--remove', 'road-gone')
+  assert.deepEqual(rows(copy), JSON.parse(before))
+  const after = text(copy, 'knowledge/sources.json')
+  await road(copy, 'source', '--remove', 'road-gone')
+  await refused(copy, ['source', '--remove', fixtures[PB].source.id], fixtures[PB].source.id, PB)
+  assert.equal(text(copy, 'knowledge/sources.json'), after)
+})
 test('source commands that run at the same time all survive', async () => {
   const copy = await clone(base())
   const before = rows(copy)
@@ -649,8 +934,9 @@ test('source commands that run at the same time all survive', async () => {
     assert.equal(r.code, 0, shown(r))
   }
   const ids = []
-  for (const round of [1, 2, 3]) {
-    const batch = Array.from({length:6}, (_, i) => `road-${round}-${i}`)
+  // A lost write needs two commands to read at once, so many rounds of many commands.
+  for (const round of [1, 2, 3, 4]) {
+    const batch = Array.from({length:16}, (_, i) => `road-${round}-${i}`)
     ids.push(...batch)
     await Promise.all(batch.map(id => add(id, 'https://example.com/road/' + id)))
   }
@@ -679,12 +965,17 @@ test('brief tester holds the contract and never the record or the scene', async 
   holds(r, [pb.contract.meaning, pb.contract.shows, 'finds', 'mustNot'])
   lacks(r, [pb.record.glance, pb.record.use.note, pb.record.use.detail, 'Show a progress bar (also called', 'then rests full', ...pb.record.everyday])
 })
-test('brief reviewer holds the contract, checks, answers, record and sources', async () => {
-  const copy = await clone(ready())
-  const before = state(copy)
-  const r = await ok(copy, 'brief', 'reviewer', PB)
-  holds(r, [pb.contract.meaning, pb.checks.finds[0], pb.checks.newcomer.must[0], 'zanzibar', 'quokka', pb.record.use.note, pb.contract.sources[0]])
-  assert.deepEqual(state(copy), before, 'a brief changed a file')
+test('brief reviewer takes several IDs and holds everything for each', async () => {
+  const both = await pairAnswered()
+  const {r, folder} = both.packet
+  const all = [r.out, ...walk(folder).filter(path => /\.(md|txt|json)$/.test(path)).map(path => readFileSync(path, 'utf8'))].join('\n')
+  holds(r, ['reply.md', folder])
+  for (const id of [PB, ACC]) {
+    const {contract, record, checks} = fixtures[id]
+    holds({out:all}, [contract.meaning, checks.finds[0], checks.newcomer.must[0], record.use.note, contract.sources[0]])
+  }
+  holds({out:all}, ['zanzibar', 'quokka'])
+  assert(r.err.includes(both.packet.name) && r.err.includes('record'), 'stderr lacks the command to store the reply\n' + r.err)
 })
 
 for (const role of ['builder', 'tester']) test(`brief ${role} refuses two IDs`, async () => {
@@ -706,25 +997,22 @@ function assertBlind(content, where) {
   const low = content.toLowerCase()
   for (const secret of secrets) assert(!low.includes(secret), `${where} holds "${secret}"`)
 }
-function pairs(key) {
-  if (Array.isArray(key)) return key.map((item, i) => typeof item === 'string' ? [i + 1, item]
-    : [Object.values(item).find(v => /^\d+$/.test(v)), Object.values(item).find(v => [PB, ACC].includes(v))])
-  const inner = Object.values(key).find(value => value && typeof value === 'object')
-  return inner ? pairs(inner) : Object.entries(key)
-}
 async function packet(copy, role) {
   const r = await ok(copy, 'brief', role, PB, ACC)
-  const home = join(osTemp, 'road-packets')
   const found = r.out.match(new RegExp(home.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '/[A-Za-z0-9_-]+(\\.[A-Za-z0-9_-]+)*'))?.[0]
   assert(found, `the printed brief does not give the absolute path of a folder in ${home}\n${r.out}`)
   const name = found.slice(home.length + 1), folder = found, keyFile = join(copy, 'tmp/packets', name + '.key.json')
   assert(existsSync(folder), 'the folder of the brief does not exist: ' + folder)
   assert(existsSync(keyFile), 'no key file in the tmp/packets of the repository: ' + keyFile)
-  assert(r.err.includes(name + '.key.json'), 'the place of the key is not on stderr\n' + r.err)
+  assert(r.err.includes(name) && r.err.includes('record'), 'the command to store the reply is not on stderr\n' + r.err)
+  assert(r.out.includes('reply.md'), 'the brief does not say where to save the reply')
   assert(!r.out.includes('.key.json'), 'the brief on stdout gives the place of the key')
-  const key = pairs(JSON.parse(readFileSync(keyFile, 'utf8')))
+  const data = JSON.parse(readFileSync(keyFile, 'utf8'))
+  assert.equal(data.role, role, 'the role in the key')
+  assert(data.items.every(item => typeof item.fingerprint === 'string' && item.fingerprint), 'no fingerprint in the key')
+  // Item N is the entry with the number N.
+  const key = data.items.map((item, i) => [i + 1, item.id])
   assert.deepEqual(key.map(([, id]) => id).sort(), [ACC, PB], 'the key does not map numbers to the two IDs')
-  assert(key.every(([number]) => /^\d+$/.test(number)) && new Set(key.map(([number]) => String(number))).size === 2, 'the key has no numbers')
   const files = walk(folder)
   assert(files.length, 'the packet is empty')
   // Only the words to copy may name the term, and only for the worker.
