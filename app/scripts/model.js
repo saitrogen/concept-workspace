@@ -1,6 +1,6 @@
 // Downloads the search model once. The files stay out of Git. Each must match its recorded checksum.
 import {createHash} from 'node:crypto'
-import {existsSync, mkdirSync, readFileSync, writeFileSync} from 'node:fs'
+import {existsSync, mkdirSync, readFileSync, renameSync, writeFileSync} from 'node:fs'
 
 const source = 'https://huggingface.co/Xenova/all-MiniLM-L6-v2/resolve/751bff37182d3f1213fa05d7196b954e230abad9/'
 const folder = new URL('../public/search/model/', import.meta.url)
@@ -20,7 +20,10 @@ export async function download() {
     if (!response.ok) throw new Error(`${path}: ${response.status}`)
     const bytes = Buffer.from(await response.arrayBuffer())
     if (!valid(bytes, sum)) throw new Error(`${path} does not match its checksum`)
-    writeFileSync(target(path), bytes)
+    // Commands that run at the same time never read a half written file.
+    const part = new URL(`${path.split('/').at(-1)}.${process.pid}.tmp`, folder)
+    writeFileSync(part, bytes)
+    renameSync(part, target(path))
   }))
 }
 

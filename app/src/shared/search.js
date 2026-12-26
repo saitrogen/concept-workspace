@@ -23,7 +23,7 @@ const index = [...usesOf.values()].map(uses => {
       concept.words?.text.replace(/[^.]*reduced motion[^.]*\./g, '')].join(' ')]
   ]
   const phrases = concept.everyday.map(text => ' ' + words(text).join(' ') + ' ')
-  return {concept, phrases, fields:fields.map(([weight, text]) => [weight, words(joined(text))])}
+  return {concept, phrases, name:' ' + words(concept.name).join(' ') + ' ', fields:fields.map(([weight, text]) => [weight, words(joined(text))])}
 })
 
 function weigh(term, fields) {
@@ -41,11 +41,12 @@ export function search(query) {
   const terms = [...new Set(useful.length ? useful : all)]
   if (!terms.length) return {exact:true, concepts:[]}
   const whole = ' ' + all.join(' ') + ' '
-  const rows = index.map(({concept, phrases, fields}) => ({
+  const rows = index.map(({concept, phrases, name, fields}) => ({
     concept,
     weights:terms.map(term => weigh(term, fields)),
     // The same words in the same order are stronger evidence than the same words scattered.
-    boost:phrases.some(phrase => phrase.includes(whole)) ? 1.5 : 1
+    // A query that is the whole name counts too: another entry's phrase with that word must not outrank it.
+    boost:name === whole || phrases.some(phrase => phrase.includes(whole)) ? 1.5 : 1
   }))
   const rarity = terms.map((_, i) => Math.log(1 + rows.length / Math.max(1, rows.filter(row => row.weights[i]).length)))
   const total = rarity.reduce((a, b) => a + b)
