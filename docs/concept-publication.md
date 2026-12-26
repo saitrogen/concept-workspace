@@ -54,7 +54,7 @@ Use these prompts for each [independent gate](../specs/008-knowledge-engineering
 | 8 Visualization author | Prediction, independent variable, fixed controls, labeled outcomes, nonvisual equivalent | Compare both states. Check small screens and engine failure |
 | 9 Media reviewer | Creator, original URL, rights, date, edits, generation status, intended reuse | Record in assets. Hold unverified media for owner review |
 | 10 Integrator and separate tester | Astra registers catalog and artwork. Tester authors and executes checks for routes, bookmarks, controls and build | Check dev and nested static output. Preserve earlier capabilities |
-| 11 Independent Sol session | Original request, prewritten criteria, source references, frozen candidate | Follow [independence rules](../AGENTS.md#permanent-independent-acceptance). Inspect desktop and mobile renders. Record revision, visual observations, defects and verdict |
+| 11 Independent Sol session | Original request, prewritten criteria, source references, frozen candidate | Follow [independence rules](../AGENTS.md#roles). Inspect desktop and mobile renders. Record revision, visual observations, defects and verdict |
 | 12 Ashiqu | Accepted revision, rights status, outstanding limitations, release target | PASS enables local handoff. Require explicit public approval separately |
 
 ### Provisional record guide

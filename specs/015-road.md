@@ -38,7 +38,7 @@ The 77 entries from before this specification are listed with their area in `app
 }
 ```
 
-All fields are required and no other field is allowed. Text is plain, as in the records. `facts` and `confusedWith` may be empty lists. `sources` needs at least one https address. `id` matches the file name. The area and category must exist in `areas.json`, or the category must be in that area's `planned` list by its slugged title.
+All fields are required and no other field is allowed. Text is plain, as in the records. `facts` and `confusedWith` may be empty lists. `sources` needs at least one https address. `id` matches the file name. The area and category must exist in `areas.json`, or the category must be in that area's `planned` list by its slugged title. Each `confusedWith` names another concept or another contract. If it names a contract, that contract names this one too. Two new entries that name each other can start, pass and be published in any order. Until both are published, the library leaves out the link between them.
 
 ### Checks
 
@@ -55,7 +55,7 @@ All fields are required and no other field is allowed. Text is plain, as in the 
 
 ### Verdicts
 
-`{"id", "fingerprint", "newcomer", "worker", "review": {"verdict": "pass" | "fail", "why"}}`. `newcomer` and `worker` hold the answers as text. The fingerprint covers the contract, record, scene and checks of the entry. If one of those files changes, every verdict of that entry is void.
+`{"id", "fingerprint", "newcomer", "worker", "review": {"verdict": "pass" | "fail", "why"}}`. `newcomer` and `worker` hold the answers as text. The fingerprint covers the contract, record, scene and checks of the entry. If one of those files changes, every verdict of that entry is void. Two changes to the record do not count: its `stage`, and a link to a concept that is not in its own contract's `confusedWith`. A later entry may need such a link back.
 
 ## Commands
 
@@ -73,12 +73,12 @@ Run in `app/`: `npm run road -- <command>`. Each one can run again without harm.
 | `publish <id>` | Refuses unless every step has passed. Then sets the stage and runs the knowledge build |
 | `scope <role> <base>` | Fails if the Git changes since `base`, including uncommitted and new files, touch a file that the role may not write |
 
-The steps of `next`, in order: `start`, `build`, `test`, `newcomer`, `worker`, `review`, `publish`. A step comes from the files alone. No list of states is kept by hand. A failed review goes back to `build` and shows the reason. `build` is finished when `check` passes without the checks file. `test` is finished when the checks file is valid and `check` passes with it. If `finds` fails, the next step is `build`.
+`next` inspects several entries at the same time, so that 24 unfinished entries take less than a minute. The steps, in order: `start`, `build`, `test`, `newcomer`, `worker`, `review`, `publish`. A step comes from the files alone. No list of states is kept by hand. A failed review goes back to `build` and shows the reason. `build` is finished when `check` passes without the checks file. `test` is finished when the checks file is valid and `check` passes with it. If `finds` fails, the next step is `build`.
 
 `check` also requires that:
 
 - every string in `facts` is in the words to copy,
-- every `confusedWith` has a `confused-with` link with a reason in both directions,
+- every `confusedWith` has a `confused-with` link with a reason in this record, and also a link back from each of those concepts that is published,
 - the record's ID, name, area, category, place and meaning match the contract,
 - each of `finds` puts this entry first in the combined search, for at least two of three (rounded up).
 
@@ -93,7 +93,7 @@ The steps of `next`, in order: `start`, `build`, `test`, `newcomer`, `worker`, `
 | Worker | A folder with numbered copied words. No name of the project | Nothing in the project |
 | Reviewer | Contract, checks, answers, pictures, record and sources | Nothing in the project |
 
-`brief newcomer` and `brief worker` take several IDs and make the folder in `tmp/packets/`. The printed brief gives the folder and never the IDs. A separate file outside the folder, `tmp/packets/<folder name>.key.json`, maps the numbers to IDs. The script prints the place of the key on stderr, so the brief on stdout stays blind.
+`brief newcomer` and `brief worker` take several IDs and make the folder in `road-packets/` in the temporary folder of the operating system. It must be outside the repository, because tools show an agent the guides of the repository that it reads in. The printed brief gives the absolute path of the folder and never the IDs or the repository. A separate file in the repository, `tmp/packets/<folder name>.key.json`, maps the numbers to IDs. The script prints the place of the key on stderr, so the brief on stdout stays blind.
 
 ## Other repairs
 
@@ -104,7 +104,7 @@ The steps of `next`, in order: `start`, `build`, `test`, `newcomer`, `worker`, `
 
 ## Acceptance
 
-1. A newly added entry needs no edit in `app/tests`, `app/scripts` or another shared file, apart from `sources.json`, the reverse links and generated files.
+1. A newly added entry needs no edit in `app/tests`, `app/scripts` or another shared file, apart from `sources.json`, the reverse links, a planned category that `publish` moves in `areas.json`, and generated files.
 2. Each command does what the table says, twice in a row, and also when it fails.
 3. `publish` refuses when a file is missing, a verdict is a fail, or a file changed after the verdict.
 4. The blind packets hold no name, ID, alias or meaning in file names or text. The glance line and the copied words are the only text from the record.
