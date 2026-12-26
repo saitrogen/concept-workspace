@@ -38,7 +38,7 @@ The 77 entries from before this specification are listed in `app/tests/legacy-en
 }
 ```
 
-All fields are required and no other field is allowed. Text is plain, as in the records. `facts` and `confusedWith` may be empty lists. `sources` needs at least one https address. `id` matches the file name. The area and category must exist in `areas.json`, or the category must be in that area's `planned` list by its slugged title. Each `confusedWith` names another concept or another contract. If it names a contract whose entry is not published yet, that contract names this one too. Two new entries that name each other can start, pass and be published in any order. Until both are published, the library leaves out the link between them.
+All fields are required and no other field is allowed. Text is plain, as in the records. `facts` and `confusedWith` may be empty lists. `sources` needs at least one https address. `id` matches the file name. The area and category must exist in `areas.json`, or the category must be in that area's `planned` list by its slugged title. Each `confusedWith` names another concept or another contract. If it names a contract whose entry is not published yet, that contract names this one too. Two new entries that name each other can start, pass and be published in any order. Until both are published, the library leaves out the link between them. A published entry with such a link is done: the link appears when the other one is published.
 
 ### Checks
 
@@ -120,7 +120,7 @@ The builder and tester briefs take one ID. The other three take several. `brief 
 
 1. A newly added entry needs no edit in `app/tests`, `app/scripts` or another shared file, apart from `sources.json`, the reverse links, a planned category that `publish` moves in `areas.json`, and generated files.
 2. Each command does what the table says, twice in a row, and also when it fails.
-3. `publish` refuses when a file is missing, a verdict is a fail, or a file changed after the verdict. A `publish` that is killed at any moment leaves an entry that `next` still shows, and running it again repairs it.
+3. `publish` refuses when a file is missing, a verdict is a fail, or a file changed after the verdict. A `publish` that is killed at any moment leaves an entry that is either fully published or still shown by `next`, and running it again repairs it. A source that nobody cites yet never blocks the check of another entry.
 4. The newcomer packet holds no name, ID, alias or meaning in file names or text. The glance line is its only text from the record. The worker packet holds only the copied words, which contain the professional name on purpose.
 5. Two `source` commands at the same time both survive.
 6. The app looks and works as before. All earlier checks still guard the same behavior.
