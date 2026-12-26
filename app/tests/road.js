@@ -666,18 +666,48 @@ async function repairs(copy) {
   const r = await ok(copy, 'next')
   assert.match(r.out, /Nothing to do/, shown(r))
 }
+// Processes that still carry the mark. What a command starts gets its environment, also in a process group
+// of its own, and also after its parent was killed. `ps e` prints the environment after the command.
+async function running(mark) {
+  const list = await run('ps', ['axeww', '-o', 'command='], {encoding:'utf8'})
+  return list.split('\n').filter(line => line.includes(mark)).length
+}
+async function quiet(mark) {
+  const limit = Date.now() + 300000
+  while (await running(mark)) {
+    assert(Date.now() < limit, 'something of the killed command still runs after 300 s')
+    await new Promise(done => setTimeout(done, 50))
+  }
+}
 test('a publish that is killed after the record changed is repaired by the next one', async () => {
+  // What a publish that nothing stops leaves: the record, the library, the vectors and every other file.
+  const clean = await clone(ready())
+  await ok(clean, 'publish', PB)
+  const whole = state(clean)
+  const differs = copy => { const now = state(copy); return Object.keys(whole).filter(path => now[path] !== whole[path]) }
   const copy = await clone(ready())
-  // Its own process group, so that the kill reaches the build that it starts.
-  const child = spawn(process.execPath, ['scripts/road.js', 'publish', PB], {cwd:join(copy, 'app'), detached:true, stdio:'ignore', env:{...process.env, TMPDIR:osTemp + '/'}})
+  const mark = `ROAD_TEST_KILL=${basename(copy)}-${process.pid}`, [name, value] = mark.split('=')
+  // Its own process group, so that the kill reaches the build that it starts, if that build stays in the group.
+  const child = spawn(process.execPath, ['scripts/road.js', 'publish', PB], {cwd:join(copy, 'app'), detached:true, stdio:'ignore', env:{...process.env, TMPDIR:osTemp + '/', [name]:value}})
   const ended = new Promise(done => child.on('exit', (code, signal) => done(signal)))
   const stage = () => { try { return json(copy, file.record(PB)).stage } catch {} }
+  assert(await running(mark), 'ps does not show the mark, so the wait below would prove nothing')
   while (child.exitCode === null && stage() !== 'published') await new Promise(done => setTimeout(done, 2))
   try { process.kill(-child.pid, 'SIGKILL') } catch {}
   assert.equal(await ended, 'SIGKILL', 'publish ended before it could be stopped')
+  await quiet(mark)
   assert.equal(stage(), 'published')
-  assert(!published(copy, PB), 'the library was ready before the kill, so this run proves nothing')
-  await repairs(copy)
+  // Either end is right. An entry that next no longer shows must be whole.
+  const after = await steps(copy)
+  if (after.found[PB]) assert.equal(after.found[PB].step, 'publish', shown(after))
+  else {
+    assert.deepEqual(differs(copy), [], 'half published, and next does not show it\n' + shown(after))
+    assert.match(after.out, /Nothing to do/, shown(after))
+  }
+  await ok(copy, 'publish', PB)
+  assert.deepEqual(differs(copy), [], 'the next publish did not leave everything published')
+  const r = await ok(copy, 'next')
+  assert.match(r.out, /Nothing to do/, shown(r))
 })
 test('a published entry with old search vectors is at the step publish', async () => {
   const copy = await clone(ready())
@@ -736,9 +766,10 @@ for (const [type, stays] of [['confused-with', true], ['helps', false]])
     edit(copy, file.contract(ACC), c => c.confusedWith.push(PB))
     edit(copy, file.record(PB), r => r.links.push({type, to:ACC, why:pairWhy}))
     if (!stays) return refused(copy, ['publish', PB], PB)
-    await ok(copy, 'publish', PB)
+    // Done at once: no publish is needed for a link that the library leaves out.
     const r = await steps(copy)
     assert.deepEqual(Object.keys(r.found), [ACC], shown(r))
+    await ok(copy, 'publish', PB)
   })
 // A scene that draws with a helper of its folder. Only what it draws counts.
 const helper = ({x = '56', color = '#dbe8f7', middle = '', label = '', rest = ''} = {}) =>
@@ -842,8 +873,8 @@ test('a published contract that is named need not name the new one back', async 
   await refused(copy, ['check', PB], `concepts/${ACC}.json`)
   edit(copy, file.record(ACC), r => r.links.push({type:'confused-with', to:PB, why:pairWhy}))
   await ok(copy, 'check', PB)
-  const r = await ok(copy, 'next')
-  assert(!new RegExp(`^${ACC}\\s+(?!publish|\\s)`, 'm').test(r.out), 'the published entry needs judges again\n' + shown(r))
+  const r = await steps(copy)
+  assert(!r.found[ACC], 'the published entry is not done\n' + shown(r))
 })
 failing('a confusedWith that is neither a concept nor a contract', inContract(c => c.confusedWith.push('no-such-thing')), C, R)
 
@@ -860,6 +891,16 @@ for (const missing of JUDGES) test(`publish refuses when the ${field(missing)} s
   for (const role of JUDGES.filter(role => role !== missing)) await answer(copy, packets[role])
   await isAt(copy, PB, field(missing))
   await refusesToPublish(copy, PB)
+})
+
+test('the builder brief shows the reason of a failed review, also after the contract was corrected', async () => {
+  const {copy, packets} = await fromAnswered()
+  await stored(copy, packets.reviewer, 'FAIL\nThe strip reads as a slider that wombat people drag.')
+  holds(await ok(copy, 'brief', 'builder', PB), ['wombat'])
+  edit(copy, file.contract(PB), c => c.shows += ' Nobody can drag it.')
+  const r = await ok(copy, 'brief', 'builder', PB)
+  holds(r, ['wombat', 'Nobody can drag it.'])
+  lacks(r, fixtures[PB].checks.finds)
 })
 
 // An agent adds its source before its record cites it. Another entry must not wait for that.
@@ -976,6 +1017,15 @@ test('brief reviewer takes several IDs and holds everything for each', async () 
   }
   holds({out:all}, ['zanzibar', 'quokka'])
   assert(r.err.includes(both.packet.name) && r.err.includes('record'), 'stderr lacks the command to store the reply\n' + r.err)
+})
+
+test('brief reviewer says what needs no source, and what the newcomer check is about', async () => {
+  const {r, folder} = (await pairAnswered()).packet
+  const all = [r.out, ...walk(folder).filter(path => /\.(md|txt)$/.test(path)).map(path => readFileSync(path, 'utf8'))].join('\n').replace(/\s+/g, ' ')
+  // One sentence about the words, with both ideas.
+  assert(all.split(/(?<=[.!?]) /).some(line => /design choice/i.test(line) && /(without|no|not need)\b[^.]*\bsource/i.test(line)),
+    'the brief does not say that the words may hold a design choice without a source')
+  assert(/newcomer/i.test(all) && /\b(main|one|central) idea\b/i.test(all), 'the brief does not say that the newcomer check is about the main idea')
 })
 
 for (const role of ['builder', 'tester']) test(`brief ${role} refuses two IDs`, async () => {
