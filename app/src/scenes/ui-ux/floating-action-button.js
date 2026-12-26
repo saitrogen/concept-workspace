@@ -1,8 +1,6 @@
-import {PU,INK,SOFT,rect,prog,out,inout,lerp,path,pressed,stage,bar,bold,line,arrow,dot,raised,n} from './_shared.js'
+import {PU,INK,SOFT,rect,prog,out,inout,lerp,path,pressed,stage,bar,bold,line,arrow,dot,raised,n,finger} from './_shared.js'
 // A finger scrolls the list under a fixed round plus button, then presses it: an empty note grows out of it.
 const PRESS=2500, GROW=PRESS+100, BX=256, BY=196
-const SKIN='#f2b48c'
-const finger=(x,y,down)=>`<g data-finger transform="translate(${n(x)} ${n(y)}) rotate(-32) scale(${down?.92:1})">${rect(-13,-12,26,66,13,SKIN,`stroke="${INK}" stroke-width="2.5"`)}${rect(-7,-7,14,16,7,'#fbe0cf')}</g>`
 const colors=['#f4c96b','#7fb77e','#e58a6c','#5b86d6','#c58ad6']
 const card=(i,y)=>rect(104,y,192,40,10,'#f0f1f6')+rect(114,y+9,22,22,6,colors[i%5])+bar(146,y+11,100+(i%3)*14,8,'#9298ac')+bar(146,y+25,80+(i%2)*30,7)
 function view(t){

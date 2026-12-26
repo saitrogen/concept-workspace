@@ -1,8 +1,6 @@
-import {PU,INK,rect,prog,out,inout,path,stage,text,bar,bold,mid,line,arrow,dot,n} from './_shared.js'
+import {PU,INK,rect,prog,out,inout,path,stage,text,bar,bold,mid,line,arrow,dot,n,finger} from './_shared.js'
 // A finger drags the middle row left: two buttons that were behind it show. Then it slides back.
 const DOWN=700, DRAG=800, D=600, BACK=3200, FAR=140
-const SKIN='#f2b48c'
-const finger=(x,y,down)=>`<g data-finger transform="translate(${n(x)} ${n(y)}) rotate(-32) scale(${down?.92:1})">${rect(-13,-12,26,66,13,SKIN,`stroke="${INK}" stroke-width="2.5"`)}${rect(-7,-7,14,16,7,'#fbe0cf')}</g>`
 const row=(y,name,color,extra='')=>rect(68,y,264,62,0,'#fff',extra)+dot(96,y+31,15,color)+bold(120,y+28,name,19)+bar(120,y+40,name==='Sam'?176:90,8)+text(318,y+28,'9:41',16,'#5d6478','text-anchor="end" font-weight="650"')+line(`M68 ${y+62}h264`,'#c9ccd8',2)
 const under=y=>rect(192,y,70,62,0,'#5d6478')+rect(262,y,70,62,0,'#d9363e')
   +line(`M215 ${y+14}h24v7h-24zM218 ${y+21}v12h18V${y+21}M223 ${y+26}h8`,'#fff',2.5)+bold(227,y+53,'Archive',15,'#fff',mid)

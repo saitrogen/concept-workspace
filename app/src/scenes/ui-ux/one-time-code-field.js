@@ -1,4 +1,4 @@
-import {PU,INK,SOFT,EDGE,GRAY,QUIET,rect,prog,out,lerp,pressed,stage,bar,bold,mid,line,hand,arrow,dot,raised,n} from './_shared.js'
+import {PU,INK,SOFT,EDGE,GRAY,QUIET,rect,prog,out,lerp,pressed,stage,bar,bold,mid,line,arrow,dot,raised,n,touch} from './_shared.js'
 // A text message brings a code, one tap on the suggestion fills all six slots at once.
 const IN=500, TAP=2000, FILL=TAP+100, CODE='482913'
 function view(t){
@@ -27,7 +27,7 @@ export default {
   end: 4000,
   draw(t){
     if(t===null)return view(t)+arrow(200,68,200,93,PU,7)
-    return view(t)+(t>=1300&&t<2900?hand(t,[[1300,370,250],[1900,232,184],[2400,232,184],[2900,390,260]],[TAP]):'')
+    return view(t)+(t>=1300&&t<2900?touch(t,[[1300,370,250],[1900,232,184],[2400,232,184],[2900,390,260]],[TAP]):'')
   },
   frames: [[400,'Screen wants code'],[1200,'Text message arrives'],[2050,'Tap the code'],[4000,'All six fill']],
   label: 'A text message with the code 482913 slides in, the person taps that number above the keyboard, and all six empty slots fill at once.'

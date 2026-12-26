@@ -31,3 +31,12 @@ export function arrow(x1,y1,x2,y2,color=PU,w=4){
   const a=Math.atan2(y2-y1,x2-x1),h=11,p=d=>`${n(x2-h*Math.cos(a+d))} ${n(y2-h*Math.sin(a+d))}`
   return line(`M${x1} ${y1}L${x2} ${y2}M${p(.75)}L${x2} ${y2}L${p(-.75)}`,color,w)
 }
+// A finger for touch screens. The tip is at x, y.
+export const finger=(x,y,down)=>`<g data-finger transform="translate(${n(x)} ${n(y)}) rotate(-32) scale(${down?.92:1})">${rect(-13,-12,26,66,13,'#f2b48c',`stroke="${INK}" stroke-width="2.5"`)}${rect(-7,-7,14,16,7,'#fbe0cf')}</g>`
+// Finger on its stops, with a ring at each tap. Use hand() for a mouse.
+export function touch(t,stops,taps=[]){
+  const [x,y]=path(t,stops)
+  let s=''
+  for(const c of taps){const p=prog(t,c,320);if(t>=c&&p<1)s+=`<circle cx="${n(x)}" cy="${n(y)}" r="${n(8+20*out(p))}" fill="none" stroke="${PU}" stroke-width="3" opacity="${n(1-p)}"/>`}
+  return s+finger(x,y,taps.some(c=>pressed(t,c)))
+}
